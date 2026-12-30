@@ -1,41 +1,244 @@
-:root {
-  --ns-accent: #384ac5;
-  --ns-accent-hover: #2939aa;
-  --ns-on-accent: #fff;
-  --ns-ink: #24261f;
-  --ns-paper: #fafaf6;
-  --ns-surface-hover: #eeefe8;
-  --ns-border: #8a8c80;
-  --ns-disabled-bg: #e6e7df;
-  --ns-disabled-ink: #626459;
-  --ns-focus: #384ac5;
-  --ns-radius: 6px;
-  --ns-control-sm: 32px;
-  --ns-control-md: 42px;
-  --ns-control-lg: 52px;
+@import "../mockups/fonts/fonts.css";
+@import "../mockups/css/foundations.css";
+
+/* Enterprise Light for applications that haven't selected a theme. */
+:where(:root) {
+  --ui-color-accent: #145BFA;
+  --ui-color-on-accent: #FFFFFF;
+  --ui-color-hover: #114FDA;
+  --ui-color-pressed: #0F45BE;
+  --ui-color-tint: #EAF0FF;
+  --ui-color-surface: #FFFFFF;
+  --ui-color-border: #DFE0E3;
+  --ui-color-text: #182236;
+  --ui-color-focus: #145BFA;
+  --ui-color-danger: #C03042;
+  --ui-radius-md: 4px;
+  --ui-border-focus: 2px;
+  --ui-border-focus-offset: 2px;
+  --ui-hit-min: 44px;
+  --ui-icon-stroke: 1.7;
+  --ui-feedback-duration: 0ms;
 }
 
 .ns-button {
   box-sizing: border-box;
   display: inline-flex;
+  position: relative;
   align-items: center;
   justify-content: center;
-  gap: .5em;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--ns-height);
+  padding: 1px var(--ns-padding);
+  gap: var(--ns-gap);
   border: 1px solid transparent;
-  border-radius: var(--ns-radius);
-  font-family: inherit;
-  font-weight: 600;
-  line-height: 1.25;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-accent);
+  color: var(--ui-color-on-accent);
+  font: 400 var(--ns-font-size)/var(--ns-line-height) "IBM Plex Sans", Arial, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
-.ns-button--sm { min-height: var(--ns-control-sm); padding: 5px 12px; font-size: 13px; }
-.ns-button--md { min-height: var(--ns-control-md); padding: 9px 18px; font-size: 15px; }
-.ns-button--lg { min-height: var(--ns-control-lg); padding: 12px 24px; font-size: 17px; }
-.ns-button--primary { background: var(--ns-accent); color: var(--ns-on-accent); }
-.ns-button--primary:hover:enabled { background: var(--ns-accent-hover); }
-.ns-button--secondary { background: var(--ns-paper); color: var(--ns-ink); border-color: var(--ns-border); }
-.ns-button--ghost { background: transparent; color: var(--ns-accent); }
-.ns-button--secondary:hover:enabled, .ns-button--ghost:hover:enabled { background: var(--ns-surface-hover); }
-.ns-button:active:enabled { transform: translateY(1px); }
-.ns-button:focus-visible { outline: 3px solid var(--ns-focus); outline-offset: 3px; }
-.ns-button:disabled { background: var(--ns-disabled-bg); color: var(--ns-disabled-ink); border-color: transparent; cursor: default; }
+
+.ns-button--2xs {
+  --ns-height: var(--ui-size-2xs-height, 20px);
+  --ns-padding: var(--ui-size-2xs-padding-inline, 6px);
+  --ns-icon: var(--ui-size-2xs-icon, 12px);
+  --ns-gap: var(--ui-size-2xs-gap, 4px);
+  --ns-font-size: var(--ui-size-2xs-font-size, 12px);
+  --ns-line-height: var(--ui-size-2xs-line-height, 16px);
+}
+
+.ns-button--xs {
+  --ns-height: var(--ui-size-xs-height, 24px);
+  --ns-padding: var(--ui-size-xs-padding-inline, 8px);
+  --ns-icon: var(--ui-size-xs-icon, 14px);
+  --ns-gap: var(--ui-size-xs-gap, 4px);
+  --ns-font-size: var(--ui-size-xs-font-size, 12px);
+  --ns-line-height: var(--ui-size-xs-line-height, 16px);
+}
+
+.ns-button--md, .ns-button--auto {
+  --ns-height: var(--ui-size-m-height, 40px);
+  --ns-padding: var(--ui-size-m-padding-inline, 16px);
+  --ns-icon: var(--ui-size-m-icon, 18px);
+  --ns-gap: var(--ui-size-m-gap, 8px);
+  --ns-font-size: var(--ui-size-m-font-size, 14px);
+  --ns-line-height: var(--ui-size-m-line-height, 20px);
+}
+
+.ns-button--sm, [data-density="compact"] .ns-button--auto {
+  --ns-height: var(--ui-size-s-height, 32px);
+  --ns-padding: var(--ui-size-s-padding-inline, 12px);
+  --ns-icon: var(--ui-size-s-icon, 16px);
+  --ns-gap: var(--ui-size-s-gap, 6px);
+  --ns-font-size: var(--ui-size-s-font-size, 14px);
+  --ns-line-height: var(--ui-size-s-line-height, 20px);
+}
+
+.ns-button--lg, [data-density="relaxed"] .ns-button--auto {
+  --ns-height: var(--ui-size-l-height, 48px);
+  --ns-padding: var(--ui-size-l-padding-inline, 20px);
+  --ns-icon: var(--ui-size-l-icon, 20px);
+  --ns-gap: var(--ui-size-l-gap, 8px);
+  --ns-font-size: var(--ui-size-l-font-size, 16px);
+  --ns-line-height: var(--ui-size-l-line-height, 24px);
+}
+
+.ns-button--xl {
+  --ns-height: var(--ui-size-xl-height, 56px);
+  --ns-padding: var(--ui-size-xl-padding-inline, 24px);
+  --ns-icon: var(--ui-size-xl-icon, 24px);
+  --ns-gap: var(--ui-size-xl-gap, 12px);
+  --ns-font-size: var(--ui-size-xl-font-size, 18px);
+  --ns-line-height: var(--ui-size-xl-line-height, 24px);
+}
+
+.ns-button--2xl {
+  --ns-height: var(--ui-size-2xl-height, 64px);
+  --ns-padding: var(--ui-size-2xl-padding-inline, 28px);
+  --ns-icon: var(--ui-size-2xl-icon, 24px);
+  --ns-gap: var(--ui-size-2xl-gap, 12px);
+  --ns-font-size: var(--ui-size-2xl-font-size, 20px);
+  --ns-line-height: var(--ui-size-2xl-line-height, 28px);
+}
+
+.ns-button--secondary, .ns-button--ghost {
+  color: var(--ui-color-text);
+  background: var(--ui-color-surface);
+  border-color: var(--ui-color-border);
+}
+
+.ns-button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.ns-button--danger {
+  color: var(--ui-color-surface);
+  background: var(--ui-color-danger);
+}
+
+.ns-button--primary:enabled:not([aria-busy="true"]):hover {
+  background: var(--ui-color-hover);
+}
+
+.ns-button--primary:enabled:not([aria-busy="true"]):active {
+  background: var(--ui-color-pressed);
+}
+
+.ns-button:is(.ns-button--secondary, .ns-button--ghost):enabled:not([aria-busy="true"]):is(:hover, :active) {
+  background: var(--ui-color-tint);
+  color: var(--ui-color-link, var(--ui-color-accent));
+}
+
+.ns-button--secondary:enabled:not([aria-busy="true"]):active {
+  border-color: var(--ui-color-focus);
+}
+
+.ns-button--danger:enabled:not([aria-busy="true"]):is(:hover, :active) {
+  background: color-mix(in srgb, var(--ui-color-danger), var(--ui-color-text) 20%);
+}
+
+.ns-button:focus-visible {
+  outline: var(--ui-border-focus) solid var(--ui-color-focus);
+  outline-offset: var(--ui-border-focus-offset);
+}
+
+.ns-button:disabled {
+  opacity: .53;
+  cursor: not-allowed;
+}
+
+.ns-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.ns-button__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ns-icon);
+  height: var(--ns-icon);
+}
+
+.ns-button__icon--trailing {
+  order: 1;
+}
+
+.ns-button__icon > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--ui-icon-stroke);
+}
+
+.ns-button__spinner {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ns-spin .85s linear infinite;
+}
+
+@keyframes ns-spin {
+  to { transform: rotate(360deg); }
+}
+
+[data-style="enterprise"] .ns-button__icon > svg {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+[data-style="minimal"] .ns-button {
+  letter-spacing: -.012em;
+}
+
+[data-style="soft"] .ns-button:not(.ns-button--ghost) {
+  box-shadow: var(--ui-shadow-md);
+}
+
+[data-style="material"] .ns-button {
+  font-weight: 700;
+  border-radius: 32px;
+}
+
+[data-style="material"] .ns-button:is(.ns-button--primary, .ns-button--danger) {
+  box-shadow: var(--ui-shadow-sm);
+}
+
+[data-style="material"] .ns-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  pointer-events: none;
+  opacity: 0;
+}
+
+[data-style="premium"] .ns-button {
+  background-image: linear-gradient(112deg, #ffffff15, transparent);
+  transition: box-shadow var(--ui-motion-normal), border-radius var(--ui-motion-normal);
+}
+
+[data-style="premium"] .ns-button:enabled:not([aria-busy="true"]):hover {
+  box-shadow: 0 2px 18px color-mix(in srgb, var(--ui-color-accent) 27%, transparent);
+  border-radius: 14px;
+}
+
+@media (pointer: coarse) {
+  .ns-button {
+    min-height: max(var(--ns-height), var(--ui-hit-min));
+    min-width: var(--ui-hit-min);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-button, .ns-button__spinner {
+    animation: none;
+    transition: none;
+  }
+}

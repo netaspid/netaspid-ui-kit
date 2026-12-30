@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "mockups/fonts/ibm-plex-sans/OFL.txt",
+    "mockups/fonts/montserrat/OFL.txt"
   ],
   "exports": {
     ".": {
