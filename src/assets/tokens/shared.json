@@ -1,0 +1,22 @@
+{
+  "density": {
+    "compact": {
+      "default": "S",
+      "dataRow": 32,
+      "inset": 12,
+      "gap": 8
+    },
+    "regular": {
+      "default": "M",
+      "dataRow": 40,
+      "inset": 16,
+      "gap": 12
+    },
+    "relaxed": {
+      "default": "L",
+      "dataRow": 48,
+      "inset": 20,
+      "gap": 16
+    }
+  }
+}

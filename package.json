@@ -5,9 +5,9 @@
   "type": "module",
   "files": [
     "dist",
+    "docs",
     "src/assets/fonts/ibm-plex-sans/OFL.txt",
-    "src/assets/fonts/montserrat/OFL.txt",
-    "docs/Button.md"
+    "src/assets/fonts/montserrat/OFL.txt"
   ],
   "exports": {
     ".": {
