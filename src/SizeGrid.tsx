@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SizeGridView } from './patterns/views/SizeGrid'
 
-export const SizeGrid = createPattern({"name": "SizeGrid", "group": "shop", "title": "Size availability", "preset": "picker"})
+export type { SizeGridProps } from './patterns/views/SizeGrid'
+
+/** Size availability. */
+export const SizeGrid = createPattern(SizeGridView)

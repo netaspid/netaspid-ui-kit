@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CurtainPositionView } from './patterns/views/CurtainPosition'
 
-export const CurtainPosition = createPattern({"name": "CurtainPosition", "group": "home", "title": "Provision of curtains", "preset": "range"})
+export type { CurtainPositionProps } from './patterns/views/CurtainPosition'
+
+/** Provision of curtains. */
+export const CurtainPosition = createPattern(CurtainPositionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportSceneView } from './patterns/views/SupportScene'
 
-export const SupportScene = createDomainPattern({"name": "SupportScene", "group": "scenarios", "title": "Routing of circulation"})
+export type { SupportSceneProps } from './patterns/views/SupportScene'
+
+/** Routing of circulation. */
+export const SupportScene = createPattern(SupportSceneView)

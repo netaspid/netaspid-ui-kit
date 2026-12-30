@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AvailabilityGridView } from './patterns/views/AvailabilityGrid'
 
-export const AvailabilityGrid = createPattern({"name": "AvailabilityGrid", "group": "patterns", "title": "Availability grid", "preset": "matrix"})
+export type { AvailabilityGridProps } from './patterns/views/AvailabilityGrid'
+
+/** Availability grid. */
+export const AvailabilityGrid = createPattern(AvailabilityGridView)

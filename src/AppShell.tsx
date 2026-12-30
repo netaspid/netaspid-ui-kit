@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AppShellView } from './patterns/views/AppShell'
 
-export const AppShell = createPattern({"name": "AppShell", "group": "navigation", "title": "Annex frame"})
+export type { AppShellProps } from './patterns/views/AppShell'
+
+/** Annex frame. */
+export const AppShell = createPattern(AppShellView)

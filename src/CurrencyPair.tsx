@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CurrencyPairView } from './patterns/views/CurrencyPair'
 
-export const CurrencyPair = createPattern({"name": "CurrencyPair", "group": "patterns", "title": "Currency comparison", "preset": "compare"})
+export type { CurrencyPairProps } from './patterns/views/CurrencyPair'
+
+/** Currency comparison. */
+export const CurrencyPair = createPattern(CurrencyPairView)

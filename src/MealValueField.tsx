@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealValueFieldView } from './patterns/views/MealValueField'
 
-export const MealValueField = createDomainPattern({"name": "MealValueField", "group": "app-meal", "title": "Baseline deviation · Delivery of food", "preset": "unit"})
+export type { MealValueFieldProps } from './patterns/views/MealValueField'
+
+/** Baseline deviation / Delivery of food. */
+export const MealValueField = createPattern(MealValueFieldView)

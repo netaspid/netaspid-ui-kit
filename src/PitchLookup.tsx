@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchLookupView } from './patterns/views/PitchLookup'
 
-export const PitchLookup = createDomainPattern({"name": "PitchLookup", "group": "app-pitch", "title": "Item lookup · Advertising agency", "preset": "finder"})
+export type { PitchLookupProps } from './patterns/views/PitchLookup'
+
+/** Item lookup / Advertising agency. */
+export const PitchLookup = createPattern(PitchLookupView)

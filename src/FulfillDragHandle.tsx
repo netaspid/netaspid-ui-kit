@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillDragHandleView } from './patterns/views/FulfillDragHandle'
 
-export const FulfillDragHandle = createDomainPattern({"name": "FulfillDragHandle", "group": "app-fulfill", "title": "Stops · Warehouse and equipment", "preset": "special4"})
+export type { FulfillDragHandleProps } from './patterns/views/FulfillDragHandle'
+
+/** Stops / Warehouse and equipment. */
+export const FulfillDragHandle = createPattern(FulfillDragHandleView)

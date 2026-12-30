@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldDragHandleView } from './patterns/views/FieldDragHandle'
 
-export const FieldDragHandle = createDomainPattern({"name": "FieldDragHandle", "group": "app-field", "title": "Stops · On-site service", "preset": "special4"})
+export type { FieldDragHandleProps } from './patterns/views/FieldDragHandle'
+
+/** Stops / On-site service. */
+export const FieldDragHandle = createPattern(FieldDragHandleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetJournalView } from './patterns/views/MeetJournal'
 
-export const MeetJournal = createDomainPattern({"name": "MeetJournal", "group": "app-meet", "title": "Route history · Negotiating", "preset": "log"})
+export type { MeetJournalProps } from './patterns/views/MeetJournal'
+
+/** Route history / Negotiating. */
+export const MeetJournal = createPattern(MeetJournalView)

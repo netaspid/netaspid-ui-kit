@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorStageMapView } from './patterns/views/AuthorStageMap'
 
-export const AuthorStageMap = createDomainPattern({"name": "AuthorStageMap", "group": "app-author", "title": "Transition matrix · Publisher", "preset": "matrix"})
+export type { AuthorStageMapProps } from './patterns/views/AuthorStageMap'
+
+/** Transition matrix / Publisher. */
+export const AuthorStageMap = createPattern(AuthorStageMapView)

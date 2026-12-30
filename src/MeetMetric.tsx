@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetMetricView } from './patterns/views/MeetMetric'
 
-export const MeetMetric = createDomainPattern({"name": "MeetMetric", "group": "app-meet", "title": "Period indicator · Negotiating", "preset": "metric"})
+export type { MeetMetricProps } from './patterns/views/MeetMetric'
+
+/** Period indicator / Negotiating. */
+export const MeetMetric = createPattern(MeetMetricView)

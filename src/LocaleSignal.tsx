@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleSignalView } from './patterns/views/LocaleSignal'
 
-export const LocaleSignal = createDomainPattern({"name": "LocaleSignal", "group": "app-locale", "title": "Analytics dashboard · Translations", "preset": "trend"})
+export type { LocaleSignalProps } from './patterns/views/LocaleSignal'
+
+/** Analytics dashboard / Translations. */
+export const LocaleSignal = createPattern(LocaleSignalView)

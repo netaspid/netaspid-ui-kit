@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyRangeSliderView } from './patterns/views/SupplyRangeSlider'
 
-export const SupplyRangeSlider = createDomainPattern({"name": "SupplyRangeSlider", "group": "app-supply", "title": "Boundaries · Procurement", "preset": "special2"})
+export type { SupplyRangeSliderProps } from './patterns/views/SupplyRangeSlider'
+
+/** Boundaries / Procurement. */
+export const SupplyRangeSlider = createPattern(SupplyRangeSliderView)

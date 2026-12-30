@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamRankView } from './patterns/views/StreamRank'
 
-export const StreamRank = createDomainPattern({"name": "StreamRank", "group": "app-stream", "title": "Ranking · Streaming", "preset": "rank"})
+export type { StreamRankProps } from './patterns/views/StreamRank'
+
+/** Ranking / Streaming. */
+export const StreamRank = createPattern(StreamRankView)

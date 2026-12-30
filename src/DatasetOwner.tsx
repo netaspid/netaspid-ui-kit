@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetOwnerView } from './patterns/views/DatasetOwner'
 
-export const DatasetOwner = createDomainPattern({"name": "DatasetOwner", "group": "app-dataset", "title": "Assignee selection · Data markup", "preset": "assign"})
+export type { DatasetOwnerProps } from './patterns/views/DatasetOwner'
+
+/** Assignee selection / Data markup. */
+export const DatasetOwner = createPattern(DatasetOwnerView)

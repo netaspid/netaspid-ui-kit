@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DealCardView } from './patterns/views/DealCard'
 
-export const DealCard = createPattern({"name": "DealCard", "group": "crm", "title": "Deal card"})
+export type { DealCardProps } from './patterns/views/DealCard'
+
+/** Deal card. */
+export const DealCard = createPattern(DealCardView)

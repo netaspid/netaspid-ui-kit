@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SavedViewsView } from './patterns/views/SavedViews'
 
-export const SavedViews = createPattern({"name": "SavedViews", "group": "data", "title": "Named submissions"})
+export type { SavedViewsProps } from './patterns/views/SavedViews'
+
+/** Named submissions. */
+export const SavedViews = createPattern(SavedViewsView)

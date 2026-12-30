@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LoadingStateView } from './patterns/views/LoadingState'
 
-export const LoadingState = createPattern({"name": "LoadingState", "group": "feedback", "title": "Loading"})
+export type { LoadingStateProps } from './patterns/views/LoadingState'
+
+/** Loading. */
+export const LoadingState = createPattern(LoadingStateView)

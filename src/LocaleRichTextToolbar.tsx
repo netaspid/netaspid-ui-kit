@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleRichTextToolbarView } from './patterns/views/LocaleRichTextToolbar'
 
-export const LocaleRichTextToolbar = createDomainPattern({"name": "LocaleRichTextToolbar", "group": "app-locale", "title": "Note · Translations", "preset": "special4"})
+export type { LocaleRichTextToolbarProps } from './patterns/views/LocaleRichTextToolbar'
+
+/** Note / Translations. */
+export const LocaleRichTextToolbar = createPattern(LocaleRichTextToolbarView)

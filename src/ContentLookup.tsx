@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentLookupView } from './patterns/views/ContentLookup'
 
-export const ContentLookup = createDomainPattern({"name": "ContentLookup", "group": "app-content", "title": "Item lookup · Editorial", "preset": "finder"})
+export type { ContentLookupProps } from './patterns/views/ContentLookup'
+
+/** Item lookup / Editorial. */
+export const ContentLookup = createPattern(ContentLookupView)

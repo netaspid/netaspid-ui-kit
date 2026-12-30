@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildIdentityView } from './patterns/views/BuildIdentity'
 
-export const BuildIdentity = createDomainPattern({"name": "BuildIdentity", "group": "app-build", "title": "Item details · Assembling systems", "preset": "identity"})
+export type { BuildIdentityProps } from './patterns/views/BuildIdentity'
+
+/** Item details / Assembling systems. */
+export const BuildIdentity = createPattern(BuildIdentityView)

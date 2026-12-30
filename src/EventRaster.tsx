@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EventRasterView } from './patterns/views/EventRaster'
 
-export const EventRaster = createPattern({"name": "EventRaster", "group": "charts", "title": "Map of events", "preset": "raster"})
+export type { EventRasterProps } from './patterns/views/EventRaster'
+
+/** Map of events. */
+export const EventRaster = createPattern(EventRasterView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetRangeSliderView } from './patterns/views/BudgetRangeSlider'
 
-export const BudgetRangeSlider = createDomainPattern({"name": "BudgetRangeSlider", "group": "app-budget", "title": "Boundaries · Budget planning", "preset": "special2"})
+export type { BudgetRangeSliderProps } from './patterns/views/BudgetRangeSlider'
+
+/** Boundaries / Budget planning. */
+export const BudgetRangeSlider = createPattern(BudgetRangeSliderView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MonitoringWallView } from './patterns/views/MonitoringWall'
 
-export const MonitoringWall = createPattern({"name": "MonitoringWall", "group": "templates", "title": "Monitoring screen"})
+export type { MonitoringWallProps } from './patterns/views/MonitoringWall'
+
+/** Monitoring screen. */
+export const MonitoringWall = createPattern(MonitoringWallView)

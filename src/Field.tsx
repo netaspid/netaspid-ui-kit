@@ -1,13 +1,20 @@
 import { useId, type ReactNode } from 'react'
 
+/** Props for Field. */
 export interface FieldProps {
+  /** Label for the control. */
   label: string
+  /** Help text shown below the control. */
   hint?: ReactNode
+  /** Validation message shown in place of the hint. */
   error?: ReactNode
+  /** Input identifier used by the label and supporting text. */
   id?: string
+  /** Content rendered inside the component. */
   children?: ReactNode
 }
 
+/** Associate a label and supporting text with a control. */
 export function Field({ label, hint, error, id, children }: FieldProps) {
   const generated = useId()
   const inputId = id ?? generated

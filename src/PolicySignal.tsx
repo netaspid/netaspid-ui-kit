@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicySignalView } from './patterns/views/PolicySignal'
 
-export const PolicySignal = createDomainPattern({"name": "PolicySignal", "group": "app-policy", "title": "Analytics dashboard · Insurance", "preset": "trend"})
+export type { PolicySignalProps } from './patterns/views/PolicySignal'
+
+/** Analytics dashboard / Insurance. */
+export const PolicySignal = createPattern(PolicySignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveRouteTraceView } from './patterns/views/MoveRouteTrace'
 
-export const MoveRouteTrace = createDomainPattern({"name": "MoveRouteTrace", "group": "app-move", "title": "Map · Relocations", "preset": "special0"})
+export type { MoveRouteTraceProps } from './patterns/views/MoveRouteTrace'
+
+/** Map / Relocations. */
+export const MoveRouteTrace = createPattern(MoveRouteTraceView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldStageMapView } from './patterns/views/FieldStageMap'
 
-export const FieldStageMap = createDomainPattern({"name": "FieldStageMap", "group": "app-field", "title": "Transition matrix · On-site service", "preset": "matrix"})
+export type { FieldStageMapProps } from './patterns/views/FieldStageMap'
+
+/** Transition matrix / On-site service. */
+export const FieldStageMap = createPattern(FieldStageMapView)

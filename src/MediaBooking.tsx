@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaBookingView } from './patterns/views/MediaBooking'
 
-export const MediaBooking = createDomainPattern({"name": "MediaBooking", "group": "app-media", "title": "Scheduled action · Media planning", "preset": "plan"})
+export type { MediaBookingProps } from './patterns/views/MediaBooking'
+
+/** Scheduled action / Media planning. */
+export const MediaBooking = createPattern(MediaBookingView)

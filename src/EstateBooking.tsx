@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateBookingView } from './patterns/views/EstateBooking'
 
-export const EstateBooking = createDomainPattern({"name": "EstateBooking", "group": "app-estate", "title": "Scheduled action · Real estate", "preset": "plan"})
+export type { EstateBookingProps } from './patterns/views/EstateBooking'
+
+/** Scheduled action / Real estate. */
+export const EstateBooking = createPattern(EstateBookingView)

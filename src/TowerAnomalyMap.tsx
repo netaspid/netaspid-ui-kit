@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerAnomalyMapView } from './patterns/views/TowerAnomalyMap'
 
-export const TowerAnomalyMap = createDomainPattern({"name": "TowerAnomalyMap", "group": "app-tower", "title": "Map of events · Telecom", "preset": "special0"})
+export type { TowerAnomalyMapProps } from './patterns/views/TowerAnomalyMap'
+
+/** Map of events / Telecom. */
+export const TowerAnomalyMap = createPattern(TowerAnomalyMapView)

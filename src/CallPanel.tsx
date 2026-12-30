@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CallPanelView } from './patterns/views/CallPanel'
 
-export const CallPanel = createPattern({"name": "CallPanel", "group": "crm", "title": "Call panel", "preset": "person"})
+export type { CallPanelProps } from './patterns/views/CallPanel'
+
+/** Call panel. */
+export const CallPanel = createPattern(CallPanelView)

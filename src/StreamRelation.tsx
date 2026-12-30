@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamRelationView } from './patterns/views/StreamRelation'
 
-export const StreamRelation = createDomainPattern({"name": "StreamRelation", "group": "app-stream", "title": "Related item · Streaming", "preset": "relation"})
+export type { StreamRelationProps } from './patterns/views/StreamRelation'
+
+/** Related item / Streaming. */
+export const StreamRelation = createPattern(StreamRelationView)

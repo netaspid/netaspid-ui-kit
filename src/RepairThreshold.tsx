@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairThresholdView } from './patterns/views/RepairThreshold'
 
-export const RepairThreshold = createDomainPattern({"name": "RepairThreshold", "group": "app-repair", "title": "Threshold check · Repair of machinery", "preset": "limit"})
+export type { RepairThresholdProps } from './patterns/views/RepairThreshold'
+
+/** Threshold check / Repair of machinery. */
+export const RepairThreshold = createPattern(RepairThresholdView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GridTotalsView } from './patterns/views/GridTotals'
 
-export const GridTotals = createPattern({"name": "GridTotals", "group": "data", "title": "Line of outcome"})
+export type { GridTotalsProps } from './patterns/views/GridTotals'
+
+/** Line of outcome. */
+export const GridTotals = createPattern(GridTotalsView)

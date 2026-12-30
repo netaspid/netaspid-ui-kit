@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintStageMapView } from './patterns/views/PrintStageMap'
 
-export const PrintStageMap = createDomainPattern({"name": "PrintStageMap", "group": "app-print", "title": "Transition matrix · Printing", "preset": "matrix"})
+export type { PrintStageMapProps } from './patterns/views/PrintStageMap'
+
+/** Transition matrix / Printing. */
+export const PrintStageMap = createPattern(PrintStageMapView)

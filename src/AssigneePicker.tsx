@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AssigneePickerView } from './patterns/views/AssigneePicker'
 
-export const AssigneePicker = createPattern({"name": "AssigneePicker", "group": "patterns", "title": "Executive", "preset": "person"})
+export type { AssigneePickerProps } from './patterns/views/AssigneePicker'
+
+/** Executive. */
+export const AssigneePicker = createPattern(AssigneePickerView)

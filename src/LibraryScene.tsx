@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibrarySceneView } from './patterns/views/LibraryScene'
 
-export const LibraryScene = createDomainPattern({"name": "LibraryScene", "group": "scenarios", "title": "Extradition from the fund"})
+export type { LibrarySceneProps } from './patterns/views/LibraryScene'
+
+/** Pickup from the fund. */
+export const LibraryScene = createPattern(LibrarySceneView)

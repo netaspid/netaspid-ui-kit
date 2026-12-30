@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortBatchView } from './patterns/views/PortBatch'
 
-export const PortBatch = createDomainPattern({"name": "PortBatch", "group": "app-port", "title": "Batch operation · Maritime logistics", "preset": "bulk"})
+export type { PortBatchProps } from './patterns/views/PortBatch'
+
+/** Batch operation / Maritime logistics. */
+export const PortBatch = createPattern(PortBatchView)

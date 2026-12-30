@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardStageMapView } from './patterns/views/OnboardStageMap'
 
-export const OnboardStageMap = createDomainPattern({"name": "OnboardStageMap", "group": "app-onboard", "title": "Transition matrix · Staff adaptation", "preset": "matrix"})
+export type { OnboardStageMapProps } from './patterns/views/OnboardStageMap'
+
+/** Transition matrix / Staff adaptation. */
+export const OnboardStageMap = createPattern(OnboardStageMapView)

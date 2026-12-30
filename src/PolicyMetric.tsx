@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyMetricView } from './patterns/views/PolicyMetric'
 
-export const PolicyMetric = createDomainPattern({"name": "PolicyMetric", "group": "app-policy", "title": "Period indicator · Insurance", "preset": "metric"})
+export type { PolicyMetricProps } from './patterns/views/PolicyMetric'
+
+/** Period indicator / Insurance. */
+export const PolicyMetric = createPattern(PolicyMetricView)

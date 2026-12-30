@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AspectCropView } from './patterns/views/AspectCrop'
 
-export const AspectCrop = createPattern({"name": "AspectCrop", "group": "basic", "title": "Frame mask", "preset": "aspect"})
+export type { AspectCropProps } from './patterns/views/AspectCrop'
+
+/** Frame mask. */
+export const AspectCrop = createPattern(AspectCropView)

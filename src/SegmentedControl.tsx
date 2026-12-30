@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SegmentedControlView } from './patterns/views/SegmentedControl'
 
-export const SegmentedControl = createPattern({"name": "SegmentedControl", "group": "basic", "title": "Segments of selection", "preset": "seg"})
+export type { SegmentedControlProps } from './patterns/views/SegmentedControl'
+
+/** Segments of selection. */
+export const SegmentedControl = createPattern(SegmentedControlView)

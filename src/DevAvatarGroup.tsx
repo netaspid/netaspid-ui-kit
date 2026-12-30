@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevAvatarGroupView } from './patterns/views/DevAvatarGroup'
 
-export const DevAvatarGroup = createDomainPattern({"name": "DevAvatarGroup", "group": "app-dev", "title": "Team · Development of software", "preset": "special4"})
+export type { DevAvatarGroupProps } from './patterns/views/DevAvatarGroup'
+
+/** Team / Development of software. */
+export const DevAvatarGroup = createPattern(DevAvatarGroupView)

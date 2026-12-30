@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ObjectExplorerView } from './patterns/views/ObjectExplorer'
 
-export const ObjectExplorer = createPattern({"name": "ObjectExplorer", "group": "scenarios", "title": "Facility inspector"})
+export type { ObjectExplorerProps } from './patterns/views/ObjectExplorer'
+
+/** Facility inspector. */
+export const ObjectExplorer = createPattern(ObjectExplorerView)

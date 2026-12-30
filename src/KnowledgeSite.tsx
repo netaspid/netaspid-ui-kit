@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { KnowledgeSiteView } from './patterns/views/KnowledgeSite'
 
-export const KnowledgeSite = createPattern({"name": "KnowledgeSite", "group": "scenarios", "title": "Website and magazine"})
+export type { KnowledgeSiteProps } from './patterns/views/KnowledgeSite'
+
+/** Website and magazine. */
+export const KnowledgeSite = createPattern(KnowledgeSiteView)

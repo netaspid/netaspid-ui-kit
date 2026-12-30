@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UnitChartView } from './patterns/views/UnitChart'
 
-export const UnitChart = createPattern({"name": "UnitChart", "group": "charts", "title": "A piece diagram", "preset": "unitChart"})
+export type { UnitChartProps } from './patterns/views/UnitChart'
+
+/** A piece diagram. */
+export const UnitChart = createPattern(UnitChartView)

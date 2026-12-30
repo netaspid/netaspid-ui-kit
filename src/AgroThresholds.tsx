@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroThresholdsView } from './patterns/views/AgroThresholds'
 
-export const AgroThresholds = createDomainPattern({"name": "AgroThresholds", "group": "app-agro", "title": "Signal threshold · Greenhouses", "preset": "special1"})
+export type { AgroThresholdsProps } from './patterns/views/AgroThresholds'
+
+/** Signal threshold / Greenhouses. */
+export const AgroThresholds = createPattern(AgroThresholdsView)

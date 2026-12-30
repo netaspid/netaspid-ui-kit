@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaRangeSliderView } from './patterns/views/MediaRangeSlider'
 
-export const MediaRangeSlider = createDomainPattern({"name": "MediaRangeSlider", "group": "app-media", "title": "Boundaries · Media planning", "preset": "special2"})
+export type { MediaRangeSliderProps } from './patterns/views/MediaRangeSlider'
+
+/** Boundaries / Media planning. */
+export const MediaRangeSlider = createPattern(MediaRangeSliderView)

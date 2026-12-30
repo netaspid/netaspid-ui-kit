@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DeduplicationView } from './patterns/views/Deduplication'
 
-export const Deduplication = createPattern({"name": "Deduplication", "group": "data", "title": "Match check"})
+export type { DeduplicationProps } from './patterns/views/Deduplication'
+
+/** Match check. */
+export const Deduplication = createPattern(DeduplicationView)

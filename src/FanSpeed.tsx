@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FanSpeedView } from './patterns/views/FanSpeed'
 
-export const FanSpeed = createPattern({"name": "FanSpeed", "group": "infrastructure", "title": "Fan speed", "preset": "dial"})
+export type { FanSpeedProps } from './patterns/views/FanSpeed'
+
+/** Fan speed. */
+export const FanSpeed = createPattern(FanSpeedView)

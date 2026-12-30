@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioOwnerView } from './patterns/views/StudioOwner'
 
-export const StudioOwner = createDomainPattern({"name": "StudioOwner", "group": "app-studio", "title": "Assignee selection · Photo studios", "preset": "assign"})
+export type { StudioOwnerProps } from './patterns/views/StudioOwner'
+
+/** Assignee selection / Photo studios. */
+export const StudioOwner = createPattern(StudioOwnerView)

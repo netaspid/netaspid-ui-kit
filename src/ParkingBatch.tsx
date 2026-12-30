@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingBatchView } from './patterns/views/ParkingBatch'
 
-export const ParkingBatch = createDomainPattern({"name": "ParkingBatch", "group": "app-parking", "title": "Batch operation · Parking", "preset": "bulk"})
+export type { ParkingBatchProps } from './patterns/views/ParkingBatch'
+
+/** Batch operation / Parking. */
+export const ParkingBatch = createPattern(ParkingBatchView)

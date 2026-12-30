@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortDragHandleView } from './patterns/views/PortDragHandle'
 
-export const PortDragHandle = createDomainPattern({"name": "PortDragHandle", "group": "app-port", "title": "Stops · Maritime logistics", "preset": "special4"})
+export type { PortDragHandleProps } from './patterns/views/PortDragHandle'
+
+/** Stops / Maritime logistics. */
+export const PortDragHandle = createPattern(PortDragHandleView)

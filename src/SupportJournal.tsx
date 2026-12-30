@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportJournalView } from './patterns/views/SupportJournal'
 
-export const SupportJournal = createDomainPattern({"name": "SupportJournal", "group": "app-support", "title": "Route history · Support", "preset": "log"})
+export type { SupportJournalProps } from './patterns/views/SupportJournal'
+
+/** Route history / Support. */
+export const SupportJournal = createPattern(SupportJournalView)

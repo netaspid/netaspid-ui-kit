@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundRuleView } from './patterns/views/FundRule'
 
-export const FundRule = createDomainPattern({"name": "FundRule", "group": "app-fund", "title": "Selection rule · Charity", "preset": "filter"})
+export type { FundRuleProps } from './patterns/views/FundRule'
+
+/** Selection rule / Charity. */
+export const FundRule = createPattern(FundRuleView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TrustMarkersView } from './patterns/views/TrustMarkers'
 
-export const TrustMarkers = createPattern({"name": "TrustMarkers", "group": "landing", "title": "Signs of trust", "preset": "team"})
+export type { TrustMarkersProps } from './patterns/views/TrustMarkers'
+
+/** Signs of trust. */
+export const TrustMarkers = createPattern(TrustMarkersView)

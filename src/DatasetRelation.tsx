@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetRelationView } from './patterns/views/DatasetRelation'
 
-export const DatasetRelation = createDomainPattern({"name": "DatasetRelation", "group": "app-dataset", "title": "Related item · Data markup", "preset": "relation"})
+export type { DatasetRelationProps } from './patterns/views/DatasetRelation'
+
+/** Related item / Data markup. */
+export const DatasetRelation = createPattern(DatasetRelationView)

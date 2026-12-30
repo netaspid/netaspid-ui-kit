@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairPriorityPickerView } from './patterns/views/RepairPriorityPicker'
 
-export const RepairPriorityPicker = createDomainPattern({"name": "RepairPriorityPicker", "group": "app-repair", "title": "Priority · Repair of machinery", "preset": "special3"})
+export type { RepairPriorityPickerProps } from './patterns/views/RepairPriorityPicker'
+
+/** Priority / Repair of machinery. */
+export const RepairPriorityPicker = createPattern(RepairPriorityPickerView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ThresholdBandView } from './patterns/views/ThresholdBand'
 
-export const ThresholdBand = createPattern({"name": "ThresholdBand", "group": "monitoring", "title": "Threshold"})
+export type { ThresholdBandProps } from './patterns/views/ThresholdBand'
+
+/** Threshold. */
+export const ThresholdBand = createPattern(ThresholdBandView)

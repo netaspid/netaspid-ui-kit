@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MaintenanceLockView } from './patterns/views/MaintenanceLock'
 
-export const MaintenanceLock = createPattern({"name": "MaintenanceLock", "group": "infrastructure", "title": "Mode of service", "preset": "confirm"})
+export type { MaintenanceLockProps } from './patterns/views/MaintenanceLock'
+
+/** Mode of service. */
+export const MaintenanceLock = createPattern(MaintenanceLockView)

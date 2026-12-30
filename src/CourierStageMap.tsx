@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierStageMapView } from './patterns/views/CourierStageMap'
 
-export const CourierStageMap = createDomainPattern({"name": "CourierStageMap", "group": "app-courier", "title": "Transition matrix · Courier delivery", "preset": "matrix"})
+export type { CourierStageMapProps } from './patterns/views/CourierStageMap'
+
+/** Transition matrix / Courier delivery. */
+export const CourierStageMap = createPattern(CourierStageMapView)

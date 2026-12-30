@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetRankView } from './patterns/views/FleetRank'
 
-export const FleetRank = createDomainPattern({"name": "FleetRank", "group": "app-fleet", "title": "Ranking · Fleet management", "preset": "rank"})
+export type { FleetRankProps } from './patterns/views/FleetRank'
+
+/** Ranking / Fleet management. */
+export const FleetRank = createPattern(FleetRankView)

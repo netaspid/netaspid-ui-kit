@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamReportView } from './patterns/views/StreamReport'
 
-export const StreamReport = createDomainPattern({"name": "StreamReport", "group": "app-stream", "title": "Field export · Streaming", "preset": "report"})
+export type { StreamReportProps } from './patterns/views/StreamReport'
+
+/** Export report / Streaming. */
+export const StreamReport = createPattern(StreamReportView)

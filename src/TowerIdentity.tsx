@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerIdentityView } from './patterns/views/TowerIdentity'
 
-export const TowerIdentity = createDomainPattern({"name": "TowerIdentity", "group": "app-tower", "title": "Item details · Telecom", "preset": "identity"})
+export type { TowerIdentityProps } from './patterns/views/TowerIdentity'
+
+/** Item details / Telecom. */
+export const TowerIdentity = createPattern(TowerIdentityView)

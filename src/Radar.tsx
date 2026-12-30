@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RadarView } from './patterns/views/Radar'
 
-export const Radar = createPattern({"name": "Radar", "group": "charts", "title": "Skills profile", "preset": "radar"})
+export type { RadarProps } from './patterns/views/Radar'
+
+/** Skills profile. */
+export const Radar = createPattern(RadarView)

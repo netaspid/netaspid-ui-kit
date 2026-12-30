@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetTransferView } from './patterns/views/DatasetTransfer'
 
-export const DatasetTransfer = createDomainPattern({"name": "DatasetTransfer", "group": "app-dataset", "title": "Ownership transfer · Data markup", "preset": "handoff"})
+export type { DatasetTransferProps } from './patterns/views/DatasetTransfer'
+
+/** Ownership transfer / Data markup. */
+export const DatasetTransfer = createPattern(DatasetTransferView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailItemStepperView } from './patterns/views/RailItemStepper'
 
-export const RailItemStepper = createDomainPattern({"name": "RailItemStepper", "group": "app-rail", "title": "Number of seats · The railway", "preset": "special5"})
+export type { RailItemStepperProps } from './patterns/views/RailItemStepper'
+
+/** Number of seats / The railway. */
+export const RailItemStepper = createPattern(RailItemStepperView)

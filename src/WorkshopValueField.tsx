@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopValueFieldView } from './patterns/views/WorkshopValueField'
 
-export const WorkshopValueField = createDomainPattern({"name": "WorkshopValueField", "group": "app-workshop", "title": "Baseline deviation · Production", "preset": "unit"})
+export type { WorkshopValueFieldProps } from './patterns/views/WorkshopValueField'
+
+/** Baseline deviation / Production. */
+export const WorkshopValueField = createPattern(WorkshopValueFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardKanbanLaneView } from './patterns/views/OnboardKanbanLane'
 
-export const OnboardKanbanLane = createDomainPattern({"name": "OnboardKanbanLane", "group": "app-onboard", "title": "Queue · Staff adaptation", "preset": "special1"})
+export type { OnboardKanbanLaneProps } from './patterns/views/OnboardKanbanLane'
+
+/** Queue / Staff adaptation. */
+export const OnboardKanbanLane = createPattern(OnboardKanbanLaneView)

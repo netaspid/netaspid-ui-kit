@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonValueFieldView } from './patterns/views/SalonValueField'
 
-export const SalonValueField = createDomainPattern({"name": "SalonValueField", "group": "app-salon", "title": "Baseline deviation · Salons and services", "preset": "unit"})
+export type { SalonValueFieldProps } from './patterns/views/SalonValueField'
+
+/** Baseline deviation / Salons and services. */
+export const SalonValueField = createPattern(SalonValueFieldView)

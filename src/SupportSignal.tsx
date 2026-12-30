@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportSignalView } from './patterns/views/SupportSignal'
 
-export const SupportSignal = createDomainPattern({"name": "SupportSignal", "group": "app-support", "title": "Analytics dashboard · Support", "preset": "trend"})
+export type { SupportSignalProps } from './patterns/views/SupportSignal'
+
+/** Analytics dashboard / Support. */
+export const SupportSignal = createPattern(SupportSignalView)

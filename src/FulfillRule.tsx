@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillRuleView } from './patterns/views/FulfillRule'
 
-export const FulfillRule = createDomainPattern({"name": "FulfillRule", "group": "app-fulfill", "title": "Selection rule · Warehouse and equipment", "preset": "filter"})
+export type { FulfillRuleProps } from './patterns/views/FulfillRule'
+
+/** Selection rule / Warehouse and equipment. */
+export const FulfillRule = createPattern(FulfillRuleView)

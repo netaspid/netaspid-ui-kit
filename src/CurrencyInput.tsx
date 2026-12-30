@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CurrencyInputView } from './patterns/views/CurrencyInput'
 
-export const CurrencyInput = createPattern({"name": "CurrencyInput", "group": "forms", "title": "The money field", "preset": "unit"})
+export type { CurrencyInputProps } from './patterns/views/CurrencyInput'
+
+/** The money field. */
+export const CurrencyInput = createPattern(CurrencyInputView)

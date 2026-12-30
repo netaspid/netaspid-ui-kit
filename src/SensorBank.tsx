@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SensorBankView } from './patterns/views/SensorBank'
 
-export const SensorBank = createPattern({"name": "SensorBank", "group": "patterns", "title": "Sensor group"})
+export type { SensorBankProps } from './patterns/views/SensorBank'
+
+/** Sensor group. */
+export const SensorBank = createPattern(SensorBankView)

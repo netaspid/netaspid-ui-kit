@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TabOverflowView } from './patterns/views/TabOverflow'
 
-export const TabOverflow = createPattern({"name": "TabOverflow", "group": "navigation", "title": "Hidden tabs", "preset": "overflow"})
+export type { TabOverflowProps } from './patterns/views/TabOverflow'
+
+/** Hidden tabs. */
+export const TabOverflow = createPattern(TabOverflowView)

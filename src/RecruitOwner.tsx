@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitOwnerView } from './patterns/views/RecruitOwner'
 
-export const RecruitOwner = createDomainPattern({"name": "RecruitOwner", "group": "app-recruit", "title": "Assignee selection · Staff selection", "preset": "assign"})
+export type { RecruitOwnerProps } from './patterns/views/RecruitOwner'
+
+/** Assignee selection / Staff selection. */
+export const RecruitOwner = createPattern(RecruitOwnerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldProjectionView } from './patterns/views/FieldProjection'
 
-export const FieldProjection = createDomainPattern({"name": "FieldProjection", "group": "app-field", "title": "Period forecast · On-site service", "preset": "forecast"})
+export type { FieldProjectionProps } from './patterns/views/FieldProjection'
+
+/** Period forecast / On-site service. */
+export const FieldProjection = createPattern(FieldProjectionView)

@@ -1,10 +1,6 @@
 # NumberInput
 
-A labeled numeric field with increment and decrement buttons. Min defaults to 0, max to Infinity and step to 1. The initial value defaults to min. Accepts a controlled value, default value, hint, error, ID and disabled state. `onChange(value)` reports a number within the limits. Leaving the field normalizes the draft value.
-
-[Props and types](../../src/NumberInput.tsx)
-
-## Usage
+A number field with step controls. `onChange` receives a number within the configured range. The default step is 1.
 
 ```tsx
 import { NumberInput } from 'netaspid-ui-kit'

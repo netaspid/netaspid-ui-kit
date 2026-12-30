@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OfferTimerView } from './patterns/views/OfferTimer'
 
-export const OfferTimer = createPattern({"name": "OfferTimer", "group": "landing", "title": "Time limit for the proposal", "preset": "ring"})
+export type { OfferTimerProps } from './patterns/views/OfferTimer'
+
+/** Time limit for the proposal. */
+export const OfferTimer = createPattern(OfferTimerView)

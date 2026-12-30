@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageSceneView } from './patterns/views/GarageScene'
 
-export const GarageScene = createDomainPattern({"name": "GarageScene", "group": "scenarios", "title": "Record of service"})
+export type { GarageSceneProps } from './patterns/views/GarageScene'
+
+/** Record of service. */
+export const GarageScene = createPattern(GarageSceneView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryMetricView } from './patterns/views/LibraryMetric'
 
-export const LibraryMetric = createDomainPattern({"name": "LibraryMetric", "group": "app-library", "title": "Period indicator · Library", "preset": "metric"})
+export type { LibraryMetricProps } from './patterns/views/LibraryMetric'
+
+/** Period indicator / Library. */
+export const LibraryMetric = createPattern(LibraryMetricView)

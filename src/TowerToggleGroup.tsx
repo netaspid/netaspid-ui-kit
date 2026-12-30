@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerToggleGroupView } from './patterns/views/TowerToggleGroup'
 
-export const TowerToggleGroup = createDomainPattern({"name": "TowerToggleGroup", "group": "app-tower", "title": "Channels · Telecom", "preset": "special4"})
+export type { TowerToggleGroupProps } from './patterns/views/TowerToggleGroup'
+
+/** Channels / Telecom. */
+export const TowerToggleGroup = createPattern(TowerToggleGroupView)

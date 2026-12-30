@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateStageFacetView } from './patterns/views/EstateStageFacet'
 
-export const EstateStageFacet = createDomainPattern({"name": "EstateStageFacet", "group": "app-estate", "title": "Stage filter · Real estate", "preset": "facet"})
+export type { EstateStageFacetProps } from './patterns/views/EstateStageFacet'
+
+/** Stage filter / Real estate. */
+export const EstateStageFacet = createPattern(EstateStageFacetView)

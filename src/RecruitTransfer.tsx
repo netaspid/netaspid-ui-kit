@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitTransferView } from './patterns/views/RecruitTransfer'
 
-export const RecruitTransfer = createDomainPattern({"name": "RecruitTransfer", "group": "app-recruit", "title": "Ownership transfer · Staff selection", "preset": "handoff"})
+export type { RecruitTransferProps } from './patterns/views/RecruitTransfer'
+
+/** Ownership transfer / Staff selection. */
+export const RecruitTransfer = createPattern(RecruitTransferView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableCalendarGridView } from './patterns/views/TableCalendarGrid'
 
-export const TableCalendarGrid = createDomainPattern({"name": "TableCalendarGrid", "group": "app-table", "title": "Calendar · Restaurant", "preset": "special1"})
+export type { TableCalendarGridProps } from './patterns/views/TableCalendarGrid'
+
+/** Calendar / Restaurant. */
+export const TableCalendarGrid = createPattern(TableCalendarGridView)

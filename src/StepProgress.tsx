@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StepProgressView } from './patterns/views/StepProgress'
 
-export const StepProgress = createPattern({"name": "StepProgress", "group": "feedback", "title": "Stages of operation", "preset": "steps"})
+export type { StepProgressProps } from './patterns/views/StepProgress'
+
+/** Stages of operation. */
+export const StepProgress = createPattern(StepProgressView)

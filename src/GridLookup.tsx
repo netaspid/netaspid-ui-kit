@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridLookupView } from './patterns/views/GridLookup'
 
-export const GridLookup = createDomainPattern({"name": "GridLookup", "group": "app-grid", "title": "Item lookup · The power grid", "preset": "finder"})
+export type { GridLookupProps } from './patterns/views/GridLookup'
+
+/** Item lookup / The power grid. */
+export const GridLookup = createPattern(GridLookupView)

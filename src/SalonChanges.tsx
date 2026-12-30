@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonChangesView } from './patterns/views/SalonChanges'
 
-export const SalonChanges = createDomainPattern({"name": "SalonChanges", "group": "app-salon", "title": "Change preview · Salons and services", "preset": "audit"})
+export type { SalonChangesProps } from './patterns/views/SalonChanges'
+
+/** Change preview / Salons and services. */
+export const SalonChanges = createPattern(SalonChangesView)

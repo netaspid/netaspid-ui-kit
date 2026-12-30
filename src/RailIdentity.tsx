@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailIdentityView } from './patterns/views/RailIdentity'
 
-export const RailIdentity = createDomainPattern({"name": "RailIdentity", "group": "app-rail", "title": "Item details · The railway", "preset": "identity"})
+export type { RailIdentityProps } from './patterns/views/RailIdentity'
+
+/** Item details / The railway. */
+export const RailIdentity = createPattern(RailIdentityView)

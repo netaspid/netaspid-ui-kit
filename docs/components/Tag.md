@@ -1,10 +1,6 @@
 # Tag
 
-A removable tag with a text label and a required `onRemove()` handler. Remove the item from the parent collection in the handler. Supports Button props except variant, icon and onClick.
-
-[Props and types](../../src/Tag.tsx)
-
-## Usage
+A text label with a removal action. `onRemove` lets the parent update its collection.
 
 ```tsx
 import { Tag } from 'netaspid-ui-kit'

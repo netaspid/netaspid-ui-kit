@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryChangesView } from './patterns/views/LibraryChanges'
 
-export const LibraryChanges = createDomainPattern({"name": "LibraryChanges", "group": "app-library", "title": "Change preview · Library", "preset": "audit"})
+export type { LibraryChangesProps } from './patterns/views/LibraryChanges'
+
+/** Change preview / Library. */
+export const LibraryChanges = createPattern(LibraryChangesView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseLookupView } from './patterns/views/ExpenseLookup'
 
-export const ExpenseLookup = createDomainPattern({"name": "ExpenseLookup", "group": "app-expense", "title": "Item lookup · Advance reports", "preset": "finder"})
+export type { ExpenseLookupProps } from './patterns/views/ExpenseLookup'
+
+/** Item lookup / Advance reports. */
+export const ExpenseLookup = createPattern(ExpenseLookupView)

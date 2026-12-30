@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RoomSelectorView } from './patterns/views/RoomSelector'
 
-export const RoomSelector = createPattern({"name": "RoomSelector", "group": "patterns", "title": "Choice of negotiation", "preset": "map"})
+export type { RoomSelectorProps } from './patterns/views/RoomSelector'
+
+/** Choice of negotiation. */
+export const RoomSelector = createPattern(RoomSelectorView)

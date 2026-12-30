@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterTopologyView } from './patterns/views/WaterTopology'
 
-export const WaterTopology = createDomainPattern({"name": "WaterTopology", "group": "app-water", "title": "Links · Water supply", "preset": "special5"})
+export type { WaterTopologyProps } from './patterns/views/WaterTopology'
+
+/** Links / Water supply. */
+export const WaterTopology = createPattern(WaterTopologyView)

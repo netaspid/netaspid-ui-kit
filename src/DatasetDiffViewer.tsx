@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetDiffViewerView } from './patterns/views/DatasetDiffViewer'
 
-export const DatasetDiffViewer = createDomainPattern({"name": "DatasetDiffViewer", "group": "app-dataset", "title": "Difference · Data markup", "preset": "special0"})
+export type { DatasetDiffViewerProps } from './patterns/views/DatasetDiffViewer'
+
+/** Difference / Data markup. */
+export const DatasetDiffViewer = createPattern(DatasetDiffViewerView)

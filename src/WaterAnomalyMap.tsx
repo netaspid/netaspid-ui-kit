@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterAnomalyMapView } from './patterns/views/WaterAnomalyMap'
 
-export const WaterAnomalyMap = createDomainPattern({"name": "WaterAnomalyMap", "group": "app-water", "title": "Map of events · Water supply", "preset": "special0"})
+export type { WaterAnomalyMapProps } from './patterns/views/WaterAnomalyMap'
+
+/** Map of events / Water supply. */
+export const WaterAnomalyMap = createPattern(WaterAnomalyMapView)

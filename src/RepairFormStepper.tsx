@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairFormStepperView } from './patterns/views/RepairFormStepper'
 
-export const RepairFormStepper = createDomainPattern({"name": "RepairFormStepper", "group": "app-repair", "title": "Stages · Repair of machinery", "preset": "special5"})
+export type { RepairFormStepperProps } from './patterns/views/RepairFormStepper'
+
+/** Stages / Repair of machinery. */
+export const RepairFormStepper = createPattern(RepairFormStepperView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioBatchView } from './patterns/views/StudioBatch'
 
-export const StudioBatch = createDomainPattern({"name": "StudioBatch", "group": "app-studio", "title": "Batch operation · Photo studios", "preset": "bulk"})
+export type { StudioBatchProps } from './patterns/views/StudioBatch'
+
+/** Batch operation / Photo studios. */
+export const StudioBatch = createPattern(StudioBatchView)

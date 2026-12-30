@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotThresholdsView } from './patterns/views/RobotThresholds'
 
-export const RobotThresholds = createDomainPattern({"name": "RobotThresholds", "group": "app-robot", "title": "Signal threshold · Robotics", "preset": "special1"})
+export type { RobotThresholdsProps } from './patterns/views/RobotThresholds'
+
+/** Signal threshold / Robotics. */
+export const RobotThresholds = createPattern(RobotThresholdsView)

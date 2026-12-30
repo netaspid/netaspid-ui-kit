@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SellerProfileView } from './patterns/views/SellerProfile'
 
-export const SellerProfile = createPattern({"name": "SellerProfile", "group": "shop", "title": "Shop representative", "preset": "person"})
+export type { SellerProfileProps } from './patterns/views/SellerProfile'
+
+/** Shop representative. */
+export const SellerProfile = createPattern(SellerProfileView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueStageFacetView } from './patterns/views/VenueStageFacet'
 
-export const VenueStageFacet = createDomainPattern({"name": "VenueStageFacet", "group": "app-venue", "title": "Stage filter · Tickets and events", "preset": "facet"})
+export type { VenueStageFacetProps } from './patterns/views/VenueStageFacet'
+
+/** Stage filter / Tickets and events. */
+export const VenueStageFacet = createPattern(VenueStageFacetView)

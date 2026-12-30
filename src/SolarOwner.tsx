@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarOwnerView } from './patterns/views/SolarOwner'
 
-export const SolarOwner = createDomainPattern({"name": "SolarOwner", "group": "app-solar", "title": "Assignee selection · Solar power", "preset": "assign"})
+export type { SolarOwnerProps } from './patterns/views/SolarOwner'
+
+/** Assignee selection / Solar power. */
+export const SolarOwner = createPattern(SolarOwnerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryOwnerView } from './patterns/views/LibraryOwner'
 
-export const LibraryOwner = createDomainPattern({"name": "LibraryOwner", "group": "app-library", "title": "Assignee selection · Library", "preset": "assign"})
+export type { LibraryOwnerProps } from './patterns/views/LibraryOwner'
+
+/** Assignee selection / Library. */
+export const LibraryOwner = createPattern(LibraryOwnerView)

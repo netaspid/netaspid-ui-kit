@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ConfusionMatrixView } from './patterns/views/ConfusionMatrix'
 
-export const ConfusionMatrix = createPattern({"name": "ConfusionMatrix", "group": "charts", "title": "Matrix of errors", "preset": "confusion"})
+export type { ConfusionMatrixProps } from './patterns/views/ConfusionMatrix'
+
+/** Matrix of errors. */
+export const ConfusionMatrix = createPattern(ConfusionMatrixView)

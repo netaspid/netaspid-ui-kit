@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseSelectionTotalView } from './patterns/views/LicenseSelectionTotal'
 
-export const LicenseSelectionTotal = createDomainPattern({"name": "LicenseSelectionTotal", "group": "app-license", "title": "Selection total · Subscriptions and licences", "preset": "sum"})
+export type { LicenseSelectionTotalProps } from './patterns/views/LicenseSelectionTotal'
+
+/** Selection total / Subscriptions and licences. */
+export const LicenseSelectionTotal = createPattern(LicenseSelectionTotalView)

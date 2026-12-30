@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldSelectionTotalView } from './patterns/views/FieldSelectionTotal'
 
-export const FieldSelectionTotal = createDomainPattern({"name": "FieldSelectionTotal", "group": "app-field", "title": "Selection total · On-site service", "preset": "sum"})
+export type { FieldSelectionTotalProps } from './patterns/views/FieldSelectionTotal'
+
+/** Selection total / On-site service. */
+export const FieldSelectionTotal = createPattern(FieldSelectionTotalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InlineAlertView } from './patterns/views/InlineAlert'
 
-export const InlineAlert = createPattern({"name": "InlineAlert", "group": "feedback", "title": "Hint in the line", "preset": "banner"})
+export type { InlineAlertProps } from './patterns/views/InlineAlert'
+
+/** Hint in the line. */
+export const InlineAlert = createPattern(InlineAlertView)

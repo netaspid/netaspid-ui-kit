@@ -1,10 +1,6 @@
 # SplitButton
 
-Combines a primary action and a menu trigger. Provide Button props, a menu label, items and `onSelect(value)`. The primary action calls `onClick(event)`, while menu selection reports an item key. Loading disables the menu trigger.
-
-[Props and types](../../src/SplitButton.tsx)
-
-## Usage
+The primary button calls `onClick`. The menu calls `onSelect` with the selected item key.
 
 ```tsx
 import { SplitButton } from 'netaspid-ui-kit'

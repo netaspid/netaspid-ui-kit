@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarBookingView } from './patterns/views/SolarBooking'
 
-export const SolarBooking = createDomainPattern({"name": "SolarBooking", "group": "app-solar", "title": "Scheduled action · Solar power", "preset": "plan"})
+export type { SolarBookingProps } from './patterns/views/SolarBooking'
+
+/** Scheduled action / Solar power. */
+export const SolarBooking = createPattern(SolarBookingView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitThresholdView } from './patterns/views/RecruitThreshold'
 
-export const RecruitThreshold = createDomainPattern({"name": "RecruitThreshold", "group": "app-recruit", "title": "Threshold check · Staff selection", "preset": "limit"})
+export type { RecruitThresholdProps } from './patterns/views/RecruitThreshold'
+
+/** Threshold check / Staff selection. */
+export const RecruitThreshold = createPattern(RecruitThresholdView)

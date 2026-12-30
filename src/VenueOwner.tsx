@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueOwnerView } from './patterns/views/VenueOwner'
 
-export const VenueOwner = createDomainPattern({"name": "VenueOwner", "group": "app-venue", "title": "Assignee selection · Tickets and events", "preset": "assign"})
+export type { VenueOwnerProps } from './patterns/views/VenueOwner'
+
+/** Assignee selection / Tickets and events. */
+export const VenueOwner = createPattern(VenueOwnerView)

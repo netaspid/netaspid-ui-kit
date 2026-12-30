@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimeBrushView } from './patterns/views/TimeBrush'
 
-export const TimeBrush = createPattern({"name": "TimeBrush", "group": "charts", "title": "Selection of intervals"})
+export type { TimeBrushProps } from './patterns/views/TimeBrush'
+
+/** Selection of intervals. */
+export const TimeBrush = createPattern(TimeBrushView)

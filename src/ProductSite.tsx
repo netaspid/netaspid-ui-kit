@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProductSiteView } from './patterns/views/ProductSite'
 
-export const ProductSite = createPattern({"name": "ProductSite", "group": "templates", "title": "Product page"})
+export type { ProductSiteProps } from './patterns/views/ProductSite'
+
+/** Product page. */
+export const ProductSite = createPattern(ProductSiteView)

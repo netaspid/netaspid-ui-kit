@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PhoneInputView } from './patterns/views/PhoneInput'
 
-export const PhoneInput = createPattern({"name": "PhoneInput", "group": "forms", "title": "Phone number", "preset": "phone"})
+export type { PhoneInputProps } from './patterns/views/PhoneInput'
+
+/** Phone number. */
+export const PhoneInput = createPattern(PhoneInputView)

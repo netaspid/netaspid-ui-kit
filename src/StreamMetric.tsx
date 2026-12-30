@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamMetricView } from './patterns/views/StreamMetric'
 
-export const StreamMetric = createDomainPattern({"name": "StreamMetric", "group": "app-stream", "title": "Period indicator · Streaming", "preset": "metric"})
+export type { StreamMetricProps } from './patterns/views/StreamMetric'
+
+/** Period indicator / Streaming. */
+export const StreamMetric = createPattern(StreamMetricView)

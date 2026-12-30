@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirShareView } from './patterns/views/AirShare'
 
-export const AirShare = createDomainPattern({"name": "AirShare", "group": "app-air", "title": "Metric breakdown · Air quality", "preset": "split"})
+export type { AirShareProps } from './patterns/views/AirShare'
+
+/** Metric breakdown / Air quality. */
+export const AirShare = createPattern(AirShareView)

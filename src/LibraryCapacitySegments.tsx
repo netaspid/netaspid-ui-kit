@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryCapacitySegmentsView } from './patterns/views/LibraryCapacitySegments'
 
-export const LibraryCapacitySegments = createDomainPattern({"name": "LibraryCapacitySegments", "group": "app-library", "title": "Structure · Library", "preset": "special3"})
+export type { LibraryCapacitySegmentsProps } from './patterns/views/LibraryCapacitySegments'
+
+/** Structure / Library. */
+export const LibraryCapacitySegments = createPattern(LibraryCapacitySegmentsView)

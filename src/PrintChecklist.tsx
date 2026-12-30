@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintChecklistView } from './patterns/views/PrintChecklist'
 
-export const PrintChecklist = createDomainPattern({"name": "PrintChecklist", "group": "app-print", "title": "Completeness check · Printing", "preset": "quality"})
+export type { PrintChecklistProps } from './patterns/views/PrintChecklist'
+
+/** Completeness check / Printing. */
+export const PrintChecklist = createPattern(PrintChecklistView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LeadScoreView } from './patterns/views/LeadScore'
 
-export const LeadScore = createPattern({"name": "LeadScore", "group": "crm", "title": "Evaluation of interest"})
+export type { LeadScoreProps } from './patterns/views/LeadScore'
+
+/** Evaluation of interest. */
+export const LeadScore = createPattern(LeadScoreView)

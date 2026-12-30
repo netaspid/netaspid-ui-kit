@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SampleTextView } from './patterns/views/SampleText'
 
-export const SampleText = createPattern({"name": "SampleText", "group": "basic", "title": "Saturation of the text", "preset": "sample"})
+export type { SampleTextProps } from './patterns/views/SampleText'
+
+/** Saturation of the text. */
+export const SampleText = createPattern(SampleTextView)

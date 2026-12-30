@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NameFieldsView } from './patterns/views/NameFields'
 
-export const NameFields = createPattern({"name": "NameFields", "group": "forms", "title": "Field of name", "preset": "repeat"})
+export type { NameFieldsProps } from './patterns/views/NameFields'
+
+/** Field of name. */
+export const NameFields = createPattern(NameFieldsView)

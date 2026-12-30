@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalSceneView } from './patterns/views/RentalScene'
 
-export const RentalScene = createDomainPattern({"name": "RentalScene", "group": "scenarios", "title": "Selection of kit"})
+export type { RentalSceneProps } from './patterns/views/RentalScene'
+
+/** Selection of kit. */
+export const RentalScene = createPattern(RentalSceneView)

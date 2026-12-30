@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerRuleView } from './patterns/views/TowerRule'
 
-export const TowerRule = createDomainPattern({"name": "TowerRule", "group": "app-tower", "title": "Selection rule · Telecom", "preset": "filter"})
+export type { TowerRuleProps } from './patterns/views/TowerRule'
+
+/** Selection rule / Telecom. */
+export const TowerRule = createPattern(TowerRuleView)

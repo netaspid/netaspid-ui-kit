@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplySceneView } from './patterns/views/SupplyScene'
 
-export const SupplyScene = createDomainPattern({"name": "SupplyScene", "group": "scenarios", "title": "Restocking"})
+export type { SupplySceneProps } from './patterns/views/SupplyScene'
+
+/** Restocking. */
+export const SupplyScene = createPattern(SupplySceneView)

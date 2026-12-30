@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroToggleGroupView } from './patterns/views/AgroToggleGroup'
 
-export const AgroToggleGroup = createDomainPattern({"name": "AgroToggleGroup", "group": "app-agro", "title": "Channels · Greenhouses", "preset": "special4"})
+export type { AgroToggleGroupProps } from './patterns/views/AgroToggleGroup'
+
+/** Channels / Greenhouses. */
+export const AgroToggleGroup = createPattern(AgroToggleGroupView)

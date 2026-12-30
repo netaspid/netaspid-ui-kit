@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LeadSourceView } from './patterns/views/LeadSource'
 
-export const LeadSource = createPattern({"name": "LeadSource", "group": "crm", "title": "Lead sources", "preset": "stacks"})
+export type { LeadSourceProps } from './patterns/views/LeadSource'
+
+/** Lead sources. */
+export const LeadSource = createPattern(LeadSourceView)

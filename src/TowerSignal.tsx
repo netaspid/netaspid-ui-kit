@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerSignalView } from './patterns/views/TowerSignal'
 
-export const TowerSignal = createDomainPattern({"name": "TowerSignal", "group": "app-tower", "title": "Analytics dashboard · Telecom", "preset": "trend"})
+export type { TowerSignalProps } from './patterns/views/TowerSignal'
+
+/** Analytics dashboard / Telecom. */
+export const TowerSignal = createPattern(TowerSignalView)

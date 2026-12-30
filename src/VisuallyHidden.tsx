@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VisuallyHiddenView } from './patterns/views/VisuallyHidden'
 
-export const VisuallyHidden = createPattern({"name": "VisuallyHidden", "group": "basic", "title": "Available signature", "preset": "a11y"})
+export type { VisuallyHiddenProps } from './patterns/views/VisuallyHidden'
+
+/** Available signature. */
+export const VisuallyHidden = createPattern(VisuallyHiddenView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairReportView } from './patterns/views/RepairReport'
 
-export const RepairReport = createDomainPattern({"name": "RepairReport", "group": "app-repair", "title": "Field export · Repair of machinery", "preset": "report"})
+export type { RepairReportProps } from './patterns/views/RepairReport'
+
+/** Export report / Repair of machinery. */
+export const RepairReport = createPattern(RepairReportView)

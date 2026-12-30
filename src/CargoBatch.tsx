@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoBatchView } from './patterns/views/CargoBatch'
 
-export const CargoBatch = createDomainPattern({"name": "CargoBatch", "group": "app-cargo", "title": "Batch operation · Transportation", "preset": "bulk"})
+export type { CargoBatchProps } from './patterns/views/CargoBatch'
+
+/** Batch operation / Transportation. */
+export const CargoBatch = createPattern(CargoBatchView)

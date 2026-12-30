@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetRelationView } from './patterns/views/MeetRelation'
 
-export const MeetRelation = createDomainPattern({"name": "MeetRelation", "group": "app-meet", "title": "Related item · Negotiating", "preset": "relation"})
+export type { MeetRelationProps } from './patterns/views/MeetRelation'
+
+/** Related item / Negotiating. */
+export const MeetRelation = createPattern(MeetRelationView)

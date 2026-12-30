@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitValueFieldView } from './patterns/views/RecruitValueField'
 
-export const RecruitValueField = createDomainPattern({"name": "RecruitValueField", "group": "app-recruit", "title": "Baseline deviation · Staff selection", "preset": "unit"})
+export type { RecruitValueFieldProps } from './patterns/views/RecruitValueField'
+
+/** Baseline deviation / Staff selection. */
+export const RecruitValueField = createPattern(RecruitValueFieldView)

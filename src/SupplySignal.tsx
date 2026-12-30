@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplySignalView } from './patterns/views/SupplySignal'
 
-export const SupplySignal = createDomainPattern({"name": "SupplySignal", "group": "app-supply", "title": "Analytics dashboard · Procurement", "preset": "trend"})
+export type { SupplySignalProps } from './patterns/views/SupplySignal'
+
+/** Analytics dashboard / Procurement. */
+export const SupplySignal = createPattern(SupplySignalView)

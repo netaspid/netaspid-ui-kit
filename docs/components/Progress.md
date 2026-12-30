@@ -1,10 +1,6 @@
 # Progress
 
-Supply a label and numeric value. The maximum defaults to 100. The native progress element and percentage label display a fraction clamped to 0–1. A nonpositive maximum displays zero.
-
-[Props and types](../../src/Progress.tsx)
-
-## Usage
+A label and a value relative to `max` (100 by default). The displayed percentage ranges from 0 to 100.
 
 ```tsx
 import { Progress } from 'netaspid-ui-kit'

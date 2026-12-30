@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BadgeCounterView } from './patterns/views/BadgeCounter'
 
-export const BadgeCounter = createPattern({"name": "BadgeCounter", "group": "basic", "title": "Indicator of quantity", "preset": "badge"})
+export type { BadgeCounterProps } from './patterns/views/BadgeCounter'
+
+/** Indicator of quantity. */
+export const BadgeCounter = createPattern(BadgeCounterView)

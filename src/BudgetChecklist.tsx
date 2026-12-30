@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetChecklistView } from './patterns/views/BudgetChecklist'
 
-export const BudgetChecklist = createDomainPattern({"name": "BudgetChecklist", "group": "app-budget", "title": "Completeness check · Budget planning", "preset": "quality"})
+export type { BudgetChecklistProps } from './patterns/views/BudgetChecklist'
+
+/** Completeness check / Budget planning. */
+export const BudgetChecklist = createPattern(BudgetChecklistView)

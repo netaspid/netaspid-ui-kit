@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageThresholdView } from './patterns/views/GarageThreshold'
 
-export const GarageThreshold = createDomainPattern({"name": "GarageThreshold", "group": "app-garage", "title": "Threshold check · Autoservice", "preset": "limit"})
+export type { GarageThresholdProps } from './patterns/views/GarageThreshold'
+
+/** Threshold check / Autoservice. */
+export const GarageThreshold = createPattern(GarageThresholdView)

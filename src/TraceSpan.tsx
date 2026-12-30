@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TraceSpanView } from './patterns/views/TraceSpan'
 
-export const TraceSpan = createPattern({"name": "TraceSpan", "group": "monitoring", "title": "Comparing challenges", "preset": "diff"})
+export type { TraceSpanProps } from './patterns/views/TraceSpan'
+
+/** Comparing challenges. */
+export const TraceSpan = createPattern(TraceSpanView)

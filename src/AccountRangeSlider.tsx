@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountRangeSliderView } from './patterns/views/AccountRangeSlider'
 
-export const AccountRangeSlider = createDomainPattern({"name": "AccountRangeSlider", "group": "app-account", "title": "Boundaries · Banking", "preset": "special2"})
+export type { AccountRangeSliderProps } from './patterns/views/AccountRangeSlider'
+
+/** Boundaries / Banking. */
+export const AccountRangeSlider = createPattern(AccountRangeSliderView)

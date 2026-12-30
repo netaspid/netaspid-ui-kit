@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldPairView } from './patterns/views/FieldPair'
 
-export const FieldPair = createDomainPattern({"name": "FieldPair", "group": "app-field", "title": "Record comparison · On-site service", "preset": "compare"})
+export type { FieldPairProps } from './patterns/views/FieldPair'
+
+/** Record comparison / On-site service. */
+export const FieldPair = createPattern(FieldPairView)

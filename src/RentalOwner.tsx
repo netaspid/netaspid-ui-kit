@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalOwnerView } from './patterns/views/RentalOwner'
 
-export const RentalOwner = createDomainPattern({"name": "RentalOwner", "group": "app-rental", "title": "Assignee selection · Rental of equipment", "preset": "assign"})
+export type { RentalOwnerProps } from './patterns/views/RentalOwner'
+
+/** Assignee selection / Rental of equipment. */
+export const RentalOwner = createPattern(RentalOwnerView)

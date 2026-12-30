@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitChangesView } from './patterns/views/RecruitChanges'
 
-export const RecruitChanges = createDomainPattern({"name": "RecruitChanges", "group": "app-recruit", "title": "Change preview · Staff selection", "preset": "audit"})
+export type { RecruitChangesProps } from './patterns/views/RecruitChanges'
+
+/** Change preview / Staff selection. */
+export const RecruitChanges = createPattern(RecruitChangesView)

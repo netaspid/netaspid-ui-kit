@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PrinterQueueView } from './patterns/views/PrinterQueue'
 
-export const PrinterQueue = createPattern({"name": "PrinterQueue", "group": "os", "title": "Printing assignments", "preset": "reorder"})
+export type { PrinterQueueProps } from './patterns/views/PrinterQueue'
+
+/** Printing assignments. */
+export const PrinterQueue = createPattern(PrinterQueueView)

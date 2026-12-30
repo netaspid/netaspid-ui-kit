@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamAnomalyMapView } from './patterns/views/StreamAnomalyMap'
 
-export const StreamAnomalyMap = createDomainPattern({"name": "StreamAnomalyMap", "group": "app-stream", "title": "Map of events · Streaming", "preset": "special0"})
+export type { StreamAnomalyMapProps } from './patterns/views/StreamAnomalyMap'
+
+/** Map of events / Streaming. */
+export const StreamAnomalyMap = createPattern(StreamAnomalyMapView)

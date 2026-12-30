@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardStageFacetView } from './patterns/views/OnboardStageFacet'
 
-export const OnboardStageFacet = createDomainPattern({"name": "OnboardStageFacet", "group": "app-onboard", "title": "Stage filter · Staff adaptation", "preset": "facet"})
+export type { OnboardStageFacetProps } from './patterns/views/OnboardStageFacet'
+
+/** Stage filter / Staff adaptation. */
+export const OnboardStageFacet = createPattern(OnboardStageFacetView)

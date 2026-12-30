@@ -1,10 +1,6 @@
 # IconButton
 
-Supply an icon name and an accessible name using `aria-label`. Supports Button props except children and icon position. The variant defaults to ghost and the title defaults to the accessible name. An enabled button passes the native React click event to `onClick`.
-
-[Props and types](../../src/IconButton.tsx)
-
-## Usage
+Supply an icon and `aria-label`. The ghost variant is the default. `onClick` receives the button event.
 
 ```tsx
 import { IconButton } from 'netaspid-ui-kit'

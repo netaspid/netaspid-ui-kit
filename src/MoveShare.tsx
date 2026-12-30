@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveShareView } from './patterns/views/MoveShare'
 
-export const MoveShare = createDomainPattern({"name": "MoveShare", "group": "app-move", "title": "Metric breakdown · Relocations", "preset": "split"})
+export type { MoveShareProps } from './patterns/views/MoveShare'
+
+/** Metric breakdown / Relocations. */
+export const MoveShare = createPattern(MoveShareView)

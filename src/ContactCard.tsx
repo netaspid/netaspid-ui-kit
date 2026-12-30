@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ContactCardView } from './patterns/views/ContactCard'
 
-export const ContactCard = createPattern({"name": "ContactCard", "group": "crm", "title": "Customer contact"})
+export type { ContactCardProps } from './patterns/views/ContactCard'
+
+/** Customer contact. */
+export const ContactCard = createPattern(ContactCardView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardAvatarGroupView } from './patterns/views/OnboardAvatarGroup'
 
-export const OnboardAvatarGroup = createDomainPattern({"name": "OnboardAvatarGroup", "group": "app-onboard", "title": "Team · Staff adaptation", "preset": "special4"})
+export type { OnboardAvatarGroupProps } from './patterns/views/OnboardAvatarGroup'
+
+/** Team / Staff adaptation. */
+export const OnboardAvatarGroup = createPattern(OnboardAvatarGroupView)

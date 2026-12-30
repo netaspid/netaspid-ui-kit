@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsItemStepperView } from './patterns/views/ReturnsItemStepper'
 
-export const ReturnsItemStepper = createDomainPattern({"name": "ReturnsItemStepper", "group": "app-returns", "title": "Number of seats · Reverse logistics", "preset": "special5"})
+export type { ReturnsItemStepperProps } from './patterns/views/ReturnsItemStepper'
+
+/** Number of seats / Reverse logistics. */
+export const ReturnsItemStepper = createPattern(ReturnsItemStepperView)

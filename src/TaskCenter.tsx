@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TaskCenterView } from './patterns/views/TaskCenter'
 
-export const TaskCenter = createPattern({"name": "TaskCenter", "group": "feedback", "title": "Centre for background tasks", "preset": "tasks"})
+export type { TaskCenterProps } from './patterns/views/TaskCenter'
+
+/** Centre for background tasks. */
+export const TaskCenter = createPattern(TaskCenterView)

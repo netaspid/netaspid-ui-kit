@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TeamPickerView } from './patterns/views/TeamPicker'
 
-export const TeamPicker = createPattern({"name": "TeamPicker", "group": "forms", "title": "Choosing teams", "preset": "multi"})
+export type { TeamPickerProps } from './patterns/views/TeamPicker'
+
+/** Choosing teams. */
+export const TeamPicker = createPattern(TeamPickerView)

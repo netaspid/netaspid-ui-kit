@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HistoryMenuView } from './patterns/views/HistoryMenu'
 
-export const HistoryMenu = createPattern({"name": "HistoryMenu", "group": "navigation", "title": "History of transitions", "preset": "menu"})
+export type { HistoryMenuProps } from './patterns/views/HistoryMenu'
+
+/** History of transitions. */
+export const HistoryMenu = createPattern(HistoryMenuView)

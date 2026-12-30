@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailOwnerView } from './patterns/views/RailOwner'
 
-export const RailOwner = createDomainPattern({"name": "RailOwner", "group": "app-rail", "title": "Assignee selection · The railway", "preset": "assign"})
+export type { RailOwnerProps } from './patterns/views/RailOwner'
+
+/** Assignee selection / The railway. */
+export const RailOwner = createPattern(RailOwnerView)

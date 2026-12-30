@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignRuleView } from './patterns/views/DesignRule'
 
-export const DesignRule = createDomainPattern({"name": "DesignRule", "group": "app-design", "title": "Selection rule · Designing", "preset": "filter"})
+export type { DesignRuleProps } from './patterns/views/DesignRule'
+
+/** Selection rule / Designing. */
+export const DesignRule = createPattern(DesignRuleView)

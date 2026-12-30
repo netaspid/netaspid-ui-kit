@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CustomerQuoteView } from './patterns/views/CustomerQuote'
 
-export const CustomerQuote = createPattern({"name": "CustomerQuote", "group": "landing", "title": "Author of review", "preset": "person"})
+export type { CustomerQuoteProps } from './patterns/views/CustomerQuote'
+
+/** Author of review. */
+export const CustomerQuote = createPattern(CustomerQuoteView)

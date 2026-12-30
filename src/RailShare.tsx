@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailShareView } from './patterns/views/RailShare'
 
-export const RailShare = createDomainPattern({"name": "RailShare", "group": "app-rail", "title": "Metric breakdown · The railway", "preset": "split"})
+export type { RailShareProps } from './patterns/views/RailShare'
+
+/** Metric breakdown / The railway. */
+export const RailShare = createPattern(RailShareView)

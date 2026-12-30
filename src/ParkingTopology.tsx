@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingTopologyView } from './patterns/views/ParkingTopology'
 
-export const ParkingTopology = createDomainPattern({"name": "ParkingTopology", "group": "app-parking", "title": "Links · Parking", "preset": "special5"})
+export type { ParkingTopologyProps } from './patterns/views/ParkingTopology'
+
+/** Links / Parking. */
+export const ParkingTopology = createPattern(ParkingTopologyView)

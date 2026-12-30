@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyBatchView } from './patterns/views/SupplyBatch'
 
-export const SupplyBatch = createDomainPattern({"name": "SupplyBatch", "group": "app-supply", "title": "Batch operation · Procurement", "preset": "bulk"})
+export type { SupplyBatchProps } from './patterns/views/SupplyBatch'
+
+/** Batch operation / Procurement. */
+export const SupplyBatch = createPattern(SupplyBatchView)

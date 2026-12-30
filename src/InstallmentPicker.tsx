@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InstallmentPickerView } from './patterns/views/InstallmentPicker'
 
-export const InstallmentPicker = createPattern({"name": "InstallmentPicker", "group": "shop", "title": "Term of payment", "preset": "choice"})
+export type { InstallmentPickerProps } from './patterns/views/InstallmentPicker'
+
+/** Term of payment. */
+export const InstallmentPicker = createPattern(InstallmentPickerView)

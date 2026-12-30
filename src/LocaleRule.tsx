@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleRuleView } from './patterns/views/LocaleRule'
 
-export const LocaleRule = createDomainPattern({"name": "LocaleRule", "group": "app-locale", "title": "Selection rule · Translations", "preset": "filter"})
+export type { LocaleRuleProps } from './patterns/views/LocaleRule'
+
+/** Selection rule / Translations. */
+export const LocaleRule = createPattern(LocaleRuleView)

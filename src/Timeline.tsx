@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimelineView } from './patterns/views/Timeline'
 
-export const Timeline = createPattern({"name": "Timeline", "group": "data", "title": "Timeline of the project"})
+export type { TimelineProps } from './patterns/views/Timeline'
+
+/** Timeline of the project. */
+export const Timeline = createPattern(TimelineView)

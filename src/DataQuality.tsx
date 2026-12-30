@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DataQualityView } from './patterns/views/DataQuality'
 
-export const DataQuality = createPattern({"name": "DataQuality", "group": "data", "title": "Verification of data"})
+export type { DataQualityProps } from './patterns/views/DataQuality'
+
+/** Verification of data. */
+export const DataQuality = createPattern(DataQualityView)

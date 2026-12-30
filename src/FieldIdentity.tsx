@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldIdentityView } from './patterns/views/FieldIdentity'
 
-export const FieldIdentity = createDomainPattern({"name": "FieldIdentity", "group": "app-field", "title": "Item details · On-site service", "preset": "identity"})
+export type { FieldIdentityProps } from './patterns/views/FieldIdentity'
+
+/** Item details / On-site service. */
+export const FieldIdentity = createPattern(FieldIdentityView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DurationInputView } from './patterns/views/DurationInput'
 
-export const DurationInput = createPattern({"name": "DurationInput", "group": "forms", "title": "Duration", "preset": "unit"})
+export type { DurationInputProps } from './patterns/views/DurationInput'
+
+/** Duration. */
+export const DurationInput = createPattern(DurationInputView)

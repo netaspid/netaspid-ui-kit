@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FloorPlanView } from './patterns/views/FloorPlan'
 
-export const FloorPlan = createPattern({"name": "FloorPlan", "group": "home", "title": "Plan of premises"})
+export type { FloorPlanProps } from './patterns/views/FloorPlan'
+
+/** Plan of premises. */
+export const FloorPlan = createPattern(FloorPlanView)

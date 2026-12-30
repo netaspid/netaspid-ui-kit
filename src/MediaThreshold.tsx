@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaThresholdView } from './patterns/views/MediaThreshold'
 
-export const MediaThreshold = createDomainPattern({"name": "MediaThreshold", "group": "app-media", "title": "Threshold check · Media planning", "preset": "limit"})
+export type { MediaThresholdProps } from './patterns/views/MediaThreshold'
+
+/** Threshold check / Media planning. */
+export const MediaThreshold = createPattern(MediaThresholdView)

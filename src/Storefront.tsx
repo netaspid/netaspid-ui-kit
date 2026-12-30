@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StorefrontView } from './patterns/views/Storefront'
 
-export const Storefront = createPattern({"name": "Storefront", "group": "scenarios", "title": "Showcase and basket"})
+export type { StorefrontProps } from './patterns/views/Storefront'
+
+/** Showcase and basket. */
+export const Storefront = createPattern(StorefrontView)

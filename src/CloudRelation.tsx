@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudRelationView } from './patterns/views/CloudRelation'
 
-export const CloudRelation = createDomainPattern({"name": "CloudRelation", "group": "app-cloud", "title": "Related item · Cloud resources", "preset": "relation"})
+export type { CloudRelationProps } from './patterns/views/CloudRelation'
+
+/** Related item / Cloud resources. */
+export const CloudRelation = createPattern(CloudRelationView)

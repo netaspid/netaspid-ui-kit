@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountIdentityView } from './patterns/views/AccountIdentity'
 
-export const AccountIdentity = createDomainPattern({"name": "AccountIdentity", "group": "app-account", "title": "Item details · Banking", "preset": "identity"})
+export type { AccountIdentityProps } from './patterns/views/AccountIdentity'
+
+/** Item details / Banking. */
+export const AccountIdentity = createPattern(AccountIdentityView)

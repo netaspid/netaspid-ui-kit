@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortValueFieldView } from './patterns/views/PortValueField'
 
-export const PortValueField = createDomainPattern({"name": "PortValueField", "group": "app-port", "title": "Baseline deviation · Maritime logistics", "preset": "unit"})
+export type { PortValueFieldProps } from './patterns/views/PortValueField'
+
+/** Baseline deviation / Maritime logistics. */
+export const PortValueField = createPattern(PortValueFieldView)

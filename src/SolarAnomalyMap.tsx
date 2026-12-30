@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarAnomalyMapView } from './patterns/views/SolarAnomalyMap'
 
-export const SolarAnomalyMap = createDomainPattern({"name": "SolarAnomalyMap", "group": "app-solar", "title": "Map of events · Solar power", "preset": "special0"})
+export type { SolarAnomalyMapProps } from './patterns/views/SolarAnomalyMap'
+
+/** Map of events / Solar power. */
+export const SolarAnomalyMap = createPattern(SolarAnomalyMapView)

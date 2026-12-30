@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaRelationView } from './patterns/views/MediaRelation'
 
-export const MediaRelation = createDomainPattern({"name": "MediaRelation", "group": "app-media", "title": "Related item · Media planning", "preset": "relation"})
+export type { MediaRelationProps } from './patterns/views/MediaRelation'
+
+/** Related item / Media planning. */
+export const MediaRelation = createPattern(MediaRelationView)

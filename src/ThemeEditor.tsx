@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ThemeEditorView } from './patterns/views/ThemeEditor'
 
-export const ThemeEditor = createPattern({"name": "ThemeEditor", "group": "advanced", "title": "Editor of the topic"})
+export type { ThemeEditorProps } from './patterns/views/ThemeEditor'
+
+/** Theme editor. */
+export const ThemeEditor = createPattern(ThemeEditorView)

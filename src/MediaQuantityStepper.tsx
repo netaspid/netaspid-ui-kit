@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaQuantityStepperView } from './patterns/views/MediaQuantityStepper'
 
-export const MediaQuantityStepper = createDomainPattern({"name": "MediaQuantityStepper", "group": "app-media", "title": "Package size · Media planning", "preset": "special0"})
+export type { MediaQuantityStepperProps } from './patterns/views/MediaQuantityStepper'
+
+/** Package size / Media planning. */
+export const MediaQuantityStepper = createPattern(MediaQuantityStepperView)

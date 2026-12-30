@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalStageMapView } from './patterns/views/MunicipalStageMap'
 
-export const MunicipalStageMap = createDomainPattern({"name": "MunicipalStageMap", "group": "app-municipal", "title": "Transition matrix · Urban services", "preset": "matrix"})
+export type { MunicipalStageMapProps } from './patterns/views/MunicipalStageMap'
+
+/** Transition matrix / Urban services. */
+export const MunicipalStageMap = createPattern(MunicipalStageMapView)

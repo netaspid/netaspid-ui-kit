@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealShareView } from './patterns/views/MealShare'
 
-export const MealShare = createDomainPattern({"name": "MealShare", "group": "app-meal", "title": "Metric breakdown · Delivery of food", "preset": "split"})
+export type { MealShareProps } from './patterns/views/MealShare'
+
+/** Metric breakdown / Delivery of food. */
+export const MealShare = createPattern(MealShareView)

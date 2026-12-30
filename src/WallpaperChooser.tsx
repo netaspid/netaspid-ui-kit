@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WallpaperChooserView } from './patterns/views/WallpaperChooser'
 
-export const WallpaperChooser = createPattern({"name": "WallpaperChooser", "group": "os", "title": "Background selection", "preset": "colors"})
+export type { WallpaperChooserProps } from './patterns/views/WallpaperChooser'
+
+/** Background selection. */
+export const WallpaperChooser = createPattern(WallpaperChooserView)

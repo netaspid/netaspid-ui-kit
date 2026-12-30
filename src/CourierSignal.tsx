@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierSignalView } from './patterns/views/CourierSignal'
 
-export const CourierSignal = createDomainPattern({"name": "CourierSignal", "group": "app-courier", "title": "Analytics dashboard · Courier delivery", "preset": "trend"})
+export type { CourierSignalProps } from './patterns/views/CourierSignal'
+
+/** Analytics dashboard / Courier delivery. */
+export const CourierSignal = createPattern(CourierSignalView)

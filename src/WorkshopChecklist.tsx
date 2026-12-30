@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopChecklistView } from './patterns/views/WorkshopChecklist'
 
-export const WorkshopChecklist = createDomainPattern({"name": "WorkshopChecklist", "group": "app-workshop", "title": "Completeness check · Production", "preset": "quality"})
+export type { WorkshopChecklistProps } from './patterns/views/WorkshopChecklist'
+
+/** Completeness check / Production. */
+export const WorkshopChecklist = createPattern(WorkshopChecklistView)

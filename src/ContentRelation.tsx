@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentRelationView } from './patterns/views/ContentRelation'
 
-export const ContentRelation = createDomainPattern({"name": "ContentRelation", "group": "app-content", "title": "Related item · Editorial", "preset": "relation"})
+export type { ContentRelationProps } from './patterns/views/ContentRelation'
+
+/** Related item / Editorial. */
+export const ContentRelation = createPattern(ContentRelationView)

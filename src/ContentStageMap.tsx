@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentStageMapView } from './patterns/views/ContentStageMap'
 
-export const ContentStageMap = createDomainPattern({"name": "ContentStageMap", "group": "app-content", "title": "Transition matrix · Editorial", "preset": "matrix"})
+export type { ContentStageMapProps } from './patterns/views/ContentStageMap'
+
+/** Transition matrix / Editorial. */
+export const ContentStageMap = createPattern(ContentStageMapView)

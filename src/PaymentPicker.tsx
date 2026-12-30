@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PaymentPickerView } from './patterns/views/PaymentPicker'
 
-export const PaymentPicker = createPattern({"name": "PaymentPicker", "group": "shop", "title": "Payment method", "preset": "choice"})
+export type { PaymentPickerProps } from './patterns/views/PaymentPicker'
+
+/** Payment method. */
+export const PaymentPicker = createPattern(PaymentPickerView)

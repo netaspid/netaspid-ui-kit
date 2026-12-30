@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamTransferView } from './patterns/views/StreamTransfer'
 
-export const StreamTransfer = createDomainPattern({"name": "StreamTransfer", "group": "app-stream", "title": "Ownership transfer · Streaming", "preset": "handoff"})
+export type { StreamTransferProps } from './patterns/views/StreamTransfer'
+
+/** Ownership transfer / Streaming. */
+export const StreamTransfer = createPattern(StreamTransferView)

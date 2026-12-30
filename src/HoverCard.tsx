@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HoverCardView } from './patterns/views/HoverCard'
 
-export const HoverCard = createPattern({"name": "HoverCard", "group": "feedback", "title": "Pointing card", "preset": "person"})
+export type { HoverCardProps } from './patterns/views/HoverCard'
+
+/** Pointing card. */
+export const HoverCard = createPattern(HoverCardView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirSelectionTotalView } from './patterns/views/AirSelectionTotal'
 
-export const AirSelectionTotal = createDomainPattern({"name": "AirSelectionTotal", "group": "app-air", "title": "Selection total · Air quality", "preset": "sum"})
+export type { AirSelectionTotalProps } from './patterns/views/AirSelectionTotal'
+
+/** Selection total / Air quality. */
+export const AirSelectionTotal = createPattern(AirSelectionTotalView)

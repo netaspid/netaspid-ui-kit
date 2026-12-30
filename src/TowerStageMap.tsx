@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerStageMapView } from './patterns/views/TowerStageMap'
 
-export const TowerStageMap = createDomainPattern({"name": "TowerStageMap", "group": "app-tower", "title": "Transition matrix · Telecom", "preset": "matrix"})
+export type { TowerStageMapProps } from './patterns/views/TowerStageMap'
+
+/** Transition matrix / Telecom. */
+export const TowerStageMap = createPattern(TowerStageMapView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DashboardStudioView } from './patterns/views/DashboardStudio'
 
-export const DashboardStudio = createPattern({"name": "DashboardStudio", "group": "scenarios", "title": "Dashboard designer"})
+export type { DashboardStudioProps } from './patterns/views/DashboardStudio'
+
+/** Dashboard designer. */
+export const DashboardStudio = createPattern(DashboardStudioView)

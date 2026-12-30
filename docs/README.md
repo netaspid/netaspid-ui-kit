@@ -1,90 +1,90 @@
 # Component reference
 
-Each page includes a TSX example, props, rendered output and applicable event handlers.
+Choose a component for its props, events and TSX example.
 
 [Installation](../README.md)
 
 ## Sections
 
-- [Controls and form fields](#controls-and-form-fields) · 39
-- [Navigation](#navigation) · 37
-- [Data](#data) · 37
-- [Forms](#forms) · 58
-- [Essentials](#essentials) · 52
-- [Notifications](#notifications) · 30
-- [Charts](#charts) · 75
-- [Storage and networking](#storage-and-networking) · 45
-- [Composite components](#composite-components) · 60
-- [Tools](#tools) · 39
-- [Templates](#templates) · 18
-- [Scenarios](#scenarios) · 79
-- [Operating system](#operating-system) · 30
-- [CRM](#crm) · 30
-- [Monitoring](#monitoring) · 30
-- [Sites](#sites) · 30
-- [Landing pages](#landing-pages) · 30
-- [Smart home](#smart-home) · 30
-- [Online store](#online-store) · 30
-- [Clinic appointments](#clinic-appointments) · 30
-- [Meeting rooms](#meeting-rooms) · 30
-- [Hotels](#hotels) · 30
-- [Auto repair](#auto-repair) · 30
-- [Salon services](#salon-services) · 30
-- [Restaurants](#restaurants) · 30
-- [Photography studios](#photography-studios) · 30
-- [Online learning](#online-learning) · 30
-- [Sports clubs](#sports-clubs) · 30
-- [Ticketing and events](#ticketing-and-events) · 30
-- [Courier delivery](#courier-delivery) · 30
-- [Freight](#freight) · 30
-- [Rail transport](#rail-transport) · 30
-- [Fleet management](#fleet-management) · 30
-- [Meal delivery](#meal-delivery) · 30
-- [Warehousing and fulfillment](#warehousing-and-fulfillment) · 30
-- [Reverse logistics](#reverse-logistics) · 30
-- [Field service](#field-service) · 30
-- [Moving services](#moving-services) · 30
-- [Maritime logistics](#maritime-logistics) · 30
-- [Recruiting](#recruiting) · 30
-- [Employee onboarding](#employee-onboarding) · 30
-- [Real estate](#real-estate) · 30
-- [Customer support](#customer-support) · 30
-- [Manufacturing](#manufacturing) · 30
-- [Equipment repair](#equipment-repair) · 30
-- [Printing](#printing) · 30
-- [Editorial work](#editorial-work) · 30
-- [Software development](#software-development) · 30
-- [Municipal services](#municipal-services) · 30
-- [Insurance](#insurance) · 30
-- [Contracts](#contracts) · 30
-- [Expense reports](#expense-reports) · 30
-- [Grants](#grants) · 30
-- [Advertising agencies](#advertising-agencies) · 30
-- [Translation services](#translation-services) · 30
-- [Publishing](#publishing) · 30
-- [Museum collections](#museum-collections) · 30
-- [Data labeling](#data-labeling) · 30
-- [Design](#design) · 30
-- [Budget planning](#budget-planning) · 30
-- [Banking](#banking) · 30
-- [Media planning](#media-planning) · 30
-- [Cloud resources](#cloud-resources) · 30
-- [Subscriptions and licenses](#subscriptions-and-licenses) · 30
-- [Procurement](#procurement) · 30
-- [Libraries](#libraries) · 30
-- [Equipment rental](#equipment-rental) · 30
-- [Charities](#charities) · 30
-- [Team resources](#team-resources) · 30
-- [Air quality](#air-quality) · 30
-- [Power grids](#power-grids) · 30
-- [Greenhouses](#greenhouses) · 30
-- [Water supply](#water-supply) · 30
-- [Streaming](#streaming) · 30
-- [Build systems](#build-systems) · 30
-- [Telecommunications](#telecommunications) · 30
-- [Parking](#parking) · 30
-- [Solar energy](#solar-energy) · 30
-- [Robotics](#robotics) · 30
+- [Controls and form fields](#controls-and-form-fields) | 39
+- [Navigation](#navigation) | 37
+- [Data](#data) | 37
+- [Forms](#forms) | 58
+- [Essentials](#essentials) | 52
+- [Notifications](#notifications) | 30
+- [Charts](#charts) | 75
+- [Storage and networking](#storage-and-networking) | 45
+- [Composite components](#composite-components) | 60
+- [Tools](#tools) | 39
+- [Templates](#templates) | 18
+- [Scenarios](#scenarios) | 79
+- [Operating system](#operating-system) | 30
+- [CRM](#crm) | 30
+- [Monitoring](#monitoring) | 30
+- [Sites](#sites) | 30
+- [Landing pages](#landing-pages) | 30
+- [Smart home](#smart-home) | 30
+- [Online store](#online-store) | 30
+- [Clinic appointments](#clinic-appointments) | 30
+- [Meeting rooms](#meeting-rooms) | 30
+- [Hotels](#hotels) | 30
+- [Auto repair](#auto-repair) | 30
+- [Salon services](#salon-services) | 30
+- [Restaurants](#restaurants) | 30
+- [Photography studios](#photography-studios) | 30
+- [Online learning](#online-learning) | 30
+- [Sports clubs](#sports-clubs) | 30
+- [Ticketing and events](#ticketing-and-events) | 30
+- [Courier delivery](#courier-delivery) | 30
+- [Freight](#freight) | 30
+- [Rail transport](#rail-transport) | 30
+- [Fleet management](#fleet-management) | 30
+- [Meal delivery](#meal-delivery) | 30
+- [Warehousing and fulfillment](#warehousing-and-fulfillment) | 30
+- [Reverse logistics](#reverse-logistics) | 30
+- [Field service](#field-service) | 30
+- [Moving services](#moving-services) | 30
+- [Maritime logistics](#maritime-logistics) | 30
+- [Recruiting](#recruiting) | 30
+- [Employee onboarding](#employee-onboarding) | 30
+- [Real estate](#real-estate) | 30
+- [Customer support](#customer-support) | 30
+- [Manufacturing](#manufacturing) | 30
+- [Equipment repair](#equipment-repair) | 30
+- [Printing](#printing) | 30
+- [Editorial work](#editorial-work) | 30
+- [Software development](#software-development) | 30
+- [Municipal services](#municipal-services) | 30
+- [Insurance](#insurance) | 30
+- [Contracts](#contracts) | 30
+- [Expense reports](#expense-reports) | 30
+- [Grants](#grants) | 30
+- [Advertising agencies](#advertising-agencies) | 30
+- [Translation services](#translation-services) | 30
+- [Publishing](#publishing) | 30
+- [Museum collections](#museum-collections) | 30
+- [Data labeling](#data-labeling) | 30
+- [Design](#design) | 30
+- [Budget planning](#budget-planning) | 30
+- [Banking](#banking) | 30
+- [Media planning](#media-planning) | 30
+- [Cloud resources](#cloud-resources) | 30
+- [Subscriptions and licenses](#subscriptions-and-licenses) | 30
+- [Procurement](#procurement) | 30
+- [Libraries](#libraries) | 30
+- [Equipment rental](#equipment-rental) | 30
+- [Charities](#charities) | 30
+- [Team resources](#team-resources) | 30
+- [Air quality](#air-quality) | 30
+- [Power grids](#power-grids) | 30
+- [Greenhouses](#greenhouses) | 30
+- [Water supply](#water-supply) | 30
+- [Streaming](#streaming) | 30
+- [Build systems](#build-systems) | 30
+- [Telecommunications](#telecommunications) | 30
+- [Parking](#parking) | 30
+- [Solar energy](#solar-energy) | 30
+- [Robotics](#robotics) | 30
 
 ## Controls and form fields
 

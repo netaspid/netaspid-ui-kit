@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseReportView } from './patterns/views/CourseReport'
 
-export const CourseReport = createDomainPattern({"name": "CourseReport", "group": "app-course", "title": "Field export · Online learning", "preset": "report"})
+export type { CourseReportProps } from './patterns/views/CourseReport'
+
+/** Export report / Online learning. */
+export const CourseReport = createPattern(CourseReportView)

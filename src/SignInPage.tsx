@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SignInPageView } from './patterns/views/SignInPage'
 
-export const SignInPage = createPattern({"name": "SignInPage", "group": "templates", "title": "Entrance to the annex", "preset": "wizard"})
+export type { SignInPageProps } from './patterns/views/SignInPage'
+
+/** Entrance to the annex. */
+export const SignInPage = createPattern(SignInPageView)

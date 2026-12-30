@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterShareView } from './patterns/views/WaterShare'
 
-export const WaterShare = createDomainPattern({"name": "WaterShare", "group": "app-water", "title": "Metric breakdown · Water supply", "preset": "split"})
+export type { WaterShareProps } from './patterns/views/WaterShare'
+
+/** Metric breakdown / Water supply. */
+export const WaterShare = createPattern(WaterShareView)

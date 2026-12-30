@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LatencyPercentilesView } from './patterns/views/LatencyPercentiles'
 
-export const LatencyPercentiles = createPattern({"name": "LatencyPercentiles", "group": "monitoring", "title": "Percentyls of delay", "preset": "compare"})
+export type { LatencyPercentilesProps } from './patterns/views/LatencyPercentiles'
+
+/** Percentyls of delay. */
+export const LatencyPercentiles = createPattern(LatencyPercentilesView)

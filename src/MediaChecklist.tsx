@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaChecklistView } from './patterns/views/MediaChecklist'
 
-export const MediaChecklist = createDomainPattern({"name": "MediaChecklist", "group": "app-media", "title": "Completeness check · Media planning", "preset": "quality"})
+export type { MediaChecklistProps } from './patterns/views/MediaChecklist'
+
+/** Completeness check / Media planning. */
+export const MediaChecklist = createPattern(MediaChecklistView)

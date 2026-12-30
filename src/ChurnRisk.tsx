@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ChurnRiskView } from './patterns/views/ChurnRisk'
 
-export const ChurnRisk = createPattern({"name": "ChurnRisk", "group": "crm", "title": "Risk of outflow", "preset": "scan"})
+export type { ChurnRiskProps } from './patterns/views/ChurnRisk'
+
+/** Risk of outflow. */
+export const ChurnRisk = createPattern(ChurnRiskView)

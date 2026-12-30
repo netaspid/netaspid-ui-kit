@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TagInputView } from './patterns/views/TagInput'
 
-export const TagInput = createPattern({"name": "TagInput", "group": "forms", "title": "Labeling", "preset": "tags"})
+export type { TagInputProps } from './patterns/views/TagInput'
+
+/** Labeling. */
+export const TagInput = createPattern(TagInputView)

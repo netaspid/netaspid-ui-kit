@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarToggleGroupView } from './patterns/views/SolarToggleGroup'
 
-export const SolarToggleGroup = createDomainPattern({"name": "SolarToggleGroup", "group": "app-solar", "title": "Channels · Solar power", "preset": "special4"})
+export type { SolarToggleGroupProps } from './patterns/views/SolarToggleGroup'
+
+/** Channels / Solar power. */
+export const SolarToggleGroup = createPattern(SolarToggleGroupView)

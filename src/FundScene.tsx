@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundSceneView } from './patterns/views/FundScene'
 
-export const FundScene = createDomainPattern({"name": "FundScene", "group": "scenarios", "title": "Distribution of contributions"})
+export type { FundSceneProps } from './patterns/views/FundScene'
+
+/** Distribution of contributions. */
+export const FundScene = createPattern(FundSceneView)

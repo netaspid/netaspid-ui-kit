@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageRankView } from './patterns/views/GarageRank'
 
-export const GarageRank = createDomainPattern({"name": "GarageRank", "group": "app-garage", "title": "Ranking · Autoservice", "preset": "rank"})
+export type { GarageRankProps } from './patterns/views/GarageRank'
+
+/** Ranking / Autoservice. */
+export const GarageRank = createPattern(GarageRankView)

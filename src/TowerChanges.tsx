@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerChangesView } from './patterns/views/TowerChanges'
 
-export const TowerChanges = createDomainPattern({"name": "TowerChanges", "group": "app-tower", "title": "Change preview · Telecom", "preset": "audit"})
+export type { TowerChangesProps } from './patterns/views/TowerChanges'
+
+/** Change preview / Telecom. */
+export const TowerChanges = createPattern(TowerChangesView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SnapshotLineView } from './patterns/views/SnapshotLine'
 
-export const SnapshotLine = createPattern({"name": "SnapshotLine", "group": "infrastructure", "title": "History of photographs", "preset": "history"})
+export type { SnapshotLineProps } from './patterns/views/SnapshotLine'
+
+/** History of photographs. */
+export const SnapshotLine = createPattern(SnapshotLineView)

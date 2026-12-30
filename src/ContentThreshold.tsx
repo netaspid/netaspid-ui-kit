@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentThresholdView } from './patterns/views/ContentThreshold'
 
-export const ContentThreshold = createDomainPattern({"name": "ContentThreshold", "group": "app-content", "title": "Threshold check · Editorial", "preset": "limit"})
+export type { ContentThresholdProps } from './patterns/views/ContentThreshold'
+
+/** Threshold check / Editorial. */
+export const ContentThreshold = createPattern(ContentThresholdView)

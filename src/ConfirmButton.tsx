@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ConfirmButtonView } from './patterns/views/ConfirmButton'
 
-export const ConfirmButton = createPattern({"name": "ConfirmButton", "group": "basic", "title": "Protected action", "preset": "confirm"})
+export type { ConfirmButtonProps } from './patterns/views/ConfirmButton'
+
+/** Protected action. */
+export const ConfirmButton = createPattern(ConfirmButtonView)

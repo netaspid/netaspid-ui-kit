@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RackElevationView } from './patterns/views/RackElevation'
 
-export const RackElevation = createPattern({"name": "RackElevation", "group": "infrastructure", "title": "Stack pattern", "preset": "rack"})
+export type { RackElevationProps } from './patterns/views/RackElevation'
+
+/** Stack pattern. */
+export const RackElevation = createPattern(RackElevationView)

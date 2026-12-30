@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelValueFieldView } from './patterns/views/HotelValueField'
 
-export const HotelValueField = createDomainPattern({"name": "HotelValueField", "group": "app-hotel", "title": "Baseline deviation · Hotels", "preset": "unit"})
+export type { HotelValueFieldProps } from './patterns/views/HotelValueField'
+
+/** Baseline deviation / Hotels. */
+export const HotelValueField = createPattern(HotelValueFieldView)

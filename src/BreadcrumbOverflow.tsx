@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BreadcrumbOverflowView } from './patterns/views/BreadcrumbOverflow'
 
-export const BreadcrumbOverflow = createPattern({"name": "BreadcrumbOverflow", "group": "navigation", "title": "The Curved Path", "preset": "crumb"})
+export type { BreadcrumbOverflowProps } from './patterns/views/BreadcrumbOverflow'
+
+/** The Curved Path. */
+export const BreadcrumbOverflow = createPattern(BreadcrumbOverflowView)

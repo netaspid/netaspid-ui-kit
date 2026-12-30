@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SkeletonTableView } from './patterns/views/SkeletonTable'
 
-export const SkeletonTable = createPattern({"name": "SkeletonTable", "group": "feedback", "title": "Skeleton table", "preset": "loading"})
+export type { SkeletonTableProps } from './patterns/views/SkeletonTable'
+
+/** Skeleton table. */
+export const SkeletonTable = createPattern(SkeletonTableView)

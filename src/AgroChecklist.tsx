@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroChecklistView } from './patterns/views/AgroChecklist'
 
-export const AgroChecklist = createDomainPattern({"name": "AgroChecklist", "group": "app-agro", "title": "Completeness check · Greenhouses", "preset": "quality"})
+export type { AgroChecklistProps } from './patterns/views/AgroChecklist'
+
+/** Completeness check / Greenhouses. */
+export const AgroChecklist = createPattern(AgroChecklistView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierRuleView } from './patterns/views/CourierRule'
 
-export const CourierRule = createDomainPattern({"name": "CourierRule", "group": "app-courier", "title": "Selection rule · Courier delivery", "preset": "filter"})
+export type { CourierRuleProps } from './patterns/views/CourierRule'
+
+/** Selection rule / Courier delivery. */
+export const CourierRule = createPattern(CourierRuleView)

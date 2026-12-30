@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetThresholdView } from './patterns/views/DatasetThreshold'
 
-export const DatasetThreshold = createDomainPattern({"name": "DatasetThreshold", "group": "app-dataset", "title": "Threshold check · Data markup", "preset": "limit"})
+export type { DatasetThresholdProps } from './patterns/views/DatasetThreshold'
+
+/** Threshold check / Data markup. */
+export const DatasetThreshold = createPattern(DatasetThresholdView)

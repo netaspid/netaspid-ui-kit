@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelRoomSelectorView } from './patterns/views/HotelRoomSelector'
 
-export const HotelRoomSelector = createDomainPattern({"name": "HotelRoomSelector", "group": "app-hotel", "title": "Premises · Hotels", "preset": "special4"})
+export type { HotelRoomSelectorProps } from './patterns/views/HotelRoomSelector'
+
+/** Premises / Hotels. */
+export const HotelRoomSelector = createPattern(HotelRoomSelectorView)

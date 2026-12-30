@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleDiffViewerView } from './patterns/views/LocaleDiffViewer'
 
-export const LocaleDiffViewer = createDomainPattern({"name": "LocaleDiffViewer", "group": "app-locale", "title": "Difference · Translations", "preset": "special0"})
+export type { LocaleDiffViewerProps } from './patterns/views/LocaleDiffViewer'
+
+/** Difference / Translations. */
+export const LocaleDiffViewer = createPattern(LocaleDiffViewerView)

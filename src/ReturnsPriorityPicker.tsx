@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsPriorityPickerView } from './patterns/views/ReturnsPriorityPicker'
 
-export const ReturnsPriorityPicker = createDomainPattern({"name": "ReturnsPriorityPicker", "group": "app-returns", "title": "Urgentness · Reverse logistics", "preset": "special3"})
+export type { ReturnsPriorityPickerProps } from './patterns/views/ReturnsPriorityPicker'
+
+/** Urgentness / Reverse logistics. */
+export const ReturnsPriorityPicker = createPattern(ReturnsPriorityPickerView)

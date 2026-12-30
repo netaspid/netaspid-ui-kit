@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ThemeToggleView } from './patterns/views/ThemeToggle'
 
-export const ThemeToggle = createPattern({"name": "ThemeToggle", "group": "web", "title": "Choosing appearance", "preset": "seg"})
+export type { ThemeToggleProps } from './patterns/views/ThemeToggle'
+
+/** Choosing appearance. */
+export const ThemeToggle = createPattern(ThemeToggleView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ExportBuilderView } from './patterns/views/ExportBuilder'
 
-export const ExportBuilder = createPattern({"name": "ExportBuilder", "group": "data", "title": "Sample exports"})
+export type { ExportBuilderProps } from './patterns/views/ExportBuilder'
+
+/** Sample exports. */
+export const ExportBuilder = createPattern(ExportBuilderView)

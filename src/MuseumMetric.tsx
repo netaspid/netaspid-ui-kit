@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumMetricView } from './patterns/views/MuseumMetric'
 
-export const MuseumMetric = createDomainPattern({"name": "MuseumMetric", "group": "app-museum", "title": "Period indicator · Museum funds", "preset": "metric"})
+export type { MuseumMetricProps } from './patterns/views/MuseumMetric'
+
+/** Period indicator / Museum funds. */
+export const MuseumMetric = createPattern(MuseumMetricView)

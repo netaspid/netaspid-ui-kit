@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillOwnerView } from './patterns/views/FulfillOwner'
 
-export const FulfillOwner = createDomainPattern({"name": "FulfillOwner", "group": "app-fulfill", "title": "Assignee selection · Warehouse and equipment", "preset": "assign"})
+export type { FulfillOwnerProps } from './patterns/views/FulfillOwner'
+
+/** Assignee selection / Warehouse and equipment. */
+export const FulfillOwner = createPattern(FulfillOwnerView)

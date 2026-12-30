@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyJournalView } from './patterns/views/PolicyJournal'
 
-export const PolicyJournal = createDomainPattern({"name": "PolicyJournal", "group": "app-policy", "title": "Route history · Insurance", "preset": "log"})
+export type { PolicyJournalProps } from './patterns/views/PolicyJournal'
+
+/** Route history / Insurance. */
+export const PolicyJournal = createPattern(PolicyJournalView)

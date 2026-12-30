@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealStageFacetView } from './patterns/views/MealStageFacet'
 
-export const MealStageFacet = createDomainPattern({"name": "MealStageFacet", "group": "app-meal", "title": "Stage filter · Delivery of food", "preset": "facet"})
+export type { MealStageFacetProps } from './patterns/views/MealStageFacet'
+
+/** Stage filter / Delivery of food. */
+export const MealStageFacet = createPattern(MealStageFacetView)

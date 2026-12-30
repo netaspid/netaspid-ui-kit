@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FocusRingView } from './patterns/views/FocusRing'
 
-export const FocusRing = createPattern({"name": "FocusRing", "group": "basic", "title": "Focus indicator", "preset": "focus"})
+export type { FocusRingProps } from './patterns/views/FocusRing'
+
+/** Focus indicator. */
+export const FocusRing = createPattern(FocusRingView)

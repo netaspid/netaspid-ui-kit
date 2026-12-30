@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldChecklistView } from './patterns/views/FieldChecklist'
 
-export const FieldChecklist = createDomainPattern({"name": "FieldChecklist", "group": "app-field", "title": "Completeness check · On-site service", "preset": "quality"})
+export type { FieldChecklistProps } from './patterns/views/FieldChecklist'
+
+/** Completeness check / On-site service. */
+export const FieldChecklist = createPattern(FieldChecklistView)

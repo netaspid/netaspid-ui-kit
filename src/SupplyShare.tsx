@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyShareView } from './patterns/views/SupplyShare'
 
-export const SupplyShare = createDomainPattern({"name": "SupplyShare", "group": "app-supply", "title": "Metric breakdown · Procurement", "preset": "split"})
+export type { SupplyShareProps } from './patterns/views/SupplyShare'
+
+/** Metric breakdown / Procurement. */
+export const SupplyShare = createPattern(SupplyShareView)

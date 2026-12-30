@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetThresholdView } from './patterns/views/BudgetThreshold'
 
-export const BudgetThreshold = createDomainPattern({"name": "BudgetThreshold", "group": "app-budget", "title": "Threshold check · Budget planning", "preset": "limit"})
+export type { BudgetThresholdProps } from './patterns/views/BudgetThreshold'
+
+/** Threshold check / Budget planning. */
+export const BudgetThreshold = createPattern(BudgetThresholdView)

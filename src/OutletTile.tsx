@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OutletTileView } from './patterns/views/OutletTile'
 
-export const OutletTile = createPattern({"name": "OutletTile", "group": "home", "title": "Smart socket"})
+export type { OutletTileProps } from './patterns/views/OutletTile'
+
+/** Smart socket. */
+export const OutletTile = createPattern(OutletTileView)

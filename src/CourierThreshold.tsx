@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierThresholdView } from './patterns/views/CourierThreshold'
 
-export const CourierThreshold = createDomainPattern({"name": "CourierThreshold", "group": "app-courier", "title": "Threshold check · Courier delivery", "preset": "limit"})
+export type { CourierThresholdProps } from './patterns/views/CourierThreshold'
+
+/** Threshold check / Courier delivery. */
+export const CourierThreshold = createPattern(CourierThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonRoomSelectorView } from './patterns/views/SalonRoomSelector'
 
-export const SalonRoomSelector = createDomainPattern({"name": "SalonRoomSelector", "group": "app-salon", "title": "Premises · Salons and services", "preset": "special4"})
+export type { SalonRoomSelectorProps } from './patterns/views/SalonRoomSelector'
+
+/** Premises / Salons and services. */
+export const SalonRoomSelector = createPattern(SalonRoomSelectorView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamLookupView } from './patterns/views/StreamLookup'
 
-export const StreamLookup = createDomainPattern({"name": "StreamLookup", "group": "app-stream", "title": "Item lookup · Streaming", "preset": "finder"})
+export type { StreamLookupProps } from './patterns/views/StreamLookup'
+
+/** Item lookup / Streaming. */
+export const StreamLookup = createPattern(StreamLookupView)

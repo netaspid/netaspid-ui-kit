@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FaqListView } from './patterns/views/FaqList'
 
-export const FaqList = createPattern({"name": "FaqList", "group": "landing", "title": "Questions and answers"})
+export type { FaqListProps } from './patterns/views/FaqList'
+
+/** Questions and answers. */
+export const FaqList = createPattern(FaqListView)

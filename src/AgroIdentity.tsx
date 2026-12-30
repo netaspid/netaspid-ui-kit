@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroIdentityView } from './patterns/views/AgroIdentity'
 
-export const AgroIdentity = createDomainPattern({"name": "AgroIdentity", "group": "app-agro", "title": "Item details · Greenhouses", "preset": "identity"})
+export type { AgroIdentityProps } from './patterns/views/AgroIdentity'
+
+/** Item details / Greenhouses. */
+export const AgroIdentity = createPattern(AgroIdentityView)

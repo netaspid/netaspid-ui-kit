@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpensePersonPickerView } from './patterns/views/ExpensePersonPicker'
 
-export const ExpensePersonPicker = createDomainPattern({"name": "ExpensePersonPicker", "group": "app-expense", "title": "Expert · Advance reports", "preset": "special5"})
+export type { ExpensePersonPickerProps } from './patterns/views/ExpensePersonPicker'
+
+/** Expert / Advance reports. */
+export const ExpensePersonPicker = createPattern(ExpensePersonPickerView)

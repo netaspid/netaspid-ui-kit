@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateStageRailView } from './patterns/views/EstateStageRail'
 
-export const EstateStageRail = createDomainPattern({"name": "EstateStageRail", "group": "app-estate", "title": "Transition · Real estate", "preset": "special0"})
+export type { EstateStageRailProps } from './patterns/views/EstateStageRail'
+
+/** Transition / Real estate. */
+export const EstateStageRail = createPattern(EstateStageRailView)

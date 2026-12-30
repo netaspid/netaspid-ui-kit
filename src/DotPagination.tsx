@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DotPaginationView } from './patterns/views/DotPagination'
 
-export const DotPagination = createPattern({"name": "DotPagination", "group": "navigation", "title": "Carousel points", "preset": "history"})
+export type { DotPaginationProps } from './patterns/views/DotPagination'
+
+/** Carousel points. */
+export const DotPagination = createPattern(DotPaginationView)

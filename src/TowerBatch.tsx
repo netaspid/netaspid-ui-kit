@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerBatchView } from './patterns/views/TowerBatch'
 
-export const TowerBatch = createDomainPattern({"name": "TowerBatch", "group": "app-tower", "title": "Batch operation · Telecom", "preset": "bulk"})
+export type { TowerBatchProps } from './patterns/views/TowerBatch'
+
+/** Batch operation / Telecom. */
+export const TowerBatch = createPattern(TowerBatchView)

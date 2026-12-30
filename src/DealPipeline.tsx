@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DealPipelineView } from './patterns/views/DealPipeline'
 
-export const DealPipeline = createPattern({"name": "DealPipeline", "group": "crm", "title": "Stages of transaction", "preset": "path"})
+export type { DealPipelineProps } from './patterns/views/DealPipeline'
+
+/** Stages of transaction. */
+export const DealPipeline = createPattern(DealPipelineView)

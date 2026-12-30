@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsRouteTraceView } from './patterns/views/ReturnsRouteTrace'
 
-export const ReturnsRouteTrace = createDomainPattern({"name": "ReturnsRouteTrace", "group": "app-returns", "title": "Map · Reverse logistics", "preset": "special0"})
+export type { ReturnsRouteTraceProps } from './patterns/views/ReturnsRouteTrace'
+
+/** Map / Reverse logistics. */
+export const ReturnsRouteTrace = createPattern(ReturnsRouteTraceView)

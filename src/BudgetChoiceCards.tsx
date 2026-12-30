@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetChoiceCardsView } from './patterns/views/BudgetChoiceCards'
 
-export const BudgetChoiceCards = createDomainPattern({"name": "BudgetChoiceCards", "group": "app-budget", "title": "Regime · Budget planning", "preset": "special5"})
+export type { BudgetChoiceCardsProps } from './patterns/views/BudgetChoiceCards'
+
+/** Regime / Budget planning. */
+export const BudgetChoiceCards = createPattern(BudgetChoiceCardsView)

@@ -1,10 +1,6 @@
 # TextArea
 
-A labeled multiline input with native textarea attributes such as rows, maxLength, value and defaultValue. Accepts an error message. Setting maxLength displays a character counter. Read the entered text from `event.target.value`.
-
-[Props and types](../../src/TextArea.tsx)
-
-## Usage
+A multiline field. `maxLength` enables a character counter. `onChange` receives the textarea event.
 
 ```tsx
 import { TextArea } from 'netaspid-ui-kit'

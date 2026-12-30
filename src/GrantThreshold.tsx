@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantThresholdView } from './patterns/views/GrantThreshold'
 
-export const GrantThreshold = createDomainPattern({"name": "GrantThreshold", "group": "app-grant", "title": "Threshold check · Grants", "preset": "limit"})
+export type { GrantThresholdProps } from './patterns/views/GrantThreshold'
+
+/** Threshold check / Grants. */
+export const GrantThreshold = createPattern(GrantThresholdView)

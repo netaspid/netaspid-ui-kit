@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoSlotMatrixView } from './patterns/views/CargoSlotMatrix'
 
-export const CargoSlotMatrix = createDomainPattern({"name": "CargoSlotMatrix", "group": "app-cargo", "title": "Placement · Transportation", "preset": "special2"})
+export type { CargoSlotMatrixProps } from './patterns/views/CargoSlotMatrix'
+
+/** Placement / Transportation. */
+export const CargoSlotMatrix = createPattern(CargoSlotMatrixView)

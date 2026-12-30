@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleOwnerView } from './patterns/views/LocaleOwner'
 
-export const LocaleOwner = createDomainPattern({"name": "LocaleOwner", "group": "app-locale", "title": "Assignee selection · Translations", "preset": "assign"})
+export type { LocaleOwnerProps } from './patterns/views/LocaleOwner'
+
+/** Assignee selection / Translations. */
+export const LocaleOwner = createPattern(LocaleOwnerView)

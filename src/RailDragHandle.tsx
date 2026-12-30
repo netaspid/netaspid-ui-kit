@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailDragHandleView } from './patterns/views/RailDragHandle'
 
-export const RailDragHandle = createDomainPattern({"name": "RailDragHandle", "group": "app-rail", "title": "Stops · The railway", "preset": "special4"})
+export type { RailDragHandleProps } from './patterns/views/RailDragHandle'
+
+/** Stops / The railway. */
+export const RailDragHandle = createPattern(RailDragHandleView)

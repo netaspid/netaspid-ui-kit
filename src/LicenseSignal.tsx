@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseSignalView } from './patterns/views/LicenseSignal'
 
-export const LicenseSignal = createDomainPattern({"name": "LicenseSignal", "group": "app-license", "title": "Analytics dashboard · Subscriptions and licences", "preset": "trend"})
+export type { LicenseSignalProps } from './patterns/views/LicenseSignal'
+
+/** Analytics dashboard / Subscriptions and licences. */
+export const LicenseSignal = createPattern(LicenseSignalView)

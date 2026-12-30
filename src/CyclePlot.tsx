@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CyclePlotView } from './patterns/views/CyclePlot'
 
-export const CyclePlot = createPattern({"name": "CyclePlot", "group": "charts", "title": "Seasonality", "preset": "cycle"})
+export type { CyclePlotProps } from './patterns/views/CyclePlot'
+
+/** Seasonality. */
+export const CyclePlot = createPattern(CyclePlotView)

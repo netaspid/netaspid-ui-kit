@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MetricSelectorView } from './patterns/views/MetricSelector'
 
-export const MetricSelector = createPattern({"name": "MetricSelector", "group": "monitoring", "title": "Choosing a metric", "preset": "select"})
+export type { MetricSelectorProps } from './patterns/views/MetricSelector'
+
+/** Choosing a metric. */
+export const MetricSelector = createPattern(MetricSelectorView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldRouteTraceView } from './patterns/views/FieldRouteTrace'
 
-export const FieldRouteTrace = createDomainPattern({"name": "FieldRouteTrace", "group": "app-field", "title": "Map · On-site service", "preset": "special0"})
+export type { FieldRouteTraceProps } from './patterns/views/FieldRouteTrace'
+
+/** Map / On-site service. */
+export const FieldRouteTrace = createPattern(FieldRouteTraceView)

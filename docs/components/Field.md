@@ -1,10 +1,6 @@
 # Field
 
-Wrap a control with a required label and an optional hint or error. Pass the same ID to Field and the child control to associate the label. With no child, Field renders an input with a generated ID. Attach input events to the control.
-
-[Props and types](../../src/Field.tsx)
-
-## Usage
+A label and control with optional hint or error. Match the field ID to the child control ID.
 
 ```tsx
 import { Field } from 'netaspid-ui-kit'

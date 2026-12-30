@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FacetBrowserView } from './patterns/views/FacetBrowser'
 
-export const FacetBrowser = createPattern({"name": "FacetBrowser", "group": "data", "title": "Facet selection"})
+export type { FacetBrowserProps } from './patterns/views/FacetBrowser'
+
+/** Facet selection. */
+export const FacetBrowser = createPattern(FacetBrowserView)

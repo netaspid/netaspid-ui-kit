@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetReportView } from './patterns/views/BudgetReport'
 
-export const BudgetReport = createDomainPattern({"name": "BudgetReport", "group": "app-budget", "title": "Field export · Budget planning", "preset": "report"})
+export type { BudgetReportProps } from './patterns/views/BudgetReport'
+
+/** Export report / Budget planning. */
+export const BudgetReport = createPattern(BudgetReportView)

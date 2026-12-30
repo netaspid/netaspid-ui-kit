@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintBatchView } from './patterns/views/PrintBatch'
 
-export const PrintBatch = createDomainPattern({"name": "PrintBatch", "group": "app-print", "title": "Batch operation · Printing", "preset": "bulk"})
+export type { PrintBatchProps } from './patterns/views/PrintBatch'
+
+/** Batch operation / Printing. */
+export const PrintBatch = createPattern(PrintBatchView)

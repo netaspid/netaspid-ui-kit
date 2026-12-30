@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalPairView } from './patterns/views/MunicipalPair'
 
-export const MunicipalPair = createDomainPattern({"name": "MunicipalPair", "group": "app-municipal", "title": "Record comparison · Urban services", "preset": "compare"})
+export type { MunicipalPairProps } from './patterns/views/MunicipalPair'
+
+/** Record comparison / Urban services. */
+export const MunicipalPair = createPattern(MunicipalPairView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsStageFacetView } from './patterns/views/ReturnsStageFacet'
 
-export const ReturnsStageFacet = createDomainPattern({"name": "ReturnsStageFacet", "group": "app-returns", "title": "Stage filter · Reverse logistics", "preset": "facet"})
+export type { ReturnsStageFacetProps } from './patterns/views/ReturnsStageFacet'
+
+/** Stage filter / Reverse logistics. */
+export const ReturnsStageFacet = createPattern(ReturnsStageFacetView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoPriorityPickerView } from './patterns/views/CargoPriorityPicker'
 
-export const CargoPriorityPicker = createDomainPattern({"name": "CargoPriorityPicker", "group": "app-cargo", "title": "Urgentness · Transportation", "preset": "special3"})
+export type { CargoPriorityPickerProps } from './patterns/views/CargoPriorityPicker'
+
+/** Urgentness / Transportation. */
+export const CargoPriorityPicker = createPattern(CargoPriorityPickerView)

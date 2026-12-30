@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportStageRailView } from './patterns/views/SupportStageRail'
 
-export const SupportStageRail = createDomainPattern({"name": "SupportStageRail", "group": "app-support", "title": "Transition · Support", "preset": "special0"})
+export type { SupportStageRailProps } from './patterns/views/SupportStageRail'
+
+/** Transition / Support. */
+export const SupportStageRail = createPattern(SupportStageRailView)

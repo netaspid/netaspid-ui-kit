@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IconStackView } from './patterns/views/IconStack'
 
-export const IconStack = createPattern({"name": "IconStack", "group": "basic", "title": "Composite sign", "preset": "glyph"})
+export type { IconStackProps } from './patterns/views/IconStack'
+
+/** Composite sign. */
+export const IconStack = createPattern(IconStackView)

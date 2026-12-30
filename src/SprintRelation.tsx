@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintRelationView } from './patterns/views/SprintRelation'
 
-export const SprintRelation = createDomainPattern({"name": "SprintRelation", "group": "app-sprint", "title": "Related item · Team resources", "preset": "relation"})
+export type { SprintRelationProps } from './patterns/views/SprintRelation'
+
+/** Related item / Team resources. */
+export const SprintRelation = createPattern(SprintRelationView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableStageMapView } from './patterns/views/TableStageMap'
 
-export const TableStageMap = createDomainPattern({"name": "TableStageMap", "group": "app-table", "title": "Transition matrix · Restaurant", "preset": "matrix"})
+export type { TableStageMapProps } from './patterns/views/TableStageMap'
+
+/** Transition matrix / Restaurant. */
+export const TableStageMap = createPattern(TableStageMapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoStatusActionView } from './patterns/views/CargoStatusAction'
 
-export const CargoStatusAction = createDomainPattern({"name": "CargoStatusAction", "group": "app-cargo", "title": "Status action · Transportation", "preset": "action"})
+export type { CargoStatusActionProps } from './patterns/views/CargoStatusAction'
+
+/** Status action / Transportation. */
+export const CargoStatusAction = createPattern(CargoStatusActionView)

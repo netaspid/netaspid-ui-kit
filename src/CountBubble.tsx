@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CountBubbleView } from './patterns/views/CountBubble'
 
-export const CountBubble = createPattern({"name": "CountBubble", "group": "basic", "title": "Counter report", "preset": "badge"})
+export type { CountBubbleProps } from './patterns/views/CountBubble'
+
+/** Counter report. */
+export const CountBubble = createPattern(CountBubbleView)

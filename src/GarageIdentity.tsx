@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageIdentityView } from './patterns/views/GarageIdentity'
 
-export const GarageIdentity = createDomainPattern({"name": "GarageIdentity", "group": "app-garage", "title": "Item details · Autoservice", "preset": "identity"})
+export type { GarageIdentityProps } from './patterns/views/GarageIdentity'
+
+/** Item details / Autoservice. */
+export const GarageIdentity = createPattern(GarageIdentityView)

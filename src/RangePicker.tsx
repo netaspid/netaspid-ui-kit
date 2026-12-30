@@ -1,11 +1,16 @@
 import { useLocale } from './LocaleProvider'
 import { useId, useState } from 'react'
+/** Props for RangePicker. */
 export interface RangePickerProps {
+  /** Initial start date in YYYY-MM-DD format. */
   start?: string
+  /** Initial end date in YYYY-MM-DD format. */
   end?: string
+  /** Called with both date strings after either input changes. */
   onChange?: (start: string, end: string) => void
 }
 
+/** Select a start and end date. */
 export function RangePicker({ start = '', end = '', onChange }: RangePickerProps) {
   const { translate: t } = useLocale()
   const id = useId()

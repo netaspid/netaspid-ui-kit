@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierBookingView } from './patterns/views/CourierBooking'
 
-export const CourierBooking = createDomainPattern({"name": "CourierBooking", "group": "app-courier", "title": "Scheduled action · Courier delivery", "preset": "plan"})
+export type { CourierBookingProps } from './patterns/views/CourierBooking'
+
+/** Scheduled action / Courier delivery. */
+export const CourierBooking = createPattern(CourierBookingView)

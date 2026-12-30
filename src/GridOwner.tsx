@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridOwnerView } from './patterns/views/GridOwner'
 
-export const GridOwner = createDomainPattern({"name": "GridOwner", "group": "app-grid", "title": "Assignee selection · The power grid", "preset": "assign"})
+export type { GridOwnerProps } from './patterns/views/GridOwner'
+
+/** Assignee selection / The power grid. */
+export const GridOwner = createPattern(GridOwnerView)

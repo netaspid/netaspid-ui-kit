@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableShareView } from './patterns/views/TableShare'
 
-export const TableShare = createDomainPattern({"name": "TableShare", "group": "app-table", "title": "Metric breakdown · Restaurant", "preset": "split"})
+export type { TableShareProps } from './patterns/views/TableShare'
+
+/** Metric breakdown / Restaurant. */
+export const TableShare = createPattern(TableShareView)

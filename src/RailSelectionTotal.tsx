@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailSelectionTotalView } from './patterns/views/RailSelectionTotal'
 
-export const RailSelectionTotal = createDomainPattern({"name": "RailSelectionTotal", "group": "app-rail", "title": "Selection total · The railway", "preset": "sum"})
+export type { RailSelectionTotalProps } from './patterns/views/RailSelectionTotal'
+
+/** Selection total / The railway. */
+export const RailSelectionTotal = createPattern(RailSelectionTotalView)

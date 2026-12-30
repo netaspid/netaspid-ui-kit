@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MovePriorityPickerView } from './patterns/views/MovePriorityPicker'
 
-export const MovePriorityPicker = createDomainPattern({"name": "MovePriorityPicker", "group": "app-move", "title": "Urgentness · Relocations", "preset": "special3"})
+export type { MovePriorityPickerProps } from './patterns/views/MovePriorityPicker'
+
+/** Urgentness / Relocations. */
+export const MovePriorityPicker = createPattern(MovePriorityPickerView)

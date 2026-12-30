@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillBatchView } from './patterns/views/FulfillBatch'
 
-export const FulfillBatch = createDomainPattern({"name": "FulfillBatch", "group": "app-fulfill", "title": "Batch operation · Warehouse and equipment", "preset": "bulk"})
+export type { FulfillBatchProps } from './patterns/views/FulfillBatch'
+
+/** Batch operation / Warehouse and equipment. */
+export const FulfillBatch = createPattern(FulfillBatchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridAnomalyMapView } from './patterns/views/GridAnomalyMap'
 
-export const GridAnomalyMap = createDomainPattern({"name": "GridAnomalyMap", "group": "app-grid", "title": "Map of events · The power grid", "preset": "special0"})
+export type { GridAnomalyMapProps } from './patterns/views/GridAnomalyMap'
+
+/** Map of events / The power grid. */
+export const GridAnomalyMap = createPattern(GridAnomalyMapView)

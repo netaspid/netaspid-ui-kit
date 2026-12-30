@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ThresholdsView } from './patterns/views/Thresholds'
 
-export const Thresholds = createPattern({"name": "Thresholds", "group": "charts", "title": "Threshold lines"})
+export type { ThresholdsProps } from './patterns/views/Thresholds'
+
+/** Threshold lines. */
+export const Thresholds = createPattern(ThresholdsView)

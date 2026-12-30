@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairLookupView } from './patterns/views/RepairLookup'
 
-export const RepairLookup = createDomainPattern({"name": "RepairLookup", "group": "app-repair", "title": "Item lookup · Repair of machinery", "preset": "finder"})
+export type { RepairLookupProps } from './patterns/views/RepairLookup'
+
+/** Item lookup / Repair of machinery. */
+export const RepairLookup = createPattern(RepairLookupView)

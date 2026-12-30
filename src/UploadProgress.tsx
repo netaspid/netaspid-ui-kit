@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UploadProgressView } from './patterns/views/UploadProgress'
 
-export const UploadProgress = createPattern({"name": "UploadProgress", "group": "feedback", "title": "Progress of shipment", "preset": "queue"})
+export type { UploadProgressProps } from './patterns/views/UploadProgress'
+
+/** Progress of shipment. */
+export const UploadProgress = createPattern(UploadProgressView)

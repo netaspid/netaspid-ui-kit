@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicySelectionTotalView } from './patterns/views/PolicySelectionTotal'
 
-export const PolicySelectionTotal = createDomainPattern({"name": "PolicySelectionTotal", "group": "app-policy", "title": "Selection total · Insurance", "preset": "sum"})
+export type { PolicySelectionTotalProps } from './patterns/views/PolicySelectionTotal'
+
+/** Selection total / Insurance. */
+export const PolicySelectionTotal = createPattern(PolicySelectionTotalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignMentionsView } from './patterns/views/DesignMentions'
 
-export const DesignMentions = createDomainPattern({"name": "DesignMentions", "group": "app-design", "title": "Editing · Designing", "preset": "special2"})
+export type { DesignMentionsProps } from './patterns/views/DesignMentions'
+
+/** Editing / Designing. */
+export const DesignMentions = createPattern(DesignMentionsView)

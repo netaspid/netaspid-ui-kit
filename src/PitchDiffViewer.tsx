@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchDiffViewerView } from './patterns/views/PitchDiffViewer'
 
-export const PitchDiffViewer = createDomainPattern({"name": "PitchDiffViewer", "group": "app-pitch", "title": "Difference · Advertising agency", "preset": "special0"})
+export type { PitchDiffViewerProps } from './patterns/views/PitchDiffViewer'
+
+/** Difference / Advertising agency. */
+export const PitchDiffViewer = createPattern(PitchDiffViewerView)

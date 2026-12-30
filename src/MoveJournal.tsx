@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveJournalView } from './patterns/views/MoveJournal'
 
-export const MoveJournal = createDomainPattern({"name": "MoveJournal", "group": "app-move", "title": "Route history · Relocations", "preset": "log"})
+export type { MoveJournalProps } from './patterns/views/MoveJournal'
+
+/** Route history / Relocations. */
+export const MoveJournal = createPattern(MoveJournalView)

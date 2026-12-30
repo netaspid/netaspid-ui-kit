@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveMetricView } from './patterns/views/MoveMetric'
 
-export const MoveMetric = createDomainPattern({"name": "MoveMetric", "group": "app-move", "title": "Period indicator · Relocations", "preset": "metric"})
+export type { MoveMetricProps } from './patterns/views/MoveMetric'
+
+/** Period indicator / Relocations. */
+export const MoveMetric = createPattern(MoveMetricView)

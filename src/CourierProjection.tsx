@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierProjectionView } from './patterns/views/CourierProjection'
 
-export const CourierProjection = createDomainPattern({"name": "CourierProjection", "group": "app-courier", "title": "Period forecast · Courier delivery", "preset": "forecast"})
+export type { CourierProjectionProps } from './patterns/views/CourierProjection'
+
+/** Period forecast / Courier delivery. */
+export const CourierProjection = createPattern(CourierProjectionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseBatchView } from './patterns/views/ExpenseBatch'
 
-export const ExpenseBatch = createDomainPattern({"name": "ExpenseBatch", "group": "app-expense", "title": "Batch operation · Advance reports", "preset": "bulk"})
+export type { ExpenseBatchProps } from './patterns/views/ExpenseBatch'
+
+/** Batch operation / Advance reports. */
+export const ExpenseBatch = createPattern(ExpenseBatchView)

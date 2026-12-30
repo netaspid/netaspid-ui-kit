@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportShareView } from './patterns/views/SupportShare'
 
-export const SupportShare = createDomainPattern({"name": "SupportShare", "group": "app-support", "title": "Metric breakdown · Support", "preset": "split"})
+export type { SupportShareProps } from './patterns/views/SupportShare'
+
+/** Metric breakdown / Support. */
+export const SupportShare = createPattern(SupportShareView)

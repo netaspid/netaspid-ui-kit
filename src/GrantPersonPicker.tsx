@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantPersonPickerView } from './patterns/views/GrantPersonPicker'
 
-export const GrantPersonPicker = createDomainPattern({"name": "GrantPersonPicker", "group": "app-grant", "title": "Expert · Grants", "preset": "special5"})
+export type { GrantPersonPickerProps } from './patterns/views/GrantPersonPicker'
+
+/** Expert / Grants. */
+export const GrantPersonPicker = createPattern(GrantPersonPickerView)

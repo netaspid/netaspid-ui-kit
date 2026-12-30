@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleChangesView } from './patterns/views/LocaleChanges'
 
-export const LocaleChanges = createDomainPattern({"name": "LocaleChanges", "group": "app-locale", "title": "Change preview · Translations", "preset": "audit"})
+export type { LocaleChangesProps } from './patterns/views/LocaleChanges'
+
+/** Change preview / Translations. */
+export const LocaleChanges = createPattern(LocaleChangesView)

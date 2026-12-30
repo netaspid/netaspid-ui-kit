@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpensePairView } from './patterns/views/ExpensePair'
 
-export const ExpensePair = createDomainPattern({"name": "ExpensePair", "group": "app-expense", "title": "Record comparison · Advance reports", "preset": "compare"})
+export type { ExpensePairProps } from './patterns/views/ExpensePair'
+
+/** Record comparison / Advance reports. */
+export const ExpensePair = createPattern(ExpensePairView)

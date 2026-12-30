@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VariantPickerView } from './patterns/views/VariantPicker'
 
-export const VariantPicker = createPattern({"name": "VariantPicker", "group": "shop", "title": "Options for goods"})
+export type { VariantPickerProps } from './patterns/views/VariantPicker'
+
+/** Options for goods. */
+export const VariantPicker = createPattern(VariantPickerView)

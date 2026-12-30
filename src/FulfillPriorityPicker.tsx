@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillPriorityPickerView } from './patterns/views/FulfillPriorityPicker'
 
-export const FulfillPriorityPicker = createDomainPattern({"name": "FulfillPriorityPicker", "group": "app-fulfill", "title": "Urgentness · Warehouse and equipment", "preset": "special3"})
+export type { FulfillPriorityPickerProps } from './patterns/views/FulfillPriorityPicker'
+
+/** Urgentness / Warehouse and equipment. */
+export const FulfillPriorityPicker = createPattern(FulfillPriorityPickerView)

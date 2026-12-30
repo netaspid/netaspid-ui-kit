@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CommandListView } from './patterns/views/CommandList'
 
-export const CommandList = createPattern({"name": "CommandList", "group": "navigation", "title": "List of teams", "preset": "search"})
+export type { CommandListProps } from './patterns/views/CommandList'
+
+/** List of teams. */
+export const CommandList = createPattern(CommandListView)

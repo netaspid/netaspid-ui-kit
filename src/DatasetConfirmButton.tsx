@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetConfirmButtonView } from './patterns/views/DatasetConfirmButton'
 
-export const DatasetConfirmButton = createDomainPattern({"name": "DatasetConfirmButton", "group": "app-dataset", "title": "Confirmation · Data markup", "preset": "special3"})
+export type { DatasetConfirmButtonProps } from './patterns/views/DatasetConfirmButton'
+
+/** Confirmation / Data markup. */
+export const DatasetConfirmButton = createPattern(DatasetConfirmButtonView)

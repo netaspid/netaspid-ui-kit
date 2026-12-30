@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IncidentBridgeView } from './patterns/views/IncidentBridge'
 
-export const IncidentBridge = createPattern({"name": "IncidentBridge", "group": "monitoring", "title": "Participants in the incident", "preset": "team"})
+export type { IncidentBridgeProps } from './patterns/views/IncidentBridge'
+
+/** Participants in the incident. */
+export const IncidentBridge = createPattern(IncidentBridgeView)

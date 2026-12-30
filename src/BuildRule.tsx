@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildRuleView } from './patterns/views/BuildRule'
 
-export const BuildRule = createDomainPattern({"name": "BuildRule", "group": "app-build", "title": "Selection rule · Assembling systems", "preset": "filter"})
+export type { BuildRuleProps } from './patterns/views/BuildRule'
+
+/** Selection rule / Assembling systems. */
+export const BuildRule = createPattern(BuildRuleView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SparkBarsView } from './patterns/views/SparkBars'
 
-export const SparkBars = createPattern({"name": "SparkBars", "group": "charts", "title": "Micro-tumbs", "preset": "spark"})
+export type { SparkBarsProps } from './patterns/views/SparkBars'
+
+/** Micro-tumbs. */
+export const SparkBars = createPattern(SparkBarsView)

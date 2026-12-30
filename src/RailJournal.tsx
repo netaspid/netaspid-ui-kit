@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailJournalView } from './patterns/views/RailJournal'
 
-export const RailJournal = createDomainPattern({"name": "RailJournal", "group": "app-rail", "title": "Route history · The railway", "preset": "log"})
+export type { RailJournalProps } from './patterns/views/RailJournal'
+
+/** Route history / The railway. */
+export const RailJournal = createPattern(RailJournalView)

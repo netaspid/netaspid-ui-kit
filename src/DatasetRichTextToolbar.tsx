@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetRichTextToolbarView } from './patterns/views/DatasetRichTextToolbar'
 
-export const DatasetRichTextToolbar = createDomainPattern({"name": "DatasetRichTextToolbar", "group": "app-dataset", "title": "Note · Data markup", "preset": "special4"})
+export type { DatasetRichTextToolbarProps } from './patterns/views/DatasetRichTextToolbar'
+
+/** Note / Data markup. */
+export const DatasetRichTextToolbar = createPattern(DatasetRichTextToolbarView)

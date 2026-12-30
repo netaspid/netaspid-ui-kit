@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ImportMappingView } from './patterns/views/ImportMapping'
 
-export const ImportMapping = createPattern({"name": "ImportMapping", "group": "data", "title": "Field comparison"})
+export type { ImportMappingProps } from './patterns/views/ImportMapping'
+
+/** Field comparison. */
+export const ImportMapping = createPattern(ImportMappingView)

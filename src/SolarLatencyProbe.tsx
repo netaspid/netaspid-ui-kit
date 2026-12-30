@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarLatencyProbeView } from './patterns/views/SolarLatencyProbe'
 
-export const SolarLatencyProbe = createDomainPattern({"name": "SolarLatencyProbe", "group": "app-solar", "title": "Measurement · Solar power", "preset": "special2"})
+export type { SolarLatencyProbeProps } from './patterns/views/SolarLatencyProbe'
+
+/** Measurement / Solar power. */
+export const SolarLatencyProbe = createPattern(SolarLatencyProbeView)

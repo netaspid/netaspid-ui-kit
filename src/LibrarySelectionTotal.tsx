@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibrarySelectionTotalView } from './patterns/views/LibrarySelectionTotal'
 
-export const LibrarySelectionTotal = createDomainPattern({"name": "LibrarySelectionTotal", "group": "app-library", "title": "Selection total · Library", "preset": "sum"})
+export type { LibrarySelectionTotalProps } from './patterns/views/LibrarySelectionTotal'
+
+/** Selection total / Library. */
+export const LibrarySelectionTotal = createPattern(LibrarySelectionTotalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetPairView } from './patterns/views/BudgetPair'
 
-export const BudgetPair = createDomainPattern({"name": "BudgetPair", "group": "app-budget", "title": "Record comparison · Budget planning", "preset": "compare"})
+export type { BudgetPairProps } from './patterns/views/BudgetPair'
+
+/** Record comparison / Budget planning. */
+export const BudgetPair = createPattern(BudgetPairView)

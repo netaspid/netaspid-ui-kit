@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetResourceTimelineView } from './patterns/views/MeetResourceTimeline'
 
-export const MeetResourceTimeline = createDomainPattern({"name": "MeetResourceTimeline", "group": "app-meet", "title": "Timeline · Negotiating", "preset": "special3"})
+export type { MeetResourceTimelineProps } from './patterns/views/MeetResourceTimeline'
+
+/** Timeline / Negotiating. */
+export const MeetResourceTimeline = createPattern(MeetResourceTimelineView)

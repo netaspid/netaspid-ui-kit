@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortRankView } from './patterns/views/PortRank'
 
-export const PortRank = createDomainPattern({"name": "PortRank", "group": "app-port", "title": "Ranking · Maritime logistics", "preset": "rank"})
+export type { PortRankProps } from './patterns/views/PortRank'
+
+/** Ranking / Maritime logistics. */
+export const PortRank = createPattern(PortRankView)

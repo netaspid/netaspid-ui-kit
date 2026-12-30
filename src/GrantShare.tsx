@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantShareView } from './patterns/views/GrantShare'
 
-export const GrantShare = createDomainPattern({"name": "GrantShare", "group": "app-grant", "title": "Metric breakdown · Grants", "preset": "split"})
+export type { GrantShareProps } from './patterns/views/GrantShare'
+
+/** Metric breakdown / Grants. */
+export const GrantShare = createPattern(GrantShareView)

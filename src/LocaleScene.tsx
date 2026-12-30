@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleSceneView } from './patterns/views/LocaleScene'
 
-export const LocaleScene = createDomainPattern({"name": "LocaleScene", "group": "scenarios", "title": "Acceptance of localization"})
+export type { LocaleSceneProps } from './patterns/views/LocaleScene'
+
+/** Acceptance of localization. */
+export const LocaleScene = createPattern(LocaleSceneView)

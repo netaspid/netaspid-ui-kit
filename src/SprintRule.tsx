@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintRuleView } from './patterns/views/SprintRule'
 
-export const SprintRule = createDomainPattern({"name": "SprintRule", "group": "app-sprint", "title": "Selection rule · Team resources", "preset": "filter"})
+export type { SprintRuleProps } from './patterns/views/SprintRule'
+
+/** Selection rule / Team resources. */
+export const SprintRule = createPattern(SprintRuleView)

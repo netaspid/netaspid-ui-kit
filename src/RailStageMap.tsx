@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailStageMapView } from './patterns/views/RailStageMap'
 
-export const RailStageMap = createDomainPattern({"name": "RailStageMap", "group": "app-rail", "title": "Transition matrix · The railway", "preset": "matrix"})
+export type { RailStageMapProps } from './patterns/views/RailStageMap'
+
+/** Transition matrix / The railway. */
+export const RailStageMap = createPattern(RailStageMapView)

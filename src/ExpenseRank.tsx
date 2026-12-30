@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseRankView } from './patterns/views/ExpenseRank'
 
-export const ExpenseRank = createDomainPattern({"name": "ExpenseRank", "group": "app-expense", "title": "Ranking · Advance reports", "preset": "rank"})
+export type { ExpenseRankProps } from './patterns/views/ExpenseRank'
+
+/** Ranking / Advance reports. */
+export const ExpenseRank = createPattern(ExpenseRankView)

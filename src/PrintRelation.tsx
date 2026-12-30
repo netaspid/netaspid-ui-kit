@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintRelationView } from './patterns/views/PrintRelation'
 
-export const PrintRelation = createDomainPattern({"name": "PrintRelation", "group": "app-print", "title": "Related item · Printing", "preset": "relation"})
+export type { PrintRelationProps } from './patterns/views/PrintRelation'
+
+/** Related item / Printing. */
+export const PrintRelation = createPattern(PrintRelationView)

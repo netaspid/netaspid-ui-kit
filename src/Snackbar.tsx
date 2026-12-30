@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SnackbarView } from './patterns/views/Snackbar'
 
-export const Snackbar = createPattern({"name": "Snackbar", "group": "feedback", "title": "Cancellation in notice", "preset": "undo"})
+export type { SnackbarProps } from './patterns/views/Snackbar'
+
+/** Cancellation in notice. */
+export const Snackbar = createPattern(SnackbarView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldThresholdView } from './patterns/views/FieldThreshold'
 
-export const FieldThreshold = createDomainPattern({"name": "FieldThreshold", "group": "app-field", "title": "Threshold check · On-site service", "preset": "limit"})
+export type { FieldThresholdProps } from './patterns/views/FieldThreshold'
+
+/** Threshold check / On-site service. */
+export const FieldThreshold = createPattern(FieldThresholdView)

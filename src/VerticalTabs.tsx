@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VerticalTabsView } from './patterns/views/VerticalTabs'
 
-export const VerticalTabs = createPattern({"name": "VerticalTabs", "group": "navigation", "title": "Vertical tabs", "preset": "nav"})
+export type { VerticalTabsProps } from './patterns/views/VerticalTabs'
+
+/** Vertical tabs. */
+export const VerticalTabs = createPattern(VerticalTabsView)

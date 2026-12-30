@@ -1,10 +1,6 @@
 # Mask
 
-A labeled World Wide Name (WWN) input. Accepts up to 16 hexadecimal digits, converts them to uppercase and separates pairs with colons. Use `value` or `defaultValue` for a string value. `onChange(value)` receives the formatted text, including partial input.
-
-[Props and types](../../src/Mask.tsx)
-
-## Usage
+A WWN field that groups up to 16 hexadecimal digits in pairs. `onChange` receives the formatted text.
 
 ```tsx
 import { Mask } from 'netaspid-ui-kit'

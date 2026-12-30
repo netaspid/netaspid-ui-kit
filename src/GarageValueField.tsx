@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageValueFieldView } from './patterns/views/GarageValueField'
 
-export const GarageValueField = createDomainPattern({"name": "GarageValueField", "group": "app-garage", "title": "Baseline deviation · Autoservice", "preset": "unit"})
+export type { GarageValueFieldProps } from './patterns/views/GarageValueField'
+
+/** Baseline deviation / Autoservice. */
+export const GarageValueField = createPattern(GarageValueFieldView)

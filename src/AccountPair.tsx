@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountPairView } from './patterns/views/AccountPair'
 
-export const AccountPair = createDomainPattern({"name": "AccountPair", "group": "app-account", "title": "Record comparison · Banking", "preset": "compare"})
+export type { AccountPairProps } from './patterns/views/AccountPair'
+
+/** Record comparison / Banking. */
+export const AccountPair = createPattern(AccountPairView)

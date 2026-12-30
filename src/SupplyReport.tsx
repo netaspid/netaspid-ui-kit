@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyReportView } from './patterns/views/SupplyReport'
 
-export const SupplyReport = createDomainPattern({"name": "SupplyReport", "group": "app-supply", "title": "Field export · Procurement", "preset": "report"})
+export type { SupplyReportProps } from './patterns/views/SupplyReport'
+
+/** Export report / Procurement. */
+export const SupplyReport = createPattern(SupplyReportView)

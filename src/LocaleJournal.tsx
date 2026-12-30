@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleJournalView } from './patterns/views/LocaleJournal'
 
-export const LocaleJournal = createDomainPattern({"name": "LocaleJournal", "group": "app-locale", "title": "Route history · Translations", "preset": "log"})
+export type { LocaleJournalProps } from './patterns/views/LocaleJournal'
+
+/** Route history / Translations. */
+export const LocaleJournal = createPattern(LocaleJournalView)

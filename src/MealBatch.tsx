@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealBatchView } from './patterns/views/MealBatch'
 
-export const MealBatch = createDomainPattern({"name": "MealBatch", "group": "app-meal", "title": "Batch operation · Delivery of food", "preset": "bulk"})
+export type { MealBatchProps } from './patterns/views/MealBatch'
+
+/** Batch operation / Delivery of food. */
+export const MealBatch = createPattern(MealBatchView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReadReceiptView } from './patterns/views/ReadReceipt'
 
-export const ReadReceipt = createPattern({"name": "ReadReceipt", "group": "patterns", "title": "Viewed by participants", "preset": "team"})
+export type { ReadReceiptProps } from './patterns/views/ReadReceipt'
+
+/** Viewed by participants. */
+export const ReadReceipt = createPattern(ReadReceiptView)

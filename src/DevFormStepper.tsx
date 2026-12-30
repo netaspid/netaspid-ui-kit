@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevFormStepperView } from './patterns/views/DevFormStepper'
 
-export const DevFormStepper = createDomainPattern({"name": "DevFormStepper", "group": "app-dev", "title": "Stages · Development of software", "preset": "special5"})
+export type { DevFormStepperProps } from './patterns/views/DevFormStepper'
+
+/** Stages / Development of software. */
+export const DevFormStepper = createPattern(DevFormStepperView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierRouteStopsView } from './patterns/views/CourierRouteStops'
 
-export const CourierRouteStops = createDomainPattern({"name": "CourierRouteStops", "group": "app-courier", "title": "Pathway · Courier delivery", "preset": "special1"})
+export type { CourierRouteStopsProps } from './patterns/views/CourierRouteStops'
+
+/** Pathway / Courier delivery. */
+export const CourierRouteStops = createPattern(CourierRouteStopsView)

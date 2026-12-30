@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ApprovalCardView } from './patterns/views/ApprovalCard'
 
-export const ApprovalCard = createPattern({"name": "ApprovalCard", "group": "patterns", "title": "Harmonization"})
+export type { ApprovalCardProps } from './patterns/views/ApprovalCard'
+
+/** Harmonization. */
+export const ApprovalCard = createPattern(ApprovalCardView)

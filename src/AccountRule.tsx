@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountRuleView } from './patterns/views/AccountRule'
 
-export const AccountRule = createDomainPattern({"name": "AccountRule", "group": "app-account", "title": "Selection rule · Banking", "preset": "filter"})
+export type { AccountRuleProps } from './patterns/views/AccountRule'
+
+/** Selection rule / Banking. */
+export const AccountRule = createPattern(AccountRuleView)

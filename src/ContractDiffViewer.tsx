@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractDiffViewerView } from './patterns/views/ContractDiffViewer'
 
-export const ContractDiffViewer = createDomainPattern({"name": "ContractDiffViewer", "group": "app-contract", "title": "Difference · Contracts", "preset": "special0"})
+export type { ContractDiffViewerProps } from './patterns/views/ContractDiffViewer'
+
+/** Difference / Contracts. */
+export const ContractDiffViewer = createPattern(ContractDiffViewerView)

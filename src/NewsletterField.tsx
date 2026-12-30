@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NewsletterFieldView } from './patterns/views/NewsletterField'
 
-export const NewsletterField = createPattern({"name": "NewsletterField", "group": "web", "title": "Subscription for news", "preset": "email"})
+export type { NewsletterFieldProps } from './patterns/views/NewsletterField'
+
+/** Subscription for news. */
+export const NewsletterField = createPattern(NewsletterFieldView)

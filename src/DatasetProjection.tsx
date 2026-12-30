@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetProjectionView } from './patterns/views/DatasetProjection'
 
-export const DatasetProjection = createDomainPattern({"name": "DatasetProjection", "group": "app-dataset", "title": "Period forecast · Data markup", "preset": "forecast"})
+export type { DatasetProjectionProps } from './patterns/views/DatasetProjection'
+
+/** Period forecast / Data markup. */
+export const DatasetProjection = createPattern(DatasetProjectionView)

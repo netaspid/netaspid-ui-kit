@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintChoiceCardsView } from './patterns/views/SprintChoiceCards'
 
-export const SprintChoiceCards = createDomainPattern({"name": "SprintChoiceCards", "group": "app-sprint", "title": "Regime · Team resources", "preset": "special5"})
+export type { SprintChoiceCardsProps } from './patterns/views/SprintChoiceCards'
+
+/** Regime / Team resources. */
+export const SprintChoiceCards = createPattern(SprintChoiceCardsView)

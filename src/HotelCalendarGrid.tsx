@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelCalendarGridView } from './patterns/views/HotelCalendarGrid'
 
-export const HotelCalendarGrid = createDomainPattern({"name": "HotelCalendarGrid", "group": "app-hotel", "title": "Calendar · Hotels", "preset": "special1"})
+export type { HotelCalendarGridProps } from './patterns/views/HotelCalendarGrid'
+
+/** Calendar / Hotels. */
+export const HotelCalendarGrid = createPattern(HotelCalendarGridView)

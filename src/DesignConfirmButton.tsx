@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignConfirmButtonView } from './patterns/views/DesignConfirmButton'
 
-export const DesignConfirmButton = createDomainPattern({"name": "DesignConfirmButton", "group": "app-design", "title": "Confirmation · Designing", "preset": "special3"})
+export type { DesignConfirmButtonProps } from './patterns/views/DesignConfirmButton'
+
+/** Confirmation / Designing. */
+export const DesignConfirmButton = createPattern(DesignConfirmButtonView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldSlotMatrixView } from './patterns/views/FieldSlotMatrix'
 
-export const FieldSlotMatrix = createDomainPattern({"name": "FieldSlotMatrix", "group": "app-field", "title": "Placement · On-site service", "preset": "special2"})
+export type { FieldSlotMatrixProps } from './patterns/views/FieldSlotMatrix'
+
+/** Placement / On-site service. */
+export const FieldSlotMatrix = createPattern(FieldSlotMatrixView)

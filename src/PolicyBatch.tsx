@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyBatchView } from './patterns/views/PolicyBatch'
 
-export const PolicyBatch = createDomainPattern({"name": "PolicyBatch", "group": "app-policy", "title": "Batch operation · Insurance", "preset": "bulk"})
+export type { PolicyBatchProps } from './patterns/views/PolicyBatch'
+
+/** Batch operation / Insurance. */
+export const PolicyBatch = createPattern(PolicyBatchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseShareView } from './patterns/views/LicenseShare'
 
-export const LicenseShare = createDomainPattern({"name": "LicenseShare", "group": "app-license", "title": "Metric breakdown · Subscriptions and licences", "preset": "split"})
+export type { LicenseShareProps } from './patterns/views/LicenseShare'
+
+/** Metric breakdown / Subscriptions and licences. */
+export const LicenseShare = createPattern(LicenseShareView)

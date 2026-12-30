@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierStageFacetView } from './patterns/views/CourierStageFacet'
 
-export const CourierStageFacet = createDomainPattern({"name": "CourierStageFacet", "group": "app-courier", "title": "Stage filter · Courier delivery", "preset": "facet"})
+export type { CourierStageFacetProps } from './patterns/views/CourierStageFacet'
+
+/** Stage filter / Courier delivery. */
+export const CourierStageFacet = createPattern(CourierStageFacetView)

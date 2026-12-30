@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierValueFieldView } from './patterns/views/CourierValueField'
 
-export const CourierValueField = createDomainPattern({"name": "CourierValueField", "group": "app-courier", "title": "Baseline deviation · Courier delivery", "preset": "unit"})
+export type { CourierValueFieldProps } from './patterns/views/CourierValueField'
+
+/** Baseline deviation / Courier delivery. */
+export const CourierValueField = createPattern(CourierValueFieldView)

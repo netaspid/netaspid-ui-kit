@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableRelationView } from './patterns/views/TableRelation'
 
-export const TableRelation = createDomainPattern({"name": "TableRelation", "group": "app-table", "title": "Related item · Restaurant", "preset": "relation"})
+export type { TableRelationProps } from './patterns/views/TableRelation'
+
+/** Related item / Restaurant. */
+export const TableRelation = createPattern(TableRelationView)

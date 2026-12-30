@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetJournalView } from './patterns/views/DatasetJournal'
 
-export const DatasetJournal = createDomainPattern({"name": "DatasetJournal", "group": "app-dataset", "title": "Route history · Data markup", "preset": "log"})
+export type { DatasetJournalProps } from './patterns/views/DatasetJournal'
+
+/** Route history / Data markup. */
+export const DatasetJournal = createPattern(DatasetJournalView)

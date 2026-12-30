@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BookingPageView } from './patterns/views/BookingPage'
 
-export const BookingPage = createPattern({"name": "BookingPage", "group": "templates", "title": "Booking choices", "preset": "calendar"})
+export type { BookingPageProps } from './patterns/views/BookingPage'
+
+/** Booking choices. */
+export const BookingPage = createPattern(BookingPageView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ColorVariantView } from './patterns/views/ColorVariant'
 
-export const ColorVariant = createPattern({"name": "ColorVariant", "group": "shop", "title": "Colour of goods", "preset": "colors"})
+export type { ColorVariantProps } from './patterns/views/ColorVariant'
+
+/** Colour of goods. */
+export const ColorVariant = createPattern(ColorVariantView)

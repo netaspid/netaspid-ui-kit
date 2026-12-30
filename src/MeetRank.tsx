@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetRankView } from './patterns/views/MeetRank'
 
-export const MeetRank = createDomainPattern({"name": "MeetRank", "group": "app-meet", "title": "Ranking · Negotiating", "preset": "rank"})
+export type { MeetRankProps } from './patterns/views/MeetRank'
+
+/** Ranking / Negotiating. */
+export const MeetRank = createPattern(MeetRankView)

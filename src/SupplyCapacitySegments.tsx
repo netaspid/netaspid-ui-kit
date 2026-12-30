@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyCapacitySegmentsView } from './patterns/views/SupplyCapacitySegments'
 
-export const SupplyCapacitySegments = createDomainPattern({"name": "SupplyCapacitySegments", "group": "app-supply", "title": "Structure · Procurement", "preset": "special3"})
+export type { SupplyCapacitySegmentsProps } from './patterns/views/SupplyCapacitySegments'
+
+/** Structure / Procurement. */
+export const SupplyCapacitySegments = createPattern(SupplyCapacitySegmentsView)

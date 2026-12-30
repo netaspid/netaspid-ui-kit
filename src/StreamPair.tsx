@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamPairView } from './patterns/views/StreamPair'
 
-export const StreamPair = createDomainPattern({"name": "StreamPair", "group": "app-stream", "title": "Record comparison · Streaming", "preset": "compare"})
+export type { StreamPairProps } from './patterns/views/StreamPair'
+
+/** Record comparison / Streaming. */
+export const StreamPair = createPattern(StreamPairView)

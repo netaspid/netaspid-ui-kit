@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SlopeChartView } from './patterns/views/SlopeChart'
 
-export const SlopeChart = createPattern({"name": "SlopeChart", "group": "charts", "title": "Changing positions", "preset": "slope"})
+export type { SlopeChartProps } from './patterns/views/SlopeChart'
+
+/** Changing positions. */
+export const SlopeChart = createPattern(SlopeChartView)

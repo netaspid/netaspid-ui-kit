@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoPairView } from './patterns/views/CargoPair'
 
-export const CargoPair = createDomainPattern({"name": "CargoPair", "group": "app-cargo", "title": "Record comparison · Transportation", "preset": "compare"})
+export type { CargoPairProps } from './patterns/views/CargoPair'
+
+/** Record comparison / Transportation. */
+export const CargoPair = createPattern(CargoPairView)

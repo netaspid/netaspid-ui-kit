@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FanModesView } from './patterns/views/FanModes'
 
-export const FanModes = createPattern({"name": "FanModes", "group": "home", "title": "Extract", "preset": "seg"})
+export type { FanModesProps } from './patterns/views/FanModes'
+
+/** Extract. */
+export const FanModes = createPattern(FanModesView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CumulativeFlowView } from './patterns/views/CumulativeFlow'
 
-export const CumulativeFlow = createPattern({"name": "CumulativeFlow", "group": "charts", "title": "Accumulated flow", "preset": "cumulative"})
+export type { CumulativeFlowProps } from './patterns/views/CumulativeFlow'
+
+/** Accumulated flow. */
+export const CumulativeFlow = createPattern(CumulativeFlowView)

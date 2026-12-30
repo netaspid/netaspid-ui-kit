@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ContainerStackView } from './patterns/views/ContainerStack'
 
-export const ContainerStack = createPattern({"name": "ContainerStack", "group": "infrastructure", "title": "Consumption of containers", "preset": "stacks"})
+export type { ContainerStackProps } from './patterns/views/ContainerStack'
+
+/** Consumption of containers. */
+export const ContainerStack = createPattern(ContainerStackView)

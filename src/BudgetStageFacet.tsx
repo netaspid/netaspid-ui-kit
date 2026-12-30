@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetStageFacetView } from './patterns/views/BudgetStageFacet'
 
-export const BudgetStageFacet = createDomainPattern({"name": "BudgetStageFacet", "group": "app-budget", "title": "Stage filter · Budget planning", "preset": "facet"})
+export type { BudgetStageFacetProps } from './patterns/views/BudgetStageFacet'
+
+/** Stage filter / Budget planning. */
+export const BudgetStageFacet = createPattern(BudgetStageFacetView)

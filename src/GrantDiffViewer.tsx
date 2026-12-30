@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantDiffViewerView } from './patterns/views/GrantDiffViewer'
 
-export const GrantDiffViewer = createDomainPattern({"name": "GrantDiffViewer", "group": "app-grant", "title": "Difference · Grants", "preset": "special0"})
+export type { GrantDiffViewerProps } from './patterns/views/GrantDiffViewer'
+
+/** Difference / Grants. */
+export const GrantDiffViewer = createPattern(GrantDiffViewerView)

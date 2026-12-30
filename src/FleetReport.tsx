@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetReportView } from './patterns/views/FleetReport'
 
-export const FleetReport = createDomainPattern({"name": "FleetReport", "group": "app-fleet", "title": "Field export · Fleet management", "preset": "report"})
+export type { FleetReportProps } from './patterns/views/FleetReport'
+
+/** Export report / Fleet management. */
+export const FleetReport = createPattern(FleetReportView)

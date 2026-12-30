@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyStageFacetView } from './patterns/views/SupplyStageFacet'
 
-export const SupplyStageFacet = createDomainPattern({"name": "SupplyStageFacet", "group": "app-supply", "title": "Stage filter · Procurement", "preset": "facet"})
+export type { SupplyStageFacetProps } from './patterns/views/SupplyStageFacet'
+
+/** Stage filter / Procurement. */
+export const SupplyStageFacet = createPattern(SupplyStageFacetView)

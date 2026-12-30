@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveSlotMatrixView } from './patterns/views/MoveSlotMatrix'
 
-export const MoveSlotMatrix = createDomainPattern({"name": "MoveSlotMatrix", "group": "app-move", "title": "Placement · Relocations", "preset": "special2"})
+export type { MoveSlotMatrixProps } from './patterns/views/MoveSlotMatrix'
+
+/** Placement / Relocations. */
+export const MoveSlotMatrix = createPattern(MoveSlotMatrixView)

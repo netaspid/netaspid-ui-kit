@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitRankView } from './patterns/views/RecruitRank'
 
-export const RecruitRank = createDomainPattern({"name": "RecruitRank", "group": "app-recruit", "title": "Ranking · Staff selection", "preset": "rank"})
+export type { RecruitRankProps } from './patterns/views/RecruitRank'
+
+/** Ranking / Staff selection. */
+export const RecruitRank = createPattern(RecruitRankView)

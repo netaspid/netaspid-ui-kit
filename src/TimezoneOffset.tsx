@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimezoneOffsetView } from './patterns/views/TimezoneOffset'
 
-export const TimezoneOffset = createPattern({"name": "TimezoneOffset", "group": "forms", "title": "Displacement UTC", "preset": "unit"})
+export type { TimezoneOffsetProps } from './patterns/views/TimezoneOffset'
+
+/** Displacement UTC. */
+export const TimezoneOffset = createPattern(TimezoneOffsetView)

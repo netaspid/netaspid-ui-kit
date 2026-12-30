@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountReportView } from './patterns/views/AccountReport'
 
-export const AccountReport = createDomainPattern({"name": "AccountReport", "group": "app-account", "title": "Field export · Banking", "preset": "report"})
+export type { AccountReportProps } from './patterns/views/AccountReport'
+
+/** Export report / Banking. */
+export const AccountReport = createPattern(AccountReportView)

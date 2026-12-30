@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueCalendarGridView } from './patterns/views/VenueCalendarGrid'
 
-export const VenueCalendarGrid = createDomainPattern({"name": "VenueCalendarGrid", "group": "app-venue", "title": "Calendar · Tickets and events", "preset": "special1"})
+export type { VenueCalendarGridProps } from './patterns/views/VenueCalendarGrid'
+
+/** Calendar / Tickets and events. */
+export const VenueCalendarGrid = createPattern(VenueCalendarGridView)

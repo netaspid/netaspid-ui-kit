@@ -1,10 +1,6 @@
 # Radio
 
-Provide a label and native input attributes. Give alternatives the same name and distinct values. Read the selected value from `event.target.value` in the change handler.
-
-[Props and types](../../src/Radio.tsx)
-
-## Usage
+Group options by `name` and give each a unique `value`. The change event provides the selected value.
 
 ```tsx
 import { Radio } from 'netaspid-ui-kit'

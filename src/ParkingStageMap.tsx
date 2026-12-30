@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingStageMapView } from './patterns/views/ParkingStageMap'
 
-export const ParkingStageMap = createDomainPattern({"name": "ParkingStageMap", "group": "app-parking", "title": "Transition matrix · Parking", "preset": "matrix"})
+export type { ParkingStageMapProps } from './patterns/views/ParkingStageMap'
+
+/** Transition matrix / Parking. */
+export const ParkingStageMap = createPattern(ParkingStageMapView)

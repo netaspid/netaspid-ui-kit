@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveThresholdView } from './patterns/views/MoveThreshold'
 
-export const MoveThreshold = createDomainPattern({"name": "MoveThreshold", "group": "app-move", "title": "Threshold check · Relocations", "preset": "limit"})
+export type { MoveThresholdProps } from './patterns/views/MoveThreshold'
+
+/** Threshold check / Relocations. */
+export const MoveThreshold = createPattern(MoveThresholdView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FeatureGridView } from './patterns/views/FeatureGrid'
 
-export const FeatureGrid = createPattern({"name": "FeatureGrid", "group": "landing", "title": "Benefits grid"})
+export type { FeatureGridProps } from './patterns/views/FeatureGrid'
+
+/** Benefits grid. */
+export const FeatureGrid = createPattern(FeatureGridView)

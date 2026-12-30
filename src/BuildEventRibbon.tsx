@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildEventRibbonView } from './patterns/views/BuildEventRibbon'
 
-export const BuildEventRibbon = createDomainPattern({"name": "BuildEventRibbon", "group": "app-build", "title": "History · Assembling systems", "preset": "special3"})
+export type { BuildEventRibbonProps } from './patterns/views/BuildEventRibbon'
+
+/** History / Assembling systems. */
+export const BuildEventRibbon = createPattern(BuildEventRibbonView)

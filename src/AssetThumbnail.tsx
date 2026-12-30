@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AssetThumbnailView } from './patterns/views/AssetThumbnail'
 
-export const AssetThumbnail = createPattern({"name": "AssetThumbnail", "group": "patterns", "title": "Miniature material", "preset": "aspect"})
+export type { AssetThumbnailProps } from './patterns/views/AssetThumbnail'
+
+/** Miniature material. */
+export const AssetThumbnail = createPattern(AssetThumbnailView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueResourceTimelineView } from './patterns/views/VenueResourceTimeline'
 
-export const VenueResourceTimeline = createDomainPattern({"name": "VenueResourceTimeline", "group": "app-venue", "title": "Timeline · Tickets and events", "preset": "special3"})
+export type { VenueResourceTimelineProps } from './patterns/views/VenueResourceTimeline'
+
+/** Timeline / Tickets and events. */
+export const VenueResourceTimeline = createPattern(VenueResourceTimelineView)

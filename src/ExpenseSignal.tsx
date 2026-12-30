@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseSignalView } from './patterns/views/ExpenseSignal'
 
-export const ExpenseSignal = createDomainPattern({"name": "ExpenseSignal", "group": "app-expense", "title": "Analytics dashboard · Advance reports", "preset": "trend"})
+export type { ExpenseSignalProps } from './patterns/views/ExpenseSignal'
+
+/** Analytics dashboard / Advance reports. */
+export const ExpenseSignal = createPattern(ExpenseSignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioIdentityView } from './patterns/views/StudioIdentity'
 
-export const StudioIdentity = createDomainPattern({"name": "StudioIdentity", "group": "app-studio", "title": "Item details · Photo studios", "preset": "identity"})
+export type { StudioIdentityProps } from './patterns/views/StudioIdentity'
+
+/** Item details / Photo studios. */
+export const StudioIdentity = createPattern(StudioIdentityView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierSceneView } from './patterns/views/CourierScene'
 
-export const CourierScene = createDomainPattern({"name": "CourierScene", "group": "scenarios", "title": "A courier flight"})
+export type { CourierSceneProps } from './patterns/views/CourierScene'
+
+/** A courier flight. */
+export const CourierScene = createPattern(CourierSceneView)

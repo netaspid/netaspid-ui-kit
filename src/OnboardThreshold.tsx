@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardThresholdView } from './patterns/views/OnboardThreshold'
 
-export const OnboardThreshold = createDomainPattern({"name": "OnboardThreshold", "group": "app-onboard", "title": "Threshold check · Staff adaptation", "preset": "limit"})
+export type { OnboardThresholdProps } from './patterns/views/OnboardThreshold'
+
+/** Threshold check / Staff adaptation. */
+export const OnboardThreshold = createPattern(OnboardThresholdView)

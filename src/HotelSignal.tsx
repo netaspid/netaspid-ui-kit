@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelSignalView } from './patterns/views/HotelSignal'
 
-export const HotelSignal = createDomainPattern({"name": "HotelSignal", "group": "app-hotel", "title": "Analytics dashboard · Hotels", "preset": "trend"})
+export type { HotelSignalProps } from './patterns/views/HotelSignal'
+
+/** Analytics dashboard / Hotels. */
+export const HotelSignal = createPattern(HotelSignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillSignalView } from './patterns/views/FulfillSignal'
 
-export const FulfillSignal = createDomainPattern({"name": "FulfillSignal", "group": "app-fulfill", "title": "Analytics dashboard · Warehouse and equipment", "preset": "trend"})
+export type { FulfillSignalProps } from './patterns/views/FulfillSignal'
+
+/** Analytics dashboard / Warehouse and equipment. */
+export const FulfillSignal = createPattern(FulfillSignalView)

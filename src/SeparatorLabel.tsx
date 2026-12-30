@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SeparatorLabelView } from './patterns/views/SeparatorLabel'
 
-export const SeparatorLabel = createPattern({"name": "SeparatorLabel", "group": "basic", "title": "Section separator", "preset": "divider"})
+export type { SeparatorLabelProps } from './patterns/views/SeparatorLabel'
+
+/** Section separator. */
+export const SeparatorLabel = createPattern(SeparatorLabelView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SloBudgetView } from './patterns/views/SloBudget'
 
-export const SloBudget = createPattern({"name": "SloBudget", "group": "monitoring", "title": "Error budget"})
+export type { SloBudgetProps } from './patterns/views/SloBudget'
+
+/** Error budget. */
+export const SloBudget = createPattern(SloBudgetView)

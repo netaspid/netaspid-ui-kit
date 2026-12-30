@@ -1,10 +1,6 @@
 # Divider
 
-A separator that accepts an optional React child as its label.
-
-[Props and types](../../src/Divider.tsx)
-
-## Usage
+A separator with an optional label.
 
 ```tsx
 import { Divider } from 'netaspid-ui-kit'

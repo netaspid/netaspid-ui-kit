@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetRouteStopsView } from './patterns/views/FleetRouteStops'
 
-export const FleetRouteStops = createDomainPattern({"name": "FleetRouteStops", "group": "app-fleet", "title": "Pathway · Fleet management", "preset": "special1"})
+export type { FleetRouteStopsProps } from './patterns/views/FleetRouteStops'
+
+/** Pathway / Fleet management. */
+export const FleetRouteStops = createPattern(FleetRouteStopsView)

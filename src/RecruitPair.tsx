@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitPairView } from './patterns/views/RecruitPair'
 
-export const RecruitPair = createDomainPattern({"name": "RecruitPair", "group": "app-recruit", "title": "Record comparison · Staff selection", "preset": "compare"})
+export type { RecruitPairProps } from './patterns/views/RecruitPair'
+
+/** Record comparison / Staff selection. */
+export const RecruitPair = createPattern(RecruitPairView)

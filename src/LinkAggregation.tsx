@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LinkAggregationView } from './patterns/views/LinkAggregation'
 
-export const LinkAggregation = createPattern({"name": "LinkAggregation", "group": "infrastructure", "title": "Line aggregation", "preset": "compare"})
+export type { LinkAggregationProps } from './patterns/views/LinkAggregation'
+
+/** Line aggregation. */
+export const LinkAggregation = createPattern(LinkAggregationView)

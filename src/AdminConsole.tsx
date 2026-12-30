@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AdminConsoleView } from './patterns/views/AdminConsole'
 
-export const AdminConsole = createPattern({"name": "AdminConsole", "group": "templates", "title": "Administration"})
+export type { AdminConsoleProps } from './patterns/views/AdminConsole'
+
+/** Administration. */
+export const AdminConsole = createPattern(AdminConsoleView)

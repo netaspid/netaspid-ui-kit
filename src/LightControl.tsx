@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LightControlView } from './patterns/views/LightControl'
 
-export const LightControl = createPattern({"name": "LightControl", "group": "home", "title": "Brightness of light"})
+export type { LightControlProps } from './patterns/views/LightControl'
+
+/** Brightness of light. */
+export const LightControl = createPattern(LightControlView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignRichTextToolbarView } from './patterns/views/DesignRichTextToolbar'
 
-export const DesignRichTextToolbar = createDomainPattern({"name": "DesignRichTextToolbar", "group": "app-design", "title": "Note · Designing", "preset": "special4"})
+export type { DesignRichTextToolbarProps } from './patterns/views/DesignRichTextToolbar'
+
+/** Note / Designing. */
+export const DesignRichTextToolbar = createPattern(DesignRichTextToolbarView)

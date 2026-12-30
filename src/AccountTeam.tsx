@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AccountTeamView } from './patterns/views/AccountTeam'
 
-export const AccountTeam = createPattern({"name": "AccountTeam", "group": "crm", "title": "Client team", "preset": "team"})
+export type { AccountTeamProps } from './patterns/views/AccountTeam'
+
+/** Client team. */
+export const AccountTeam = createPattern(AccountTeamView)

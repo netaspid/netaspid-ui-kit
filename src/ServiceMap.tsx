@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ServiceMapView } from './patterns/views/ServiceMap'
 
-export const ServiceMap = createPattern({"name": "ServiceMap", "group": "monitoring", "title": "Map of services"})
+export type { ServiceMapProps } from './patterns/views/ServiceMap'
+
+/** Map of services. */
+export const ServiceMap = createPattern(ServiceMapView)

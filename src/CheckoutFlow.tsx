@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CheckoutFlowView } from './patterns/views/CheckoutFlow'
 
-export const CheckoutFlow = createPattern({"name": "CheckoutFlow", "group": "scenarios", "title": "Ordering"})
+export type { CheckoutFlowProps } from './patterns/views/CheckoutFlow'
+
+/** Checkout. */
+export const CheckoutFlow = createPattern(CheckoutFlowView)

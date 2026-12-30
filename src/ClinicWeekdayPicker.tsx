@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicWeekdayPickerView } from './patterns/views/ClinicWeekdayPicker'
 
-export const ClinicWeekdayPicker = createDomainPattern({"name": "ClinicWeekdayPicker", "group": "app-clinic", "title": "Repeat · Enrollment in the clinic", "preset": "special2"})
+export type { ClinicWeekdayPickerProps } from './patterns/views/ClinicWeekdayPicker'
+
+/** Recurrence / Enrollment in the clinic. */
+export const ClinicWeekdayPicker = createPattern(ClinicWeekdayPickerView)

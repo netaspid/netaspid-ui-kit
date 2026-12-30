@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ColumnChooserView } from './patterns/views/ColumnChooser'
 
-export const ColumnChooser = createPattern({"name": "ColumnChooser", "group": "data", "title": "Column management"})
+export type { ColumnChooserProps } from './patterns/views/ColumnChooser'
+
+/** Column management. */
+export const ColumnChooser = createPattern(ColumnChooserView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StatusBannerView } from './patterns/views/StatusBanner'
 
-export const StatusBanner = createPattern({"name": "StatusBanner", "group": "feedback", "title": "Status of service", "preset": "banner"})
+export type { StatusBannerProps } from './patterns/views/StatusBanner'
+
+/** Status of service. */
+export const StatusBanner = createPattern(StatusBannerView)

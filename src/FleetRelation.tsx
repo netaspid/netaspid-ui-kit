@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetRelationView } from './patterns/views/FleetRelation'
 
-export const FleetRelation = createDomainPattern({"name": "FleetRelation", "group": "app-fleet", "title": "Related item · Fleet management", "preset": "relation"})
+export type { FleetRelationProps } from './patterns/views/FleetRelation'
+
+/** Related item / Fleet management. */
+export const FleetRelation = createPattern(FleetRelationView)

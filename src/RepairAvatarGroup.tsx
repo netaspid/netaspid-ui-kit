@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairAvatarGroupView } from './patterns/views/RepairAvatarGroup'
 
-export const RepairAvatarGroup = createDomainPattern({"name": "RepairAvatarGroup", "group": "app-repair", "title": "Team · Repair of machinery", "preset": "special4"})
+export type { RepairAvatarGroupProps } from './patterns/views/RepairAvatarGroup'
+
+/** Team / Repair of machinery. */
+export const RepairAvatarGroup = createPattern(RepairAvatarGroupView)

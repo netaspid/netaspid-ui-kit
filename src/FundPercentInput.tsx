@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundPercentInputView } from './patterns/views/FundPercentInput'
 
-export const FundPercentInput = createDomainPattern({"name": "FundPercentInput", "group": "app-fund", "title": "Share · Charity", "preset": "special1"})
+export type { FundPercentInputProps } from './patterns/views/FundPercentInput'
+
+/** Share / Charity. */
+export const FundPercentInput = createPattern(FundPercentInputView)

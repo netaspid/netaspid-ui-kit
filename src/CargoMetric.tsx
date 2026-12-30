@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoMetricView } from './patterns/views/CargoMetric'
 
-export const CargoMetric = createDomainPattern({"name": "CargoMetric", "group": "app-cargo", "title": "Period indicator · Transportation", "preset": "metric"})
+export type { CargoMetricProps } from './patterns/views/CargoMetric'
+
+/** Period indicator / Transportation. */
+export const CargoMetric = createPattern(CargoMetricView)

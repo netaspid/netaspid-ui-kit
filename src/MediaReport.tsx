@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaReportView } from './patterns/views/MediaReport'
 
-export const MediaReport = createDomainPattern({"name": "MediaReport", "group": "app-media", "title": "Field export · Media planning", "preset": "report"})
+export type { MediaReportProps } from './patterns/views/MediaReport'
+
+/** Export report / Media planning. */
+export const MediaReport = createPattern(MediaReportView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IpAddressInputView } from './patterns/views/IpAddressInput'
 
-export const IpAddressInput = createPattern({"name": "IpAddressInput", "group": "forms", "title": "Network address", "preset": "ip"})
+export type { IpAddressInputProps } from './patterns/views/IpAddressInput'
+
+/** Network address. */
+export const IpAddressInput = createPattern(IpAddressInputView)

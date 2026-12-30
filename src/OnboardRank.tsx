@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardRankView } from './patterns/views/OnboardRank'
 
-export const OnboardRank = createDomainPattern({"name": "OnboardRank", "group": "app-onboard", "title": "Ranking · Staff adaptation", "preset": "rank"})
+export type { OnboardRankProps } from './patterns/views/OnboardRank'
+
+/** Ranking / Staff adaptation. */
+export const OnboardRank = createPattern(OnboardRankView)

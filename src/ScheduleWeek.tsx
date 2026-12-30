@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ScheduleWeekView } from './patterns/views/ScheduleWeek'
 
-export const ScheduleWeek = createPattern({"name": "ScheduleWeek", "group": "home", "title": "Weekly regime", "preset": "multi"})
+export type { ScheduleWeekProps } from './patterns/views/ScheduleWeek'
+
+/** Weekly regime. */
+export const ScheduleWeek = createPattern(ScheduleWeekView)

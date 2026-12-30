@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerThresholdView } from './patterns/views/TowerThreshold'
 
-export const TowerThreshold = createDomainPattern({"name": "TowerThreshold", "group": "app-tower", "title": "Threshold check · Telecom", "preset": "limit"})
+export type { TowerThresholdProps } from './patterns/views/TowerThreshold'
+
+/** Threshold check / Telecom. */
+export const TowerThreshold = createPattern(TowerThresholdView)

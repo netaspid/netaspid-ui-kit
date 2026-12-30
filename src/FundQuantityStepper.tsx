@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundQuantityStepperView } from './patterns/views/FundQuantityStepper'
 
-export const FundQuantityStepper = createDomainPattern({"name": "FundQuantityStepper", "group": "app-fund", "title": "Package size · Charity", "preset": "special0"})
+export type { FundQuantityStepperProps } from './patterns/views/FundQuantityStepper'
+
+/** Package size / Charity. */
+export const FundQuantityStepper = createPattern(FundQuantityStepperView)

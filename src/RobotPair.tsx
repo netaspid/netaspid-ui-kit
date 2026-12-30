@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotPairView } from './patterns/views/RobotPair'
 
-export const RobotPair = createDomainPattern({"name": "RobotPair", "group": "app-robot", "title": "Record comparison · Robotics", "preset": "compare"})
+export type { RobotPairProps } from './patterns/views/RobotPair'
+
+/** Record comparison / Robotics. */
+export const RobotPair = createPattern(RobotPairView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyConfirmButtonView } from './patterns/views/PolicyConfirmButton'
 
-export const PolicyConfirmButton = createDomainPattern({"name": "PolicyConfirmButton", "group": "app-policy", "title": "Confirmation · Insurance", "preset": "special3"})
+export type { PolicyConfirmButtonProps } from './patterns/views/PolicyConfirmButton'
+
+/** Confirmation / Insurance. */
+export const PolicyConfirmButton = createPattern(PolicyConfirmButtonView)

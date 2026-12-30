@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalThresholdView } from './patterns/views/RentalThreshold'
 
-export const RentalThreshold = createDomainPattern({"name": "RentalThreshold", "group": "app-rental", "title": "Threshold check · Rental of equipment", "preset": "limit"})
+export type { RentalThresholdProps } from './patterns/views/RentalThreshold'
+
+/** Threshold check / Rental of equipment. */
+export const RentalThreshold = createPattern(RentalThresholdView)

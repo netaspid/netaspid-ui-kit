@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoStageMapView } from './patterns/views/CargoStageMap'
 
-export const CargoStageMap = createDomainPattern({"name": "CargoStageMap", "group": "app-cargo", "title": "Transition matrix · Transportation", "preset": "matrix"})
+export type { CargoStageMapProps } from './patterns/views/CargoStageMap'
+
+/** Transition matrix / Transportation. */
+export const CargoStageMap = createPattern(CargoStageMapView)

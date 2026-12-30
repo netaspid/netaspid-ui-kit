@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportThresholdView } from './patterns/views/SportThreshold'
 
-export const SportThreshold = createDomainPattern({"name": "SportThreshold", "group": "app-sport", "title": "Threshold check · Sports clubs", "preset": "limit"})
+export type { SportThresholdProps } from './patterns/views/SportThreshold'
+
+/** Threshold check / Sports clubs. */
+export const SportThreshold = createPattern(SportThresholdView)

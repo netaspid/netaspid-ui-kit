@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardRelationView } from './patterns/views/OnboardRelation'
 
-export const OnboardRelation = createDomainPattern({"name": "OnboardRelation", "group": "app-onboard", "title": "Related item · Staff adaptation", "preset": "relation"})
+export type { OnboardRelationProps } from './patterns/views/OnboardRelation'
+
+/** Related item / Staff adaptation. */
+export const OnboardRelation = createPattern(OnboardRelationView)

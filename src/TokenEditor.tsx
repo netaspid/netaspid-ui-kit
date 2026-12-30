@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TokenEditorView } from './patterns/views/TokenEditor'
 
-export const TokenEditor = createPattern({"name": "TokenEditor", "group": "advanced", "title": "Accent editor", "preset": "colors"})
+export type { TokenEditorProps } from './patterns/views/TokenEditor'
+
+/** Accent editor. */
+export const TokenEditor = createPattern(TokenEditorView)

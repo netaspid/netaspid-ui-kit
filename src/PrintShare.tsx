@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintShareView } from './patterns/views/PrintShare'
 
-export const PrintShare = createDomainPattern({"name": "PrintShare", "group": "app-print", "title": "Metric breakdown · Printing", "preset": "split"})
+export type { PrintShareProps } from './patterns/views/PrintShare'
+
+/** Metric breakdown / Printing. */
+export const PrintShare = createPattern(PrintShareView)

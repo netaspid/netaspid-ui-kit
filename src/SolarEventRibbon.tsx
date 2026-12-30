@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarEventRibbonView } from './patterns/views/SolarEventRibbon'
 
-export const SolarEventRibbon = createDomainPattern({"name": "SolarEventRibbon", "group": "app-solar", "title": "History · Solar power", "preset": "special3"})
+export type { SolarEventRibbonProps } from './patterns/views/SolarEventRibbon'
+
+/** History / Solar power. */
+export const SolarEventRibbon = createPattern(SolarEventRibbonView)

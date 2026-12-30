@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentMetricView } from './patterns/views/ContentMetric'
 
-export const ContentMetric = createDomainPattern({"name": "ContentMetric", "group": "app-content", "title": "Period indicator · Editorial", "preset": "metric"})
+export type { ContentMetricProps } from './patterns/views/ContentMetric'
+
+/** Period indicator / Editorial. */
+export const ContentMetric = createPattern(ContentMetricView)

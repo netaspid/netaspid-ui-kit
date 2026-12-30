@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetPriorityPickerView } from './patterns/views/FleetPriorityPicker'
 
-export const FleetPriorityPicker = createDomainPattern({"name": "FleetPriorityPicker", "group": "app-fleet", "title": "Urgentness · Fleet management", "preset": "special3"})
+export type { FleetPriorityPickerProps } from './patterns/views/FleetPriorityPicker'
+
+/** Urgentness / Fleet management. */
+export const FleetPriorityPicker = createPattern(FleetPriorityPickerView)

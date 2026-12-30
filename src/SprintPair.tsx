@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintPairView } from './patterns/views/SprintPair'
 
-export const SprintPair = createDomainPattern({"name": "SprintPair", "group": "app-sprint", "title": "Record comparison · Team resources", "preset": "compare"})
+export type { SprintPairProps } from './patterns/views/SprintPair'
+
+/** Record comparison / Team resources. */
+export const SprintPair = createPattern(SprintPairView)

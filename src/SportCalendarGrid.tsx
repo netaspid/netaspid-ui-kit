@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportCalendarGridView } from './patterns/views/SportCalendarGrid'
 
-export const SportCalendarGrid = createDomainPattern({"name": "SportCalendarGrid", "group": "app-sport", "title": "Calendar · Sports clubs", "preset": "special1"})
+export type { SportCalendarGridProps } from './patterns/views/SportCalendarGrid'
+
+/** Calendar / Sports clubs. */
+export const SportCalendarGrid = createPattern(SportCalendarGridView)

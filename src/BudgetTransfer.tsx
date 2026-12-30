@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetTransferView } from './patterns/views/BudgetTransfer'
 
-export const BudgetTransfer = createDomainPattern({"name": "BudgetTransfer", "group": "app-budget", "title": "Ownership transfer · Budget planning", "preset": "handoff"})
+export type { BudgetTransferProps } from './patterns/views/BudgetTransfer'
+
+/** Ownership transfer / Budget planning. */
+export const BudgetTransfer = createPattern(BudgetTransferView)

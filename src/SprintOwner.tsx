@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintOwnerView } from './patterns/views/SprintOwner'
 
-export const SprintOwner = createDomainPattern({"name": "SprintOwner", "group": "app-sprint", "title": "Assignee selection · Team resources", "preset": "assign"})
+export type { SprintOwnerProps } from './patterns/views/SprintOwner'
+
+/** Assignee selection / Team resources. */
+export const SprintOwner = createPattern(SprintOwnerView)

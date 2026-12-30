@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortItemStepperView } from './patterns/views/PortItemStepper'
 
-export const PortItemStepper = createDomainPattern({"name": "PortItemStepper", "group": "app-port", "title": "Number of seats · Maritime logistics", "preset": "special5"})
+export type { PortItemStepperProps } from './patterns/views/PortItemStepper'
+
+/** Number of seats / Maritime logistics. */
+export const PortItemStepper = createPattern(PortItemStepperView)

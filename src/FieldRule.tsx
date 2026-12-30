@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldRuleView } from './patterns/views/FieldRule'
 
-export const FieldRule = createDomainPattern({"name": "FieldRule", "group": "app-field", "title": "Selection rule · On-site service", "preset": "filter"})
+export type { FieldRuleProps } from './patterns/views/FieldRule'
+
+/** Selection rule / On-site service. */
+export const FieldRule = createPattern(FieldRuleView)

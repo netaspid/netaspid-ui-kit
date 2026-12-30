@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevBatchView } from './patterns/views/DevBatch'
 
-export const DevBatch = createDomainPattern({"name": "DevBatch", "group": "app-dev", "title": "Batch operation · Development of software", "preset": "bulk"})
+export type { DevBatchProps } from './patterns/views/DevBatch'
+
+/** Batch operation / Development of software. */
+export const DevBatch = createPattern(DevBatchView)

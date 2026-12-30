@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RaidStripeView } from './patterns/views/RaidStripe'
 
-export const RaidStripe = createPattern({"name": "RaidStripe", "group": "infrastructure", "title": "Layout of the strip", "preset": "matrix"})
+export type { RaidStripeProps } from './patterns/views/RaidStripe'
+
+/** Layout of the strip. */
+export const RaidStripe = createPattern(RaidStripeView)

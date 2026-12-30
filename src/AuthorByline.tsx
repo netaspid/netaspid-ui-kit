@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AuthorBylineView } from './patterns/views/AuthorByline'
 
-export const AuthorByline = createPattern({"name": "AuthorByline", "group": "web", "title": "Signature of the author", "preset": "person"})
+export type { AuthorBylineProps } from './patterns/views/AuthorByline'
+
+/** Signature of the author. */
+export const AuthorByline = createPattern(AuthorBylineView)

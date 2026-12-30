@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CreditBalanceView } from './patterns/views/CreditBalance'
 
-export const CreditBalance = createPattern({"name": "CreditBalance", "group": "patterns", "title": "Package balance", "preset": "ring"})
+export type { CreditBalanceProps } from './patterns/views/CreditBalance'
+
+/** Package balance. */
+export const CreditBalance = createPattern(CreditBalanceView)

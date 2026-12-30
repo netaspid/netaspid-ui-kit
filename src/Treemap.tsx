@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TreemapView } from './patterns/views/Treemap'
 
-export const Treemap = createPattern({"name": "Treemap", "group": "charts", "title": "Volume map"})
+export type { TreemapProps } from './patterns/views/Treemap'
+
+/** Volume map. */
+export const Treemap = createPattern(TreemapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumConfirmButtonView } from './patterns/views/MuseumConfirmButton'
 
-export const MuseumConfirmButton = createDomainPattern({"name": "MuseumConfirmButton", "group": "app-museum", "title": "Confirmation · Museum funds", "preset": "special3"})
+export type { MuseumConfirmButtonProps } from './patterns/views/MuseumConfirmButton'
+
+/** Confirmation / Museum funds. */
+export const MuseumConfirmButton = createPattern(MuseumConfirmButtonView)

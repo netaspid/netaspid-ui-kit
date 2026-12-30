@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseShareView } from './patterns/views/CourseShare'
 
-export const CourseShare = createDomainPattern({"name": "CourseShare", "group": "app-course", "title": "Metric breakdown · Online learning", "preset": "split"})
+export type { CourseShareProps } from './patterns/views/CourseShare'
+
+/** Metric breakdown / Online learning. */
+export const CourseShare = createPattern(CourseShareView)

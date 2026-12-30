@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairStageRailView } from './patterns/views/RepairStageRail'
 
-export const RepairStageRail = createDomainPattern({"name": "RepairStageRail", "group": "app-repair", "title": "Transition · Repair of machinery", "preset": "special0"})
+export type { RepairStageRailProps } from './patterns/views/RepairStageRail'
+
+/** Transition / Repair of machinery. */
+export const RepairStageRail = createPattern(RepairStageRailView)

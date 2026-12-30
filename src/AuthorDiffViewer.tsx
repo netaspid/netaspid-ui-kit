@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorDiffViewerView } from './patterns/views/AuthorDiffViewer'
 
-export const AuthorDiffViewer = createDomainPattern({"name": "AuthorDiffViewer", "group": "app-author", "title": "Difference · Publisher", "preset": "special0"})
+export type { AuthorDiffViewerProps } from './patterns/views/AuthorDiffViewer'
+
+/** Difference / Publisher. */
+export const AuthorDiffViewer = createPattern(AuthorDiffViewerView)

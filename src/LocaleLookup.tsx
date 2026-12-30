@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleLookupView } from './patterns/views/LocaleLookup'
 
-export const LocaleLookup = createDomainPattern({"name": "LocaleLookup", "group": "app-locale", "title": "Item lookup · Translations", "preset": "finder"})
+export type { LocaleLookupProps } from './patterns/views/LocaleLookup'
+
+/** Item lookup / Translations. */
+export const LocaleLookup = createPattern(LocaleLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableThresholdView } from './patterns/views/TableThreshold'
 
-export const TableThreshold = createDomainPattern({"name": "TableThreshold", "group": "app-table", "title": "Threshold check · Restaurant", "preset": "limit"})
+export type { TableThresholdProps } from './patterns/views/TableThreshold'
+
+/** Threshold check / Restaurant. */
+export const TableThreshold = createPattern(TableThresholdView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CommentPinView } from './patterns/views/CommentPin'
 
-export const CommentPin = createPattern({"name": "CommentPin", "group": "advanced", "title": "A note on canvas", "preset": "mention"})
+export type { CommentPinProps } from './patterns/views/CommentPin'
+
+/** A note on canvas. */
+export const CommentPin = createPattern(CommentPinView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroTransferView } from './patterns/views/AgroTransfer'
 
-export const AgroTransfer = createDomainPattern({"name": "AgroTransfer", "group": "app-agro", "title": "Ownership transfer · Greenhouses", "preset": "handoff"})
+export type { AgroTransferProps } from './patterns/views/AgroTransfer'
+
+/** Ownership transfer / Greenhouses. */
+export const AgroTransfer = createPattern(AgroTransferView)

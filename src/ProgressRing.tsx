@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProgressRingView } from './patterns/views/ProgressRing'
 
-export const ProgressRing = createPattern({"name": "ProgressRing", "group": "feedback", "title": "Ring progress", "preset": "ring"})
+export type { ProgressRingProps } from './patterns/views/ProgressRing'
+
+/** Ring progress. */
+export const ProgressRing = createPattern(ProgressRingView)

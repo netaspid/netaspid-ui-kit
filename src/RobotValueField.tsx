@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotValueFieldView } from './patterns/views/RobotValueField'
 
-export const RobotValueField = createDomainPattern({"name": "RobotValueField", "group": "app-robot", "title": "Baseline deviation · Robotics", "preset": "unit"})
+export type { RobotValueFieldProps } from './patterns/views/RobotValueField'
+
+/** Baseline deviation / Robotics. */
+export const RobotValueField = createPattern(RobotValueFieldView)

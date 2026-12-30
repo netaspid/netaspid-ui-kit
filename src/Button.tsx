@@ -1,17 +1,26 @@
 import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react'
 import { playButtonFeedback } from './buttonFeedback'
 
+/** Available visual treatments for a button. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+/** Explicit heights from 20 to 64 pixels. */
 export type ButtonSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 
+/** Props for Button. */
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
+  /** Visual treatment. Defaults to primary. */
   variant?: ButtonVariant
+  /** Control height. The current density sets the default. */
   size?: ButtonSize
+  /** Icon displayed with the label. */
   icon?: ReactNode
+  /** Icon placement relative to the label. Defaults to leading. */
   iconPosition?: 'leading' | 'trailing'
+  /** Show a spinner and suppress activation while preserving focus. */
   loading?: boolean
 }
 
+/** Trigger an action with optional icon and loading feedback. */
 export function Button({
   variant = 'primary',
   size,

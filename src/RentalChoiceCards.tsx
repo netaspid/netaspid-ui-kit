@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalChoiceCardsView } from './patterns/views/RentalChoiceCards'
 
-export const RentalChoiceCards = createDomainPattern({"name": "RentalChoiceCards", "group": "app-rental", "title": "Regime · Rental of equipment", "preset": "special5"})
+export type { RentalChoiceCardsProps } from './patterns/views/RentalChoiceCards'
+
+/** Regime / Rental of equipment. */
+export const RentalChoiceCards = createPattern(RentalChoiceCardsView)

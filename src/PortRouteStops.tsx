@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortRouteStopsView } from './patterns/views/PortRouteStops'
 
-export const PortRouteStops = createDomainPattern({"name": "PortRouteStops", "group": "app-port", "title": "Pathway · Maritime logistics", "preset": "special1"})
+export type { PortRouteStopsProps } from './patterns/views/PortRouteStops'
+
+/** Pathway / Maritime logistics. */
+export const PortRouteStops = createPattern(PortRouteStopsView)

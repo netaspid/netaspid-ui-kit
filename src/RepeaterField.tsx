@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RepeaterFieldView } from './patterns/views/RepeaterField'
 
-export const RepeaterField = createPattern({"name": "RepeaterField", "group": "forms", "title": "Repeatable fields", "preset": "repeat"})
+export type { RepeaterFieldProps } from './patterns/views/RepeaterField'
+
+/** Repeatable fields. */
+export const RepeaterField = createPattern(RepeaterFieldView)

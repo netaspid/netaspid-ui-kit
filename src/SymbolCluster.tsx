@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SymbolClusterView } from './patterns/views/SymbolCluster'
 
-export const SymbolCluster = createPattern({"name": "SymbolCluster", "group": "basic", "title": "Icon with a sign", "preset": "glyph"})
+export type { SymbolClusterProps } from './patterns/views/SymbolCluster'
+
+/** Icon with a sign. */
+export const SymbolCluster = createPattern(SymbolClusterView)

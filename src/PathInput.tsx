@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PathInputView } from './patterns/views/PathInput'
 
-export const PathInput = createPattern({"name": "PathInput", "group": "forms", "title": "Path and root catalogue", "preset": "address"})
+export type { PathInputProps } from './patterns/views/PathInput'
+
+/** Path and root catalogue. */
+export const PathInput = createPattern(PathInputView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonMetricView } from './patterns/views/SalonMetric'
 
-export const SalonMetric = createDomainPattern({"name": "SalonMetric", "group": "app-salon", "title": "Period indicator · Salons and services", "preset": "metric"})
+export type { SalonMetricProps } from './patterns/views/SalonMetric'
+
+/** Period indicator / Salons and services. */
+export const SalonMetric = createPattern(SalonMetricView)

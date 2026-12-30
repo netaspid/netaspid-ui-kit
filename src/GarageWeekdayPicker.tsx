@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageWeekdayPickerView } from './patterns/views/GarageWeekdayPicker'
 
-export const GarageWeekdayPicker = createDomainPattern({"name": "GarageWeekdayPicker", "group": "app-garage", "title": "Repeat · Autoservice", "preset": "special2"})
+export type { GarageWeekdayPickerProps } from './patterns/views/GarageWeekdayPicker'
+
+/** Recurrence / Autoservice. */
+export const GarageWeekdayPicker = createPattern(GarageWeekdayPickerView)

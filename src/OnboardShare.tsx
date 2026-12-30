@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardShareView } from './patterns/views/OnboardShare'
 
-export const OnboardShare = createDomainPattern({"name": "OnboardShare", "group": "app-onboard", "title": "Metric breakdown · Staff adaptation", "preset": "split"})
+export type { OnboardShareProps } from './patterns/views/OnboardShare'
+
+/** Metric breakdown / Staff adaptation. */
+export const OnboardShare = createPattern(OnboardShareView)

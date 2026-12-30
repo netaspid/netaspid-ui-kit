@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingTransferView } from './patterns/views/ParkingTransfer'
 
-export const ParkingTransfer = createDomainPattern({"name": "ParkingTransfer", "group": "app-parking", "title": "Ownership transfer · Parking", "preset": "handoff"})
+export type { ParkingTransferProps } from './patterns/views/ParkingTransfer'
+
+/** Ownership transfer / Parking. */
+export const ParkingTransfer = createPattern(ParkingTransferView)

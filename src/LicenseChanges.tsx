@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseChangesView } from './patterns/views/LicenseChanges'
 
-export const LicenseChanges = createDomainPattern({"name": "LicenseChanges", "group": "app-license", "title": "Change preview · Subscriptions and licences", "preset": "audit"})
+export type { LicenseChangesProps } from './patterns/views/LicenseChanges'
+
+/** Change preview / Subscriptions and licences. */
+export const LicenseChanges = createPattern(LicenseChangesView)

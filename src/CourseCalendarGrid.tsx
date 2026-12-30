@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseCalendarGridView } from './patterns/views/CourseCalendarGrid'
 
-export const CourseCalendarGrid = createDomainPattern({"name": "CourseCalendarGrid", "group": "app-course", "title": "Calendar · Online learning", "preset": "special1"})
+export type { CourseCalendarGridProps } from './patterns/views/CourseCalendarGrid'
+
+/** Calendar / Online learning. */
+export const CourseCalendarGrid = createPattern(CourseCalendarGridView)

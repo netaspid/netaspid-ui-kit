@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyIdentityView } from './patterns/views/SupplyIdentity'
 
-export const SupplyIdentity = createDomainPattern({"name": "SupplyIdentity", "group": "app-supply", "title": "Item details · Procurement", "preset": "identity"})
+export type { SupplyIdentityProps } from './patterns/views/SupplyIdentity'
+
+/** Item details / Procurement. */
+export const SupplyIdentity = createPattern(SupplyIdentityView)

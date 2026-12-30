@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailSceneView } from './patterns/views/RailScene'
 
-export const RailScene = createDomainPattern({"name": "RailScene", "group": "scenarios", "title": "Flight through stations"})
+export type { RailSceneProps } from './patterns/views/RailScene'
+
+/** Flight through stations. */
+export const RailScene = createPattern(RailSceneView)

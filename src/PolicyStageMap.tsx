@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyStageMapView } from './patterns/views/PolicyStageMap'
 
-export const PolicyStageMap = createDomainPattern({"name": "PolicyStageMap", "group": "app-policy", "title": "Transition matrix · Insurance", "preset": "matrix"})
+export type { PolicyStageMapProps } from './patterns/views/PolicyStageMap'
+
+/** Transition matrix / Insurance. */
+export const PolicyStageMap = createPattern(PolicyStageMapView)

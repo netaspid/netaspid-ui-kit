@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveStatusActionView } from './patterns/views/MoveStatusAction'
 
-export const MoveStatusAction = createDomainPattern({"name": "MoveStatusAction", "group": "app-move", "title": "Status action · Relocations", "preset": "action"})
+export type { MoveStatusActionProps } from './patterns/views/MoveStatusAction'
+
+/** Status action / Relocations. */
+export const MoveStatusAction = createPattern(MoveStatusActionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyBookingView } from './patterns/views/SupplyBooking'
 
-export const SupplyBooking = createDomainPattern({"name": "SupplyBooking", "group": "app-supply", "title": "Scheduled action · Procurement", "preset": "plan"})
+export type { SupplyBookingProps } from './patterns/views/SupplyBooking'
+
+/** Scheduled action / Procurement. */
+export const SupplyBooking = createPattern(SupplyBookingView)

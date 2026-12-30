@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotStageFacetView } from './patterns/views/RobotStageFacet'
 
-export const RobotStageFacet = createDomainPattern({"name": "RobotStageFacet", "group": "app-robot", "title": "Stage filter · Robotics", "preset": "facet"})
+export type { RobotStageFacetProps } from './patterns/views/RobotStageFacet'
+
+/** Stage filter / Robotics. */
+export const RobotStageFacet = createPattern(RobotStageFacetView)

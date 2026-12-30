@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantMetricView } from './patterns/views/GrantMetric'
 
-export const GrantMetric = createDomainPattern({"name": "GrantMetric", "group": "app-grant", "title": "Period indicator · Grants", "preset": "metric"})
+export type { GrantMetricProps } from './patterns/views/GrantMetric'
+
+/** Period indicator / Grants. */
+export const GrantMetric = createPattern(GrantMetricView)

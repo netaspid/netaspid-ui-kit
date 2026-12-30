@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicensePercentInputView } from './patterns/views/LicensePercentInput'
 
-export const LicensePercentInput = createDomainPattern({"name": "LicensePercentInput", "group": "app-license", "title": "Share · Subscriptions and licences", "preset": "special1"})
+export type { LicensePercentInputProps } from './patterns/views/LicensePercentInput'
+
+/** Share / Subscriptions and licences. */
+export const LicensePercentInput = createPattern(LicensePercentInputView)

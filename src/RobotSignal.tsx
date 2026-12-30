@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotSignalView } from './patterns/views/RobotSignal'
 
-export const RobotSignal = createDomainPattern({"name": "RobotSignal", "group": "app-robot", "title": "Analytics dashboard · Robotics", "preset": "trend"})
+export type { RobotSignalProps } from './patterns/views/RobotSignal'
+
+/** Analytics dashboard / Robotics. */
+export const RobotSignal = createPattern(RobotSignalView)

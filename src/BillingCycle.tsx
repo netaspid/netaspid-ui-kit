@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BillingCycleView } from './patterns/views/BillingCycle'
 
-export const BillingCycle = createPattern({"name": "BillingCycle", "group": "landing", "title": "Payment period"})
+export type { BillingCycleProps } from './patterns/views/BillingCycle'
+
+/** Payment period. */
+export const BillingCycle = createPattern(BillingCycleView)

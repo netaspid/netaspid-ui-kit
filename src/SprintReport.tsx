@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintReportView } from './patterns/views/SprintReport'
 
-export const SprintReport = createDomainPattern({"name": "SprintReport", "group": "app-sprint", "title": "Field export · Team resources", "preset": "report"})
+export type { SprintReportProps } from './patterns/views/SprintReport'
+
+/** Export report / Team resources. */
+export const SprintReport = createPattern(SprintReportView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ComboboxView } from './patterns/views/Combobox'
 
-export const Combobox = createPattern({"name": "Combobox", "group": "forms", "title": "Search field of choice", "preset": "select"})
+export type { ComboboxProps } from './patterns/views/Combobox'
+
+/** Search field of choice. */
+export const Combobox = createPattern(ComboboxView)

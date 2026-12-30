@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundReportView } from './patterns/views/FundReport'
 
-export const FundReport = createDomainPattern({"name": "FundReport", "group": "app-fund", "title": "Field export · Charity", "preset": "report"})
+export type { FundReportProps } from './patterns/views/FundReport'
+
+/** Export report / Charity. */
+export const FundReport = createPattern(FundReportView)

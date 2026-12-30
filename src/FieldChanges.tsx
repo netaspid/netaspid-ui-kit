@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldChangesView } from './patterns/views/FieldChanges'
 
-export const FieldChanges = createDomainPattern({"name": "FieldChanges", "group": "app-field", "title": "Change preview · On-site service", "preset": "audit"})
+export type { FieldChangesProps } from './patterns/views/FieldChanges'
+
+/** Change preview / On-site service. */
+export const FieldChanges = createPattern(FieldChangesView)

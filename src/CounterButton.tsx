@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CounterButtonView } from './patterns/views/CounterButton'
 
-export const CounterButton = createPattern({"name": "CounterButton", "group": "basic", "title": "Counter button", "preset": "qty"})
+export type { CounterButtonProps } from './patterns/views/CounterButton'
+
+/** Counter button. */
+export const CounterButton = createPattern(CounterButtonView)

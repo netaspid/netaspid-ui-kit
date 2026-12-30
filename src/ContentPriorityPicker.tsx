@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentPriorityPickerView } from './patterns/views/ContentPriorityPicker'
 
-export const ContentPriorityPicker = createDomainPattern({"name": "ContentPriorityPicker", "group": "app-content", "title": "Priority · Editorial", "preset": "special3"})
+export type { ContentPriorityPickerProps } from './patterns/views/ContentPriorityPicker'
+
+/** Priority / Editorial. */
+export const ContentPriorityPicker = createPattern(ContentPriorityPickerView)

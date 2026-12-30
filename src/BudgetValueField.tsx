@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetValueFieldView } from './patterns/views/BudgetValueField'
 
-export const BudgetValueField = createDomainPattern({"name": "BudgetValueField", "group": "app-budget", "title": "Baseline deviation · Budget planning", "preset": "unit"})
+export type { BudgetValueFieldProps } from './patterns/views/BudgetValueField'
+
+/** Baseline deviation / Budget planning. */
+export const BudgetValueField = createPattern(BudgetValueFieldView)

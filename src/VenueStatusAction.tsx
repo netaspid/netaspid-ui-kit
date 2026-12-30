@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueStatusActionView } from './patterns/views/VenueStatusAction'
 
-export const VenueStatusAction = createDomainPattern({"name": "VenueStatusAction", "group": "app-venue", "title": "Status action · Tickets and events", "preset": "action"})
+export type { VenueStatusActionProps } from './patterns/views/VenueStatusAction'
+
+/** Status action / Tickets and events. */
+export const VenueStatusAction = createPattern(VenueStatusActionView)

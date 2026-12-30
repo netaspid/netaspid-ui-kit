@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BurnRateView } from './patterns/views/BurnRate'
 
-export const BurnRate = createPattern({"name": "BurnRate", "group": "monitoring", "title": "Budget expenditure speed", "preset": "scan"})
+export type { BurnRateProps } from './patterns/views/BurnRate'
+
+/** Budget expenditure speed. */
+export const BurnRate = createPattern(BurnRateView)

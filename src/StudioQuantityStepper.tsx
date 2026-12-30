@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioQuantityStepperView } from './patterns/views/StudioQuantityStepper'
 
-export const StudioQuantityStepper = createDomainPattern({"name": "StudioQuantityStepper", "group": "app-studio", "title": "Places · Photo studios", "preset": "special5"})
+export type { StudioQuantityStepperProps } from './patterns/views/StudioQuantityStepper'
+
+/** Places / Photo studios. */
+export const StudioQuantityStepper = createPattern(StudioQuantityStepperView)

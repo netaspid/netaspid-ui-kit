@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NpsScaleView } from './patterns/views/NpsScale'
 
-export const NpsScale = createPattern({"name": "NpsScale", "group": "forms", "title": "Scale of recommendation", "preset": "nps"})
+export type { NpsScaleProps } from './patterns/views/NpsScale'
+
+/** Scale of recommendation. */
+export const NpsScale = createPattern(NpsScaleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportPairView } from './patterns/views/SupportPair'
 
-export const SupportPair = createDomainPattern({"name": "SupportPair", "group": "app-support", "title": "Record comparison · Support", "preset": "compare"})
+export type { SupportPairProps } from './patterns/views/SupportPair'
+
+/** Record comparison / Support. */
+export const SupportPair = createPattern(SupportPairView)

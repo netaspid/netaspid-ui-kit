@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportStageMapView } from './patterns/views/SportStageMap'
 
-export const SportStageMap = createDomainPattern({"name": "SportStageMap", "group": "app-sport", "title": "Transition matrix · Sports clubs", "preset": "matrix"})
+export type { SportStageMapProps } from './patterns/views/SportStageMap'
+
+/** Transition matrix / Sports clubs. */
+export const SportStageMap = createPattern(SportStageMapView)

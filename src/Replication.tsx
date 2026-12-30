@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReplicationView } from './patterns/views/Replication'
 
-export const Replication = createPattern({"name": "Replication", "group": "infrastructure", "title": "Replication"})
+export type { ReplicationProps } from './patterns/views/Replication'
+
+/** Replication. */
+export const Replication = createPattern(ReplicationView)

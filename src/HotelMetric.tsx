@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelMetricView } from './patterns/views/HotelMetric'
 
-export const HotelMetric = createDomainPattern({"name": "HotelMetric", "group": "app-hotel", "title": "Period indicator · Hotels", "preset": "metric"})
+export type { HotelMetricProps } from './patterns/views/HotelMetric'
+
+/** Period indicator / Hotels. */
+export const HotelMetric = createPattern(HotelMetricView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioRuleView } from './patterns/views/StudioRule'
 
-export const StudioRule = createDomainPattern({"name": "StudioRule", "group": "app-studio", "title": "Selection rule · Photo studios", "preset": "filter"})
+export type { StudioRuleProps } from './patterns/views/StudioRule'
+
+/** Selection rule / Photo studios. */
+export const StudioRule = createPattern(StudioRuleView)

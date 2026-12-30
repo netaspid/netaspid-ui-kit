@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IconLabelView } from './patterns/views/IconLabel'
 
-export const IconLabel = createPattern({"name": "IconLabel", "group": "basic", "title": "Signature with a sign", "preset": "tile"})
+export type { IconLabelProps } from './patterns/views/IconLabel'
+
+/** Signature with a sign. */
+export const IconLabel = createPattern(IconLabelView)

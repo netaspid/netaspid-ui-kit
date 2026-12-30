@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportStageMapView } from './patterns/views/SupportStageMap'
 
-export const SupportStageMap = createDomainPattern({"name": "SupportStageMap", "group": "app-support", "title": "Transition matrix · Support", "preset": "matrix"})
+export type { SupportStageMapProps } from './patterns/views/SupportStageMap'
+
+/** Transition matrix / Support. */
+export const SupportStageMap = createPattern(SupportStageMapView)

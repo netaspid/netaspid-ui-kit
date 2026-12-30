@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SwimlaneChartView } from './patterns/views/SwimlaneChart'
 
-export const SwimlaneChart = createPattern({"name": "SwimlaneChart", "group": "charts", "title": "Parallel tracks", "preset": "swim"})
+export type { SwimlaneChartProps } from './patterns/views/SwimlaneChart'
+
+/** Parallel tracks. */
+export const SwimlaneChart = createPattern(SwimlaneChartView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ConfidenceBandView } from './patterns/views/ConfidenceBand'
 
-export const ConfidenceBand = createPattern({"name": "ConfidenceBand", "group": "charts", "title": "Trust area", "preset": "band"})
+export type { ConfidenceBandProps } from './patterns/views/ConfidenceBand'
+
+/** Trust area. */
+export const ConfidenceBand = createPattern(ConfidenceBandView)

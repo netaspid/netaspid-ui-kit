@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MediaLibraryView } from './patterns/views/MediaLibrary'
 
-export const MediaLibrary = createPattern({"name": "MediaLibrary", "group": "templates", "title": "Mediatheque", "preset": "gallery"})
+export type { MediaLibraryProps } from './patterns/views/MediaLibrary'
+
+/** Mediatheque. */
+export const MediaLibrary = createPattern(MediaLibraryView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotLookupView } from './patterns/views/RobotLookup'
 
-export const RobotLookup = createDomainPattern({"name": "RobotLookup", "group": "app-robot", "title": "Item lookup · Robotics", "preset": "finder"})
+export type { RobotLookupProps } from './patterns/views/RobotLookup'
+
+/** Item lookup / Robotics. */
+export const RobotLookup = createPattern(RobotLookupView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReceiptFieldView } from './patterns/views/ReceiptField'
 
-export const ReceiptField = createPattern({"name": "ReceiptField", "group": "patterns", "title": "The amount of the check", "preset": "unit"})
+export type { ReceiptFieldProps } from './patterns/views/ReceiptField'
+
+/** The amount of the check. */
+export const ReceiptField = createPattern(ReceiptFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardResourceTimelineView } from './patterns/views/OnboardResourceTimeline'
 
-export const OnboardResourceTimeline = createDomainPattern({"name": "OnboardResourceTimeline", "group": "app-onboard", "title": "Deadline · Staff adaptation", "preset": "special2"})
+export type { OnboardResourceTimelineProps } from './patterns/views/OnboardResourceTimeline'
+
+/** Deadline / Staff adaptation. */
+export const OnboardResourceTimeline = createPattern(OnboardResourceTimelineView)

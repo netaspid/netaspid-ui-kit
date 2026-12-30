@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintOwnerView } from './patterns/views/PrintOwner'
 
-export const PrintOwner = createDomainPattern({"name": "PrintOwner", "group": "app-print", "title": "Assignee selection · Printing", "preset": "assign"})
+export type { PrintOwnerProps } from './patterns/views/PrintOwner'
+
+/** Assignee selection / Printing. */
+export const PrintOwner = createPattern(PrintOwnerView)

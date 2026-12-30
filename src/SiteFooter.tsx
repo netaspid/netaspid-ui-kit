@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SiteFooterView } from './patterns/views/SiteFooter'
 
-export const SiteFooter = createPattern({"name": "SiteFooter", "group": "web", "title": "Basement of the site"})
+export type { SiteFooterProps } from './patterns/views/SiteFooter'
+
+/** Basement of the site. */
+export const SiteFooter = createPattern(SiteFooterView)

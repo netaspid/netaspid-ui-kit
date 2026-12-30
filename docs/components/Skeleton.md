@@ -1,10 +1,6 @@
 # Skeleton
 
-A loading placeholder with the status role. Defaults to three lines, a visible avatar placeholder and the accessible label “Loading”. Replace the placeholder when content is ready.
-
-[Props and types](../../src/Skeleton.tsx)
-
-## Usage
+Loading placeholder with three lines and an avatar by default. Set `lines`, `avatar` and `label` to match the content.
 
 ```tsx
 import { Skeleton } from 'netaspid-ui-kit'

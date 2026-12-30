@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorRankView } from './patterns/views/AuthorRank'
 
-export const AuthorRank = createDomainPattern({"name": "AuthorRank", "group": "app-author", "title": "Ranking · Publisher", "preset": "rank"})
+export type { AuthorRankProps } from './patterns/views/AuthorRank'
+
+/** Ranking / Publisher. */
+export const AuthorRank = createPattern(AuthorRankView)

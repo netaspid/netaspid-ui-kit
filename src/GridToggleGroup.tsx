@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridToggleGroupView } from './patterns/views/GridToggleGroup'
 
-export const GridToggleGroup = createDomainPattern({"name": "GridToggleGroup", "group": "app-grid", "title": "Channels · The power grid", "preset": "special4"})
+export type { GridToggleGroupProps } from './patterns/views/GridToggleGroup'
+
+/** Channels / The power grid. */
+export const GridToggleGroup = createPattern(GridToggleGroupView)

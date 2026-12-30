@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ActionSheetView } from './patterns/views/ActionSheet'
 
-export const ActionSheet = createPattern({"name": "ActionSheet", "group": "feedback", "title": "Action panel", "preset": "menu"})
+export type { ActionSheetProps } from './patterns/views/ActionSheet'
+
+/** Action panel. */
+export const ActionSheet = createPattern(ActionSheetView)

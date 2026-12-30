@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueQuantityStepperView } from './patterns/views/VenueQuantityStepper'
 
-export const VenueQuantityStepper = createDomainPattern({"name": "VenueQuantityStepper", "group": "app-venue", "title": "Places · Tickets and events", "preset": "special5"})
+export type { VenueQuantityStepperProps } from './patterns/views/VenueQuantityStepper'
+
+/** Places / Tickets and events. */
+export const VenueQuantityStepper = createPattern(VenueQuantityStepperView)

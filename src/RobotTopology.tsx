@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotTopologyView } from './patterns/views/RobotTopology'
 
-export const RobotTopology = createDomainPattern({"name": "RobotTopology", "group": "app-robot", "title": "Links · Robotics", "preset": "special5"})
+export type { RobotTopologyProps } from './patterns/views/RobotTopology'
+
+/** Links / Robotics. */
+export const RobotTopology = createPattern(RobotTopologyView)

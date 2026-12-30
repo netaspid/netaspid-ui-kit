@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyPersonPickerView } from './patterns/views/PolicyPersonPicker'
 
-export const PolicyPersonPicker = createDomainPattern({"name": "PolicyPersonPicker", "group": "app-policy", "title": "Expert · Insurance", "preset": "special5"})
+export type { PolicyPersonPickerProps } from './patterns/views/PolicyPersonPicker'
+
+/** Expert / Insurance. */
+export const PolicyPersonPicker = createPattern(PolicyPersonPickerView)

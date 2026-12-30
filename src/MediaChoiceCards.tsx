@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaChoiceCardsView } from './patterns/views/MediaChoiceCards'
 
-export const MediaChoiceCards = createDomainPattern({"name": "MediaChoiceCards", "group": "app-media", "title": "Regime · Media planning", "preset": "special5"})
+export type { MediaChoiceCardsProps } from './patterns/views/MediaChoiceCards'
+
+/** Regime / Media planning. */
+export const MediaChoiceCards = createPattern(MediaChoiceCardsView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RegionPromptView } from './patterns/views/RegionPrompt'
 
-export const RegionPrompt = createPattern({"name": "RegionPrompt", "group": "web", "title": "Region of site", "preset": "select"})
+export type { RegionPromptProps } from './patterns/views/RegionPrompt'
+
+/** Region of site. */
+export const RegionPrompt = createPattern(RegionPromptView)

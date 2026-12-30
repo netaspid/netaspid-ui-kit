@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SlotMatrixView } from './patterns/views/SlotMatrix'
 
-export const SlotMatrix = createPattern({"name": "SlotMatrix", "group": "patterns", "title": "Address grid"})
+export type { SlotMatrixProps } from './patterns/views/SlotMatrix'
+
+/** Address grid. */
+export const SlotMatrix = createPattern(SlotMatrixView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NestedCommandView } from './patterns/views/NestedCommand'
 
-export const NestedCommand = createPattern({"name": "NestedCommand", "group": "navigation", "title": "Intentional actions", "preset": "menu"})
+export type { NestedCommandProps } from './patterns/views/NestedCommand'
+
+/** Intentional actions. */
+export const NestedCommand = createPattern(NestedCommandView)

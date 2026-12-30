@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseRankView } from './patterns/views/CourseRank'
 
-export const CourseRank = createDomainPattern({"name": "CourseRank", "group": "app-course", "title": "Ranking · Online learning", "preset": "rank"})
+export type { CourseRankProps } from './patterns/views/CourseRank'
+
+/** Ranking / Online learning. */
+export const CourseRank = createPattern(CourseRankView)

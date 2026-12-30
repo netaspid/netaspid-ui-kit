@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsSlotMatrixView } from './patterns/views/ReturnsSlotMatrix'
 
-export const ReturnsSlotMatrix = createDomainPattern({"name": "ReturnsSlotMatrix", "group": "app-returns", "title": "Placement · Reverse logistics", "preset": "special2"})
+export type { ReturnsSlotMatrixProps } from './patterns/views/ReturnsSlotMatrix'
+
+/** Placement / Reverse logistics. */
+export const ReturnsSlotMatrix = createPattern(ReturnsSlotMatrixView)

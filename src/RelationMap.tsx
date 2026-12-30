@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RelationMapView } from './patterns/views/RelationMap'
 
-export const RelationMap = createPattern({"name": "RelationMap", "group": "patterns", "title": "Related facilities"})
+export type { RelationMapProps } from './patterns/views/RelationMap'
+
+/** Related facilities. */
+export const RelationMap = createPattern(RelationMapView)

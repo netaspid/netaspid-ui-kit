@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetThresholdView } from './patterns/views/MeetThreshold'
 
-export const MeetThreshold = createDomainPattern({"name": "MeetThreshold", "group": "app-meet", "title": "Threshold check · Negotiating", "preset": "limit"})
+export type { MeetThresholdProps } from './patterns/views/MeetThreshold'
+
+/** Threshold check / Negotiating. */
+export const MeetThreshold = createPattern(MeetThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveReportView } from './patterns/views/MoveReport'
 
-export const MoveReport = createDomainPattern({"name": "MoveReport", "group": "app-move", "title": "Field export · Relocations", "preset": "report"})
+export type { MoveReportProps } from './patterns/views/MoveReport'
+
+/** Export report / Relocations. */
+export const MoveReport = createPattern(MoveReportView)

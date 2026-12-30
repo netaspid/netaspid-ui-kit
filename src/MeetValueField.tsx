@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetValueFieldView } from './patterns/views/MeetValueField'
 
-export const MeetValueField = createDomainPattern({"name": "MeetValueField", "group": "app-meet", "title": "Baseline deviation · Negotiating", "preset": "unit"})
+export type { MeetValueFieldProps } from './patterns/views/MeetValueField'
+
+/** Baseline deviation / Negotiating. */
+export const MeetValueField = createPattern(MeetValueFieldView)

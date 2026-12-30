@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DemoRequestView } from './patterns/views/DemoRequest'
 
-export const DemoRequest = createPattern({"name": "DemoRequest", "group": "landing", "title": "Application for consultation", "preset": "address"})
+export type { DemoRequestProps } from './patterns/views/DemoRequest'
+
+/** Application for consultation. */
+export const DemoRequest = createPattern(DemoRequestView)

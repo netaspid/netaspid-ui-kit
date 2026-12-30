@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ScrollSpyView } from './patterns/views/ScrollSpy'
 
-export const ScrollSpy = createPattern({"name": "ScrollSpy", "group": "navigation", "title": "Section tracking", "preset": "nav"})
+export type { ScrollSpyProps } from './patterns/views/ScrollSpy'
+
+/** Section tracking. */
+export const ScrollSpy = createPattern(ScrollSpyView)

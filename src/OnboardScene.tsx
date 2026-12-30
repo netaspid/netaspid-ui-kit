@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardSceneView } from './patterns/views/OnboardScene'
 
-export const OnboardScene = createDomainPattern({"name": "OnboardScene", "group": "scenarios", "title": "Exit of staff member"})
+export type { OnboardSceneProps } from './patterns/views/OnboardScene'
+
+/** Exit of staff member. */
+export const OnboardScene = createPattern(OnboardSceneView)

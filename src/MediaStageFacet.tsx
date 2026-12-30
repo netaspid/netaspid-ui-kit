@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaStageFacetView } from './patterns/views/MediaStageFacet'
 
-export const MediaStageFacet = createDomainPattern({"name": "MediaStageFacet", "group": "app-media", "title": "Stage filter · Media planning", "preset": "facet"})
+export type { MediaStageFacetProps } from './patterns/views/MediaStageFacet'
+
+/** Stage filter / Media planning. */
+export const MediaStageFacet = createPattern(MediaStageFacetView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UptimeTargetView } from './patterns/views/UptimeTarget'
 
-export const UptimeTarget = createPattern({"name": "UptimeTarget", "group": "monitoring", "title": "Accessibility objective", "preset": "range"})
+export type { UptimeTargetProps } from './patterns/views/UptimeTarget'
+
+/** Accessibility objective. */
+export const UptimeTarget = createPattern(UptimeTargetView)

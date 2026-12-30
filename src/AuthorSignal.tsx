@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorSignalView } from './patterns/views/AuthorSignal'
 
-export const AuthorSignal = createDomainPattern({"name": "AuthorSignal", "group": "app-author", "title": "Analytics dashboard · Publisher", "preset": "trend"})
+export type { AuthorSignalProps } from './patterns/views/AuthorSignal'
+
+/** Analytics dashboard / Publisher. */
+export const AuthorSignal = createPattern(AuthorSignalView)

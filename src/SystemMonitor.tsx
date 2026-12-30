@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SystemMonitorView } from './patterns/views/SystemMonitor'
 
-export const SystemMonitor = createPattern({"name": "SystemMonitor", "group": "os", "title": "Resource monitor", "preset": "sheet"})
+export type { SystemMonitorProps } from './patterns/views/SystemMonitor'
+
+/** Resource monitor. */
+export const SystemMonitor = createPattern(SystemMonitorView)

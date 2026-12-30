@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaStatusActionView } from './patterns/views/MediaStatusAction'
 
-export const MediaStatusAction = createDomainPattern({"name": "MediaStatusAction", "group": "app-media", "title": "Status action · Media planning", "preset": "action"})
+export type { MediaStatusActionProps } from './patterns/views/MediaStatusAction'
+
+/** Status action / Media planning. */
+export const MediaStatusAction = createPattern(MediaStatusActionView)

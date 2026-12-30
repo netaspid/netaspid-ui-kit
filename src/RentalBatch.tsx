@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalBatchView } from './patterns/views/RentalBatch'
 
-export const RentalBatch = createDomainPattern({"name": "RentalBatch", "group": "app-rental", "title": "Batch operation · Rental of equipment", "preset": "bulk"})
+export type { RentalBatchProps } from './patterns/views/RentalBatch'
+
+/** Batch operation / Rental of equipment. */
+export const RentalBatch = createPattern(RentalBatchView)

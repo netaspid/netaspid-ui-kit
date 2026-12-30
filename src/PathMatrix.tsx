@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PathMatrixView } from './patterns/views/PathMatrix'
 
-export const PathMatrix = createPattern({"name": "PathMatrix", "group": "patterns", "title": "Availability map"})
+export type { PathMatrixProps } from './patterns/views/PathMatrix'
+
+/** Availability map. */
+export const PathMatrix = createPattern(PathMatrixView)

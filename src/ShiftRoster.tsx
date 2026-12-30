@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ShiftRosterView } from './patterns/views/ShiftRoster'
 
-export const ShiftRoster = createPattern({"name": "ShiftRoster", "group": "patterns", "title": "Schedule of duty", "preset": "rack"})
+export type { ShiftRosterProps } from './patterns/views/ShiftRoster'
+
+/** Schedule of duty. */
+export const ShiftRoster = createPattern(ShiftRosterView)

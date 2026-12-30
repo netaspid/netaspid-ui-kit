@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirReportView } from './patterns/views/AirReport'
 
-export const AirReport = createDomainPattern({"name": "AirReport", "group": "app-air", "title": "Field export · Air quality", "preset": "report"})
+export type { AirReportProps } from './patterns/views/AirReport'
+
+/** Export report / Air quality. */
+export const AirReport = createPattern(AirReportView)

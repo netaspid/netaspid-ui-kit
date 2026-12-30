@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FreeShippingView } from './patterns/views/FreeShipping'
 
-export const FreeShipping = createPattern({"name": "FreeShipping", "group": "shop", "title": "Until free delivery", "preset": "range"})
+export type { FreeShippingProps } from './patterns/views/FreeShipping'
+
+/** Until free delivery. */
+export const FreeShipping = createPattern(FreeShippingView)

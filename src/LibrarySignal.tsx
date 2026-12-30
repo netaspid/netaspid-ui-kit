@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibrarySignalView } from './patterns/views/LibrarySignal'
 
-export const LibrarySignal = createDomainPattern({"name": "LibrarySignal", "group": "app-library", "title": "Analytics dashboard · Library", "preset": "trend"})
+export type { LibrarySignalProps } from './patterns/views/LibrarySignal'
+
+/** Analytics dashboard / Library. */
+export const LibrarySignal = createPattern(LibrarySignalView)

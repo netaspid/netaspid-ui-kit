@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SavedLayoutsView } from './patterns/views/SavedLayouts'
 
-export const SavedLayouts = createPattern({"name": "SavedLayouts", "group": "advanced", "title": "Layout profiles", "preset": "views"})
+export type { SavedLayoutsProps } from './patterns/views/SavedLayouts'
+
+/** Layout profiles. */
+export const SavedLayouts = createPattern(SavedLayoutsView)

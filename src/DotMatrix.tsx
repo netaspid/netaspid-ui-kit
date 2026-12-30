@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DotMatrixView } from './patterns/views/DotMatrix'
 
-export const DotMatrix = createPattern({"name": "DotMatrix", "group": "charts", "title": "Point matrix", "preset": "dots"})
+export type { DotMatrixProps } from './patterns/views/DotMatrix'
+
+/** Point matrix. */
+export const DotMatrix = createPattern(DotMatrixView)

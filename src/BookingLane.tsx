@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BookingLaneView } from './patterns/views/BookingLane'
 
-export const BookingLane = createPattern({"name": "BookingLane", "group": "patterns", "title": "Employment lane"})
+export type { BookingLaneProps } from './patterns/views/BookingLane'
+
+/** Employment lane. */
+export const BookingLane = createPattern(BookingLaneView)

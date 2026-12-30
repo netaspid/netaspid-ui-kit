@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalRuleView } from './patterns/views/MunicipalRule'
 
-export const MunicipalRule = createDomainPattern({"name": "MunicipalRule", "group": "app-municipal", "title": "Selection rule · Urban services", "preset": "filter"})
+export type { MunicipalRuleProps } from './patterns/views/MunicipalRule'
+
+/** Selection rule / Urban services. */
+export const MunicipalRule = createPattern(MunicipalRuleView)

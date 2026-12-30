@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroSceneView } from './patterns/views/AgroScene'
 
-export const AgroScene = createDomainPattern({"name": "AgroScene", "group": "scenarios", "title": "Humidity control"})
+export type { AgroSceneProps } from './patterns/views/AgroScene'
+
+/** Humidity control. */
+export const AgroScene = createPattern(AgroSceneView)

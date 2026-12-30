@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseThresholdView } from './patterns/views/ExpenseThreshold'
 
-export const ExpenseThreshold = createDomainPattern({"name": "ExpenseThreshold", "group": "app-expense", "title": "Threshold check · Advance reports", "preset": "limit"})
+export type { ExpenseThresholdProps } from './patterns/views/ExpenseThreshold'
+
+/** Threshold check / Advance reports. */
+export const ExpenseThreshold = createPattern(ExpenseThresholdView)

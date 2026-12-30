@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseIdentityView } from './patterns/views/CourseIdentity'
 
-export const CourseIdentity = createDomainPattern({"name": "CourseIdentity", "group": "app-course", "title": "Item details · Online learning", "preset": "identity"})
+export type { CourseIdentityProps } from './patterns/views/CourseIdentity'
+
+/** Item details / Online learning. */
+export const CourseIdentity = createPattern(CourseIdentityView)

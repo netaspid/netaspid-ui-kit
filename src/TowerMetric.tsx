@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerMetricView } from './patterns/views/TowerMetric'
 
-export const TowerMetric = createDomainPattern({"name": "TowerMetric", "group": "app-tower", "title": "Period indicator · Telecom", "preset": "metric"})
+export type { TowerMetricProps } from './patterns/views/TowerMetric'
+
+/** Period indicator / Telecom. */
+export const TowerMetric = createPattern(TowerMetricView)

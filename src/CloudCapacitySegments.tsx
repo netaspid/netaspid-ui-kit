@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudCapacitySegmentsView } from './patterns/views/CloudCapacitySegments'
 
-export const CloudCapacitySegments = createDomainPattern({"name": "CloudCapacitySegments", "group": "app-cloud", "title": "Structure · Cloud resources", "preset": "special3"})
+export type { CloudCapacitySegmentsProps } from './patterns/views/CloudCapacitySegments'
+
+/** Structure / Cloud resources. */
+export const CloudCapacitySegments = createPattern(CloudCapacitySegmentsView)

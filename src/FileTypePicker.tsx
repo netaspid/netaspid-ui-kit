@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FileTypePickerView } from './patterns/views/FileTypePicker'
 
-export const FileTypePicker = createPattern({"name": "FileTypePicker", "group": "forms", "title": "File format", "preset": "select"})
+export type { FileTypePickerProps } from './patterns/views/FileTypePicker'
+
+/** File format. */
+export const FileTypePicker = createPattern(FileTypePickerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryBatchView } from './patterns/views/LibraryBatch'
 
-export const LibraryBatch = createDomainPattern({"name": "LibraryBatch", "group": "app-library", "title": "Batch operation · Library", "preset": "bulk"})
+export type { LibraryBatchProps } from './patterns/views/LibraryBatch'
+
+/** Batch operation / Library. */
+export const LibraryBatch = createPattern(LibraryBatchView)

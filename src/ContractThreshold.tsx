@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractThresholdView } from './patterns/views/ContractThreshold'
 
-export const ContractThreshold = createDomainPattern({"name": "ContractThreshold", "group": "app-contract", "title": "Threshold check · Contracts", "preset": "limit"})
+export type { ContractThresholdProps } from './patterns/views/ContractThreshold'
+
+/** Threshold check / Contracts. */
+export const ContractThreshold = createPattern(ContractThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailRouteStopsView } from './patterns/views/RailRouteStops'
 
-export const RailRouteStops = createDomainPattern({"name": "RailRouteStops", "group": "app-rail", "title": "Pathway · The railway", "preset": "special1"})
+export type { RailRouteStopsProps } from './patterns/views/RailRouteStops'
+
+/** Pathway / The railway. */
+export const RailRouteStops = createPattern(RailRouteStopsView)

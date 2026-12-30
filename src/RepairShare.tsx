@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairShareView } from './patterns/views/RepairShare'
 
-export const RepairShare = createDomainPattern({"name": "RepairShare", "group": "app-repair", "title": "Metric breakdown · Repair of machinery", "preset": "split"})
+export type { RepairShareProps } from './patterns/views/RepairShare'
+
+/** Metric breakdown / Repair of machinery. */
+export const RepairShare = createPattern(RepairShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopPriorityPickerView } from './patterns/views/WorkshopPriorityPicker'
 
-export const WorkshopPriorityPicker = createDomainPattern({"name": "WorkshopPriorityPicker", "group": "app-workshop", "title": "Priority · Production", "preset": "special3"})
+export type { WorkshopPriorityPickerProps } from './patterns/views/WorkshopPriorityPicker'
+
+/** Priority / Production. */
+export const WorkshopPriorityPicker = createPattern(WorkshopPriorityPickerView)

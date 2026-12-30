@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierSlotMatrixView } from './patterns/views/CourierSlotMatrix'
 
-export const CourierSlotMatrix = createDomainPattern({"name": "CourierSlotMatrix", "group": "app-courier", "title": "Placement · Courier delivery", "preset": "special2"})
+export type { CourierSlotMatrixProps } from './patterns/views/CourierSlotMatrix'
+
+/** Placement / Courier delivery. */
+export const CourierSlotMatrix = createPattern(CourierSlotMatrixView)

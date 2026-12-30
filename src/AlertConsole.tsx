@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AlertConsoleView } from './patterns/views/AlertConsole'
 
-export const AlertConsole = createPattern({"name": "AlertConsole", "group": "scenarios", "title": "Monitoring centre"})
+export type { AlertConsoleProps } from './patterns/views/AlertConsole'
+
+/** Monitoring centre. */
+export const AlertConsole = createPattern(AlertConsoleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountSignalView } from './patterns/views/AccountSignal'
 
-export const AccountSignal = createDomainPattern({"name": "AccountSignal", "group": "app-account", "title": "Analytics dashboard · Banking", "preset": "trend"})
+export type { AccountSignalProps } from './patterns/views/AccountSignal'
+
+/** Analytics dashboard / Banking. */
+export const AccountSignal = createPattern(AccountSignalView)

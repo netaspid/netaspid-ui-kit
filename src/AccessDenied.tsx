@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AccessDeniedView } from './patterns/views/AccessDenied'
 
-export const AccessDenied = createPattern({"name": "AccessDenied", "group": "feedback", "title": "No access", "preset": "denied"})
+export type { AccessDeniedProps } from './patterns/views/AccessDenied'
+
+/** Access denied. */
+export const AccessDenied = createPattern(AccessDeniedView)

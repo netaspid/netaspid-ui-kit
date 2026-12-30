@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportRoomSelectorView } from './patterns/views/SportRoomSelector'
 
-export const SportRoomSelector = createDomainPattern({"name": "SportRoomSelector", "group": "app-sport", "title": "Premises · Sports clubs", "preset": "special4"})
+export type { SportRoomSelectorProps } from './patterns/views/SportRoomSelector'
+
+/** Premises / Sports clubs. */
+export const SportRoomSelector = createPattern(SportRoomSelectorView)

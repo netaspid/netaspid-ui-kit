@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TrafficPairView } from './patterns/views/TrafficPair'
 
-export const TrafficPair = createPattern({"name": "TrafficPair", "group": "infrastructure", "title": "Incoming and Outgoing Traffic", "preset": "compare"})
+export type { TrafficPairProps } from './patterns/views/TrafficPair'
+
+/** Incoming and Outgoing Traffic. */
+export const TrafficPair = createPattern(TrafficPairView)

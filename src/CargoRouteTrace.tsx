@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoRouteTraceView } from './patterns/views/CargoRouteTrace'
 
-export const CargoRouteTrace = createDomainPattern({"name": "CargoRouteTrace", "group": "app-cargo", "title": "Map · Transportation", "preset": "special0"})
+export type { CargoRouteTraceProps } from './patterns/views/CargoRouteTrace'
+
+/** Map / Transportation. */
+export const CargoRouteTrace = createPattern(CargoRouteTraceView)

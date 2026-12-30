@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryFanSpeedView } from './patterns/views/LibraryFanSpeed'
 
-export const LibraryFanSpeed = createDomainPattern({"name": "LibraryFanSpeed", "group": "app-library", "title": "Regulator · Library", "preset": "special4"})
+export type { LibraryFanSpeedProps } from './patterns/views/LibraryFanSpeed'
+
+/** Regulator / Library. */
+export const LibraryFanSpeed = createPattern(LibraryFanSpeedView)

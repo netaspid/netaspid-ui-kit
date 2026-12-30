@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleShareView } from './patterns/views/LocaleShare'
 
-export const LocaleShare = createDomainPattern({"name": "LocaleShare", "group": "app-locale", "title": "Metric breakdown · Translations", "preset": "split"})
+export type { LocaleShareProps } from './patterns/views/LocaleShare'
+
+/** Metric breakdown / Translations. */
+export const LocaleShare = createPattern(LocaleShareView)

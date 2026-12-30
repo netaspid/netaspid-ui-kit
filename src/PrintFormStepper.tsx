@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintFormStepperView } from './patterns/views/PrintFormStepper'
 
-export const PrintFormStepper = createDomainPattern({"name": "PrintFormStepper", "group": "app-print", "title": "Stages · Printing", "preset": "special5"})
+export type { PrintFormStepperProps } from './patterns/views/PrintFormStepper'
+
+/** Stages / Printing. */
+export const PrintFormStepper = createPattern(PrintFormStepperView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryValueFieldView } from './patterns/views/LibraryValueField'
 
-export const LibraryValueField = createDomainPattern({"name": "LibraryValueField", "group": "app-library", "title": "Baseline deviation · Library", "preset": "unit"})
+export type { LibraryValueFieldProps } from './patterns/views/LibraryValueField'
+
+/** Baseline deviation / Library. */
+export const LibraryValueField = createPattern(LibraryValueFieldView)

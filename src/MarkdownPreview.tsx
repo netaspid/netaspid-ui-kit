@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MarkdownPreviewView } from './patterns/views/MarkdownPreview'
 
-export const MarkdownPreview = createPattern({"name": "MarkdownPreview", "group": "forms", "title": "Preview of markings", "preset": "markdown"})
+export type { MarkdownPreviewProps } from './patterns/views/MarkdownPreview'
+
+/** Preview of markings. */
+export const MarkdownPreview = createPattern(MarkdownPreviewView)

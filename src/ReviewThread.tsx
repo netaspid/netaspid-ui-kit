@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReviewThreadView } from './patterns/views/ReviewThread'
 
-export const ReviewThread = createPattern({"name": "ReviewThread", "group": "patterns", "title": "Discussion of the block"})
+export type { ReviewThreadProps } from './patterns/views/ReviewThread'
+
+/** Discussion of the block. */
+export const ReviewThread = createPattern(ReviewThreadView)

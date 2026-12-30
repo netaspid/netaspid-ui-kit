@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioRoomSelectorView } from './patterns/views/StudioRoomSelector'
 
-export const StudioRoomSelector = createDomainPattern({"name": "StudioRoomSelector", "group": "app-studio", "title": "Premises · Photo studios", "preset": "special4"})
+export type { StudioRoomSelectorProps } from './patterns/views/StudioRoomSelector'
+
+/** Premises / Photo studios. */
+export const StudioRoomSelector = createPattern(StudioRoomSelectorView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintJournalView } from './patterns/views/SprintJournal'
 
-export const SprintJournal = createDomainPattern({"name": "SprintJournal", "group": "app-sprint", "title": "Route history · Team resources", "preset": "log"})
+export type { SprintJournalProps } from './patterns/views/SprintJournal'
+
+/** Route history / Team resources. */
+export const SprintJournal = createPattern(SprintJournalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IncidentSeverityView } from './patterns/views/IncidentSeverity'
 
-export const IncidentSeverity = createPattern({"name": "IncidentSeverity", "group": "monitoring", "title": "Criticism", "preset": "choice"})
+export type { IncidentSeverityProps } from './patterns/views/IncidentSeverity'
+
+/** Criticism. */
+export const IncidentSeverity = createPattern(IncidentSeverityView)

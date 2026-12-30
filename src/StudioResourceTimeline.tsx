@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioResourceTimelineView } from './patterns/views/StudioResourceTimeline'
 
-export const StudioResourceTimeline = createDomainPattern({"name": "StudioResourceTimeline", "group": "app-studio", "title": "Timeline · Photo studios", "preset": "special3"})
+export type { StudioResourceTimelineProps } from './patterns/views/StudioResourceTimeline'
+
+/** Timeline / Photo studios. */
+export const StudioResourceTimeline = createPattern(StudioResourceTimelineView)

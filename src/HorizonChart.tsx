@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HorizonChartView } from './patterns/views/HorizonChart'
 
-export const HorizonChart = createPattern({"name": "HorizonChart", "group": "charts", "title": "Layer graph", "preset": "horizon"})
+export type { HorizonChartProps } from './patterns/views/HorizonChart'
+
+/** Layer graph. */
+export const HorizonChart = createPattern(HorizonChartView)

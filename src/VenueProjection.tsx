@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueProjectionView } from './patterns/views/VenueProjection'
 
-export const VenueProjection = createDomainPattern({"name": "VenueProjection", "group": "app-venue", "title": "Period forecast · Tickets and events", "preset": "forecast"})
+export type { VenueProjectionProps } from './patterns/views/VenueProjection'
+
+/** Period forecast / Tickets and events. */
+export const VenueProjection = createPattern(VenueProjectionView)

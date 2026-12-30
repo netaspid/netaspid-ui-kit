@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CookiePreferencesView } from './patterns/views/CookiePreferences'
 
-export const CookiePreferences = createPattern({"name": "CookiePreferences", "group": "web", "title": "File settings cookie"})
+export type { CookiePreferencesProps } from './patterns/views/CookiePreferences'
+
+/** File settings cookie. */
+export const CookiePreferences = createPattern(CookiePreferencesView)

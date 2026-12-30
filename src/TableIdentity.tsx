@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableIdentityView } from './patterns/views/TableIdentity'
 
-export const TableIdentity = createDomainPattern({"name": "TableIdentity", "group": "app-table", "title": "Item details · Restaurant", "preset": "identity"})
+export type { TableIdentityProps } from './patterns/views/TableIdentity'
+
+/** Item details / Restaurant. */
+export const TableIdentity = createPattern(TableIdentityView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingLatencyProbeView } from './patterns/views/ParkingLatencyProbe'
 
-export const ParkingLatencyProbe = createDomainPattern({"name": "ParkingLatencyProbe", "group": "app-parking", "title": "Measurement · Parking", "preset": "special2"})
+export type { ParkingLatencyProbeProps } from './patterns/views/ParkingLatencyProbe'
+
+/** Measurement / Parking. */
+export const ParkingLatencyProbe = createPattern(ParkingLatencyProbeView)

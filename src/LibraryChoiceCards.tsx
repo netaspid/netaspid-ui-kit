@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryChoiceCardsView } from './patterns/views/LibraryChoiceCards'
 
-export const LibraryChoiceCards = createDomainPattern({"name": "LibraryChoiceCards", "group": "app-library", "title": "Regime · Library", "preset": "special5"})
+export type { LibraryChoiceCardsProps } from './patterns/views/LibraryChoiceCards'
+
+/** Regime / Library. */
+export const LibraryChoiceCards = createPattern(LibraryChoiceCardsView)

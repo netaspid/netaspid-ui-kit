@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitFormStepperView } from './patterns/views/RecruitFormStepper'
 
-export const RecruitFormStepper = createDomainPattern({"name": "RecruitFormStepper", "group": "app-recruit", "title": "Stages · Staff selection", "preset": "special5"})
+export type { RecruitFormStepperProps } from './patterns/views/RecruitFormStepper'
+
+/** Stages / Staff selection. */
+export const RecruitFormStepper = createPattern(RecruitFormStepperView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevTransferView } from './patterns/views/DevTransfer'
 
-export const DevTransfer = createDomainPattern({"name": "DevTransfer", "group": "app-dev", "title": "Ownership transfer · Development of software", "preset": "handoff"})
+export type { DevTransferProps } from './patterns/views/DevTransfer'
+
+/** Ownership transfer / Development of software. */
+export const DevTransfer = createPattern(DevTransferView)

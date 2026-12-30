@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ArticleCoverView } from './patterns/views/ArticleCover'
 
-export const ArticleCover = createPattern({"name": "ArticleCover", "group": "web", "title": "Article cover", "preset": "cover"})
+export type { ArticleCoverProps } from './patterns/views/ArticleCover'
+
+/** Article cover. */
+export const ArticleCover = createPattern(ArticleCoverView)

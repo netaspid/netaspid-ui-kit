@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudJournalView } from './patterns/views/CloudJournal'
 
-export const CloudJournal = createDomainPattern({"name": "CloudJournal", "group": "app-cloud", "title": "Route history · Cloud resources", "preset": "log"})
+export type { CloudJournalProps } from './patterns/views/CloudJournal'
+
+/** Route history / Cloud resources. */
+export const CloudJournal = createPattern(CloudJournalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StickyCtaView } from './patterns/views/StickyCta'
 
-export const StickyCta = createPattern({"name": "StickyCta", "group": "landing", "title": "Fixed action", "preset": "tile"})
+export type { StickyCtaProps } from './patterns/views/StickyCta'
+
+/** Fixed action. */
+export const StickyCta = createPattern(StickyCtaView)

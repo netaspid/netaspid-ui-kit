@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FieldLabelView } from './patterns/views/FieldLabel'
 
-export const FieldLabel = createPattern({"name": "FieldLabel", "group": "forms", "title": "Signature with explanation", "preset": "note"})
+export type { FieldLabelProps } from './patterns/views/FieldLabel'
+
+/** Signature with explanation. */
+export const FieldLabel = createPattern(FieldLabelView)

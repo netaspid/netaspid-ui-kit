@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchThresholdView } from './patterns/views/PitchThreshold'
 
-export const PitchThreshold = createDomainPattern({"name": "PitchThreshold", "group": "app-pitch", "title": "Threshold check · Advertising agency", "preset": "limit"})
+export type { PitchThresholdProps } from './patterns/views/PitchThreshold'
+
+/** Threshold check / Advertising agency. */
+export const PitchThreshold = createPattern(PitchThresholdView)

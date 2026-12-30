@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VersionPickerView } from './patterns/views/VersionPicker'
 
-export const VersionPicker = createPattern({"name": "VersionPicker", "group": "patterns", "title": "Choice of editorial selection", "preset": "menu"})
+export type { VersionPickerProps } from './patterns/views/VersionPicker'
+
+/** Choice of editorial selection. */
+export const VersionPicker = createPattern(VersionPickerView)

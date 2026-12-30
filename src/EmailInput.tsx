@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EmailInputView } from './patterns/views/EmailInput'
 
-export const EmailInput = createPattern({"name": "EmailInput", "group": "forms", "title": "Postal address", "preset": "email"})
+export type { EmailInputProps } from './patterns/views/EmailInput'
+
+/** Postal address. */
+export const EmailInput = createPattern(EmailInputView)

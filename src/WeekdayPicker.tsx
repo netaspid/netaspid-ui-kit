@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WeekdayPickerView } from './patterns/views/WeekdayPicker'
 
-export const WeekdayPicker = createPattern({"name": "WeekdayPicker", "group": "forms", "title": "Days of the week", "preset": "multi"})
+export type { WeekdayPickerProps } from './patterns/views/WeekdayPicker'
+
+/** Days of the week. */
+export const WeekdayPicker = createPattern(WeekdayPickerView)

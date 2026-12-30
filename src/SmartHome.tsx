@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SmartHomeView } from './patterns/views/SmartHome'
 
-export const SmartHome = createPattern({"name": "SmartHome", "group": "scenarios", "title": "Rooms and scenes"})
+export type { SmartHomeProps } from './patterns/views/SmartHome'
+
+/** Rooms and scenes. */
+export const SmartHome = createPattern(SmartHomeView)

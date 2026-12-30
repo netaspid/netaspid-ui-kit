@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UnitInputView } from './patterns/views/UnitInput'
 
-export const UnitInput = createPattern({"name": "UnitInput", "group": "forms", "title": "Size by unit", "preset": "unit"})
+export type { UnitInputProps } from './patterns/views/UnitInput'
+
+/** Size by unit. */
+export const UnitInput = createPattern(UnitInputView)

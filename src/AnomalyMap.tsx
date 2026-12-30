@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AnomalyMapView } from './patterns/views/AnomalyMap'
 
-export const AnomalyMap = createPattern({"name": "AnomalyMap", "group": "monitoring", "title": "Anomalies", "preset": "matrix"})
+export type { AnomalyMapProps } from './patterns/views/AnomalyMap'
+
+/** Anomalies. */
+export const AnomalyMap = createPattern(AnomalyMapView)

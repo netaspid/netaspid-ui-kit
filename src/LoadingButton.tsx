@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LoadingButtonView } from './patterns/views/LoadingButton'
 
-export const LoadingButton = createPattern({"name": "LoadingButton", "group": "basic", "title": "Waiting button", "preset": "busy"})
+export type { LoadingButtonProps } from './patterns/views/LoadingButton'
+
+/** Waiting button. */
+export const LoadingButton = createPattern(LoadingButtonView)

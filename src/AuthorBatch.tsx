@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorBatchView } from './patterns/views/AuthorBatch'
 
-export const AuthorBatch = createDomainPattern({"name": "AuthorBatch", "group": "app-author", "title": "Batch operation · Publisher", "preset": "bulk"})
+export type { AuthorBatchProps } from './patterns/views/AuthorBatch'
+
+/** Batch operation / Publisher. */
+export const AuthorBatch = createPattern(AuthorBatchView)

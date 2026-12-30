@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportLookupView } from './patterns/views/SportLookup'
 
-export const SportLookup = createDomainPattern({"name": "SportLookup", "group": "app-sport", "title": "Item lookup · Sports clubs", "preset": "finder"})
+export type { SportLookupProps } from './patterns/views/SportLookup'
+
+/** Item lookup / Sports clubs. */
+export const SportLookup = createPattern(SportLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalRangeSliderView } from './patterns/views/RentalRangeSlider'
 
-export const RentalRangeSlider = createDomainPattern({"name": "RentalRangeSlider", "group": "app-rental", "title": "Boundaries · Rental of equipment", "preset": "special2"})
+export type { RentalRangeSliderProps } from './patterns/views/RentalRangeSlider'
+
+/** Boundaries / Rental of equipment. */
+export const RentalRangeSlider = createPattern(RentalRangeSliderView)

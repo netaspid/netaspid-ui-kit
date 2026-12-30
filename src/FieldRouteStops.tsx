@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldRouteStopsView } from './patterns/views/FieldRouteStops'
 
-export const FieldRouteStops = createDomainPattern({"name": "FieldRouteStops", "group": "app-field", "title": "Pathway · On-site service", "preset": "special1"})
+export type { FieldRouteStopsProps } from './patterns/views/FieldRouteStops'
+
+/** Pathway / On-site service. */
+export const FieldRouteStops = createPattern(FieldRouteStopsView)

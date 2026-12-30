@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyRuleView } from './patterns/views/SupplyRule'
 
-export const SupplyRule = createDomainPattern({"name": "SupplyRule", "group": "app-supply", "title": "Selection rule · Procurement", "preset": "filter"})
+export type { SupplyRuleProps } from './patterns/views/SupplyRule'
+
+/** Selection rule / Procurement. */
+export const SupplyRule = createPattern(SupplyRuleView)

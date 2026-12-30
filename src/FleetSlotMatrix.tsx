@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetSlotMatrixView } from './patterns/views/FleetSlotMatrix'
 
-export const FleetSlotMatrix = createDomainPattern({"name": "FleetSlotMatrix", "group": "app-fleet", "title": "Placement · Fleet management", "preset": "special2"})
+export type { FleetSlotMatrixProps } from './patterns/views/FleetSlotMatrix'
+
+/** Placement / Fleet management. */
+export const FleetSlotMatrix = createPattern(FleetSlotMatrixView)

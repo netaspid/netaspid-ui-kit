@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyChoiceCardsView } from './patterns/views/SupplyChoiceCards'
 
-export const SupplyChoiceCards = createDomainPattern({"name": "SupplyChoiceCards", "group": "app-supply", "title": "Regime · Procurement", "preset": "special5"})
+export type { SupplyChoiceCardsProps } from './patterns/views/SupplyChoiceCards'
+
+/** Regime / Procurement. */
+export const SupplyChoiceCards = createPattern(SupplyChoiceCardsView)

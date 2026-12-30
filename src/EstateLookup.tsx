@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateLookupView } from './patterns/views/EstateLookup'
 
-export const EstateLookup = createDomainPattern({"name": "EstateLookup", "group": "app-estate", "title": "Item lookup · Real estate", "preset": "finder"})
+export type { EstateLookupProps } from './patterns/views/EstateLookup'
+
+/** Item lookup / Real estate. */
+export const EstateLookup = createPattern(EstateLookupView)

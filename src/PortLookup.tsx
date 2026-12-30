@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortLookupView } from './patterns/views/PortLookup'
 
-export const PortLookup = createDomainPattern({"name": "PortLookup", "group": "app-port", "title": "Item lookup · Maritime logistics", "preset": "finder"})
+export type { PortLookupProps } from './patterns/views/PortLookup'
+
+/** Item lookup / Maritime logistics. */
+export const PortLookup = createPattern(PortLookupView)

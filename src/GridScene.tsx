@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridSceneView } from './patterns/views/GridScene'
 
-export const GridScene = createDomainPattern({"name": "GridScene", "group": "scenarios", "title": "Peak load analysis"})
+export type { GridSceneProps } from './patterns/views/GridScene'
+
+/** Peak load analysis. */
+export const GridScene = createPattern(GridSceneView)

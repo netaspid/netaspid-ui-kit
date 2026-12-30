@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopThresholdView } from './patterns/views/WorkshopThreshold'
 
-export const WorkshopThreshold = createDomainPattern({"name": "WorkshopThreshold", "group": "app-workshop", "title": "Threshold check · Production", "preset": "limit"})
+export type { WorkshopThresholdProps } from './patterns/views/WorkshopThreshold'
+
+/** Threshold check / Production. */
+export const WorkshopThreshold = createPattern(WorkshopThresholdView)

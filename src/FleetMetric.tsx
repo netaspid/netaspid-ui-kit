@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetMetricView } from './patterns/views/FleetMetric'
 
-export const FleetMetric = createDomainPattern({"name": "FleetMetric", "group": "app-fleet", "title": "Period indicator · Fleet management", "preset": "metric"})
+export type { FleetMetricProps } from './patterns/views/FleetMetric'
+
+/** Period indicator / Fleet management. */
+export const FleetMetric = createPattern(FleetMetricView)

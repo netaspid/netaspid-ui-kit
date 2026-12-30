@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FilterConditionView } from './patterns/views/FilterCondition'
 
-export const FilterCondition = createPattern({"name": "FilterCondition", "group": "forms", "title": "The numerical filter rule", "preset": "condition"})
+export type { FilterConditionProps } from './patterns/views/FilterCondition'
+
+/** The numerical filter rule. */
+export const FilterCondition = createPattern(FilterConditionView)

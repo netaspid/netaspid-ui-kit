@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortStageMapView } from './patterns/views/PortStageMap'
 
-export const PortStageMap = createDomainPattern({"name": "PortStageMap", "group": "app-port", "title": "Transition matrix · Maritime logistics", "preset": "matrix"})
+export type { PortStageMapProps } from './patterns/views/PortStageMap'
+
+/** Transition matrix / Maritime logistics. */
+export const PortStageMap = createPattern(PortStageMapView)

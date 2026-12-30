@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevPriorityPickerView } from './patterns/views/DevPriorityPicker'
 
-export const DevPriorityPicker = createDomainPattern({"name": "DevPriorityPicker", "group": "app-dev", "title": "Priority · Development of software", "preset": "special3"})
+export type { DevPriorityPickerProps } from './patterns/views/DevPriorityPicker'
+
+/** Priority / Development of software. */
+export const DevPriorityPicker = createPattern(DevPriorityPickerView)

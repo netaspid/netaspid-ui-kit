@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintRankView } from './patterns/views/PrintRank'
 
-export const PrintRank = createDomainPattern({"name": "PrintRank", "group": "app-print", "title": "Ranking · Printing", "preset": "rank"})
+export type { PrintRankProps } from './patterns/views/PrintRank'
+
+/** Ranking / Printing. */
+export const PrintRank = createPattern(PrintRankView)

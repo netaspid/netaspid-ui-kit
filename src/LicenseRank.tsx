@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseRankView } from './patterns/views/LicenseRank'
 
-export const LicenseRank = createDomainPattern({"name": "LicenseRank", "group": "app-license", "title": "Ranking · Subscriptions and licences", "preset": "rank"})
+export type { LicenseRankProps } from './patterns/views/LicenseRank'
+
+/** Ranking / Subscriptions and licences. */
+export const LicenseRank = createPattern(LicenseRankView)

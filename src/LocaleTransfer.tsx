@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleTransferView } from './patterns/views/LocaleTransfer'
 
-export const LocaleTransfer = createDomainPattern({"name": "LocaleTransfer", "group": "app-locale", "title": "Ownership transfer · Translations", "preset": "handoff"})
+export type { LocaleTransferProps } from './patterns/views/LocaleTransfer'
+
+/** Ownership transfer / Translations. */
+export const LocaleTransfer = createPattern(LocaleTransferView)

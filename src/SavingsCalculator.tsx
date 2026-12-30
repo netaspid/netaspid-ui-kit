@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SavingsCalculatorView } from './patterns/views/SavingsCalculator'
 
-export const SavingsCalculator = createPattern({"name": "SavingsCalculator", "group": "landing", "title": "Calculation of savings", "preset": "range"})
+export type { SavingsCalculatorProps } from './patterns/views/SavingsCalculator'
+
+/** Calculation of savings. */
+export const SavingsCalculator = createPattern(SavingsCalculatorView)

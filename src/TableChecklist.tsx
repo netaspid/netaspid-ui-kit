@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableChecklistView } from './patterns/views/TableChecklist'
 
-export const TableChecklist = createDomainPattern({"name": "TableChecklist", "group": "app-table", "title": "Completeness check · Restaurant", "preset": "quality"})
+export type { TableChecklistProps } from './patterns/views/TableChecklist'
+
+/** Completeness check / Restaurant. */
+export const TableChecklist = createPattern(TableChecklistView)

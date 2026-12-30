@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CalendarGridView } from './patterns/views/CalendarGrid'
 
-export const CalendarGrid = createPattern({"name": "CalendarGrid", "group": "forms", "title": "Calendar grid", "preset": "calendar"})
+export type { CalendarGridProps } from './patterns/views/CalendarGrid'
+
+/** Calendar grid. */
+export const CalendarGrid = createPattern(CalendarGridView)

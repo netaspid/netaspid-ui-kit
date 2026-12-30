@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicQuantityStepperView } from './patterns/views/ClinicQuantityStepper'
 
-export const ClinicQuantityStepper = createDomainPattern({"name": "ClinicQuantityStepper", "group": "app-clinic", "title": "Places · Enrollment in the clinic", "preset": "special5"})
+export type { ClinicQuantityStepperProps } from './patterns/views/ClinicQuantityStepper'
+
+/** Places / Enrollment in the clinic. */
+export const ClinicQuantityStepper = createPattern(ClinicQuantityStepperView)

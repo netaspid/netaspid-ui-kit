@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportRuleView } from './patterns/views/SportRule'
 
-export const SportRule = createDomainPattern({"name": "SportRule", "group": "app-sport", "title": "Selection rule · Sports clubs", "preset": "filter"})
+export type { SportRuleProps } from './patterns/views/SportRule'
+
+/** Selection rule / Sports clubs. */
+export const SportRule = createPattern(SportRuleView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NotificationCenterView } from './patterns/views/NotificationCenter'
 
-export const NotificationCenter = createPattern({"name": "NotificationCenter", "group": "os", "title": "Notification centre"})
+export type { NotificationCenterProps } from './patterns/views/NotificationCenter'
+
+/** Notification centre. */
+export const NotificationCenter = createPattern(NotificationCenterView)

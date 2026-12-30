@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetSignalView } from './patterns/views/BudgetSignal'
 
-export const BudgetSignal = createDomainPattern({"name": "BudgetSignal", "group": "app-budget", "title": "Analytics dashboard · Budget planning", "preset": "trend"})
+export type { BudgetSignalProps } from './patterns/views/BudgetSignal'
+
+/** Analytics dashboard / Budget planning. */
+export const BudgetSignal = createPattern(BudgetSignalView)

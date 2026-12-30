@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PlanComparisonView } from './patterns/views/PlanComparison'
 
-export const PlanComparison = createPattern({"name": "PlanComparison", "group": "landing", "title": "Tariff comparison"})
+export type { PlanComparisonProps } from './patterns/views/PlanComparison'
+
+/** Tariff comparison. */
+export const PlanComparison = createPattern(PlanComparisonView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProductPriceView } from './patterns/views/ProductPrice'
 
-export const ProductPrice = createPattern({"name": "ProductPrice", "group": "patterns", "title": "Cost of position"})
+export type { ProductPriceProps } from './patterns/views/ProductPrice'
+
+/** Cost of position. */
+export const ProductPrice = createPattern(ProductPriceView)

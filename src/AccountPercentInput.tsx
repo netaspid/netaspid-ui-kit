@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountPercentInputView } from './patterns/views/AccountPercentInput'
 
-export const AccountPercentInput = createDomainPattern({"name": "AccountPercentInput", "group": "app-account", "title": "Share · Banking", "preset": "special1"})
+export type { AccountPercentInputProps } from './patterns/views/AccountPercentInput'
+
+/** Share / Banking. */
+export const AccountPercentInput = createPattern(AccountPercentInputView)

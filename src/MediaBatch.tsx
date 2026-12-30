@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaBatchView } from './patterns/views/MediaBatch'
 
-export const MediaBatch = createDomainPattern({"name": "MediaBatch", "group": "app-media", "title": "Batch operation · Media planning", "preset": "bulk"})
+export type { MediaBatchProps } from './patterns/views/MediaBatch'
+
+/** Batch operation / Media planning. */
+export const MediaBatch = createPattern(MediaBatchView)

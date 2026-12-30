@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyDiffViewerView } from './patterns/views/PolicyDiffViewer'
 
-export const PolicyDiffViewer = createDomainPattern({"name": "PolicyDiffViewer", "group": "app-policy", "title": "Difference · Insurance", "preset": "special0"})
+export type { PolicyDiffViewerProps } from './patterns/views/PolicyDiffViewer'
+
+/** Difference / Insurance. */
+export const PolicyDiffViewer = createPattern(PolicyDiffViewerView)

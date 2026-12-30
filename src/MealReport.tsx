@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealReportView } from './patterns/views/MealReport'
 
-export const MealReport = createDomainPattern({"name": "MealReport", "group": "app-meal", "title": "Field export · Delivery of food", "preset": "report"})
+export type { MealReportProps } from './patterns/views/MealReport'
+
+/** Export report / Delivery of food. */
+export const MealReport = createPattern(MealReportView)

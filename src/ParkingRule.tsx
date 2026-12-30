@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingRuleView } from './patterns/views/ParkingRule'
 
-export const ParkingRule = createDomainPattern({"name": "ParkingRule", "group": "app-parking", "title": "Selection rule · Parking", "preset": "filter"})
+export type { ParkingRuleProps } from './patterns/views/ParkingRule'
+
+/** Selection rule / Parking. */
+export const ParkingRule = createPattern(ParkingRuleView)

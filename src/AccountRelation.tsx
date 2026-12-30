@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountRelationView } from './patterns/views/AccountRelation'
 
-export const AccountRelation = createDomainPattern({"name": "AccountRelation", "group": "app-account", "title": "Related item · Banking", "preset": "relation"})
+export type { AccountRelationProps } from './patterns/views/AccountRelation'
+
+/** Related item / Banking. */
+export const AccountRelation = createPattern(AccountRelationView)

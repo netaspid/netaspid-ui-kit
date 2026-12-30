@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableTransferView } from './patterns/views/TableTransfer'
 
-export const TableTransfer = createDomainPattern({"name": "TableTransfer", "group": "app-table", "title": "Ownership transfer · Restaurant", "preset": "handoff"})
+export type { TableTransferProps } from './patterns/views/TableTransfer'
+
+/** Ownership transfer / Restaurant. */
+export const TableTransfer = createPattern(TableTransferView)

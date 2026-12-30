@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountValueFieldView } from './patterns/views/AccountValueField'
 
-export const AccountValueField = createDomainPattern({"name": "AccountValueField", "group": "app-account", "title": "Baseline deviation · Banking", "preset": "unit"})
+export type { AccountValueFieldProps } from './patterns/views/AccountValueField'
+
+/** Baseline deviation / Banking. */
+export const AccountValueField = createPattern(AccountValueFieldView)

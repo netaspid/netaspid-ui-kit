@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortReportView } from './patterns/views/PortReport'
 
-export const PortReport = createDomainPattern({"name": "PortReport", "group": "app-port", "title": "Field export · Maritime logistics", "preset": "report"})
+export type { PortReportProps } from './patterns/views/PortReport'
+
+/** Export report / Maritime logistics. */
+export const PortReport = createPattern(PortReportView)

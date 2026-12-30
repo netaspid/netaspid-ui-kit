@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonStageMapView } from './patterns/views/SalonStageMap'
 
-export const SalonStageMap = createDomainPattern({"name": "SalonStageMap", "group": "app-salon", "title": "Transition matrix · Salons and services", "preset": "matrix"})
+export type { SalonStageMapProps } from './patterns/views/SalonStageMap'
+
+/** Transition matrix / Salons and services. */
+export const SalonStageMap = createPattern(SalonStageMapView)

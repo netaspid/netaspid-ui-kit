@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirMetricView } from './patterns/views/AirMetric'
 
-export const AirMetric = createDomainPattern({"name": "AirMetric", "group": "app-air", "title": "Period indicator · Air quality", "preset": "metric"})
+export type { AirMetricProps } from './patterns/views/AirMetric'
+
+/** Period indicator / Air quality. */
+export const AirMetric = createPattern(AirMetricView)

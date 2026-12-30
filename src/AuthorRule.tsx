@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorRuleView } from './patterns/views/AuthorRule'
 
-export const AuthorRule = createDomainPattern({"name": "AuthorRule", "group": "app-author", "title": "Selection rule · Publisher", "preset": "filter"})
+export type { AuthorRuleProps } from './patterns/views/AuthorRule'
+
+/** Selection rule / Publisher. */
+export const AuthorRule = createPattern(AuthorRuleView)

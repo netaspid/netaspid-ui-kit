@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetSignalView } from './patterns/views/FleetSignal'
 
-export const FleetSignal = createDomainPattern({"name": "FleetSignal", "group": "app-fleet", "title": "Analytics dashboard · Fleet management", "preset": "trend"})
+export type { FleetSignalProps } from './patterns/views/FleetSignal'
+
+/** Analytics dashboard / Fleet management. */
+export const FleetSignal = createPattern(FleetSignalView)

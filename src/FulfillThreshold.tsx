@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillThresholdView } from './patterns/views/FulfillThreshold'
 
-export const FulfillThreshold = createDomainPattern({"name": "FulfillThreshold", "group": "app-fulfill", "title": "Threshold check · Warehouse and equipment", "preset": "limit"})
+export type { FulfillThresholdProps } from './patterns/views/FulfillThreshold'
+
+/** Threshold check / Warehouse and equipment. */
+export const FulfillThreshold = createPattern(FulfillThresholdView)

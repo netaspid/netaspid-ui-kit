@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SalesTargetView } from './patterns/views/SalesTarget'
 
-export const SalesTarget = createPattern({"name": "SalesTarget", "group": "crm", "title": "Sales quota", "preset": "ring"})
+export type { SalesTargetProps } from './patterns/views/SalesTarget'
+
+/** Sales quota. */
+export const SalesTarget = createPattern(SalesTargetView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetLookupView } from './patterns/views/MeetLookup'
 
-export const MeetLookup = createDomainPattern({"name": "MeetLookup", "group": "app-meet", "title": "Item lookup · Negotiating", "preset": "finder"})
+export type { MeetLookupProps } from './patterns/views/MeetLookup'
+
+/** Item lookup / Negotiating. */
+export const MeetLookup = createPattern(MeetLookupView)

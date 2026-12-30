@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReviewComposerView } from './patterns/views/ReviewComposer'
 
-export const ReviewComposer = createPattern({"name": "ReviewComposer", "group": "shop", "title": "Order evaluation", "preset": "rate"})
+export type { ReviewComposerProps } from './patterns/views/ReviewComposer'
+
+/** Order evaluation. */
+export const ReviewComposer = createPattern(ReviewComposerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalResourceTimelineView } from './patterns/views/MunicipalResourceTimeline'
 
-export const MunicipalResourceTimeline = createDomainPattern({"name": "MunicipalResourceTimeline", "group": "app-municipal", "title": "Deadline · Urban services", "preset": "special2"})
+export type { MunicipalResourceTimelineProps } from './patterns/views/MunicipalResourceTimeline'
+
+/** Deadline / Urban services. */
+export const MunicipalResourceTimeline = createPattern(MunicipalResourceTimelineView)

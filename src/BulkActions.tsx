@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BulkActionsView } from './patterns/views/BulkActions'
 
-export const BulkActions = createPattern({"name": "BulkActions", "group": "data", "title": "Sampling activities"})
+export type { BulkActionsProps } from './patterns/views/BulkActions'
+
+/** Sampling activities. */
+export const BulkActions = createPattern(BulkActionsView)

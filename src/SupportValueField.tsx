@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportValueFieldView } from './patterns/views/SupportValueField'
 
-export const SupportValueField = createDomainPattern({"name": "SupportValueField", "group": "app-support", "title": "Baseline deviation · Support", "preset": "unit"})
+export type { SupportValueFieldProps } from './patterns/views/SupportValueField'
+
+/** Baseline deviation / Support. */
+export const SupportValueField = createPattern(SupportValueFieldView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProjectHomeView } from './patterns/views/ProjectHome'
 
-export const ProjectHome = createPattern({"name": "ProjectHome", "group": "templates", "title": "Project space", "preset": "sheet"})
+export type { ProjectHomeProps } from './patterns/views/ProjectHome'
+
+/** Project space. */
+export const ProjectHome = createPattern(ProjectHomeView)

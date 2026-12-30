@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseTriStateCheckboxView } from './patterns/views/ExpenseTriStateCheckbox'
 
-export const ExpenseTriStateCheckbox = createDomainPattern({"name": "ExpenseTriStateCheckbox", "group": "app-expense", "title": "Review · Advance reports", "preset": "special1"})
+export type { ExpenseTriStateCheckboxProps } from './patterns/views/ExpenseTriStateCheckbox'
+
+/** Review / Advance reports. */
+export const ExpenseTriStateCheckbox = createPattern(ExpenseTriStateCheckboxView)

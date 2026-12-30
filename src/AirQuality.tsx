@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AirQualityView } from './patterns/views/AirQuality'
 
-export const AirQuality = createPattern({"name": "AirQuality", "group": "home", "title": "Air quality", "preset": "scan"})
+export type { AirQualityProps } from './patterns/views/AirQuality'
+
+/** Air quality. */
+export const AirQuality = createPattern(AirQualityView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalFormStepperView } from './patterns/views/MunicipalFormStepper'
 
-export const MunicipalFormStepper = createDomainPattern({"name": "MunicipalFormStepper", "group": "app-municipal", "title": "Stages · Urban services", "preset": "special5"})
+export type { MunicipalFormStepperProps } from './patterns/views/MunicipalFormStepper'
+
+/** Stages / Urban services. */
+export const MunicipalFormStepper = createPattern(MunicipalFormStepperView)

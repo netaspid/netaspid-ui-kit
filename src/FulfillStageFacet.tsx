@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillStageFacetView } from './patterns/views/FulfillStageFacet'
 
-export const FulfillStageFacet = createDomainPattern({"name": "FulfillStageFacet", "group": "app-fulfill", "title": "Stage filter · Warehouse and equipment", "preset": "facet"})
+export type { FulfillStageFacetProps } from './patterns/views/FulfillStageFacet'
+
+/** Stage filter / Warehouse and equipment. */
+export const FulfillStageFacet = createPattern(FulfillStageFacetView)

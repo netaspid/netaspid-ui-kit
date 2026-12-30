@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LinkPreviewView } from './patterns/views/LinkPreview'
 
-export const LinkPreview = createPattern({"name": "LinkPreview", "group": "basic", "title": "Icon reference", "preset": "tile"})
+export type { LinkPreviewProps } from './patterns/views/LinkPreview'
+
+/** Icon reference. */
+export const LinkPreview = createPattern(LinkPreviewView)

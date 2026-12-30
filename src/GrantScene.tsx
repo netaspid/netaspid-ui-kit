@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantSceneView } from './patterns/views/GrantScene'
 
-export const GrantScene = createDomainPattern({"name": "GrantScene", "group": "scenarios", "title": "Review of the application"})
+export type { GrantSceneProps } from './patterns/views/GrantScene'
+
+/** Review of the application. */
+export const GrantScene = createPattern(GrantSceneView)

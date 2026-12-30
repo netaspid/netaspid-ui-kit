@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveOwnerView } from './patterns/views/MoveOwner'
 
-export const MoveOwner = createDomainPattern({"name": "MoveOwner", "group": "app-move", "title": "Assignee selection · Relocations", "preset": "assign"})
+export type { MoveOwnerProps } from './patterns/views/MoveOwner'
+
+/** Assignee selection / Relocations. */
+export const MoveOwner = createPattern(MoveOwnerView)

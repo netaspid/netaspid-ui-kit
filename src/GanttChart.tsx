@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GanttChartView } from './patterns/views/GanttChart'
 
-export const GanttChart = createPattern({"name": "GanttChart", "group": "charts", "title": "Gantt chart", "preset": "gantt"})
+export type { GanttChartProps } from './patterns/views/GanttChart'
+
+/** Gantt chart. */
+export const GanttChart = createPattern(GanttChartView)

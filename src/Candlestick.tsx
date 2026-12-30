@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CandlestickView } from './patterns/views/Candlestick'
 
-export const Candlestick = createPattern({"name": "Candlestick", "group": "charts", "title": "Candle chart"})
+export type { CandlestickProps } from './patterns/views/Candlestick'
+
+/** Candle chart. */
+export const Candlestick = createPattern(CandlestickView)

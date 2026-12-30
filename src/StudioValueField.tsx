@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioValueFieldView } from './patterns/views/StudioValueField'
 
-export const StudioValueField = createDomainPattern({"name": "StudioValueField", "group": "app-studio", "title": "Baseline deviation · Photo studios", "preset": "unit"})
+export type { StudioValueFieldProps } from './patterns/views/StudioValueField'
+
+/** Baseline deviation / Photo studios. */
+export const StudioValueField = createPattern(StudioValueFieldView)

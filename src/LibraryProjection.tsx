@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryProjectionView } from './patterns/views/LibraryProjection'
 
-export const LibraryProjection = createDomainPattern({"name": "LibraryProjection", "group": "app-library", "title": "Period forecast · Library", "preset": "forecast"})
+export type { LibraryProjectionProps } from './patterns/views/LibraryProjection'
+
+/** Period forecast / Library. */
+export const LibraryProjection = createPattern(LibraryProjectionView)

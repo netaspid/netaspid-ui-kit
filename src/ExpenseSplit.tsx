@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ExpenseSplitView } from './patterns/views/ExpenseSplit'
 
-export const ExpenseSplit = createPattern({"name": "ExpenseSplit", "group": "patterns", "title": "Breakdown of expenditures", "preset": "stacks"})
+export type { ExpenseSplitProps } from './patterns/views/ExpenseSplit'
+
+/** Breakdown of expenditures. */
+export const ExpenseSplit = createPattern(ExpenseSplitView)

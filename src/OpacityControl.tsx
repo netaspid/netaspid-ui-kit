@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OpacityControlView } from './patterns/views/OpacityControl'
 
-export const OpacityControl = createPattern({"name": "OpacityControl", "group": "basic", "title": "Layer transparency", "preset": "opacity"})
+export type { OpacityControlProps } from './patterns/views/OpacityControl'
+
+/** Layer transparency. */
+export const OpacityControl = createPattern(OpacityControlView)

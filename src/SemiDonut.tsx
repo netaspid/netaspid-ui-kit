@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SemiDonutView } from './patterns/views/SemiDonut'
 
-export const SemiDonut = createPattern({"name": "SemiDonut", "group": "charts", "title": "Half-ring", "preset": "semi"})
+export type { SemiDonutProps } from './patterns/views/SemiDonut'
+
+/** Half-ring. */
+export const SemiDonut = createPattern(SemiDonutView)

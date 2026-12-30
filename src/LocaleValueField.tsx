@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleValueFieldView } from './patterns/views/LocaleValueField'
 
-export const LocaleValueField = createDomainPattern({"name": "LocaleValueField", "group": "app-locale", "title": "Baseline deviation · Translations", "preset": "unit"})
+export type { LocaleValueFieldProps } from './patterns/views/LocaleValueField'
+
+/** Baseline deviation / Translations. */
+export const LocaleValueField = createPattern(LocaleValueFieldView)

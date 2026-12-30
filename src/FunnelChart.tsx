@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FunnelChartView } from './patterns/views/FunnelChart'
 
-export const FunnelChart = createPattern({"name": "FunnelChart", "group": "charts", "title": "Funnel", "preset": "funnel"})
+export type { FunnelChartProps } from './patterns/views/FunnelChart'
+
+/** Funnel. */
+export const FunnelChart = createPattern(FunnelChartView)

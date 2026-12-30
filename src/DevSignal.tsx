@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevSignalView } from './patterns/views/DevSignal'
 
-export const DevSignal = createDomainPattern({"name": "DevSignal", "group": "app-dev", "title": "Analytics dashboard · Development of software", "preset": "trend"})
+export type { DevSignalProps } from './patterns/views/DevSignal'
+
+/** Analytics dashboard / Development of software. */
+export const DevSignal = createPattern(DevSignalView)

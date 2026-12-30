@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DrawerView } from './patterns/views/Drawer'
 
-export const Drawer = createPattern({"name": "Drawer", "group": "feedback", "title": "Sidebar"})
+export type { DrawerProps } from './patterns/views/Drawer'
+
+/** Sidebar. */
+export const Drawer = createPattern(DrawerView)

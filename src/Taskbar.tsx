@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TaskbarView } from './patterns/views/Taskbar'
 
-export const Taskbar = createPattern({"name": "Taskbar", "group": "os", "title": "Taskbar"})
+export type { TaskbarProps } from './patterns/views/Taskbar'
+
+/** Taskbar. */
+export const Taskbar = createPattern(TaskbarView)

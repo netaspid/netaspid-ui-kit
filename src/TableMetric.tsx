@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableMetricView } from './patterns/views/TableMetric'
 
-export const TableMetric = createDomainPattern({"name": "TableMetric", "group": "app-table", "title": "Period indicator · Restaurant", "preset": "metric"})
+export type { TableMetricProps } from './patterns/views/TableMetric'
+
+/** Period indicator / Restaurant. */
+export const TableMetric = createPattern(TableMetricView)

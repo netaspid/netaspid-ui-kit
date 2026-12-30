@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetValueFieldView } from './patterns/views/FleetValueField'
 
-export const FleetValueField = createDomainPattern({"name": "FleetValueField", "group": "app-fleet", "title": "Baseline deviation · Fleet management", "preset": "unit"})
+export type { FleetValueFieldProps } from './patterns/views/FleetValueField'
+
+/** Baseline deviation / Fleet management. */
+export const FleetValueField = createPattern(FleetValueFieldView)

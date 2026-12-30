@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseRelationView } from './patterns/views/ExpenseRelation'
 
-export const ExpenseRelation = createDomainPattern({"name": "ExpenseRelation", "group": "app-expense", "title": "Related item · Advance reports", "preset": "relation"})
+export type { ExpenseRelationProps } from './patterns/views/ExpenseRelation'
+
+/** Related item / Advance reports. */
+export const ExpenseRelation = createPattern(ExpenseRelationView)

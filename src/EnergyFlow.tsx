@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EnergyFlowView } from './patterns/views/EnergyFlow'
 
-export const EnergyFlow = createPattern({"name": "EnergyFlow", "group": "home", "title": "Energy flows", "preset": "net"})
+export type { EnergyFlowProps } from './patterns/views/EnergyFlow'
+
+/** Energy flows. */
+export const EnergyFlow = createPattern(EnergyFlowView)

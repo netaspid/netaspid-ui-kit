@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SmartAttributesView } from './patterns/views/SmartAttributes'
 
-export const SmartAttributes = createPattern({"name": "SmartAttributes", "group": "infrastructure", "title": "Disc readings", "preset": "tasks"})
+export type { SmartAttributesProps } from './patterns/views/SmartAttributes'
+
+/** Disc readings. */
+export const SmartAttributes = createPattern(SmartAttributesView)

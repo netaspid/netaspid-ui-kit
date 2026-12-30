@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VacuumMapView } from './patterns/views/VacuumMap'
 
-export const VacuumMap = createPattern({"name": "VacuumMap", "group": "home", "title": "Cleaning area", "preset": "map"})
+export type { VacuumMapProps } from './patterns/views/VacuumMap'
+
+/** Cleaning area. */
+export const VacuumMap = createPattern(VacuumMapView)

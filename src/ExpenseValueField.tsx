@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseValueFieldView } from './patterns/views/ExpenseValueField'
 
-export const ExpenseValueField = createDomainPattern({"name": "ExpenseValueField", "group": "app-expense", "title": "Baseline deviation · Advance reports", "preset": "unit"})
+export type { ExpenseValueFieldProps } from './patterns/views/ExpenseValueField'
+
+/** Baseline deviation / Advance reports. */
+export const ExpenseValueField = createPattern(ExpenseValueFieldView)

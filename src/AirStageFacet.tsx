@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirStageFacetView } from './patterns/views/AirStageFacet'
 
-export const AirStageFacet = createDomainPattern({"name": "AirStageFacet", "group": "app-air", "title": "Stage filter · Air quality", "preset": "facet"})
+export type { AirStageFacetProps } from './patterns/views/AirStageFacet'
+
+/** Stage filter / Air quality. */
+export const AirStageFacet = createPattern(AirStageFacetView)

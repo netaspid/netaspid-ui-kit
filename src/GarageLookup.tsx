@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageLookupView } from './patterns/views/GarageLookup'
 
-export const GarageLookup = createDomainPattern({"name": "GarageLookup", "group": "app-garage", "title": "Item lookup · Autoservice", "preset": "finder"})
+export type { GarageLookupProps } from './patterns/views/GarageLookup'
+
+/** Item lookup / Autoservice. */
+export const GarageLookup = createPattern(GarageLookupView)

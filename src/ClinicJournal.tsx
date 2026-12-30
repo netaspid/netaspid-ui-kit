@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicJournalView } from './patterns/views/ClinicJournal'
 
-export const ClinicJournal = createDomainPattern({"name": "ClinicJournal", "group": "app-clinic", "title": "Route history · Enrollment in the clinic", "preset": "log"})
+export type { ClinicJournalProps } from './patterns/views/ClinicJournal'
+
+/** Route history / Enrollment in the clinic. */
+export const ClinicJournal = createPattern(ClinicJournalView)

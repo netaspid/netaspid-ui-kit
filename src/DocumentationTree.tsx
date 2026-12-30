@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DocumentationTreeView } from './patterns/views/DocumentationTree'
 
-export const DocumentationTree = createPattern({"name": "DocumentationTree", "group": "web", "title": "Reference tree", "preset": "hierarchy"})
+export type { DocumentationTreeProps } from './patterns/views/DocumentationTree'
+
+/** Reference tree. */
+export const DocumentationTree = createPattern(DocumentationTreeView)

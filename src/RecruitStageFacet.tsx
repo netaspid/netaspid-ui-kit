@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitStageFacetView } from './patterns/views/RecruitStageFacet'
 
-export const RecruitStageFacet = createDomainPattern({"name": "RecruitStageFacet", "group": "app-recruit", "title": "Stage filter · Staff selection", "preset": "facet"})
+export type { RecruitStageFacetProps } from './patterns/views/RecruitStageFacet'
+
+/** Stage filter / Staff selection. */
+export const RecruitStageFacet = createPattern(RecruitStageFacetView)

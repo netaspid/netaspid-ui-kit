@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProductTourView } from './patterns/views/ProductTour'
 
-export const ProductTour = createPattern({"name": "ProductTour", "group": "landing", "title": "Service tour", "preset": "wizard"})
+export type { ProductTourProps } from './patterns/views/ProductTour'
+
+/** Service tour. */
+export const ProductTour = createPattern(ProductTourView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FailoverSwitchView } from './patterns/views/FailoverSwitch'
 
-export const FailoverSwitch = createPattern({"name": "FailoverSwitch", "group": "infrastructure", "title": "Active controller", "preset": "choice"})
+export type { FailoverSwitchProps } from './patterns/views/FailoverSwitch'
+
+/** Active controller. */
+export const FailoverSwitch = createPattern(FailoverSwitchView)

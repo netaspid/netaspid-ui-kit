@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelWeekdayPickerView } from './patterns/views/HotelWeekdayPicker'
 
-export const HotelWeekdayPicker = createDomainPattern({"name": "HotelWeekdayPicker", "group": "app-hotel", "title": "Repeat · Hotels", "preset": "special2"})
+export type { HotelWeekdayPickerProps } from './patterns/views/HotelWeekdayPicker'
+
+/** Recurrence / Hotels. */
+export const HotelWeekdayPicker = createPattern(HotelWeekdayPickerView)

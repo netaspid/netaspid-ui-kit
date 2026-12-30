@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TaskTileView } from './patterns/views/TaskTile'
 
-export const TaskTile = createPattern({"name": "TaskTile", "group": "patterns", "title": "Task tiles", "preset": "tasks"})
+export type { TaskTileProps } from './patterns/views/TaskTile'
+
+/** Task tiles. */
+export const TaskTile = createPattern(TaskTileView)

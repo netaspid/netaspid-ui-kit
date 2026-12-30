@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchValueFieldView } from './patterns/views/PitchValueField'
 
-export const PitchValueField = createDomainPattern({"name": "PitchValueField", "group": "app-pitch", "title": "Baseline deviation · Advertising agency", "preset": "unit"})
+export type { PitchValueFieldProps } from './patterns/views/PitchValueField'
+
+/** Baseline deviation / Advertising agency. */
+export const PitchValueField = createPattern(PitchValueFieldView)

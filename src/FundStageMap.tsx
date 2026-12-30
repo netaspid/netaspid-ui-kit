@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundStageMapView } from './patterns/views/FundStageMap'
 
-export const FundStageMap = createDomainPattern({"name": "FundStageMap", "group": "app-fund", "title": "Transition matrix · Charity", "preset": "matrix"})
+export type { FundStageMapProps } from './patterns/views/FundStageMap'
+
+/** Transition matrix / Charity. */
+export const FundStageMap = createPattern(FundStageMapView)

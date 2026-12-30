@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierPairView } from './patterns/views/CourierPair'
 
-export const CourierPair = createDomainPattern({"name": "CourierPair", "group": "app-courier", "title": "Record comparison · Courier delivery", "preset": "compare"})
+export type { CourierPairProps } from './patterns/views/CourierPair'
+
+/** Record comparison / Courier delivery. */
+export const CourierPair = createPattern(CourierPairView)

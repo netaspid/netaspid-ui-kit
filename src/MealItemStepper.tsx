@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealItemStepperView } from './patterns/views/MealItemStepper'
 
-export const MealItemStepper = createDomainPattern({"name": "MealItemStepper", "group": "app-meal", "title": "Number of seats · Delivery of food", "preset": "special5"})
+export type { MealItemStepperProps } from './patterns/views/MealItemStepper'
+
+/** Number of seats / Delivery of food. */
+export const MealItemStepper = createPattern(MealItemStepperView)

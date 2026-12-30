@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseMetricView } from './patterns/views/ExpenseMetric'
 
-export const ExpenseMetric = createDomainPattern({"name": "ExpenseMetric", "group": "app-expense", "title": "Period indicator · Advance reports", "preset": "metric"})
+export type { ExpenseMetricProps } from './patterns/views/ExpenseMetric'
+
+/** Period indicator / Advance reports. */
+export const ExpenseMetric = createPattern(ExpenseMetricView)

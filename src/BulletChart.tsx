@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BulletChartView } from './patterns/views/BulletChart'
 
-export const BulletChart = createPattern({"name": "BulletChart", "group": "charts", "title": "Plan and fact", "preset": "bullet"})
+export type { BulletChartProps } from './patterns/views/BulletChart'
+
+/** Plan and fact. */
+export const BulletChart = createPattern(BulletChartView)

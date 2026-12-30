@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseRelationView } from './patterns/views/CourseRelation'
 
-export const CourseRelation = createDomainPattern({"name": "CourseRelation", "group": "app-course", "title": "Related item · Online learning", "preset": "relation"})
+export type { CourseRelationProps } from './patterns/views/CourseRelation'
+
+/** Related item / Online learning. */
+export const CourseRelation = createPattern(CourseRelationView)

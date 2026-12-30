@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridReportView } from './patterns/views/GridReport'
 
-export const GridReport = createDomainPattern({"name": "GridReport", "group": "app-grid", "title": "Field export · The power grid", "preset": "report"})
+export type { GridReportProps } from './patterns/views/GridReport'
+
+/** Export report / The power grid. */
+export const GridReport = createPattern(GridReportView)

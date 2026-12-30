@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PriceHistoryView } from './patterns/views/PriceHistory'
 
-export const PriceHistory = createPattern({"name": "PriceHistory", "group": "shop", "title": "History of price", "preset": "scan"})
+export type { PriceHistoryProps } from './patterns/views/PriceHistory'
+
+/** History of price. */
+export const PriceHistory = createPattern(PriceHistoryView)

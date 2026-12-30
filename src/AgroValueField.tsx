@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroValueFieldView } from './patterns/views/AgroValueField'
 
-export const AgroValueField = createDomainPattern({"name": "AgroValueField", "group": "app-agro", "title": "Baseline deviation · Greenhouses", "preset": "unit"})
+export type { AgroValueFieldProps } from './patterns/views/AgroValueField'
+
+/** Baseline deviation / Greenhouses. */
+export const AgroValueField = createPattern(AgroValueFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitLookupView } from './patterns/views/RecruitLookup'
 
-export const RecruitLookup = createDomainPattern({"name": "RecruitLookup", "group": "app-recruit", "title": "Item lookup · Staff selection", "preset": "finder"})
+export type { RecruitLookupProps } from './patterns/views/RecruitLookup'
+
+/** Item lookup / Staff selection. */
+export const RecruitLookup = createPattern(RecruitLookupView)

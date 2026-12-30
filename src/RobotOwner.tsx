@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotOwnerView } from './patterns/views/RobotOwner'
 
-export const RobotOwner = createDomainPattern({"name": "RobotOwner", "group": "app-robot", "title": "Assignee selection · Robotics", "preset": "assign"})
+export type { RobotOwnerProps } from './patterns/views/RobotOwner'
+
+/** Assignee selection / Robotics. */
+export const RobotOwner = createPattern(RobotOwnerView)

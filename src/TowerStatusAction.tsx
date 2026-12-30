@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerStatusActionView } from './patterns/views/TowerStatusAction'
 
-export const TowerStatusAction = createDomainPattern({"name": "TowerStatusAction", "group": "app-tower", "title": "Status action · Telecom", "preset": "action"})
+export type { TowerStatusActionProps } from './patterns/views/TowerStatusAction'
+
+/** Status action / Telecom. */
+export const TowerStatusAction = createPattern(TowerStatusActionView)

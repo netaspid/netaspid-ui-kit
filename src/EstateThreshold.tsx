@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateThresholdView } from './patterns/views/EstateThreshold'
 
-export const EstateThreshold = createDomainPattern({"name": "EstateThreshold", "group": "app-estate", "title": "Threshold check · Real estate", "preset": "limit"})
+export type { EstateThresholdProps } from './patterns/views/EstateThreshold'
+
+/** Threshold check / Real estate. */
+export const EstateThreshold = createPattern(EstateThresholdView)

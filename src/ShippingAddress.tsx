@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ShippingAddressView } from './patterns/views/ShippingAddress'
 
-export const ShippingAddress = createPattern({"name": "ShippingAddress", "group": "shop", "title": "Address of receipt", "preset": "address"})
+export type { ShippingAddressProps } from './patterns/views/ShippingAddress'
+
+/** Address of receipt. */
+export const ShippingAddress = createPattern(ShippingAddressView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageBatchView } from './patterns/views/GarageBatch'
 
-export const GarageBatch = createDomainPattern({"name": "GarageBatch", "group": "app-garage", "title": "Batch operation · Autoservice", "preset": "bulk"})
+export type { GarageBatchProps } from './patterns/views/GarageBatch'
+
+/** Batch operation / Autoservice. */
+export const GarageBatch = createPattern(GarageBatchView)

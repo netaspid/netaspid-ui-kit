@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicySceneView } from './patterns/views/PolicyScene'
 
-export const PolicyScene = createDomainPattern({"name": "PolicyScene", "group": "scenarios", "title": "Verification of the application"})
+export type { PolicySceneProps } from './patterns/views/PolicyScene'
+
+/** Verification of the application. */
+export const PolicyScene = createPattern(PolicySceneView)

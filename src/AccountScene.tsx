@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountSceneView } from './patterns/views/AccountScene'
 
-export const AccountScene = createDomainPattern({"name": "AccountScene", "group": "scenarios", "title": "Limit setting"})
+export type { AccountSceneProps } from './patterns/views/AccountScene'
+
+/** Set limits. */
+export const AccountScene = createPattern(AccountSceneView)

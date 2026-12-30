@@ -1,10 +1,6 @@
 # Icon
 
-Pass a name from `IconName`. Size defaults to 24 pixels and contour to round. The SVG inherits text color and accepts SVG attributes such as `strokeWidth`. Supply a label for an accessible image or omit it for a decorative icon. An unknown name renders nothing.
-
-[Props and types](../../src/Icon.tsx)
-
-## Usage
+SVG icon from `IconName`. Size defaults to 24 pixels. A label gives the icon an accessible name.
 
 ```tsx
 import { Icon } from 'netaspid-ui-kit'

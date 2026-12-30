@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintStageRailView } from './patterns/views/PrintStageRail'
 
-export const PrintStageRail = createDomainPattern({"name": "PrintStageRail", "group": "app-print", "title": "Transition · Printing", "preset": "special0"})
+export type { PrintStageRailProps } from './patterns/views/PrintStageRail'
+
+/** Transition / Printing. */
+export const PrintStageRail = createPattern(PrintStageRailView)

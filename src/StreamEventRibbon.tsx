@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamEventRibbonView } from './patterns/views/StreamEventRibbon'
 
-export const StreamEventRibbon = createDomainPattern({"name": "StreamEventRibbon", "group": "app-stream", "title": "History · Streaming", "preset": "special3"})
+export type { StreamEventRibbonProps } from './patterns/views/StreamEventRibbon'
+
+/** History / Streaming. */
+export const StreamEventRibbon = createPattern(StreamEventRibbonView)

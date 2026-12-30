@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WorkloadGaugeView } from './patterns/views/WorkloadGauge'
 
-export const WorkloadGauge = createPattern({"name": "WorkloadGauge", "group": "patterns", "title": "Workload", "preset": "ring"})
+export type { WorkloadGaugeProps } from './patterns/views/WorkloadGauge'
+
+/** Workload. */
+export const WorkloadGauge = createPattern(WorkloadGaugeView)

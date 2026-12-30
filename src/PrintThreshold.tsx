@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintThresholdView } from './patterns/views/PrintThreshold'
 
-export const PrintThreshold = createDomainPattern({"name": "PrintThreshold", "group": "app-print", "title": "Threshold check · Printing", "preset": "limit"})
+export type { PrintThresholdProps } from './patterns/views/PrintThreshold'
+
+/** Threshold check / Printing. */
+export const PrintThreshold = createPattern(PrintThresholdView)

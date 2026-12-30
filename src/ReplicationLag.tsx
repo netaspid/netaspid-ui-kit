@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReplicationLagView } from './patterns/views/ReplicationLag'
 
-export const ReplicationLag = createPattern({"name": "ReplicationLag", "group": "infrastructure", "title": "Backlog of the copy", "preset": "scan"})
+export type { ReplicationLagProps } from './patterns/views/ReplicationLag'
+
+/** Backlog of the copy. */
+export const ReplicationLag = createPattern(ReplicationLagView)

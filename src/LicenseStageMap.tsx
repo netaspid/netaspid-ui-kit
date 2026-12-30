@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseStageMapView } from './patterns/views/LicenseStageMap'
 
-export const LicenseStageMap = createDomainPattern({"name": "LicenseStageMap", "group": "app-license", "title": "Transition matrix · Subscriptions and licences", "preset": "matrix"})
+export type { LicenseStageMapProps } from './patterns/views/LicenseStageMap'
+
+/** Transition matrix / Subscriptions and licences. */
+export const LicenseStageMap = createPattern(LicenseStageMapView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MentionsView } from './patterns/views/Mentions'
 
-export const Mentions = createPattern({"name": "Mentions", "group": "forms", "title": "Mention", "preset": "mention"})
+export type { MentionsProps } from './patterns/views/Mentions'
+
+/** Mention. */
+export const Mentions = createPattern(MentionsView)

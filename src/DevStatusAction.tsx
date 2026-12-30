@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevStatusActionView } from './patterns/views/DevStatusAction'
 
-export const DevStatusAction = createDomainPattern({"name": "DevStatusAction", "group": "app-dev", "title": "Status action · Development of software", "preset": "action"})
+export type { DevStatusActionProps } from './patterns/views/DevStatusAction'
+
+/** Status action / Development of software. */
+export const DevStatusAction = createPattern(DevStatusActionView)

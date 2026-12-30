@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ForecastCardView } from './patterns/views/ForecastCard'
 
-export const ForecastCard = createPattern({"name": "ForecastCard", "group": "crm", "title": "Sales forecast", "preset": "sheet"})
+export type { ForecastCardProps } from './patterns/views/ForecastCard'
+
+/** Sales forecast. */
+export const ForecastCard = createPattern(ForecastCardView)

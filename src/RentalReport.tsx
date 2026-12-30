@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalReportView } from './patterns/views/RentalReport'
 
-export const RentalReport = createDomainPattern({"name": "RentalReport", "group": "app-rental", "title": "Field export · Rental of equipment", "preset": "report"})
+export type { RentalReportProps } from './patterns/views/RentalReport'
+
+/** Export report / Rental of equipment. */
+export const RentalReport = createPattern(RentalReportView)

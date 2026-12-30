@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintCapacitySegmentsView } from './patterns/views/SprintCapacitySegments'
 
-export const SprintCapacitySegments = createDomainPattern({"name": "SprintCapacitySegments", "group": "app-sprint", "title": "Structure · Team resources", "preset": "special3"})
+export type { SprintCapacitySegmentsProps } from './patterns/views/SprintCapacitySegments'
+
+/** Structure / Team resources. */
+export const SprintCapacitySegments = createPattern(SprintCapacitySegmentsView)

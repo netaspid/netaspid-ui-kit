@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleRankView } from './patterns/views/LocaleRank'
 
-export const LocaleRank = createDomainPattern({"name": "LocaleRank", "group": "app-locale", "title": "Ranking · Translations", "preset": "rank"})
+export type { LocaleRankProps } from './patterns/views/LocaleRank'
+
+/** Ranking / Translations. */
+export const LocaleRank = createPattern(LocaleRankView)

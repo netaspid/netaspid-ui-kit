@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateAvatarGroupView } from './patterns/views/EstateAvatarGroup'
 
-export const EstateAvatarGroup = createDomainPattern({"name": "EstateAvatarGroup", "group": "app-estate", "title": "Team · Real estate", "preset": "special4"})
+export type { EstateAvatarGroupProps } from './patterns/views/EstateAvatarGroup'
+
+/** Team / Real estate. */
+export const EstateAvatarGroup = createPattern(EstateAvatarGroupView)

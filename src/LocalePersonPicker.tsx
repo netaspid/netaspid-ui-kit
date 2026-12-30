@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocalePersonPickerView } from './patterns/views/LocalePersonPicker'
 
-export const LocalePersonPicker = createDomainPattern({"name": "LocalePersonPicker", "group": "app-locale", "title": "Expert · Translations", "preset": "special5"})
+export type { LocalePersonPickerProps } from './patterns/views/LocalePersonPicker'
+
+/** Expert / Translations. */
+export const LocalePersonPicker = createPattern(LocalePersonPickerView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PlanSelectorView } from './patterns/views/PlanSelector'
 
-export const PlanSelector = createPattern({"name": "PlanSelector", "group": "landing", "title": "Rate selection", "preset": "choice"})
+export type { PlanSelectorProps } from './patterns/views/PlanSelector'
+
+/** Rate selection. */
+export const PlanSelector = createPattern(PlanSelectorView)

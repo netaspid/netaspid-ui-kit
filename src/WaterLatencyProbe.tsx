@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterLatencyProbeView } from './patterns/views/WaterLatencyProbe'
 
-export const WaterLatencyProbe = createDomainPattern({"name": "WaterLatencyProbe", "group": "app-water", "title": "Measurement · Water supply", "preset": "special2"})
+export type { WaterLatencyProbeProps } from './patterns/views/WaterLatencyProbe'
+
+/** Measurement / Water supply. */
+export const WaterLatencyProbe = createPattern(WaterLatencyProbeView)

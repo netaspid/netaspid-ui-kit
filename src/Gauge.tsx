@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GaugeView } from './patterns/views/Gauge'
 
-export const Gauge = createPattern({"name": "Gauge", "group": "charts", "title": "Scale"})
+export type { GaugeProps } from './patterns/views/Gauge'
+
+/** Scale. */
+export const Gauge = createPattern(GaugeView)

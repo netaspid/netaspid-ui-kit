@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarLookupView } from './patterns/views/SolarLookup'
 
-export const SolarLookup = createDomainPattern({"name": "SolarLookup", "group": "app-solar", "title": "Item lookup · Solar power", "preset": "finder"})
+export type { SolarLookupProps } from './patterns/views/SolarLookup'
+
+/** Item lookup / Solar power. */
+export const SolarLookup = createPattern(SolarLookupView)

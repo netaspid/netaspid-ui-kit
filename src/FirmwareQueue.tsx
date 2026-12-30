@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FirmwareQueueView } from './patterns/views/FirmwareQueue'
 
-export const FirmwareQueue = createPattern({"name": "FirmwareQueue", "group": "infrastructure", "title": "Firmware line", "preset": "queue"})
+export type { FirmwareQueueProps } from './patterns/views/FirmwareQueue'
+
+/** Firmware line. */
+export const FirmwareQueue = createPattern(FirmwareQueueView)

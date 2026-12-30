@@ -1,6 +1,8 @@
 import { useId, useState, type ComponentPropsWithRef } from 'react'
 import { Field, type FieldProps } from './Field'
+/** Props for TextArea. */
 export interface TextAreaProps extends ComponentPropsWithRef<'textarea'>, Pick<FieldProps, 'label' | 'error'> {}
+/** Enter multiline text. */
 export function TextArea({ label, id, error, maxLength, className = '', onChange, ...props }: TextAreaProps) {
   const generated = useId()
   const inputId = id ?? generated

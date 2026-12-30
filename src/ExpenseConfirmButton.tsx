@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseConfirmButtonView } from './patterns/views/ExpenseConfirmButton'
 
-export const ExpenseConfirmButton = createDomainPattern({"name": "ExpenseConfirmButton", "group": "app-expense", "title": "Confirmation · Advance reports", "preset": "special3"})
+export type { ExpenseConfirmButtonProps } from './patterns/views/ExpenseConfirmButton'
+
+/** Confirmation / Advance reports. */
+export const ExpenseConfirmButton = createPattern(ExpenseConfirmButtonView)

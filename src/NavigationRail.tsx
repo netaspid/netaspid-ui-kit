@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NavigationRailView } from './patterns/views/NavigationRail'
 
-export const NavigationRail = createPattern({"name": "NavigationRail", "group": "navigation", "title": "Narrow menu", "preset": "rail"})
+export type { NavigationRailProps } from './patterns/views/NavigationRail'
+
+/** Narrow menu. */
+export const NavigationRail = createPattern(NavigationRailView)

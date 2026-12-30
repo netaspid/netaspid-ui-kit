@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundBatchView } from './patterns/views/FundBatch'
 
-export const FundBatch = createDomainPattern({"name": "FundBatch", "group": "app-fund", "title": "Batch operation · Charity", "preset": "bulk"})
+export type { FundBatchProps } from './patterns/views/FundBatch'
+
+/** Batch operation / Charity. */
+export const FundBatch = createPattern(FundBatchView)

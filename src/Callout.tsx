@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CalloutView } from './patterns/views/Callout'
 
-export const Callout = createPattern({"name": "Callout", "group": "feedback", "title": "Explanation highlighted", "preset": "banner"})
+export type { CalloutProps } from './patterns/views/Callout'
+
+/** Explanation highlighted. */
+export const Callout = createPattern(CalloutView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterJournalView } from './patterns/views/WaterJournal'
 
-export const WaterJournal = createDomainPattern({"name": "WaterJournal", "group": "app-water", "title": "Route history · Water supply", "preset": "log"})
+export type { WaterJournalProps } from './patterns/views/WaterJournal'
+
+/** Route history / Water supply. */
+export const WaterJournal = createPattern(WaterJournalView)

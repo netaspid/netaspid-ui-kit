@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportShareView } from './patterns/views/SportShare'
 
-export const SportShare = createDomainPattern({"name": "SportShare", "group": "app-sport", "title": "Metric breakdown · Sports clubs", "preset": "split"})
+export type { SportShareProps } from './patterns/views/SportShare'
+
+/** Metric breakdown / Sports clubs. */
+export const SportShare = createPattern(SportShareView)

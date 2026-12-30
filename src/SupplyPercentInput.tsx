@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyPercentInputView } from './patterns/views/SupplyPercentInput'
 
-export const SupplyPercentInput = createDomainPattern({"name": "SupplyPercentInput", "group": "app-supply", "title": "Share · Procurement", "preset": "special1"})
+export type { SupplyPercentInputProps } from './patterns/views/SupplyPercentInput'
+
+/** Share / Procurement. */
+export const SupplyPercentInput = createPattern(SupplyPercentInputView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotTransferView } from './patterns/views/RobotTransfer'
 
-export const RobotTransfer = createDomainPattern({"name": "RobotTransfer", "group": "app-robot", "title": "Ownership transfer · Robotics", "preset": "handoff"})
+export type { RobotTransferProps } from './patterns/views/RobotTransfer'
+
+/** Ownership transfer / Robotics. */
+export const RobotTransfer = createPattern(RobotTransferView)

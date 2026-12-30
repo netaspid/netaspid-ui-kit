@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LocalizationPreviewView } from './patterns/views/LocalizationPreview'
 
-export const LocalizationPreview = createPattern({"name": "LocalizationPreview", "group": "patterns", "title": "Language options", "preset": "seg"})
+export type { LocalizationPreviewProps } from './patterns/views/LocalizationPreview'
+
+/** Language options. */
+export const LocalizationPreview = createPattern(LocalizationPreviewView)

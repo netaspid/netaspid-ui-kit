@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumStageFacetView } from './patterns/views/MuseumStageFacet'
 
-export const MuseumStageFacet = createDomainPattern({"name": "MuseumStageFacet", "group": "app-museum", "title": "Stage filter · Museum funds", "preset": "facet"})
+export type { MuseumStageFacetProps } from './patterns/views/MuseumStageFacet'
+
+/** Stage filter / Museum funds. */
+export const MuseumStageFacet = createPattern(MuseumStageFacetView)

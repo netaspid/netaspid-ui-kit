@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PolarAreaView } from './patterns/views/PolarArea'
 
-export const PolarArea = createPattern({"name": "PolarArea", "group": "charts", "title": "Polar sectors", "preset": "polar"})
+export type { PolarAreaProps } from './patterns/views/PolarArea'
+
+/** Polar sectors. */
+export const PolarArea = createPattern(PolarAreaView)

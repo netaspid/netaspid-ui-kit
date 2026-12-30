@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardProjectionView } from './patterns/views/OnboardProjection'
 
-export const OnboardProjection = createDomainPattern({"name": "OnboardProjection", "group": "app-onboard", "title": "Period forecast · Staff adaptation", "preset": "forecast"})
+export type { OnboardProjectionProps } from './patterns/views/OnboardProjection'
+
+/** Period forecast / Staff adaptation. */
+export const OnboardProjection = createPattern(OnboardProjectionView)

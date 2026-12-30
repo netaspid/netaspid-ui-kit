@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WindowSwitcherView } from './patterns/views/WindowSwitcher'
 
-export const WindowSwitcher = createPattern({"name": "WindowSwitcher", "group": "os", "title": "Choice of window", "preset": "gallery"})
+export type { WindowSwitcherProps } from './patterns/views/WindowSwitcher'
+
+/** Choice of window. */
+export const WindowSwitcher = createPattern(WindowSwitcherView)

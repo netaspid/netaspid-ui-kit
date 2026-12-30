@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueBatchView } from './patterns/views/VenueBatch'
 
-export const VenueBatch = createDomainPattern({"name": "VenueBatch", "group": "app-venue", "title": "Batch operation · Tickets and events", "preset": "bulk"})
+export type { VenueBatchProps } from './patterns/views/VenueBatch'
+
+/** Batch operation / Tickets and events. */
+export const VenueBatch = createPattern(VenueBatchView)

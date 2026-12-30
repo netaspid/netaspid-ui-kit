@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UptimeStripView } from './patterns/views/UptimeStrip'
 
-export const UptimeStrip = createPattern({"name": "UptimeStrip", "group": "monitoring", "title": "Availability by day"})
+export type { UptimeStripProps } from './patterns/views/UptimeStrip'
+
+/** Availability by day. */
+export const UptimeStrip = createPattern(UptimeStripView)

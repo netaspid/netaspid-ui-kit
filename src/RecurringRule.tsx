@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RecurringRuleView } from './patterns/views/RecurringRule'
 
-export const RecurringRule = createPattern({"name": "RecurringRule", "group": "patterns", "title": "Repeat condition", "preset": "multi"})
+export type { RecurringRuleProps } from './patterns/views/RecurringRule'
+
+/** Recurrence rule. */
+export const RecurringRule = createPattern(RecurringRuleView)

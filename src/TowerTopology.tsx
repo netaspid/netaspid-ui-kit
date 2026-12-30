@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerTopologyView } from './patterns/views/TowerTopology'
 
-export const TowerTopology = createDomainPattern({"name": "TowerTopology", "group": "app-tower", "title": "Links · Telecom", "preset": "special5"})
+export type { TowerTopologyProps } from './patterns/views/TowerTopology'
+
+/** Links / Telecom. */
+export const TowerTopology = createPattern(TowerTopologyView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveIdentityView } from './patterns/views/MoveIdentity'
 
-export const MoveIdentity = createDomainPattern({"name": "MoveIdentity", "group": "app-move", "title": "Item details · Relocations", "preset": "identity"})
+export type { MoveIdentityProps } from './patterns/views/MoveIdentity'
+
+/** Item details / Relocations. */
+export const MoveIdentity = createPattern(MoveIdentityView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsIdentityView } from './patterns/views/ReturnsIdentity'
 
-export const ReturnsIdentity = createDomainPattern({"name": "ReturnsIdentity", "group": "app-returns", "title": "Item details · Reverse logistics", "preset": "identity"})
+export type { ReturnsIdentityProps } from './patterns/views/ReturnsIdentity'
+
+/** Item details / Reverse logistics. */
+export const ReturnsIdentity = createPattern(ReturnsIdentityView)

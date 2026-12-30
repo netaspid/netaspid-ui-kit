@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopShareView } from './patterns/views/WorkshopShare'
 
-export const WorkshopShare = createDomainPattern({"name": "WorkshopShare", "group": "app-workshop", "title": "Metric breakdown · Production", "preset": "split"})
+export type { WorkshopShareProps } from './patterns/views/WorkshopShare'
+
+/** Metric breakdown / Production. */
+export const WorkshopShare = createPattern(WorkshopShareView)

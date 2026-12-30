@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueLookupView } from './patterns/views/VenueLookup'
 
-export const VenueLookup = createDomainPattern({"name": "VenueLookup", "group": "app-venue", "title": "Item lookup · Tickets and events", "preset": "finder"})
+export type { VenueLookupProps } from './patterns/views/VenueLookup'
+
+/** Item lookup / Tickets and events. */
+export const VenueLookup = createPattern(VenueLookupView)

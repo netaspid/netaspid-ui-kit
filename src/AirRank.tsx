@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirRankView } from './patterns/views/AirRank'
 
-export const AirRank = createDomainPattern({"name": "AirRank", "group": "app-air", "title": "Ranking · Air quality", "preset": "rank"})
+export type { AirRankProps } from './patterns/views/AirRank'
+
+/** Ranking / Air quality. */
+export const AirRank = createPattern(AirRankView)

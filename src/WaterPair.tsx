@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterPairView } from './patterns/views/WaterPair'
 
-export const WaterPair = createDomainPattern({"name": "WaterPair", "group": "app-water", "title": "Record comparison · Water supply", "preset": "compare"})
+export type { WaterPairProps } from './patterns/views/WaterPair'
+
+/** Record comparison / Water supply. */
+export const WaterPair = createPattern(WaterPairView)

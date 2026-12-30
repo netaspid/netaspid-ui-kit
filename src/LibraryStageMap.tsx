@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryStageMapView } from './patterns/views/LibraryStageMap'
 
-export const LibraryStageMap = createDomainPattern({"name": "LibraryStageMap", "group": "app-library", "title": "Transition matrix · Library", "preset": "matrix"})
+export type { LibraryStageMapProps } from './patterns/views/LibraryStageMap'
+
+/** Transition matrix / Library. */
+export const LibraryStageMap = createPattern(LibraryStageMapView)

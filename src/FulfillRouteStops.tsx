@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillRouteStopsView } from './patterns/views/FulfillRouteStops'
 
-export const FulfillRouteStops = createDomainPattern({"name": "FulfillRouteStops", "group": "app-fulfill", "title": "Pathway · Warehouse and equipment", "preset": "special1"})
+export type { FulfillRouteStopsProps } from './patterns/views/FulfillRouteStops'
+
+/** Pathway / Warehouse and equipment. */
+export const FulfillRouteStops = createPattern(FulfillRouteStopsView)

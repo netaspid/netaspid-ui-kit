@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleConfirmButtonView } from './patterns/views/LocaleConfirmButton'
 
-export const LocaleConfirmButton = createDomainPattern({"name": "LocaleConfirmButton", "group": "app-locale", "title": "Confirmation · Translations", "preset": "special3"})
+export type { LocaleConfirmButtonProps } from './patterns/views/LocaleConfirmButton'
+
+/** Confirmation / Translations. */
+export const LocaleConfirmButton = createPattern(LocaleConfirmButtonView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldSceneView } from './patterns/views/FieldScene'
 
-export const FieldScene = createDomainPattern({"name": "FieldScene", "group": "scenarios", "title": "Brigade route"})
+export type { FieldSceneProps } from './patterns/views/FieldScene'
+
+/** Brigade route. */
+export const FieldScene = createPattern(FieldSceneView)

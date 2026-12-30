@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelQuantityStepperView } from './patterns/views/HotelQuantityStepper'
 
-export const HotelQuantityStepper = createDomainPattern({"name": "HotelQuantityStepper", "group": "app-hotel", "title": "Places · Hotels", "preset": "special5"})
+export type { HotelQuantityStepperProps } from './patterns/views/HotelQuantityStepper'
+
+/** Places / Hotels. */
+export const HotelQuantityStepper = createPattern(HotelQuantityStepperView)

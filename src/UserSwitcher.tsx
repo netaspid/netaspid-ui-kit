@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UserSwitcherView } from './patterns/views/UserSwitcher'
 
-export const UserSwitcher = createPattern({"name": "UserSwitcher", "group": "os", "title": "Change of user", "preset": "person"})
+export type { UserSwitcherProps } from './patterns/views/UserSwitcher'
+
+/** Switch user. */
+export const UserSwitcher = createPattern(UserSwitcherView)

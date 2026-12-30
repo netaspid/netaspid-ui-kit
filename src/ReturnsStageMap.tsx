@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsStageMapView } from './patterns/views/ReturnsStageMap'
 
-export const ReturnsStageMap = createDomainPattern({"name": "ReturnsStageMap", "group": "app-returns", "title": "Transition matrix · Reverse logistics", "preset": "matrix"})
+export type { ReturnsStageMapProps } from './patterns/views/ReturnsStageMap'
+
+/** Transition matrix / Reverse logistics. */
+export const ReturnsStageMap = createPattern(ReturnsStageMapView)

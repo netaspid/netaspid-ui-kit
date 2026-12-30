@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildSceneView } from './patterns/views/BuildScene'
 
-export const BuildScene = createDomainPattern({"name": "BuildScene", "group": "scenarios", "title": "Assembly time"})
+export type { BuildSceneProps } from './patterns/views/BuildScene'
+
+/** Assembly time. */
+export const BuildScene = createPattern(BuildSceneView)

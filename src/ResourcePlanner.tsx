@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ResourcePlannerView } from './patterns/views/ResourcePlanner'
 
-export const ResourcePlanner = createPattern({"name": "ResourcePlanner", "group": "scenarios", "title": "Resource bookings"})
+export type { ResourcePlannerProps } from './patterns/views/ResourcePlanner'
+
+/** Resource bookings. */
+export const ResourcePlanner = createPattern(ResourcePlannerView)

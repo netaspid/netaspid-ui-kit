@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HomeDashboardView } from './patterns/views/HomeDashboard'
 
-export const HomeDashboard = createPattern({"name": "HomeDashboard", "group": "templates", "title": "Home panel", "preset": "gallery"})
+export type { HomeDashboardProps } from './patterns/views/HomeDashboard'
+
+/** Home panel. */
+export const HomeDashboard = createPattern(HomeDashboardView)

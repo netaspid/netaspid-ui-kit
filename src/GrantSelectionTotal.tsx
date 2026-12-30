@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantSelectionTotalView } from './patterns/views/GrantSelectionTotal'
 
-export const GrantSelectionTotal = createDomainPattern({"name": "GrantSelectionTotal", "group": "app-grant", "title": "Selection total · Grants", "preset": "sum"})
+export type { GrantSelectionTotalProps } from './patterns/views/GrantSelectionTotal'
+
+/** Selection total / Grants. */
+export const GrantSelectionTotal = createPattern(GrantSelectionTotalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ValidationHintView } from './patterns/views/ValidationHint'
 
-export const ValidationHint = createPattern({"name": "ValidationHint", "group": "forms", "title": "Symbols counter", "preset": "validate"})
+export type { ValidationHintProps } from './patterns/views/ValidationHint'
+
+/** Symbols counter. */
+export const ValidationHint = createPattern(ValidationHintView)

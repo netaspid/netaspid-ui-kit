@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoItemStepperView } from './patterns/views/CargoItemStepper'
 
-export const CargoItemStepper = createDomainPattern({"name": "CargoItemStepper", "group": "app-cargo", "title": "Number of seats · Transportation", "preset": "special5"})
+export type { CargoItemStepperProps } from './patterns/views/CargoItemStepper'
+
+/** Number of seats / Transportation. */
+export const CargoItemStepper = createPattern(CargoItemStepperView)

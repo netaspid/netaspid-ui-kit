@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetBookingView } from './patterns/views/DatasetBooking'
 
-export const DatasetBooking = createDomainPattern({"name": "DatasetBooking", "group": "app-dataset", "title": "Scheduled action · Data markup", "preset": "plan"})
+export type { DatasetBookingProps } from './patterns/views/DatasetBooking'
+
+/** Scheduled action / Data markup. */
+export const DatasetBooking = createPattern(DatasetBookingView)

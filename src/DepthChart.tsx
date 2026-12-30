@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DepthChartView } from './patterns/views/DepthChart'
 
-export const DepthChart = createPattern({"name": "DepthChart", "group": "charts", "title": "A glass of applications", "preset": "depth"})
+export type { DepthChartProps } from './patterns/views/DepthChart'
+
+/** A glass of applications. */
+export const DepthChart = createPattern(DepthChartView)

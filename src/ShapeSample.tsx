@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ShapeSampleView } from './patterns/views/ShapeSample'
 
-export const ShapeSample = createPattern({"name": "ShapeSample", "group": "basic", "title": "Corner shape", "preset": "shape"})
+export type { ShapeSampleProps } from './patterns/views/ShapeSample'
+
+/** Corner shape. */
+export const ShapeSample = createPattern(ShapeSampleView)

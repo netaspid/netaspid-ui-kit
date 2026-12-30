@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryRuleView } from './patterns/views/LibraryRule'
 
-export const LibraryRule = createDomainPattern({"name": "LibraryRule", "group": "app-library", "title": "Selection rule · Library", "preset": "filter"})
+export type { LibraryRuleProps } from './patterns/views/LibraryRule'
+
+/** Selection rule / Library. */
+export const LibraryRule = createPattern(LibraryRuleView)

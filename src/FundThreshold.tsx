@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundThresholdView } from './patterns/views/FundThreshold'
 
-export const FundThreshold = createDomainPattern({"name": "FundThreshold", "group": "app-fund", "title": "Threshold check · Charity", "preset": "limit"})
+export type { FundThresholdProps } from './patterns/views/FundThreshold'
+
+/** Threshold check / Charity. */
+export const FundThreshold = createPattern(FundThresholdView)

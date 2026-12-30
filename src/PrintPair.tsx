@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintPairView } from './patterns/views/PrintPair'
 
-export const PrintPair = createDomainPattern({"name": "PrintPair", "group": "app-print", "title": "Record comparison · Printing", "preset": "compare"})
+export type { PrintPairProps } from './patterns/views/PrintPair'
+
+/** Record comparison / Printing. */
+export const PrintPair = createPattern(PrintPairView)

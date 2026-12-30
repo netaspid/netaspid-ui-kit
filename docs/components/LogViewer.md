@@ -1,8 +1,6 @@
 # LogViewer
 
-**The flow of events** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
-
-## Usage
+The flow of events. Pass `rows` with unique IDs. `onChange` reports the active record, selection and view state.
 
 ```tsx
 import { LogViewer } from 'netaspid-ui-kit'
@@ -22,19 +20,3 @@ export const example = (
   />
 )
 ```
-
-## Props
-
-Props and event handlers are optional unless marked as required.
-
-`rows?: readonly GridRecord[]` supplies the records. An empty array displays the empty state. Each record has a unique string `id` and a display `name`. The `stage` and `owner` indices range from 0 to 3. Use rubles for `amount`, a percentage from 0 to 100 for `pct`, and a day in December for `date`. The optional `ic: IconName` defaults to `folder`.
-
-`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
-
-## Output and events
-
-`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
-
-When you supply `rows`, the snapshot includes `activeId` and `selectedIds` with their original keys. Internal fields `id` and `sel` use indices. The snapshot also includes the sort column `sort`, direction `sign`, filter `query` and zero-based page `page`.
-
-`onAction?(command: string)` receives the command identifier on activation. Examples include `mode:0`, `pick:0`.

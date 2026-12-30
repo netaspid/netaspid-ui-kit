@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintValueFieldView } from './patterns/views/PrintValueField'
 
-export const PrintValueField = createDomainPattern({"name": "PrintValueField", "group": "app-print", "title": "Baseline deviation · Printing", "preset": "unit"})
+export type { PrintValueFieldProps } from './patterns/views/PrintValueField'
+
+/** Baseline deviation / Printing. */
+export const PrintValueField = createPattern(PrintValueFieldView)

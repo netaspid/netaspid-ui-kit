@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardTransferView } from './patterns/views/OnboardTransfer'
 
-export const OnboardTransfer = createDomainPattern({"name": "OnboardTransfer", "group": "app-onboard", "title": "Ownership transfer · Staff adaptation", "preset": "handoff"})
+export type { OnboardTransferProps } from './patterns/views/OnboardTransfer'
+
+/** Ownership transfer / Staff adaptation. */
+export const OnboardTransfer = createPattern(OnboardTransferView)

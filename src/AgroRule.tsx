@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroRuleView } from './patterns/views/AgroRule'
 
-export const AgroRule = createDomainPattern({"name": "AgroRule", "group": "app-agro", "title": "Selection rule · Greenhouses", "preset": "filter"})
+export type { AgroRuleProps } from './patterns/views/AgroRule'
+
+/** Selection rule / Greenhouses. */
+export const AgroRule = createPattern(AgroRuleView)

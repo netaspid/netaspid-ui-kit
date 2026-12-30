@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirPairView } from './patterns/views/AirPair'
 
-export const AirPair = createDomainPattern({"name": "AirPair", "group": "app-air", "title": "Record comparison · Air quality", "preset": "compare"})
+export type { AirPairProps } from './patterns/views/AirPair'
+
+/** Record comparison / Air quality. */
+export const AirPair = createPattern(AirPairView)

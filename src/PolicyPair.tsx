@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyPairView } from './patterns/views/PolicyPair'
 
-export const PolicyPair = createDomainPattern({"name": "PolicyPair", "group": "app-policy", "title": "Record comparison · Insurance", "preset": "compare"})
+export type { PolicyPairProps } from './patterns/views/PolicyPair'
+
+/** Record comparison / Insurance. */
+export const PolicyPair = createPattern(PolicyPairView)

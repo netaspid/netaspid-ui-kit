@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ShortcutInputView } from './patterns/views/ShortcutInput'
 
-export const ShortcutInput = createPattern({"name": "ShortcutInput", "group": "forms", "title": "Entering a combination", "preset": "key"})
+export type { ShortcutInputProps } from './patterns/views/ShortcutInput'
+
+/** Entering a combination. */
+export const ShortcutInput = createPattern(ShortcutInputView)

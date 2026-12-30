@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractBatchView } from './patterns/views/ContractBatch'
 
-export const ContractBatch = createDomainPattern({"name": "ContractBatch", "group": "app-contract", "title": "Batch operation · Contracts", "preset": "bulk"})
+export type { ContractBatchProps } from './patterns/views/ContractBatch'
+
+/** Batch operation / Contracts. */
+export const ContractBatch = createPattern(ContractBatchView)

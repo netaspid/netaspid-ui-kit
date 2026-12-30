@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalAvatarGroupView } from './patterns/views/MunicipalAvatarGroup'
 
-export const MunicipalAvatarGroup = createDomainPattern({"name": "MunicipalAvatarGroup", "group": "app-municipal", "title": "Team · Urban services", "preset": "special4"})
+export type { MunicipalAvatarGroupProps } from './patterns/views/MunicipalAvatarGroup'
+
+/** Team / Urban services. */
+export const MunicipalAvatarGroup = createPattern(MunicipalAvatarGroupView)

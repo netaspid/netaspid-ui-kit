@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HomeModesView } from './patterns/views/HomeModes'
 
-export const HomeModes = createPattern({"name": "HomeModes", "group": "home", "title": "House modes", "preset": "choice"})
+export type { HomeModesProps } from './patterns/views/HomeModes'
+
+/** House modes. */
+export const HomeModes = createPattern(HomeModesView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaMetricView } from './patterns/views/MediaMetric'
 
-export const MediaMetric = createDomainPattern({"name": "MediaMetric", "group": "app-media", "title": "Period indicator · Media planning", "preset": "metric"})
+export type { MediaMetricProps } from './patterns/views/MediaMetric'
+
+/** Period indicator / Media planning. */
+export const MediaMetric = createPattern(MediaMetricView)

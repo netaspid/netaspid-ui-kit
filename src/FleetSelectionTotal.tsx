@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetSelectionTotalView } from './patterns/views/FleetSelectionTotal'
 
-export const FleetSelectionTotal = createDomainPattern({"name": "FleetSelectionTotal", "group": "app-fleet", "title": "Selection total · Fleet management", "preset": "sum"})
+export type { FleetSelectionTotalProps } from './patterns/views/FleetSelectionTotal'
+
+/** Selection total / Fleet management. */
+export const FleetSelectionTotal = createPattern(FleetSelectionTotalView)

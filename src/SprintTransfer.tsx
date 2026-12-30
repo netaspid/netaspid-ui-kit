@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintTransferView } from './patterns/views/SprintTransfer'
 
-export const SprintTransfer = createDomainPattern({"name": "SprintTransfer", "group": "app-sprint", "title": "Ownership transfer · Team resources", "preset": "handoff"})
+export type { SprintTransferProps } from './patterns/views/SprintTransfer'
+
+/** Ownership transfer / Team resources. */
+export const SprintTransfer = createPattern(SprintTransferView)

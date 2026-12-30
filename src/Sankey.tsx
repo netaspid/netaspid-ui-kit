@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SankeyView } from './patterns/views/Sankey'
 
-export const Sankey = createPattern({"name": "Sankey", "group": "charts", "title": "Flow chart"})
+export type { SankeyProps } from './patterns/views/Sankey'
+
+/** Flow chart. */
+export const Sankey = createPattern(SankeyView)

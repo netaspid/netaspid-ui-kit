@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseRuleView } from './patterns/views/LicenseRule'
 
-export const LicenseRule = createDomainPattern({"name": "LicenseRule", "group": "app-license", "title": "Selection rule · Subscriptions and licences", "preset": "filter"})
+export type { LicenseRuleProps } from './patterns/views/LicenseRule'
+
+/** Selection rule / Subscriptions and licences. */
+export const LicenseRule = createPattern(LicenseRuleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstatePairView } from './patterns/views/EstatePair'
 
-export const EstatePair = createDomainPattern({"name": "EstatePair", "group": "app-estate", "title": "Record comparison · Real estate", "preset": "compare"})
+export type { EstatePairProps } from './patterns/views/EstatePair'
+
+/** Record comparison / Real estate. */
+export const EstatePair = createPattern(EstatePairView)

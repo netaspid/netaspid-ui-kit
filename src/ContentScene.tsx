@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentSceneView } from './patterns/views/ContentScene'
 
-export const ContentScene = createDomainPattern({"name": "ContentScene", "group": "scenarios", "title": "Editorial cycle"})
+export type { ContentSceneProps } from './patterns/views/ContentScene'
+
+/** Editorial cycle. */
+export const ContentScene = createPattern(ContentSceneView)

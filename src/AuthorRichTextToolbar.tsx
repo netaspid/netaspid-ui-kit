@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorRichTextToolbarView } from './patterns/views/AuthorRichTextToolbar'
 
-export const AuthorRichTextToolbar = createDomainPattern({"name": "AuthorRichTextToolbar", "group": "app-author", "title": "Note · Publisher", "preset": "special4"})
+export type { AuthorRichTextToolbarProps } from './patterns/views/AuthorRichTextToolbar'
+
+/** Note / Publisher. */
+export const AuthorRichTextToolbar = createPattern(AuthorRichTextToolbarView)

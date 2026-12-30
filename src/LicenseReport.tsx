@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseReportView } from './patterns/views/LicenseReport'
 
-export const LicenseReport = createDomainPattern({"name": "LicenseReport", "group": "app-license", "title": "Field export · Subscriptions and licences", "preset": "report"})
+export type { LicenseReportProps } from './patterns/views/LicenseReport'
+
+/** Export report / Subscriptions and licences. */
+export const LicenseReport = createPattern(LicenseReportView)

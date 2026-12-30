@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyRelationView } from './patterns/views/SupplyRelation'
 
-export const SupplyRelation = createDomainPattern({"name": "SupplyRelation", "group": "app-supply", "title": "Related item · Procurement", "preset": "relation"})
+export type { SupplyRelationProps } from './patterns/views/SupplyRelation'
+
+/** Related item / Procurement. */
+export const SupplyRelation = createPattern(SupplyRelationView)

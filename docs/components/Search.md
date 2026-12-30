@@ -1,10 +1,6 @@
 # Search
 
-A labeled Input with a search icon and native search type. Read the text from `event.target.value` in the change handler to filter application data.
-
-[Props and types](../../src/Search.tsx)
-
-## Usage
+A search input with an icon. Read the query from `event.target.value`.
 
 ```tsx
 import { Search } from 'netaspid-ui-kit'

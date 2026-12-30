@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintThresholdView } from './patterns/views/SprintThreshold'
 
-export const SprintThreshold = createDomainPattern({"name": "SprintThreshold", "group": "app-sprint", "title": "Threshold check · Team resources", "preset": "limit"})
+export type { SprintThresholdProps } from './patterns/views/SprintThreshold'
+
+/** Threshold check / Team resources. */
+export const SprintThreshold = createPattern(SprintThresholdView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { QueryEditorView } from './patterns/views/QueryEditor'
 
-export const QueryEditor = createPattern({"name": "QueryEditor", "group": "advanced", "title": "Fragments of the request", "preset": "tokens"})
+export type { QueryEditorProps } from './patterns/views/QueryEditor'
+
+/** Fragments of the request. */
+export const QueryEditor = createPattern(QueryEditorView)

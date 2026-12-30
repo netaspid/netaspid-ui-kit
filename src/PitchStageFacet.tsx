@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchStageFacetView } from './patterns/views/PitchStageFacet'
 
-export const PitchStageFacet = createDomainPattern({"name": "PitchStageFacet", "group": "app-pitch", "title": "Stage filter · Advertising agency", "preset": "facet"})
+export type { PitchStageFacetProps } from './patterns/views/PitchStageFacet'
+
+/** Stage filter / Advertising agency. */
+export const PitchStageFacet = createPattern(PitchStageFacetView)

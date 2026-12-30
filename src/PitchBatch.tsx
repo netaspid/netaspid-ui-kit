@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchBatchView } from './patterns/views/PitchBatch'
 
-export const PitchBatch = createDomainPattern({"name": "PitchBatch", "group": "app-pitch", "title": "Batch operation · Advertising agency", "preset": "bulk"})
+export type { PitchBatchProps } from './patterns/views/PitchBatch'
+
+/** Batch operation / Advertising agency. */
+export const PitchBatch = createPattern(PitchBatchView)

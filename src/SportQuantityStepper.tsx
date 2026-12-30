@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportQuantityStepperView } from './patterns/views/SportQuantityStepper'
 
-export const SportQuantityStepper = createDomainPattern({"name": "SportQuantityStepper", "group": "app-sport", "title": "Places · Sports clubs", "preset": "special5"})
+export type { SportQuantityStepperProps } from './patterns/views/SportQuantityStepper'
+
+/** Places / Sports clubs. */
+export const SportQuantityStepper = createPattern(SportQuantityStepperView)

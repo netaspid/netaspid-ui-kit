@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetWeekdayPickerView } from './patterns/views/MeetWeekdayPicker'
 
-export const MeetWeekdayPicker = createDomainPattern({"name": "MeetWeekdayPicker", "group": "app-meet", "title": "Repeat · Negotiating", "preset": "special2"})
+export type { MeetWeekdayPickerProps } from './patterns/views/MeetWeekdayPicker'
+
+/** Recurrence / Negotiating. */
+export const MeetWeekdayPicker = createPattern(MeetWeekdayPickerView)

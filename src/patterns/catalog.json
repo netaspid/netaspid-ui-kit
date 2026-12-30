@@ -271,7 +271,7 @@
     },
     "DataGrid": {
       "name": "DataGrid",
-      "title": "Registry with sorting",
+      "title": "Sortable data grid",
       "group": "data"
     },
     "VirtualTable": {
@@ -366,7 +366,7 @@
     },
     "OfflineState": {
       "name": "OfflineState",
-      "title": "No, no",
+      "title": "Offline",
       "group": "feedback"
     },
     "LoadingState": {
@@ -531,7 +531,7 @@
     },
     "RAID": {
       "name": "RAID",
-      "title": "RAID-group",
+      "title": "RAID group",
       "group": "infrastructure"
     },
     "StoragePool": {
@@ -566,7 +566,7 @@
     },
     "Rebuild": {
       "name": "Rebuild",
-      "title": "Massif restoration",
+      "title": "RAID rebuild",
       "group": "infrastructure"
     },
     "Health": {
@@ -581,7 +581,7 @@
     },
     "PanelEditor": {
       "name": "PanelEditor",
-      "title": "Panel setting",
+      "title": "Panel settings",
       "group": "advanced"
     },
     "TimeRange": {
@@ -616,12 +616,12 @@
     },
     "ShortcutEditor": {
       "name": "ShortcutEditor",
-      "title": "Hot keys",
+      "title": "Keyboard shortcuts",
       "group": "advanced"
     },
     "ThemeEditor": {
       "name": "ThemeEditor",
-      "title": "Editor of the topic",
+      "title": "Theme editor",
       "group": "advanced"
     },
     "PreferencesIO": {
@@ -666,7 +666,7 @@
     },
     "Account": {
       "name": "Account",
-      "title": "Personal office",
+      "title": "Personal account",
       "group": "templates"
     },
     "MetricToken": {
@@ -725,7 +725,7 @@
     },
     "ActivityFeed": {
       "name": "ActivityFeed",
-      "title": "History of the object",
+      "title": "Activity history",
       "group": "patterns",
       "icon": "clock"
     },
@@ -899,7 +899,7 @@
     },
     "CheckoutFlow": {
       "name": "CheckoutFlow",
-      "title": "Ordering",
+      "title": "Checkout",
       "group": "scenarios",
       "icon": "bag"
     },
@@ -1143,7 +1143,7 @@
     },
     "SiteSearch": {
       "name": "SiteSearch",
-      "title": "Searching the site",
+      "title": "Site search",
       "group": "web",
       "relatedScenario": "KnowledgeSite",
       "icon": "search"
@@ -1241,7 +1241,7 @@
     },
     "LeadForm": {
       "name": "LeadForm",
-      "title": "Form of application",
+      "title": "Lead form",
       "group": "landing",
       "relatedScenario": "LaunchPage",
       "icon": "mail"
@@ -1396,166 +1396,67 @@
     "TextButton": {
       "name": "TextButton",
       "title": "Text button",
-      "group": "basic",
-      "recipe": [
-        "text",
-        "Restore",
-        []
-      ]
+      "group": "basic"
     },
     "FloatingAction": {
       "name": "FloatingAction",
       "title": "Floating action",
-      "group": "basic",
-      "recipe": [
-        "fab",
-        "Create",
-        [
-          "plus"
-        ]
-      ]
+      "group": "basic"
     },
     "ToggleButton": {
       "name": "ToggleButton",
       "title": "Fixed button",
-      "group": "basic",
-      "recipe": [
-        "toggle",
-        "Secure",
-        [
-          "pin"
-        ]
-      ]
+      "group": "basic"
     },
     "ActionTile": {
       "name": "ActionTile",
       "title": "Action tiles",
-      "group": "basic",
-      "recipe": [
-        "tile",
-        "New board",
-        [
-          "board"
-        ]
-      ]
+      "group": "basic"
     },
     "LoadingButton": {
       "name": "LoadingButton",
       "title": "Waiting button",
-      "group": "basic",
-      "recipe": [
-        "busy",
-        "Save",
-        [
-          "save"
-        ]
-      ]
+      "group": "basic"
     },
     "ConfirmButton": {
       "name": "ConfirmButton",
       "title": "Protected action",
-      "group": "basic",
-      "recipe": [
-        "confirm",
-        "Delete publication",
-        [
-          "archive"
-        ]
-      ]
+      "group": "basic"
     },
     "CopyButton": {
       "name": "CopyButton",
       "title": "Copying the value",
-      "group": "basic",
-      "recipe": [
-        "copy",
-        "INV-30482",
-        []
-      ]
+      "group": "basic"
     },
     "CounterButton": {
       "name": "CounterButton",
       "title": "Counter button",
-      "group": "basic",
-      "recipe": [
-        "qty",
-        "In a selection",
-        [
-          "bookmark"
-        ]
-      ]
+      "group": "basic"
     },
     "DropdownButton": {
       "name": "DropdownButton",
       "title": "Menu button",
-      "group": "basic",
-      "recipe": [
-        "menu",
-        "Send",
-        [
-          "Letter",
-          "By reference",
-          "Team"
-        ]
-      ]
+      "group": "basic"
     },
     "Toolbar": {
       "name": "Toolbar",
       "title": "Toolbar",
-      "group": "basic",
-      "recipe": [
-        "tool",
-        "Object",
-        [
-          "edit",
-          "copy",
-          "lock",
-          "trash"
-        ]
-      ]
+      "group": "basic"
     },
     "ActionRail": {
       "name": "ActionRail",
       "title": "Vertical panel",
-      "group": "basic",
-      "recipe": [
-        "rail",
-        "Tools",
-        [
-          "cursor",
-          "type",
-          "shapes",
-          "comment"
-        ]
-      ]
+      "group": "basic"
     },
     "SegmentedControl": {
       "name": "SegmentedControl",
       "title": "Segments of selection",
-      "group": "basic",
-      "recipe": [
-        "seg",
-        "Period",
-        [
-          "Day",
-          "Week",
-          "A month"
-        ]
-      ]
+      "group": "basic"
     },
     "ToggleGroup": {
       "name": "ToggleGroup",
       "title": "Group of flags",
-      "group": "basic",
-      "recipe": [
-        "multi",
-        "Channels",
-        [
-          "Mail",
-          "Chat",
-          "SMS"
-        ]
-      ]
+      "group": "basic"
     },
     "AvatarGroup": {
       "name": "AvatarGroup",
@@ -1575,254 +1476,102 @@
     "PresenceDot": {
       "name": "PresenceDot",
       "title": "Presence",
-      "group": "basic",
-      "recipe": [
-        "presence",
-        "Anna Belova",
-        [
-          "Contact me",
-          "Busy",
-          "Moved"
-        ]
-      ]
+      "group": "basic"
     },
     "BadgeCounter": {
       "name": "BadgeCounter",
       "title": "Indicator of quantity",
-      "group": "basic",
-      "recipe": [
-        "badge",
-        "Updates",
-        [
-          "bell"
-        ]
-      ]
+      "group": "basic"
     },
     "NotificationDot": {
       "name": "NotificationDot",
       "title": "Indicator of new",
-      "group": "basic",
-      "recipe": [
-        "dot",
-        "Communications",
-        [
-          "chat"
-        ]
-      ]
+      "group": "basic"
     },
     "DismissibleChip": {
       "name": "DismissibleChip",
       "title": "Removable marker",
-      "group": "basic",
-      "recipe": [
-        "tags",
-        "Tags",
-        [
-          "Design",
-          "Analytics",
-          "Brand brand"
-        ]
-      ]
+      "group": "basic"
     },
     "Keycap": {
       "name": "Keycap",
       "title": "Keyboard",
-      "group": "basic",
-      "recipe": [
-        "key",
-        "Command palette",
-        [
-          "Ctrl",
-          "K"
-        ]
-      ]
+      "group": "basic"
     },
     "KeyboardHint": {
       "name": "KeyboardHint",
       "title": "Tip of combination",
-      "group": "basic",
-      "recipe": [
-        "key",
-        "Repeat the change",
-        [
-          "Ctrl",
-          "Shift",
-          "Z"
-        ]
-      ]
+      "group": "basic"
     },
     "KbdSequence": {
       "name": "KbdSequence",
       "title": "Key sequences",
-      "group": "basic",
-      "recipe": [
-        "key",
-        "Getting to the task",
-        [
-          "G",
-          "T"
-        ]
-      ]
+      "group": "basic"
     },
     "ColorSwatch": {
       "name": "ColorSwatch",
       "title": "Color pattern",
-      "group": "basic",
-      "recipe": [
-        "colors",
-        "Accent",
-        []
-      ]
+      "group": "basic"
     },
     "ColorRamp": {
       "name": "ColorRamp",
       "title": "Tone scale",
-      "group": "basic",
-      "recipe": [
-        "ramp",
-        "Indigo",
-        []
-      ]
+      "group": "basic"
     },
     "IconStack": {
       "name": "IconStack",
       "title": "Composite sign",
-      "group": "basic",
-      "recipe": [
-        "glyph",
-        "Document agreed",
-        [
-          "article",
-          "check"
-        ]
-      ]
+      "group": "basic"
     },
     "RatioBox": {
       "name": "RatioBox",
       "title": "Container of proportions",
-      "group": "basic",
-      "recipe": [
-        "aspect",
-        "Cover",
-        [
-          "16∶9",
-          "4∶3",
-          "1∶1"
-        ]
-      ]
+      "group": "basic"
     },
     "TruncateText": {
       "name": "TruncateText",
       "title": "Consolidated text",
-      "group": "basic",
-      "recipe": [
-        "quote",
-        "Project of urban navigation and renewal of transport scheme",
-        []
-      ]
+      "group": "basic"
     },
     "VisuallyHidden": {
       "name": "VisuallyHidden",
       "title": "Available signature",
-      "group": "basic",
-      "recipe": [
-        "a11y",
-        "Open the archives",
-        [
-          "archive"
-        ]
-      ]
+      "group": "basic"
     },
     "SeparatorLabel": {
       "name": "SeparatorLabel",
       "title": "Section separator",
-      "group": "basic",
-      "recipe": [
-        "divider",
-        "This week",
-        []
-      ]
+      "group": "basic"
     },
     "DragHandle": {
       "name": "DragHandle",
       "title": "Transfer handle",
-      "group": "basic",
-      "recipe": [
-        "reorder",
-        "Layers",
-        [
-          "Signatures",
-          "Labels",
-          "Basis"
-        ]
-      ]
+      "group": "basic"
     },
     "FocusRing": {
       "name": "FocusRing",
       "title": "Focus indicator",
-      "group": "basic",
-      "recipe": [
-        "focus",
-        "Press Tab",
-        []
-      ]
+      "group": "basic"
     },
     "SurfaceLayer": {
       "name": "SurfaceLayer",
       "title": "Surface layer",
-      "group": "basic",
-      "recipe": [
-        "layers",
-        "Height",
-        [
-          "0",
-          "1",
-          "2",
-          "3"
-        ]
-      ]
+      "group": "basic"
     },
     "IconLabel": {
       "name": "IconLabel",
       "title": "Signature with a sign",
-      "group": "basic",
-      "recipe": [
-        "tile",
-        "Open the workspace",
-        [
-          "workspaces"
-        ]
-      ]
+      "group": "basic"
     },
     "Combobox": {
       "name": "Combobox",
       "title": "Search field of choice",
-      "group": "forms",
-      "recipe": [
-        "select",
-        "Project",
-        [
-          "Sphere",
-          "Lighthouse",
-          "Vertical",
-          "Quartz"
-        ]
-      ]
+      "group": "forms"
     },
     "PersonPicker": {
       "name": "PersonPicker",
       "title": "Selection of staff",
-      "group": "forms",
-      "recipe": [
-        "person",
-        "Responsible",
-        [
-          "Anna Belova",
-          "Mira Lee",
-          "Ilya Mironov",
-          "Lev Orlov"
-        ]
-      ]
+      "group": "forms"
     },
     "TeamPicker": {
       "name": "TeamPicker",
@@ -1841,49 +1590,17 @@
     "CountryPicker": {
       "name": "CountryPicker",
       "title": "Choice of country",
-      "group": "forms",
-      "recipe": [
-        "select",
-        "Country",
-        [
-          "Russia",
-          "Kazakhstan",
-          "Armenia",
-          "Serbia",
-          "Georgia"
-        ]
-      ]
+      "group": "forms"
     },
     "CitySuggest": {
       "name": "CitySuggest",
       "title": "Cities’ clues",
-      "group": "forms",
-      "recipe": [
-        "search",
-        "City",
-        [
-          "Lipetsk",
-          "Moscow",
-          "Kazan",
-          "Tula",
-          "St. Petersburg"
-        ]
-      ]
+      "group": "forms"
     },
     "TimezonePicker": {
       "name": "TimezonePicker",
       "title": "Time zone",
-      "group": "forms",
-      "recipe": [
-        "select",
-        "Meeting time",
-        [
-          "Moscow UTC+3",
-          "Samara UTC+4",
-          "Omsk UTC+6",
-          "Irkutsk UTC+8"
-        ]
-      ]
+      "group": "forms"
     },
     "CurrencyInput": {
       "name": "CurrencyInput",
@@ -1901,40 +1618,17 @@
     "UnitInput": {
       "name": "UnitInput",
       "title": "Size by unit",
-      "group": "forms",
-      "recipe": [
-        "unit",
-        "Massa",
-        [
-          "85",
-          "kilogram"
-        ]
-      ]
+      "group": "forms"
     },
     "PercentInput": {
       "name": "PercentInput",
       "title": "Percentage field",
-      "group": "forms",
-      "recipe": [
-        "range",
-        "Share of expenditure",
-        [
-          "35",
-          "%"
-        ]
-      ]
+      "group": "forms"
     },
     "QuantityStepper": {
       "name": "QuantityStepper",
       "title": "Step-by-step input",
-      "group": "forms",
-      "recipe": [
-        "qty",
-        "Number of seats",
-        [
-          "users"
-        ]
-      ]
+      "group": "forms"
     },
     "OtpInput": {
       "name": "OtpInput",
@@ -1949,22 +1643,12 @@
     "PinPad": {
       "name": "PinPad",
       "title": "Screen-keyboard",
-      "group": "forms",
-      "recipe": [
-        "keypad",
-        "Access code",
-        []
-      ]
+      "group": "forms"
     },
     "PhoneInput": {
       "name": "PhoneInput",
       "title": "Phone number",
-      "group": "forms",
-      "recipe": [
-        "phone",
-        "Contact",
-        []
-      ]
+      "group": "forms"
     },
     "EmailInput": {
       "name": "EmailInput",
@@ -1979,96 +1663,37 @@
     "UrlInput": {
       "name": "UrlInput",
       "title": "Page address",
-      "group": "forms",
-      "recipe": [
-        "url",
-        "Website",
-        []
-      ]
+      "group": "forms"
     },
     "IpAddressInput": {
       "name": "IpAddressInput",
       "title": "Network address",
-      "group": "forms",
-      "recipe": [
-        "ip",
-        "IPv4-address",
-        []
-      ]
+      "group": "forms"
     },
     "DurationInput": {
       "name": "DurationInput",
       "title": "Duration",
-      "group": "forms",
-      "recipe": [
-        "unit",
-        "Time of session",
-        [
-          "45",
-          "min"
-        ]
-      ]
+      "group": "forms"
     },
     "MonthPicker": {
       "name": "MonthPicker",
       "title": "Choice of the month",
-      "group": "forms",
-      "recipe": [
-        "picker",
-        "Start of the season",
-        [
-          "January",
-          "February",
-          "March",
-          "April",
-          "May",
-          "June"
-        ]
-      ]
+      "group": "forms"
     },
     "YearPicker": {
       "name": "YearPicker",
       "title": "Year of report",
-      "group": "forms",
-      "recipe": [
-        "picker",
-        "Fiscal year",
-        [
-          "2024",
-          "2025",
-          "2026",
-          "2027",
-          "2028"
-        ]
-      ]
+      "group": "forms"
     },
     "WeekdayPicker": {
       "name": "WeekdayPicker",
       "title": "Days of the week",
-      "group": "forms",
-      "recipe": [
-        "multi",
-        "Schedule",
-        [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat",
-          "Sun"
-        ]
-      ]
+      "group": "forms"
     },
     "CalendarGrid": {
       "name": "CalendarGrid",
       "title": "Calendar grid",
-      "group": "forms",
-      "recipe": [
-        "calendar",
-        "December 2026",
-        []
-      ]
+      "group": "forms"
     },
     "TimeSlots": {
       "name": "TimeSlots",
@@ -2090,140 +1715,57 @@
     "RangeSlider": {
       "name": "RangeSlider",
       "title": "Two limiters",
-      "group": "forms",
-      "recipe": [
-        "dual",
-        "Cost",
-        [
-          "20",
-          "72"
-        ]
-      ]
+      "group": "forms"
     },
     "RatingInput": {
       "name": "RatingInput",
       "title": "Estimation by stars",
-      "group": "forms",
-      "recipe": [
-        "rate",
-        "Impression",
-        []
-      ]
+      "group": "forms"
     },
     "NpsScale": {
       "name": "NpsScale",
       "title": "Scale of recommendation",
-      "group": "forms",
-      "recipe": [
-        "nps",
-        "Readiness to recommend",
-        []
-      ]
+      "group": "forms"
     },
     "ChoiceCards": {
       "name": "ChoiceCards",
       "title": "Choice cards",
-      "group": "forms",
-      "recipe": [
-        "choice",
-        "Visibility",
-        [
-          "Team",
-          "All",
-          "Just me"
-        ]
-      ]
+      "group": "forms"
     },
     "TriStateCheckbox": {
       "name": "TriStateCheckbox",
       "title": "Three-position flag",
-      "group": "forms",
-      "recipe": [
-        "tri",
-        "Access to departments",
-        [
-          "North",
-          "East",
-          "Centre"
-        ]
-      ]
+      "group": "forms"
     },
     "TreeSelect": {
       "name": "TreeSelect",
       "title": "Enclosed list",
-      "group": "forms",
-      "recipe": [
-        "hierarchy",
-        "Placement",
-        [
-          "Europe",
-          "North",
-          "South",
-          "Centre"
-        ]
-      ]
+      "group": "forms"
     },
     "TagInput": {
       "name": "TagInput",
       "title": "Labeling",
-      "group": "forms",
-      "recipe": [
-        "tags",
-        "Specialization",
-        [
-          "UX",
-          "UI",
-          "Analytics"
-        ]
-      ]
+      "group": "forms"
     },
     "Mentions": {
       "name": "Mentions",
       "title": "Mention",
-      "group": "forms",
-      "recipe": [
-        "mention",
-        "Commentary",
-        [
-          "Anna",
-          "Ilya",
-          "Mira"
-        ]
-      ]
+      "group": "forms"
     },
     "SearchTokens": {
       "name": "SearchTokens",
       "title": "Token request",
-      "group": "forms",
-      "recipe": [
-        "tokens",
-        "Challenges",
-        [
-          "Project Lighthouse",
-          "Mine",
-          "Urgently"
-        ]
-      ]
+      "group": "forms"
     },
     "PasswordMeter": {
       "name": "PasswordMeter",
       "title": "Password filling scale",
-      "group": "forms",
-      "recipe": [
-        "strength",
-        "Password reliability",
-        []
-      ]
+      "group": "forms"
     },
     "FileDropzone": {
       "name": "FileDropzone",
       "title": "Loading area",
-      "group": "forms",
-      "recipe": [
-        "upload",
-        "Add a document",
-        []
-      ]
+      "group": "forms"
     },
     "FileQueue": {
       "name": "FileQueue",
@@ -2242,50 +1784,22 @@
     "SignaturePad": {
       "name": "SignaturePad",
       "title": "Signed by hand",
-      "group": "forms",
-      "recipe": [
-        "draw",
-        "Sketch",
-        []
-      ]
+      "group": "forms"
     },
     "RichTextToolbar": {
       "name": "RichTextToolbar",
       "title": "Formatting text",
-      "group": "forms",
-      "recipe": [
-        "format",
-        "New note",
-        [
-          "Bold-faced",
-          "Italic",
-          "Emphasized"
-        ]
-      ]
+      "group": "forms"
     },
     "MarkdownPreview": {
       "name": "MarkdownPreview",
       "title": "Preview of markings",
-      "group": "forms",
-      "recipe": [
-        "markdown",
-        "**Heading** text",
-        []
-      ]
+      "group": "forms"
     },
     "FormStepper": {
       "name": "FormStepper",
       "title": "Steps of form",
-      "group": "forms",
-      "recipe": [
-        "wizard",
-        "Contact",
-        [
-          "Name",
-          "Role",
-          "Review"
-        ]
-      ]
+      "group": "forms"
     },
     "RepeaterField": {
       "name": "RepeaterField",
@@ -2300,242 +1814,87 @@
     "AddressInput": {
       "name": "AddressInput",
       "title": "Composite address",
-      "group": "forms",
-      "recipe": [
-        "address",
-        "Delivery",
-        [
-          "Lipetsk",
-          "Moscow",
-          "Kazan"
-        ]
-      ]
+      "group": "forms"
     },
     "NavigationRail": {
       "name": "NavigationRail",
       "title": "Narrow menu",
-      "group": "navigation",
-      "recipe": [
-        "rail",
-        "Sections",
-        [
-          "home",
-          "folder",
-          "users",
-          "settings"
-        ]
-      ]
+      "group": "navigation"
     },
     "BottomNavigation": {
       "name": "BottomNavigation",
       "title": "Lower navigation",
-      "group": "navigation",
-      "recipe": [
-        "dock",
-        "Working area",
-        [
-          "home",
-          "search",
-          "heart",
-          "user"
-        ]
-      ]
+      "group": "navigation"
     },
     "SideMenuGroups": {
       "name": "SideMenuGroups",
       "title": "Enclosed menu",
-      "group": "navigation",
-      "recipe": [
-        "hierarchy",
-        "Settings",
-        [
-          "Profile",
-          "Access",
-          "Notifications",
-          "Language"
-        ]
-      ]
+      "group": "navigation"
     },
     "MegaNavigation": {
       "name": "MegaNavigation",
       "title": "Big menu",
-      "group": "navigation",
-      "recipe": [
-        "menu",
-        "Catalogue",
-        [
-          "Decisions",
-          "Cases",
-          "Prices",
-          "Contacts"
-        ]
-      ]
+      "group": "navigation"
     },
     "TabOverflow": {
       "name": "TabOverflow",
       "title": "Hidden tabs",
-      "group": "navigation",
-      "recipe": [
-        "overflow",
-        "Documents",
-        [
-          "Estimates",
-          "Brief",
-          "Plan",
-          "Sketches",
-          "Archive"
-        ]
-      ]
+      "group": "navigation"
     },
     "ClosableTabs": {
       "name": "ClosableTabs",
       "title": "Closed tabs",
-      "group": "navigation",
-      "recipe": [
-        "tags",
-        "Editorial",
-        [
-          "main.ts",
-          "app.css",
-          "docs.md"
-        ]
-      ]
+      "group": "navigation"
     },
     "VerticalTabs": {
       "name": "VerticalTabs",
       "title": "Vertical tabs",
-      "group": "navigation",
-      "recipe": [
-        "nav",
-        "Profile",
-        [
-          "Team",
-          "Devices",
-          "Subscription"
-        ]
-      ]
+      "group": "navigation"
     },
     "ScrollSpy": {
       "name": "ScrollSpy",
       "title": "Section tracking",
-      "group": "navigation",
-      "recipe": [
-        "nav",
-        "Contents",
-        [
-          "Start",
-          "Examples",
-          "Outcome"
-        ]
-      ]
+      "group": "navigation"
     },
     "AnchorLinks": {
       "name": "AnchorLinks",
       "title": "Anchor references",
-      "group": "navigation",
-      "recipe": [
-        "trail",
-        "Navigation",
-        [
-          "Review",
-          "Details",
-          "References"
-        ]
-      ]
+      "group": "navigation"
     },
     "PathBar": {
       "name": "PathBar",
       "title": "Line of path",
-      "group": "navigation",
-      "recipe": [
-        "crumb",
-        "Projects",
-        [
-          "Home",
-          "Materials",
-          "Mobile"
-        ]
-      ]
+      "group": "navigation"
     },
     "BreadcrumbOverflow": {
       "name": "BreadcrumbOverflow",
       "title": "The Curved Path",
-      "group": "navigation",
-      "recipe": [
-        "crumb",
-        "Disc",
-        [
-          "Team",
-          "Projects",
-          "Cases",
-          "Spring",
-          "April"
-        ]
-      ]
+      "group": "navigation"
     },
     "PageJumper": {
       "name": "PageJumper",
       "title": "Number crossing",
-      "group": "navigation",
-      "recipe": [
-        "pager",
-        "Page",
-        []
-      ]
+      "group": "navigation"
     },
     "CursorPagination": {
       "name": "CursorPagination",
       "title": "Issuance of cursors",
-      "group": "navigation",
-      "recipe": [
-        "pager",
-        "The following recordings",
-        []
-      ]
+      "group": "navigation"
     },
     "LoadMore": {
       "name": "LoadMore",
       "title": "Reloading",
-      "group": "navigation",
-      "recipe": [
-        "feed",
-        "Recent material",
-        [
-          "Announcements",
-          "Updates",
-          "Events",
-          "Reviews",
-          "Cases"
-        ]
-      ]
+      "group": "navigation"
     },
     "WizardRail": {
       "name": "WizardRail",
       "title": "Navigation of the master",
-      "group": "navigation",
-      "recipe": [
-        "steps",
-        "Usage",
-        [
-          "Selection",
-          "Parameters",
-          "Launch"
-        ]
-      ]
+      "group": "navigation"
     },
     "ViewSwitcher": {
       "name": "ViewSwitcher",
       "title": "View switcher",
-      "group": "navigation",
-      "recipe": [
-        "views",
-        "Materials",
-        [
-          "Table",
-          "Grid",
-          "List"
-        ]
-      ]
+      "group": "navigation"
     },
     "ProjectSwitcher": {
       "name": "ProjectSwitcher",
@@ -2554,141 +1913,57 @@
     "HistoryMenu": {
       "name": "HistoryMenu",
       "title": "History of transitions",
-      "group": "navigation",
-      "recipe": [
-        "menu",
-        "Recently",
-        [
-          "Summary",
-          "Contacts",
-          "Handbook"
-        ]
-      ]
+      "group": "navigation"
     },
     "QuickLinks": {
       "name": "QuickLinks",
       "title": "Quick links",
-      "group": "navigation",
-      "recipe": [
-        "tiles",
-        "Chosen",
-        [
-          "star",
-          "calendar",
-          "folder",
-          "chart-area"
-        ]
-      ]
+      "group": "navigation"
     },
     "SkipLink": {
       "name": "SkipLink",
       "title": "Navigation pass",
-      "group": "navigation",
-      "recipe": [
-        "focus",
-        "To the contents",
-        []
-      ]
+      "group": "navigation"
     },
     "CommandList": {
       "name": "CommandList",
       "title": "List of teams",
-      "group": "navigation",
-      "recipe": [
-        "search",
-        "Palitra",
-        [
-          "Create",
-          "Rename",
-          "Close",
-          "Export"
-        ]
-      ]
+      "group": "navigation"
     },
     "SplitNavigation": {
       "name": "SplitNavigation",
       "title": "Two-level navigation",
-      "group": "navigation",
-      "recipe": [
-        "nav",
-        "Project",
-        [
-          "Files",
-          "Meetings",
-          "Challenges"
-        ]
-      ]
+      "group": "navigation"
     },
     "Snackbar": {
       "name": "Snackbar",
       "title": "Cancellation in notice",
-      "group": "feedback",
-      "recipe": [
-        "undo",
-        "Moved to the archives",
-        []
-      ]
+      "group": "feedback"
     },
     "InlineAlert": {
       "name": "InlineAlert",
       "title": "Hint in the line",
-      "group": "feedback",
-      "recipe": [
-        "banner",
-        "You need to pick a date",
-        [
-          "warning"
-        ]
-      ]
+      "group": "feedback"
     },
     "Callout": {
       "name": "Callout",
       "title": "Explanation highlighted",
-      "group": "feedback",
-      "recipe": [
-        "banner",
-        "New version available",
-        [
-          "info"
-        ]
-      ]
+      "group": "feedback"
     },
     "StatusBanner": {
       "name": "StatusBanner",
       "title": "Status of service",
-      "group": "feedback",
-      "recipe": [
-        "banner",
-        "Canal rebuilt",
-        [
-          "success"
-        ]
-      ]
+      "group": "feedback"
     },
     "RetryPanel": {
       "name": "RetryPanel",
-      "title": "Repeated operation",
-      "group": "feedback",
-      "recipe": [
-        "retry",
-        "Synchronization failure",
-        [
-          "refresh"
-        ]
-      ]
+      "title": "Retry an operation",
+      "group": "feedback"
     },
     "ProgressRing": {
       "name": "ProgressRing",
       "title": "Ring progress",
-      "group": "feedback",
-      "recipe": [
-        "ring",
-        "Index",
-        [
-          "73",
-          "%"
-        ]
-      ]
+      "group": "feedback"
     },
     "StepProgress": {
       "name": "StepProgress",
@@ -2707,1420 +1982,601 @@
     "IndeterminateProgress": {
       "name": "IndeterminateProgress",
       "title": "Indefinite duration",
-      "group": "feedback",
-      "recipe": [
-        "busy",
-        "Look for updates",
-        [
-          "search"
-        ]
-      ]
+      "group": "feedback"
     },
     "UploadProgress": {
       "name": "UploadProgress",
       "title": "Progress of shipment",
-      "group": "feedback",
-      "recipe": [
-        "queue",
-        "Sending",
-        [
-          "Catalogue.csv",
-          "Accounts.pdf",
-          "Acts.zip"
-        ]
-      ]
+      "group": "feedback"
     },
     "TaskCenter": {
       "name": "TaskCenter",
       "title": "Centre for background tasks",
-      "group": "feedback",
-      "recipe": [
-        "tasks",
-        "Processing",
-        [
-          "Synchronization",
-          "Indexation",
-          "Review"
-        ]
-      ]
+      "group": "feedback"
     },
     "SkeletonTable": {
       "name": "SkeletonTable",
       "title": "Skeleton table",
-      "group": "feedback",
-      "recipe": [
-        "loading",
-        "Order lines",
-        []
-      ]
+      "group": "feedback"
     },
     "SkeletonCard": {
       "name": "SkeletonCard",
       "title": "Skeleton cards",
-      "group": "feedback",
-      "recipe": [
-        "loading",
-        "Profile of author",
-        []
-      ]
+      "group": "feedback"
     },
     "EmptySearch": {
       "name": "EmptySearch",
       "title": "Empty search result",
-      "group": "feedback",
-      "recipe": [
-        "search",
-        "Not found",
-        [
-          "North",
-          "West",
-          "Centre"
-        ]
-      ]
+      "group": "feedback"
     },
     "AccessDenied": {
       "name": "AccessDenied",
-      "title": "No access",
-      "group": "feedback",
-      "recipe": [
-        "denied",
-        "Finance section",
-        [
-          "lock"
-        ]
-      ]
+      "title": "Access denied",
+      "group": "feedback"
     },
     "UnsavedChanges": {
       "name": "UnsavedChanges",
       "title": "Unsaved changes",
-      "group": "feedback",
-      "recipe": [
-        "confirm",
-        "Close down the editor",
-        [
-          "edit"
-        ]
-      ]
+      "group": "feedback"
     },
     "ErrorSummary": {
       "name": "ErrorSummary",
       "title": "Summary of errors",
-      "group": "feedback",
-      "recipe": [
-        "errors",
-        "Overruled 2 lineage",
-        [
-          "No name",
-          "Absent ID"
-        ]
-      ]
+      "group": "feedback"
     },
     "Coachmark": {
       "name": "Coachmark",
       "title": "Teaching clue",
-      "group": "feedback",
-      "recipe": [
-        "stepHint",
-        "Save the view",
-        [
-          "bookmark"
-        ]
-      ]
+      "group": "feedback"
     },
     "TourSteps": {
       "name": "TourSteps",
       "title": "Product tour",
-      "group": "feedback",
-      "recipe": [
-        "wizard",
-        "First launch",
-        [
-          "Project",
-          "Team",
-          "Done"
-        ]
-      ]
+      "group": "feedback"
     },
     "HoverCard": {
       "name": "HoverCard",
       "title": "Pointing card",
-      "group": "feedback",
-      "recipe": [
-        "person",
-        "Profile",
-        [
-          "Lev Orlov",
-          "Anna Belova"
-        ]
-      ]
+      "group": "feedback"
     },
     "ActionSheet": {
       "name": "ActionSheet",
       "title": "Action panel",
-      "group": "feedback",
-      "recipe": [
-        "menu",
-        "Investment",
-        [
-          "Open",
-          "Rename",
-          "Archive"
-        ]
-      ]
+      "group": "feedback"
     },
     "Radar": {
       "name": "Radar",
       "title": "Skills profile",
-      "group": "charts",
-      "recipe": [
-        "radar",
-        "Team",
-        []
-      ]
+      "group": "charts"
     },
     "PolarArea": {
       "name": "PolarArea",
       "title": "Polar sectors",
-      "group": "charts",
-      "recipe": [
-        "polar",
-        "Demand",
-        []
-      ]
+      "group": "charts"
     },
     "RadialBar": {
       "name": "RadialBar",
       "title": "Radial columns",
-      "group": "charts",
-      "recipe": [
-        "radial",
-        "Sales channels",
-        []
-      ]
+      "group": "charts"
     },
     "Sunburst": {
       "name": "Sunburst",
       "title": "Rings of hierarchy",
-      "group": "charts",
-      "recipe": [
-        "sun",
-        "Sources",
-        []
-      ]
+      "group": "charts"
     },
     "Chord": {
       "name": "Chord",
       "title": "Circular connections",
-      "group": "charts",
-      "recipe": [
-        "chord",
-        "Transitions",
-        []
-      ]
+      "group": "charts"
     },
     "RoseWind": {
       "name": "RoseWind",
       "title": "The wind rose",
-      "group": "charts",
-      "recipe": [
-        "rose",
-        "Direction",
-        []
-      ]
+      "group": "charts"
     },
     "CircularProgress": {
       "name": "CircularProgress",
       "title": "Concentric objectives",
-      "group": "charts",
-      "recipe": [
-        "concentric",
-        "Activity",
-        []
-      ]
+      "group": "charts"
     },
     "SemiDonut": {
       "name": "SemiDonut",
       "title": "Half-ring",
-      "group": "charts",
-      "recipe": [
-        "semi",
-        "Implementation of the plan",
-        []
-      ]
+      "group": "charts"
     },
     "Waffle": {
       "name": "Waffle",
       "title": "Cellular lobe",
-      "group": "charts",
-      "recipe": [
-        "waffle",
-        "Conversion",
-        []
-      ]
+      "group": "charts"
     },
     "CalendarHeatmap": {
       "name": "CalendarHeatmap",
       "title": "Calendar activity",
-      "group": "charts",
-      "recipe": [
-        "calendarHeat",
-        "Visits",
-        []
-      ]
+      "group": "charts"
     },
     "DotMatrix": {
       "name": "DotMatrix",
       "title": "Point matrix",
-      "group": "charts",
-      "recipe": [
-        "dots",
-        "Cohorts",
-        []
-      ]
+      "group": "charts"
     },
     "UnitChart": {
       "name": "UnitChart",
       "title": "A piece diagram",
-      "group": "charts",
-      "recipe": [
-        "unitChart",
-        "Subscriptions",
-        []
-      ]
+      "group": "charts"
     },
     "Hexbin": {
       "name": "Hexbin",
       "title": "Hexagonal density",
-      "group": "charts",
-      "recipe": [
-        "hex",
-        "The load",
-        []
-      ]
+      "group": "charts"
     },
     "CorrelationMatrix": {
       "name": "CorrelationMatrix",
       "title": "Correlation",
-      "group": "charts",
-      "recipe": [
-        "corr",
-        "Factors",
-        []
-      ]
+      "group": "charts"
     },
     "ConfusionMatrix": {
       "name": "ConfusionMatrix",
       "title": "Matrix of errors",
-      "group": "charts",
-      "recipe": [
-        "confusion",
-        "Predictions",
-        []
-      ]
+      "group": "charts"
     },
     "Marimekko": {
       "name": "Marimekko",
       "title": "Category shares",
-      "group": "charts",
-      "recipe": [
-        "mekko",
-        "Segments",
-        []
-      ]
+      "group": "charts"
     },
     "Streamgraph": {
       "name": "Streamgraph",
       "title": "Time streams",
-      "group": "charts",
-      "recipe": [
-        "stream",
-        "Audience",
-        []
-      ]
+      "group": "charts"
     },
     "Ridgeline": {
       "name": "Ridgeline",
       "title": "Row distributions",
-      "group": "charts",
-      "recipe": [
-        "ridges",
-        "Response",
-        []
-      ]
+      "group": "charts"
     },
     "ViolinPlot": {
       "name": "ViolinPlot",
       "title": "Violin chart",
-      "group": "charts",
-      "recipe": [
-        "violin",
-        "Delay",
-        []
-      ]
+      "group": "charts"
     },
     "DensityCurve": {
       "name": "DensityCurve",
       "title": "Density curve",
-      "group": "charts",
-      "recipe": [
-        "density",
-        "Profitability",
-        []
-      ]
+      "group": "charts"
     },
     "ConfidenceBand": {
       "name": "ConfidenceBand",
       "title": "Trust area",
-      "group": "charts",
-      "recipe": [
-        "band",
-        "Assessment",
-        []
-      ]
+      "group": "charts"
     },
     "ForecastFan": {
       "name": "ForecastFan",
       "title": "Prediction fan",
-      "group": "charts",
-      "recipe": [
-        "fan",
-        "Demand",
-        []
-      ]
+      "group": "charts"
     },
     "StepChart": {
       "name": "StepChart",
       "title": "Step-by-step schedule",
-      "group": "charts",
-      "recipe": [
-        "stair",
-        "Residue",
-        []
-      ]
+      "group": "charts"
     },
     "Lollipop": {
       "name": "Lollipop",
       "title": "Lines with points",
-      "group": "charts",
-      "recipe": [
-        "lollipop",
-        "Plazas",
-        []
-      ]
+      "group": "charts"
     },
     "Dumbbell": {
       "name": "Dumbbell",
       "title": "Comparison of two periods",
-      "group": "charts",
-      "recipe": [
-        "dumbbell",
-        "Results",
-        []
-      ]
+      "group": "charts"
     },
     "BumpChart": {
       "name": "BumpChart",
       "title": "Change in rating",
-      "group": "charts",
-      "recipe": [
-        "bump",
-        "Leaders",
-        []
-      ]
+      "group": "charts"
     },
     "SlopeChart": {
       "name": "SlopeChart",
       "title": "Changing positions",
-      "group": "charts",
-      "recipe": [
-        "slope",
-        "Quarters",
-        []
-      ]
+      "group": "charts"
     },
     "ConnectedScatter": {
       "name": "ConnectedScatter",
       "title": "Trajectory of observations",
-      "group": "charts",
-      "recipe": [
-        "trace",
-        "Cycle",
-        []
-      ]
+      "group": "charts"
     },
     "ParallelCoordinates": {
       "name": "ParallelCoordinates",
       "title": "Parallel axes",
-      "group": "charts",
-      "recipe": [
-        "parallel",
-        "Signs",
-        []
-      ]
+      "group": "charts"
     },
     "BulletChart": {
       "name": "BulletChart",
       "title": "Plan and fact",
-      "group": "charts",
-      "recipe": [
-        "bullet",
-        "Volume of work",
-        []
-      ]
+      "group": "charts"
     },
     "FunnelChart": {
       "name": "FunnelChart",
       "title": "Funnel",
-      "group": "charts",
-      "recipe": [
-        "funnel",
-        "Registration",
-        []
-      ]
+      "group": "charts"
     },
     "Pyramid": {
       "name": "Pyramid",
       "title": "Pyramid",
-      "group": "charts",
-      "recipe": [
-        "pyramid",
-        "Levels",
-        []
-      ]
+      "group": "charts"
     },
     "PopulationMirror": {
       "name": "PopulationMirror",
       "title": "Group comparison",
-      "group": "charts",
-      "recipe": [
-        "mirror",
-        "Audience",
-        []
-      ]
+      "group": "charts"
     },
     "DivergingBar": {
       "name": "DivergingBar",
       "title": "Deviations from zero",
-      "group": "charts",
-      "recipe": [
-        "diverge",
-        "Balance",
-        []
-      ]
+      "group": "charts"
     },
     "RangeBars": {
       "name": "RangeBars",
       "title": "Value intervals",
-      "group": "charts",
-      "recipe": [
-        "intervals",
-        "Temperature",
-        []
-      ]
+      "group": "charts"
     },
     "ParetoChart": {
       "name": "ParetoChart",
       "title": "Accumulative share",
-      "group": "charts",
-      "recipe": [
-        "pareto",
-        "Causes",
-        []
-      ]
+      "group": "charts"
     },
     "MosaicPlot": {
       "name": "MosaicPlot",
       "title": "Plaza mosaics",
-      "group": "charts",
-      "recipe": [
-        "mosaic",
-        "Revenue",
-        []
-      ]
+      "group": "charts"
     },
     "GanttChart": {
       "name": "GanttChart",
       "title": "Gantt chart",
-      "group": "charts",
-      "recipe": [
-        "gantt",
-        "Deadline",
-        []
-      ]
+      "group": "charts"
     },
     "SwimlaneChart": {
       "name": "SwimlaneChart",
       "title": "Parallel tracks",
-      "group": "charts",
-      "recipe": [
-        "swim",
-        "Challenges",
-        []
-      ]
+      "group": "charts"
     },
     "OHLC": {
       "name": "OHLC",
       "title": "Price touches",
-      "group": "charts",
-      "recipe": [
-        "ticks",
-        "Quotes",
-        []
-      ]
+      "group": "charts"
     },
     "DepthChart": {
       "name": "DepthChart",
       "title": "A glass of applications",
-      "group": "charts",
-      "recipe": [
-        "depth",
-        "Supply and demand",
-        []
-      ]
+      "group": "charts"
     },
     "SparkBars": {
       "name": "SparkBars",
       "title": "Micro-tumbs",
-      "group": "charts",
-      "recipe": [
-        "spark",
-        "Requests",
-        []
-      ]
+      "group": "charts"
     },
     "WinLoss": {
       "name": "WinLoss",
       "title": "Victories and defeats",
-      "group": "charts",
-      "recipe": [
-        "wins",
-        "Sessions",
-        []
-      ]
+      "group": "charts"
     },
     "HorizonChart": {
       "name": "HorizonChart",
       "title": "Layer graph",
-      "group": "charts",
-      "recipe": [
-        "horizon",
-        "Traffic",
-        []
-      ]
+      "group": "charts"
     },
     "CyclePlot": {
       "name": "CyclePlot",
       "title": "Seasonality",
-      "group": "charts",
-      "recipe": [
-        "cycle",
-        "Weekly",
-        []
-      ]
+      "group": "charts"
     },
     "CumulativeFlow": {
       "name": "CumulativeFlow",
       "title": "Accumulated flow",
-      "group": "charts",
-      "recipe": [
-        "cumulative",
-        "Queue",
-        []
-      ]
+      "group": "charts"
     },
     "ControlChart": {
       "name": "ControlChart",
       "title": "Borders of control",
-      "group": "charts",
-      "recipe": [
-        "control",
-        "Precision",
-        []
-      ]
+      "group": "charts"
     },
     "ErrorBars": {
       "name": "ErrorBars",
       "title": "Error bands",
-      "group": "charts",
-      "recipe": [
-        "errorbar",
-        "Deviation",
-        []
-      ]
+      "group": "charts"
     },
     "DistributionStrip": {
       "name": "DistributionStrip",
       "title": "Scattering by sample",
-      "group": "charts",
-      "recipe": [
-        "strip",
-        "Observations",
-        []
-      ]
+      "group": "charts"
     },
     "EventRaster": {
       "name": "EventRaster",
       "title": "Map of events",
-      "group": "charts",
-      "recipe": [
-        "raster",
-        "Events",
-        []
-      ]
+      "group": "charts"
     },
     "RackElevation": {
       "name": "RackElevation",
       "title": "Stack pattern",
-      "group": "infrastructure",
-      "recipe": [
-        "rack",
-        "Stand A8",
-        [
-          "server",
-          "server",
-          "network",
-          "ups"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "PortBank": {
       "name": "PortBank",
       "title": "Bank of Ports",
-      "group": "infrastructure",
-      "recipe": [
-        "matrix",
-        "Switch",
-        [
-          "port"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "CableTrace": {
       "name": "CableTrace",
       "title": "Cable route",
-      "group": "infrastructure",
-      "recipe": [
-        "path",
-        "Line A",
-        [
-          "Port 1",
-          "Patch panel",
-          "Node"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "VlanPicker": {
       "name": "VlanPicker",
       "title": "Network segment",
-      "group": "infrastructure",
-      "recipe": [
-        "select",
-        "Segment",
-        [
-          "120 · Service",
-          "225 · Office",
-          "510 · Laboratory"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "RouteTrace": {
       "name": "RouteTrace",
       "title": "Package route",
-      "group": "infrastructure",
-      "recipe": [
-        "path",
-        "Gateway",
-        [
-          "edge-a",
-          "core",
-          "edge-b"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "LatencyProbe": {
       "name": "LatencyProbe",
       "title": "Delayed sample",
-      "group": "infrastructure",
-      "recipe": [
-        "scan",
-        "Delay",
-        [
-          "14",
-          "ms"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "TrafficPair": {
       "name": "TrafficPair",
       "title": "Incoming and Outgoing Traffic",
-      "group": "infrastructure",
-      "recipe": [
-        "compare",
-        "Network",
-        [
-          "Entrance",
-          "Exit"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "ReplicationLag": {
       "name": "ReplicationLag",
       "title": "Backlog of the copy",
-      "group": "infrastructure",
-      "recipe": [
-        "scan",
-        "Lag",
-        [
-          "23",
-          "s"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "PoolQuota": {
       "name": "PoolQuota",
       "title": "Capacity limit",
-      "group": "infrastructure",
-      "recipe": [
-        "range",
-        "Quota",
-        [
-          "72",
-          "%"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "CacheTiers": {
       "name": "CacheTiers",
       "title": "Cache levels",
-      "group": "infrastructure",
-      "recipe": [
-        "stacks",
-        "Reading",
-        [
-          "RAM",
-          "NVMe",
-          "SSD"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "DiskWear": {
       "name": "DiskWear",
       "title": "Carrier wear and tear",
-      "group": "infrastructure",
-      "recipe": [
-        "ring",
-        "Resource SSD",
-        [
-          "83",
-          "%"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "RaidStripe": {
       "name": "RaidStripe",
       "title": "Layout of the strip",
-      "group": "infrastructure",
-      "recipe": [
-        "matrix",
-        "RAID 6",
-        [
-          "drive"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "SmartAttributes": {
       "name": "SmartAttributes",
       "title": "Disc readings",
-      "group": "infrastructure",
-      "recipe": [
-        "tasks",
-        "Resource",
-        [
-          "Depreciation",
-          "Mistakes",
-          "Temperature"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "HostMapping": {
       "name": "HostMapping",
       "title": "Access to nodes",
-      "group": "infrastructure",
-      "recipe": [
-        "matrix",
-        "Hosts",
-        [
-          "server"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "SnapshotLine": {
       "name": "SnapshotLine",
       "title": "History of photographs",
-      "group": "infrastructure",
-      "recipe": [
-        "history",
-        "Recovery points",
-        [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "FailoverSwitch": {
       "name": "FailoverSwitch",
       "title": "Active controller",
-      "group": "infrastructure",
-      "recipe": [
-        "choice",
-        "Group A",
-        [
-          "Node 1",
-          "Node 2"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "QuorumPanel": {
       "name": "QuorumPanel",
       "title": "Voices of the cluster",
-      "group": "infrastructure",
-      "recipe": [
-        "team",
-        "Majority",
-        [
-          "Knot A",
-          "Knot B",
-          "Witness"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "PowerRedundancy": {
       "name": "PowerRedundancy",
       "title": "Power reserve",
-      "group": "infrastructure",
-      "recipe": [
-        "compare",
-        "Distribution",
-        [
-          "Entering A",
-          "Entering B"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "ThermalMap": {
       "name": "ThermalMap",
       "title": "Stand temperature",
-      "group": "infrastructure",
-      "recipe": [
-        "matrix",
-        "Sensors",
-        [
-          "temperature"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "FanSpeed": {
       "name": "FanSpeed",
       "title": "Fan speed",
-      "group": "infrastructure",
-      "recipe": [
-        "dial",
-        "Cooling",
-        [
-          "62",
-          "%"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "BatteryRuntime": {
       "name": "BatteryRuntime",
       "title": "Remnant charge",
-      "group": "infrastructure",
-      "recipe": [
-        "ring",
-        "UPS",
-        [
-          "77",
-          "%"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "Hypervisor": {
       "name": "Hypervisor",
       "title": "Virtual machines",
-      "group": "infrastructure",
-      "recipe": [
-        "rack",
-        "Host",
-        [
-          "virtual",
-          "virtual",
-          "virtual"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "ContainerStack": {
       "name": "ContainerStack",
       "title": "Consumption of containers",
-      "group": "infrastructure",
-      "recipe": [
-        "stacks",
-        "CPU",
-        [
-          "API",
-          "Index",
-          "Queue"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "BackupWindow": {
       "name": "BackupWindow",
       "title": "Copy window",
-      "group": "infrastructure",
-      "recipe": [
-        "calendar",
-        "December 2026",
-        []
-      ]
+      "group": "infrastructure"
     },
     "ClusterTopology": {
       "name": "ClusterTopology",
       "title": "Cluster of nodes",
-      "group": "infrastructure",
-      "recipe": [
-        "net",
-        "Playground",
-        [
-          "server"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "NetworkFabric": {
       "name": "NetworkFabric",
       "title": "Network factory",
-      "group": "infrastructure",
-      "recipe": [
-        "net",
-        "Segment",
-        [
-          "network"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "LinkAggregation": {
       "name": "LinkAggregation",
       "title": "Line aggregation",
-      "group": "infrastructure",
-      "recipe": [
-        "compare",
-        "Canal",
-        [
-          "Line A",
-          "Line B"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "ProvisioningForm": {
       "name": "ProvisioningForm",
       "title": "Allocation of resources",
-      "group": "infrastructure",
-      "recipe": [
-        "wizard",
-        "A new resource",
-        [
-          "Type",
-          "Volume",
-          "Create"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "FirmwareQueue": {
       "name": "FirmwareQueue",
       "title": "Firmware line",
-      "group": "infrastructure",
-      "recipe": [
-        "queue",
-        "Updates",
-        [
-          "Fees",
-          "Controller",
-          "Module"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "MaintenanceLock": {
       "name": "MaintenanceLock",
       "title": "Mode of service",
-      "group": "infrastructure",
-      "recipe": [
-        "confirm",
-        "Go to the service",
-        [
-          "maintenance"
-        ]
-      ]
+      "group": "infrastructure"
     },
     "RuleGraph": {
       "name": "RuleGraph",
       "title": "Visual graph of rules",
-      "group": "advanced",
-      "recipe": [
-        "net",
-        "Rules",
-        [
-          "flow"
-        ]
-      ]
+      "group": "advanced"
     },
     "WorkflowBuilder": {
       "name": "WorkflowBuilder",
       "title": "Process editor",
-      "group": "advanced",
-      "recipe": [
-        "path",
-        "Branch",
-        [
-          "Event",
-          "Conditionalities",
-          "Action"
-        ]
-      ]
+      "group": "advanced"
     },
     "NodePalette": {
       "name": "NodePalette",
       "title": "Palette of knots",
-      "group": "advanced",
-      "recipe": [
-        "tiles",
-        "Add",
-        [
-          "play",
-          "split",
-          "filter",
-          "stop"
-        ]
-      ]
+      "group": "advanced"
     },
     "LayerManager": {
       "name": "LayerManager",
       "title": "Canvas layers",
-      "group": "advanced",
-      "recipe": [
-        "reorder",
-        "Stack",
-        [
-          "Inscriptions",
-          "Sizes",
-          "Drawing"
-        ]
-      ]
+      "group": "advanced"
     },
     "SnapGrid": {
       "name": "SnapGrid",
       "title": "Grid binding",
-      "group": "advanced",
-      "recipe": [
-        "matrix",
-        "Cell",
-        [
-          "snap-layout"
-        ]
-      ]
+      "group": "advanced"
     },
     "ZoomControl": {
       "name": "ZoomControl",
       "title": "Scale of the canvas",
-      "group": "advanced",
-      "recipe": [
-        "range",
-        "Size",
-        [
-          "75",
-          "%"
-        ]
-      ]
+      "group": "advanced"
     },
     "MiniMap": {
       "name": "MiniMap",
       "title": "Canvas navigator",
-      "group": "advanced",
-      "recipe": [
-        "map",
-        "Visible region",
-        [
-          "List A",
-          "List B",
-          "List C"
-        ]
-      ]
+      "group": "advanced"
     },
     "DiffViewer": {
       "name": "DiffViewer",
       "title": "Version comparison",
-      "group": "advanced",
-      "recipe": [
-        "diff",
-        "Limit",
-        [
-          "240",
-          "480"
-        ]
-      ]
+      "group": "advanced"
     },
     "MergeConflict": {
       "name": "MergeConflict",
       "title": "Conflict resolution",
-      "group": "advanced",
-      "recipe": [
-        "choice",
-        "Record version",
-        [
-          "Local",
-          "From the server"
-        ]
-      ]
+      "group": "advanced"
     },
     "JsonTree": {
       "name": "JsonTree",
       "title": "Inspector JSON",
-      "group": "advanced",
-      "recipe": [
-        "hierarchy",
-        "response",
-        [
-          "data",
-          "items",
-          "meta",
-          "status"
-        ]
-      ]
+      "group": "advanced"
     },
     "CodeEditor": {
       "name": "CodeEditor",
       "title": "Markup editor",
-      "group": "advanced",
-      "recipe": [
-        "markdown",
-        "**New** pattern",
-        []
-      ]
+      "group": "advanced"
     },
     "QueryEditor": {
       "name": "QueryEditor",
       "title": "Fragments of the request",
-      "group": "advanced",
-      "recipe": [
-        "tokens",
-        "Selection",
-        [
-          "region = EU",
-          "avg > 12",
-          "limit 10"
-        ]
-      ]
+      "group": "advanced"
     },
     "MacroRecorder": {
       "name": "MacroRecorder",
       "title": "Recording of macro-team",
-      "group": "advanced",
-      "recipe": [
-        "steps",
-        "Steps",
-        [
-          "Recording",
-          "Pause",
-          "Save"
-        ]
-      ]
+      "group": "advanced"
     },
     "GlobalSearch": {
       "name": "GlobalSearch",
       "title": "Search by section",
-      "group": "advanced",
-      "recipe": [
-        "search",
-        "The whole system",
-        [
-          "Profile",
-          "Settings",
-          "Subscriptions",
-          "Payments"
-        ]
-      ]
+      "group": "advanced"
     },
     "SavedLayouts": {
       "name": "SavedLayouts",
       "title": "Layout profiles",
-      "group": "advanced",
-      "recipe": [
-        "views",
-        "Layout",
-        [
-          "List",
-          "Tiles",
-          "Lines"
-        ]
-      ]
+      "group": "advanced"
     },
     "RoleDesigner": {
       "name": "RoleDesigner",
       "title": "Designer of rights",
-      "group": "advanced",
-      "recipe": [
-        "tri",
-        "Manager",
-        [
-          "Read",
-          "Change",
-          "Publish"
-        ]
-      ]
+      "group": "advanced"
     },
     "TokenEditor": {
       "name": "TokenEditor",
       "title": "Accent editor",
-      "group": "advanced",
-      "recipe": [
-        "colors",
-        "Color of the subject",
-        []
-      ]
+      "group": "advanced"
     },
     "FontInspector": {
       "name": "FontInspector",
       "title": "Type size",
-      "group": "advanced",
-      "recipe": [
-        "range",
-        "Scope",
-        [
-          "16",
-          "px"
-        ]
-      ]
+      "group": "advanced"
     },
     "PanelDock": {
       "name": "PanelDock",
       "title": "Panel dock",
-      "group": "advanced",
-      "recipe": [
-        "dock",
-        "Tools",
-        [
-          "layers",
-          "palette",
-          "code",
-          "settings"
-        ]
-      ]
+      "group": "advanced"
     },
     "HotkeyCapture": {
       "name": "HotkeyCapture",
       "title": "Recording the combination",
-      "group": "advanced",
-      "recipe": [
-        "key",
-        "Get to the task",
-        [
-          "Alt",
-          "G"
-        ]
-      ]
+      "group": "advanced"
     },
     "UndoHistory": {
       "name": "UndoHistory",
       "title": "History of edits",
-      "group": "advanced",
-      "recipe": [
-        "history",
-        "Version",
-        [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ]
-      ]
+      "group": "advanced"
     },
     "MultiCursor": {
       "name": "MultiCursor",
       "title": "Participants in the session",
-      "group": "advanced",
-      "recipe": [
-        "team",
-        "Editing",
-        [
-          "Mira Lee",
-          "Jan Serov",
-          "Anna Belova"
-        ]
-      ]
+      "group": "advanced"
     },
     "CommentPin": {
       "name": "CommentPin",
       "title": "A note on canvas",
-      "group": "advanced",
-      "recipe": [
-        "mention",
-        "Discussion",
-        [
-          "Ilya",
-          "Irina",
-          "Lev"
-        ]
-      ]
+      "group": "advanced"
     },
     "IntegrationSetup": {
       "name": "IntegrationSetup",
       "title": "Master of Integrations",
-      "group": "advanced",
-      "recipe": [
-        "wizard",
-        "Export",
-        [
-          "Source",
-          "Format",
-          "Done"
-        ]
-      ]
+      "group": "advanced"
     },
     "SessionManager": {
       "name": "SessionManager",
       "title": "Active sessions",
-      "group": "advanced",
-      "recipe": [
-        "tasks",
-        "Clients",
-        [
-          "Laptop",
-          "Tablet",
-          "Telephone"
-        ]
-      ]
+      "group": "advanced"
     },
     "LogTail": {
       "name": "LogTail",
       "title": "The flow of events",
-      "group": "advanced",
-      "recipe": [
-        "feed",
-        "Operations",
-        [
-          "Assembly",
-          "Review",
-          "Launch",
-          "Synchronization",
-          "Done"
-        ]
-      ]
+      "group": "advanced"
     },
     "TeamDashboard": {
       "name": "TeamDashboard",
-      "title": "Team screen",
+      "title": "Team dashboard",
       "group": "templates",
       "screen": {
         "head": "Product team",
@@ -4131,16 +2587,7 @@
           "ProjectMilestone"
         ],
         "sub": "Current week"
-      },
-      "recipe": [
-        "sheet",
-        "Team",
-        [
-          "Active",
-          "New",
-          "Invitations"
-        ]
-      ]
+      }
     },
     "FinanceOverview": {
       "name": "FinanceOverview",
@@ -4154,24 +2601,15 @@
           "CurrencyInput",
           "ProfitDelta"
         ],
-        "sub": "Estimates · december"
-      },
-      "recipe": [
-        "sheet",
-        "Expenses",
-        [
-          "Product",
-          "Office",
-          "Techniques"
-        ]
-      ]
+        "sub": "Estimates | december"
+      }
     },
     "ProjectHome": {
       "name": "ProjectHome",
       "title": "Project space",
       "group": "templates",
       "screen": {
-        "head": "Mobile office",
+        "head": "Mobile account",
         "icon": "board",
         "slots": [
           "ProjectMilestone",
@@ -4179,23 +2617,14 @@
           "TaskTile"
         ],
         "sub": "Sprint № 8"
-      },
-      "recipe": [
-        "sheet",
-        "Plan",
-        [
-          "Current",
-          "Closed",
-          "Delayed"
-        ]
-      ]
+      }
     },
     "CustomerPortal": {
       "name": "CustomerPortal",
       "title": "Client’s office",
       "group": "templates",
       "screen": {
-        "head": "My office",
+        "head": "My account",
         "icon": "user",
         "slots": [
           "InvoiceStatus",
@@ -4203,23 +2632,14 @@
           "PaymentPicker"
         ],
         "sub": "Order № 304"
-      },
-      "recipe": [
-        "sheet",
-        "Orders",
-        [
-          "New",
-          "On the way",
-          "Archive"
-        ]
-      ]
+      }
     },
     "ServiceDesk": {
       "name": "ServiceDesk",
       "title": "Service centre",
       "group": "templates",
       "screen": {
-        "head": "Centre of appeals",
+        "head": "Support center",
         "icon": "headset",
         "slots": [
           "IncidentSeverity",
@@ -4227,16 +2647,7 @@
           "EscalationChain"
         ],
         "sub": "Request № 412"
-      },
-      "recipe": [
-        "sheet",
-        "Appeals",
-        [
-          "Incoming",
-          "At work",
-          "Resolved"
-        ]
-      ]
+      }
     },
     "BookingPage": {
       "name": "BookingPage",
@@ -4250,20 +2661,15 @@
           "TimeSlots",
           "CapacityPicker"
         ],
-        "sub": "Office · 2026"
-      },
-      "recipe": [
-        "calendar",
-        "December 2026",
-        []
-      ]
+        "sub": "Office | 2026"
+      }
     },
     "SignInPage": {
       "name": "SignInPage",
       "title": "Entrance to the annex",
       "group": "templates",
       "screen": {
-        "head": "Enter the office",
+        "head": "Sign in",
         "icon": "lock",
         "slots": [
           "EmailInput",
@@ -4271,16 +2677,7 @@
           "UserSwitcher"
         ],
         "sub": "User profile"
-      },
-      "recipe": [
-        "wizard",
-        "Working area",
-        [
-          "Address",
-          "Code",
-          "Entrance"
-        ]
-      ]
+      }
     },
     "WelcomePage": {
       "name": "WelcomePage",
@@ -4295,14 +2692,7 @@
           "InviteField"
         ],
         "sub": "First launch"
-      },
-      "recipe": [
-        "cover",
-        "Start your project",
-        [
-          "layers"
-        ]
-      ]
+      }
     },
     "ProductCatalog": {
       "name": "ProductCatalog",
@@ -4317,16 +2707,7 @@
           "AddToBasket"
         ],
         "sub": "Collection 04"
-      },
-      "recipe": [
-        "gallery",
-        "Design of the house",
-        [
-          "lamp",
-          "sofa",
-          "bed"
-        ]
-      ]
+      }
     },
     "MediaLibrary": {
       "name": "MediaLibrary",
@@ -4340,17 +2721,8 @@
           "FileTypePicker",
           "FileQueue"
         ],
-        "sub": "Folder · Chosen"
-      },
-      "recipe": [
-        "gallery",
-        "Materials",
-        [
-          "image",
-          "article",
-          "broadcast"
-        ]
-      ]
+        "sub": "Folder | Chosen"
+      }
     },
     "LearningHub": {
       "name": "LearningHub",
@@ -4365,16 +2737,7 @@
           "TopicChips"
         ],
         "sub": "Second semester"
-      },
-      "recipe": [
-        "sheet",
-        "My courses",
-        [
-          "Engineering",
-          "Design",
-          "Management"
-        ]
-      ]
+      }
     },
     "HomeDashboard": {
       "name": "HomeDashboard",
@@ -4389,16 +2752,7 @@
           "HumidityGauge"
         ],
         "sub": "Evening at home"
-      },
-      "recipe": [
-        "gallery",
-        "My house",
-        [
-          "heater",
-          "lamp",
-          "curtains"
-        ]
-      ]
+      }
     },
     "TaskTile": {
       "name": "TaskTile",
@@ -4406,7 +2760,7 @@
       "group": "patterns",
       "recipe": [
         "tasks",
-        "Update of the site",
+        "Website update",
         [
           "Prototype",
           "Text",
@@ -4431,30 +2785,12 @@
     "KanbanLane": {
       "name": "KanbanLane",
       "title": "Kanban’s path",
-      "group": "patterns",
-      "recipe": [
-        "reorder",
-        "At work",
-        [
-          "Collection",
-          "Comparison",
-          "Payment"
-        ]
-      ]
+      "group": "patterns"
     },
     "PriorityPicker": {
       "name": "PriorityPicker",
       "title": "Priority",
-      "group": "patterns",
-      "recipe": [
-        "choice",
-        "Request",
-        [
-          "Low",
-          "Medium",
-          "Urgent"
-        ]
-      ]
+      "group": "patterns"
     },
     "AssigneePicker": {
       "name": "AssigneePicker",
@@ -4486,15 +2822,7 @@
     "TimeBudget": {
       "name": "TimeBudget",
       "title": "Budget time",
-      "group": "patterns",
-      "recipe": [
-        "range",
-        "Week",
-        [
-          "32",
-          "h"
-        ]
-      ]
+      "group": "patterns"
     },
     "SlaClock": {
       "name": "SlaClock",
@@ -4512,28 +2840,12 @@
     "TaskDependency": {
       "name": "TaskDependency",
       "title": "Dependence of tasks",
-      "group": "patterns",
-      "recipe": [
-        "net",
-        "Plan",
-        [
-          "board"
-        ]
-      ]
+      "group": "patterns"
     },
     "ReleaseChecklist": {
       "name": "ReleaseChecklist",
       "title": "Verification of release",
-      "group": "patterns",
-      "recipe": [
-        "tri",
-        "Readiness",
-        [
-          "Tests",
-          "Materials",
-          "Description"
-        ]
-      ]
+      "group": "patterns"
     },
     "ExpenseSplit": {
       "name": "ExpenseSplit",
@@ -4552,15 +2864,7 @@
     "CostEstimator": {
       "name": "CostEstimator",
       "title": "Cost assessment",
-      "group": "patterns",
-      "recipe": [
-        "unit",
-        "Shift price",
-        [
-          "8500",
-          "₽"
-        ]
-      ]
+      "group": "patterns"
     },
     "CreditBalance": {
       "name": "CreditBalance",
@@ -4605,127 +2909,47 @@
     "PaymentRoute": {
       "name": "PaymentRoute",
       "title": "Translation scheme",
-      "group": "patterns",
-      "recipe": [
-        "path",
-        "Translation",
-        [
-          "Source",
-          "Service",
-          "Account"
-        ]
-      ]
+      "group": "patterns"
     },
     "TaxSelector": {
       "name": "TaxSelector",
       "title": "A bet on a model",
-      "group": "patterns",
-      "recipe": [
-        "select",
-        "Allowance",
-        [
-          "0 %",
-          "5 %",
-          "10 %",
-          "15 %"
-        ]
-      ]
+      "group": "patterns"
     },
     "CurrencyPair": {
       "name": "CurrencyPair",
       "title": "Currency comparison",
-      "group": "patterns",
-      "recipe": [
-        "compare",
-        "Index",
-        [
-          "CNY",
-          "USD"
-        ]
-      ]
+      "group": "patterns"
     },
     "LedgerDiff": {
       "name": "LedgerDiff",
       "title": "Verification of wiring",
-      "group": "patterns",
-      "recipe": [
-        "diff",
-        "Balance",
-        [
-          "8460",
-          "8610"
-        ]
-      ]
+      "group": "patterns"
     },
     "ReceiptField": {
       "name": "ReceiptField",
       "title": "The amount of the check",
-      "group": "patterns",
-      "recipe": [
-        "unit",
-        "Totally",
-        [
-          "640",
-          "₽"
-        ]
-      ]
+      "group": "patterns"
     },
     "CalendarAgenda": {
       "name": "CalendarAgenda",
       "title": "Schedule",
-      "group": "patterns",
-      "recipe": [
-        "feed",
-        "Meetings",
-        [
-          "Call",
-          "Bridging",
-          "Presentation",
-          "Report",
-          "Dinner"
-        ]
-      ]
+      "group": "patterns"
     },
     "AvailabilityGrid": {
       "name": "AvailabilityGrid",
       "title": "Availability grid",
-      "group": "patterns",
-      "recipe": [
-        "matrix",
-        "Workplaces",
-        [
-          "user"
-        ]
-      ]
+      "group": "patterns"
     },
     "ShiftRoster": {
       "name": "ShiftRoster",
       "title": "Schedule of duty",
-      "group": "patterns",
-      "recipe": [
-        "rack",
-        "Today",
-        [
-          "user",
-          "user",
-          "users"
-        ]
-      ]
+      "group": "patterns"
     },
     "RecurringRule": {
       "name": "RecurringRule",
-      "title": "Repeat condition",
-      "group": "patterns",
-      "recipe": [
-        "multi",
-        "Every week",
-        [
-          "Mon",
-          "Wed",
-          "Fri",
-          "Sun"
-        ]
-      ]
+      "title": "Recurrence rule",
+      "group": "patterns"
     },
     "RoomSelector": {
       "name": "RoomSelector",
@@ -4756,441 +2980,166 @@
     "Waitlist": {
       "name": "Waitlist",
       "title": "Waiting list",
-      "group": "patterns",
-      "recipe": [
-        "queue",
-        "Places",
-        [
-          "Group A",
-          "Group B",
-          "Group C"
-        ]
-      ]
+      "group": "patterns"
     },
     "CheckIn": {
       "name": "CheckIn",
       "title": "Confirmation of visit",
-      "group": "patterns",
-      "recipe": [
-        "otp",
-        "Armour code",
-        []
-      ]
+      "group": "patterns"
     },
     "ResourceTimeline": {
       "name": "ResourceTimeline",
       "title": "Reservations",
-      "group": "patterns",
-      "recipe": [
-        "history",
-        "Cabinet",
-        [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13"
-        ]
-      ]
+      "group": "patterns"
     },
     "RouteStops": {
       "name": "RouteStops",
       "title": "Stops",
-      "group": "patterns",
-      "recipe": [
-        "reorder",
-        "Route",
-        [
-          "Warehouse",
-          "Item 7",
-          "Office"
-        ]
-      ]
+      "group": "patterns"
     },
     "AssetThumbnail": {
       "name": "AssetThumbnail",
       "title": "Miniature material",
-      "group": "patterns",
-      "recipe": [
-        "aspect",
-        "Export",
-        [
-          "1∶1",
-          "3∶2",
-          "16∶9"
-        ]
-      ]
+      "group": "patterns"
     },
     "VersionPicker": {
       "name": "VersionPicker",
       "title": "Choice of editorial selection",
-      "group": "patterns",
-      "recipe": [
-        "menu",
-        "File",
-        [
-          "v1.3",
-          "v1.2",
-          "v1.1"
-        ]
-      ]
+      "group": "patterns"
     },
     "CompareSlider": {
       "name": "CompareSlider",
       "title": "Limit of comparison",
-      "group": "patterns",
-      "recipe": [
-        "dual",
-        "Area",
-        [
-          "25",
-          "68"
-        ]
-      ]
+      "group": "patterns"
     },
     "FilePermission": {
       "name": "FilePermission",
       "title": "Access to the file",
-      "group": "patterns",
-      "recipe": [
-        "choice",
-        "Link",
-        [
-          "Just me",
-          "Team",
-          "All"
-        ]
-      ]
+      "group": "patterns"
     },
     "AttachmentStrip": {
       "name": "AttachmentStrip",
       "title": "Investments",
-      "group": "patterns",
-      "recipe": [
-        "gallery",
-        "Files",
-        [
-          "article",
-          "image",
-          "receipt"
-        ]
-      ]
+      "group": "patterns"
     },
     "MessageComposer": {
       "name": "MessageComposer",
       "title": "Editor of the communication",
-      "group": "patterns",
-      "recipe": [
-        "mention",
-        "Team",
-        [
-          "Mira",
-          "Peter",
-          "Yang"
-        ]
-      ]
+      "group": "patterns"
     },
     "ReactionBar": {
       "name": "ReactionBar",
       "title": "Reactions",
-      "group": "patterns",
-      "recipe": [
-        "multi",
-        "Answer",
-        [
-          "Za",
-          "Discuss",
-          "Later"
-        ]
-      ]
+      "group": "patterns"
     },
     "ReadReceipt": {
       "name": "ReadReceipt",
       "title": "Viewed by participants",
-      "group": "patterns",
-      "recipe": [
-        "team",
-        "Read it",
-        [
-          "Anna Belova",
-          "Lev Orlov",
-          "Mira Lee"
-        ]
-      ]
+      "group": "patterns"
     },
     "NotificationRules": {
       "name": "NotificationRules",
       "title": "Notification rules",
-      "group": "patterns",
-      "recipe": [
-        "tri",
-        "Channels",
-        [
-          "Mail",
-          "Push",
-          "Browser"
-        ]
-      ]
+      "group": "patterns"
     },
     "LocalizationPreview": {
       "name": "LocalizationPreview",
       "title": "Language options",
-      "group": "patterns",
-      "recipe": [
-        "seg",
-        "Version",
-        [
-          "Russian",
-          "English",
-          "中文"
-        ]
-      ]
+      "group": "patterns"
     },
     "WorkspaceDock": {
       "name": "WorkspaceDock",
       "title": "Application dock",
-      "group": "os",
-      "recipe": [
-        "dock",
-        "Chosen",
-        [
-          "folder",
-          "terminal",
-          "globe",
-          "settings"
-        ]
-      ]
+      "group": "os"
     },
     "DesktopIcon": {
       "name": "DesktopIcon",
       "title": "Desktop badge",
-      "group": "os",
-      "recipe": [
-        "tile",
-        "Documents",
-        [
-          "folder"
-        ]
-      ]
+      "group": "os"
     },
     "WindowControls": {
       "name": "WindowControls",
       "title": "Window buttons",
-      "group": "os",
-      "recipe": [
-        "tool",
-        "Window",
-        [
-          "minimize",
-          "maximize",
-          "close"
-        ]
-      ]
+      "group": "os"
     },
     "WindowSwitcher": {
       "name": "WindowSwitcher",
       "title": "Choice of window",
-      "group": "os",
-      "recipe": [
-        "gallery",
-        "Windows",
-        [
-          "terminal",
-          "browser",
-          "folder"
-        ]
-      ]
+      "group": "os"
     },
     "VolumeMixer": {
       "name": "VolumeMixer",
       "title": "Micksher",
-      "group": "os",
-      "recipe": [
-        "tasks",
-        "Exits",
-        [
-          "Storage system",
-          "Calls",
-          "Media"
-        ]
-      ]
+      "group": "os"
     },
     "ScreenBrightness": {
       "name": "ScreenBrightness",
       "title": "Screen brightness",
-      "group": "os",
-      "recipe": [
-        "range",
-        "Screen",
-        [
-          "65",
-          "%"
-        ]
-      ]
+      "group": "os"
     },
     "NetworkChooser": {
       "name": "NetworkChooser",
       "title": "Available networks",
-      "group": "os",
-      "recipe": [
-        "select",
-        "Wi-Fi",
-        [
-          "Studio",
-          "Guest",
-          "Mobile"
-        ]
-      ]
+      "group": "os"
     },
     "PowerMenu": {
       "name": "PowerMenu",
       "title": "Conclusion of session",
-      "group": "os",
-      "recipe": [
-        "menu",
-        "Storage system",
-        [
-          "Sleep",
-          "Restarting",
-          "Complete"
-        ]
-      ]
+      "group": "os"
     },
     "LockScreen": {
       "name": "LockScreen",
       "title": "Lock screen",
-      "group": "os",
-      "recipe": [
-        "keypad",
-        "Time code",
-        []
-      ]
+      "group": "os"
     },
     "DiskUsage": {
       "name": "DiskUsage",
       "title": "Filling the disk",
-      "group": "os",
-      "recipe": [
-        "stacks",
-        "Disc",
-        [
-          "Annexes",
-          "Data",
-          "Available"
-        ]
-      ]
+      "group": "os"
     },
     "FileTransfer": {
       "name": "FileTransfer",
       "title": "File transfer",
-      "group": "os",
-      "recipe": [
-        "queue",
-        "Buffer",
-        [
-          "Materials",
-          "Fonts",
-          "Resources"
-        ]
-      ]
+      "group": "os"
     },
     "AppPermissions": {
       "name": "AppPermissions",
       "title": "Access to applications",
-      "group": "os",
-      "recipe": [
-        "tri",
-        "Browser",
-        [
-          "Camera",
-          "Sound",
-          "Location"
-        ]
-      ]
+      "group": "os"
     },
     "ClipboardHistory": {
       "name": "ClipboardHistory",
       "title": "Buffer history",
-      "group": "os",
-      "recipe": [
-        "feed",
-        "Buffer",
-        [
-          "Heading",
-          "Code",
-          "Paragraph",
-          "Link",
-          "Address"
-        ]
-      ]
+      "group": "os"
     },
     "DisplayLayout": {
       "name": "DisplayLayout",
       "title": "Setting up displays",
-      "group": "os",
-      "recipe": [
-        "map",
-        "Main monitor",
-        [
-          "01",
-          "02",
-          "03"
-        ]
-      ]
+      "group": "os"
     },
     "SystemMonitor": {
       "name": "SystemMonitor",
       "title": "Resource monitor",
-      "group": "os",
-      "recipe": [
-        "sheet",
-        "Loading",
-        [
-          "CPU",
-          "RAM",
-          "GPU"
-        ]
-      ]
+      "group": "os"
     },
     "UpdatePrompt": {
       "name": "UpdatePrompt",
       "title": "Proposal for updating",
-      "group": "os",
-      "recipe": [
-        "banner",
-        "Version 3.2 ready",
-        [
-          "download"
-        ]
-      ]
+      "group": "os"
     },
     "WallpaperChooser": {
       "name": "WallpaperChooser",
       "title": "Background selection",
-      "group": "os",
-      "recipe": [
-        "colors",
-        "Von",
-        []
-      ]
+      "group": "os"
     },
     "PrinterQueue": {
       "name": "PrinterQueue",
       "title": "Printing assignments",
-      "group": "os",
-      "recipe": [
-        "reorder",
-        "Printer",
-        [
-          "Document",
-          "Account",
-          "Register"
-        ]
-      ]
+      "group": "os"
     },
     "UserSwitcher": {
       "name": "UserSwitcher",
-      "title": "Change of user",
+      "title": "Switch user",
       "group": "os",
       "recipe": [
         "person",
@@ -5205,425 +3154,157 @@
     "LanguageBar": {
       "name": "LanguageBar",
       "title": "Keyboard language",
-      "group": "os",
-      "recipe": [
-        "seg",
-        "Layout",
-        [
-          "Russ",
-          "ENG",
-          "DEU"
-        ]
-      ]
+      "group": "os"
     },
     "DealPipeline": {
       "name": "DealPipeline",
       "title": "Stages of transaction",
-      "group": "crm",
-      "recipe": [
-        "path",
-        "Request 106",
-        [
-          "Lead",
-          "Meeting",
-          "Offer"
-        ]
-      ]
+      "group": "crm"
     },
     "ForecastCard": {
       "name": "ForecastCard",
       "title": "Sales forecast",
-      "group": "crm",
-      "recipe": [
-        "sheet",
-        "Deals",
-        [
-          "Probably",
-          "Plan",
-          "Fact"
-        ]
-      ]
+      "group": "crm"
     },
     "SalesTarget": {
       "name": "SalesTarget",
       "title": "Sales quota",
-      "group": "crm",
-      "recipe": [
-        "ring",
-        "Implementation",
-        [
-          "82",
-          "%"
-        ]
-      ]
+      "group": "crm"
     },
     "DealValue": {
       "name": "DealValue",
       "title": "Amount of transaction",
-      "group": "crm",
-      "recipe": [
-        "unit",
-        "Proposal",
-        [
-          "620000",
-          "₽"
-        ]
-      ]
+      "group": "crm"
     },
     "FollowUp": {
       "name": "FollowUp",
       "title": "Time of contact",
-      "group": "crm",
-      "recipe": [
-        "picker",
-        "Call",
-        [
-          "9:30",
-          "11:00",
-          "15:30",
-          "17:00"
-        ]
-      ]
+      "group": "crm"
     },
     "CallPanel": {
       "name": "CallPanel",
       "title": "Call panel",
-      "group": "crm",
-      "recipe": [
-        "person",
-        "Contact",
-        [
-          "Oleg Belov",
-          "Mira Lee",
-          "Jan Serov"
-        ]
-      ]
+      "group": "crm"
     },
     "EmailTemplate": {
       "name": "EmailTemplate",
       "title": "Letter patterns",
-      "group": "crm",
-      "recipe": [
-        "menu",
-        "Correspondence",
-        [
-          "Meeting",
-          "Proposal",
-          "Outcome"
-        ]
-      ]
+      "group": "crm"
     },
     "CompanyTree": {
       "name": "CompanyTree",
       "title": "Client structure",
-      "group": "crm",
-      "recipe": [
-        "hierarchy",
-        "Group",
-        [
-          "Holding",
-          "Retail",
-          "Logistics",
-          "Media"
-        ]
-      ]
+      "group": "crm"
     },
     "AccountTeam": {
       "name": "AccountTeam",
       "title": "Client team",
-      "group": "crm",
-      "recipe": [
-        "team",
-        "Accompanyment",
-        [
-          "Vera Lee",
-          "Peter Somov",
-          "Mira Snowy"
-        ]
-      ]
+      "group": "crm"
     },
     "LeadSource": {
       "name": "LeadSource",
       "title": "Lead sources",
-      "group": "crm",
-      "recipe": [
-        "stacks",
-        "Marketing",
-        [
-          "Website",
-          "Meetings",
-          "Advertising"
-        ]
-      ]
+      "group": "crm"
     },
     "ContactMerge": {
       "name": "ContactMerge",
       "title": "Consolidation",
-      "group": "crm",
-      "recipe": [
-        "diff",
-        "Company",
-        [
-          "Lighthouse",
-          "Lighthouse Plus"
-        ]
-      ]
+      "group": "crm"
     },
     "CustomerHealth": {
       "name": "CustomerHealth",
       "title": "Customer health",
-      "group": "crm",
-      "recipe": [
-        "dial",
-        "Index",
-        [
-          "78",
-          "%"
-        ]
-      ]
+      "group": "crm"
     },
     "ChurnRisk": {
       "name": "ChurnRisk",
       "title": "Risk of outflow",
-      "group": "crm",
-      "recipe": [
-        "scan",
-        "Assessment",
-        [
-          "32",
-          "%"
-        ]
-      ]
+      "group": "crm"
     },
     "ClientSegment": {
       "name": "ClientSegment",
       "title": "Customer segments",
-      "group": "crm",
-      "recipe": [
-        "multi",
-        "Portfolio",
-        [
-          "VIP",
-          "B2B",
-          "Partner"
-        ]
-      ]
+      "group": "crm"
     },
     "ProposalWizard": {
       "name": "ProposalWizard",
       "title": "Commercial offer",
-      "group": "crm",
-      "recipe": [
-        "wizard",
-        "New document",
-        [
-          "Client",
-          "Service",
-          "Done"
-        ]
-      ]
+      "group": "crm"
     },
     "DiscountApproval": {
       "name": "DiscountApproval",
       "title": "Harmonization of the discount",
-      "group": "crm",
-      "recipe": [
-        "confirm",
-        "Confirm 8 %",
-        [
-          "approval"
-        ]
-      ]
+      "group": "crm"
     },
     "CampaignQueue": {
       "name": "CampaignQueue",
       "title": "Newsletters",
-      "group": "crm",
-      "recipe": [
-        "queue",
-        "Campaigns",
-        [
-          "Launch",
-          "Seminar",
-          "Promo"
-        ]
-      ]
+      "group": "crm"
     },
     "TerritoryMap": {
       "name": "TerritoryMap",
       "title": "Sales zones",
-      "group": "crm",
-      "recipe": [
-        "map",
-        "Region",
-        [
-          "Centre",
-          "North",
-          "East"
-        ]
-      ]
+      "group": "crm"
     },
     "ContactConsent": {
       "name": "ContactConsent",
       "title": "Customer consent",
-      "group": "crm",
-      "recipe": [
-        "tri",
-        "Connection",
-        [
-          "Mail",
-          "Call",
-          "SMS"
-        ]
-      ]
+      "group": "crm"
     },
     "DealLossReason": {
       "name": "DealLossReason",
       "title": "Reason for refusal",
-      "group": "crm",
-      "recipe": [
-        "select",
-        "Closure",
-        [
-          "Budget",
-          "Deadline",
-          "Changed plans"
-        ]
-      ]
+      "group": "crm"
     },
     "BurnRate": {
       "name": "BurnRate",
       "title": "Budget expenditure speed",
-      "group": "monitoring",
-      "recipe": [
-        "scan",
-        "Multiplier",
-        [
-          "9",
-          "×"
-        ]
-      ]
+      "group": "monitoring"
     },
     "ErrorBudget": {
       "name": "ErrorBudget",
       "title": "Error budget",
-      "group": "monitoring",
-      "recipe": [
-        "ring",
-        "Residue",
-        [
-          "31",
-          "%"
-        ]
-      ]
+      "group": "monitoring"
     },
     "LatencyPercentiles": {
       "name": "LatencyPercentiles",
       "title": "Percentyls of delay",
-      "group": "monitoring",
-      "recipe": [
-        "compare",
-        "API",
-        [
-          "p95",
-          "p99"
-        ]
-      ]
+      "group": "monitoring"
     },
     "IncidentBridge": {
       "name": "IncidentBridge",
       "title": "Participants in the incident",
-      "group": "monitoring",
-      "recipe": [
-        "team",
-        "On the line",
-        [
-          "Shift A",
-          "Shift B",
-          "Engineers"
-        ]
-      ]
+      "group": "monitoring"
     },
     "AlertTimeline": {
       "name": "AlertTimeline",
       "title": "The history of the operation",
-      "group": "monitoring",
-      "recipe": [
-        "history",
-        "One hour",
-        [
-          "10",
-          "20",
-          "30",
-          "40",
-          "50"
-        ]
-      ]
+      "group": "monitoring"
     },
     "AnomalyMap": {
       "name": "AnomalyMap",
       "title": "Anomalies",
-      "group": "monitoring",
-      "recipe": [
-        "matrix",
-        "Services",
-        [
-          "activity"
-        ]
-      ]
+      "group": "monitoring"
     },
     "MetricSelector": {
       "name": "MetricSelector",
       "title": "Choosing a metric",
-      "group": "monitoring",
-      "recipe": [
-        "select",
-        "Request",
-        [
-          "Delay",
-          "Traffic",
-          "Mistakes"
-        ]
-      ]
+      "group": "monitoring"
     },
     "UptimeTarget": {
       "name": "UptimeTarget",
       "title": "Accessibility objective",
-      "group": "monitoring",
-      "recipe": [
-        "range",
-        "Service",
-        [
-          "99",
-          "%"
-        ]
-      ]
+      "group": "monitoring"
     },
     "ServiceDependency": {
       "name": "ServiceDependency",
       "title": "Service dependencies",
-      "group": "monitoring",
-      "recipe": [
-        "net",
-        "Requests",
-        [
-          "cloud"
-        ]
-      ]
+      "group": "monitoring"
     },
     "RegionStatus": {
       "name": "RegionStatus",
       "title": "Status of regions",
-      "group": "monitoring",
-      "recipe": [
-        "map",
-        "Points",
-        [
-          "Moscow",
-          "Samara",
-          "Omsk"
-        ]
-      ]
+      "group": "monitoring"
     },
     "EscalationChain": {
       "name": "EscalationChain",
@@ -5642,16 +3323,7 @@
     "AlertRouting": {
       "name": "AlertRouting",
       "title": "Alert channels",
-      "group": "monitoring",
-      "recipe": [
-        "multi",
-        "On duty",
-        [
-          "Chat",
-          "Mail",
-          "SMS"
-        ]
-      ]
+      "group": "monitoring"
     },
     "IncidentSeverity": {
       "name": "IncidentSeverity",
@@ -5671,128 +3343,47 @@
     "SilenceTimer": {
       "name": "SilenceTimer",
       "title": "Silence time",
-      "group": "monitoring",
-      "recipe": [
-        "picker",
-        "Turn it off",
-        [
-          "15 min",
-          "30 min",
-          "1 hour",
-          "1 daylight"
-        ]
-      ]
+      "group": "monitoring"
     },
     "TraceSpan": {
       "name": "TraceSpan",
       "title": "Comparing challenges",
-      "group": "monitoring",
-      "recipe": [
-        "diff",
-        "Duration",
-        [
-          "81 ms",
-          "123 ms"
-        ]
-      ]
+      "group": "monitoring"
     },
     "LogFilter": {
       "name": "LogFilter",
       "title": "Log filter",
-      "group": "monitoring",
-      "recipe": [
-        "tokens",
-        "Flow",
-        [
-          "ERROR",
-          "web-2",
-          "prod"
-        ]
-      ]
+      "group": "monitoring"
     },
     "DeployMarker": {
       "name": "DeployMarker",
       "title": "Release mark",
-      "group": "monitoring",
-      "recipe": [
-        "history",
-        "Versions",
-        [
-          "v1",
-          "v2",
-          "v3",
-          "v4"
-        ]
-      ]
+      "group": "monitoring"
     },
     "ProbeList": {
       "name": "ProbeList",
       "title": "Network tests",
-      "group": "monitoring",
-      "recipe": [
-        "tasks",
-        "Answers",
-        [
-          "Edge",
-          "API",
-          "CDN"
-        ]
-      ]
+      "group": "monitoring"
     },
     "CapacityTrend": {
       "name": "CapacityTrend",
       "title": "Resource projection",
-      "group": "monitoring",
-      "recipe": [
-        "sheet",
-        "Playground",
-        [
-          "CPU",
-          "Memory",
-          "Disc"
-        ]
-      ]
+      "group": "monitoring"
     },
     "WatchList": {
       "name": "WatchList",
       "title": "Observation procedures",
-      "group": "monitoring",
-      "recipe": [
-        "reorder",
-        "In focus",
-        [
-          "API",
-          "Billing",
-          "Authorization"
-        ]
-      ]
+      "group": "monitoring"
     },
     "BrandLockup": {
       "name": "BrandLockup",
       "title": "Product mark",
-      "group": "web",
-      "recipe": [
-        "glyph",
-        "Contour",
-        [
-          "layers",
-          "bolt"
-        ]
-      ]
+      "group": "web"
     },
     "SectionMenu": {
       "name": "SectionMenu",
       "title": "Section menu",
-      "group": "web",
-      "recipe": [
-        "nav",
-        "Blog",
-        [
-          "Practice",
-          "Releases",
-          "Authors"
-        ]
-      ]
+      "group": "web"
     },
     "TopicChips": {
       "name": "TopicChips",
@@ -5811,455 +3402,172 @@
     "AuthorByline": {
       "name": "AuthorByline",
       "title": "Signature of the author",
-      "group": "web",
-      "recipe": [
-        "person",
-        "Editorial",
-        [
-          "Mira Lee",
-          "Ilya Mironov"
-        ]
-      ]
+      "group": "web"
     },
     "ArticleCover": {
       "name": "ArticleCover",
       "title": "Article cover",
-      "group": "web",
-      "recipe": [
-        "cover",
-        "Light in architecture",
-        [
-          "light"
-        ]
-      ]
+      "group": "web"
     },
     "PullQuote": {
       "name": "PullQuote",
       "title": "Highlighted quote",
-      "group": "web",
-      "recipe": [
-        "quote",
-        "Good navigation helps to see the city through the eyes of a pedestrian.",
-        []
-      ]
+      "group": "web"
     },
     "Footnote": {
       "name": "Footnote",
       "title": "Footnote",
-      "group": "web",
-      "recipe": [
-        "stepHint",
-        "See also. typography",
-        [
-          "book"
-        ]
-      ]
+      "group": "web"
     },
     "ShareMenu": {
       "name": "ShareMenu",
       "title": "Share the material",
-      "group": "web",
-      "recipe": [
-        "menu",
-        "Publication",
-        [
-          "Link",
-          "Letter",
-          "Code"
-        ]
-      ]
+      "group": "web"
     },
     "RelatedPosts": {
       "name": "RelatedPosts",
       "title": "Similar material",
-      "group": "web",
-      "recipe": [
-        "gallery",
-        "More articles",
-        [
-          "map",
-          "building",
-          "lamp"
-        ]
-      ]
+      "group": "web"
     },
     "VideoPoster": {
       "name": "VideoPoster",
       "title": "Player screensaver",
-      "group": "web",
-      "recipe": [
-        "aspect",
-        "Player",
-        [
-          "16∶9",
-          "4∶3",
-          "9∶16"
-        ]
-      ]
+      "group": "web"
     },
     "AudioChapter": {
       "name": "AudioChapter",
       "title": "Record chapters",
-      "group": "web",
-      "recipe": [
-        "history",
-        "Head",
-        [
-          "01",
-          "02",
-          "03",
-          "04",
-          "05"
-        ]
-      ]
+      "group": "web"
     },
     "GlossarySearch": {
       "name": "GlossarySearch",
       "title": "Dictionary of terms",
-      "group": "web",
-      "recipe": [
-        "search",
-        "Concepts",
-        [
-          "Track",
-          "Rhythm",
-          "Contrast",
-          "Module"
-        ]
-      ]
+      "group": "web"
     },
     "DocumentationTree": {
       "name": "DocumentationTree",
       "title": "Reference tree",
-      "group": "web",
-      "recipe": [
-        "hierarchy",
-        "Instruction",
-        [
-          "Start",
-          "Installation",
-          "Settings",
-          "Modules"
-        ]
-      ]
+      "group": "web"
     },
     "CodeSnippet": {
       "name": "CodeSnippet",
       "title": "Copying the code",
-      "group": "web",
-      "recipe": [
-        "copy",
-        "ui.open()",
-        []
-      ]
+      "group": "web"
     },
     "DiscussionComposer": {
       "name": "DiscussionComposer",
       "title": "Discussion of the article",
-      "group": "web",
-      "recipe": [
-        "mention",
-        "Answer",
-        [
-          "Mira",
-          "Vera",
-          "Ilya"
-        ]
-      ]
+      "group": "web"
     },
     "NewsletterField": {
       "name": "NewsletterField",
       "title": "Subscription for news",
-      "group": "web",
-      "recipe": [
-        "email",
-        "Letters from the editorial board",
-        []
-      ]
+      "group": "web"
     },
     "SocialLinks": {
       "name": "SocialLinks",
       "title": "Social references",
-      "group": "web",
-      "recipe": [
-        "tiles",
-        "Share",
-        [
-          "globe",
-          "chat",
-          "mail"
-        ]
-      ]
+      "group": "web"
     },
     "ConsentCenter": {
       "name": "ConsentCenter",
       "title": "Consent centre",
-      "group": "web",
-      "recipe": [
-        "tri",
-        "Parameters",
-        [
-          "Settings",
-          "Analytics",
-          "Advertising"
-        ]
-      ]
+      "group": "web"
     },
     "RegionPrompt": {
       "name": "RegionPrompt",
       "title": "Region of site",
-      "group": "web",
-      "recipe": [
-        "select",
-        "Your city",
-        [
-          "Lipetsk",
-          "Samara",
-          "Omsk"
-        ]
-      ]
+      "group": "web"
     },
     "ThemeToggle": {
       "name": "ThemeToggle",
       "title": "Choosing appearance",
-      "group": "web",
-      "recipe": [
-        "seg",
-        "Preview",
-        [
-          "Day",
-          "Evening",
-          "Night"
-        ]
-      ]
+      "group": "web"
     },
     "HeroSplit": {
       "name": "HeroSplit",
       "title": "First screen with illustration",
-      "group": "landing",
-      "recipe": [
-        "cover",
-        "City in your pocket",
-        [
-          "map"
-        ]
-      ]
+      "group": "landing"
     },
     "LogoCloud": {
       "name": "LogoCloud",
       "title": "Network of partners",
-      "group": "landing",
-      "recipe": [
-        "tiles",
-        "Partners",
-        [
-          "layers",
-          "bolt",
-          "box-stack",
-          "cloud"
-        ]
-      ]
+      "group": "landing"
     },
     "ValueProps": {
       "name": "ValueProps",
       "title": "Advantages",
-      "group": "landing",
-      "recipe": [
-        "gallery",
-        "Platform",
-        [
-          "clock",
-          "shield",
-          "flow"
-        ]
-      ]
+      "group": "landing"
     },
     "AudienceTabs": {
       "name": "AudienceTabs",
       "title": "Personal submission",
-      "group": "landing",
-      "recipe": [
-        "seg",
-        "For whom?",
-        [
-          "Teams",
-          "Studios",
-          "Business"
-        ]
-      ]
+      "group": "landing"
     },
     "ResultCounter": {
       "name": "ResultCounter",
       "title": "Dynamic number",
-      "group": "landing",
-      "recipe": [
-        "scan",
-        "Projects",
-        [
-          "128",
-          "pcs."
-        ]
-      ]
+      "group": "landing"
     },
     "BeforeAfter": {
       "name": "BeforeAfter",
       "title": "Comparison of boundaries",
-      "group": "landing",
-      "recipe": [
-        "dual",
-        "Focus",
-        [
-          "20",
-          "80"
-        ]
-      ]
+      "group": "landing"
     },
     "ProductTour": {
       "name": "ProductTour",
       "title": "Service tour",
-      "group": "landing",
-      "recipe": [
-        "wizard",
-        "Start",
-        [
-          "Find out",
-          "Set up",
-          "Open"
-        ]
-      ]
+      "group": "landing"
     },
     "DemoRequest": {
       "name": "DemoRequest",
       "title": "Application for consultation",
-      "group": "landing",
-      "recipe": [
-        "address",
-        "Address",
-        [
-          "Kazan",
-          "Moscow",
-          "Lipetsk"
-        ]
-      ]
+      "group": "landing"
     },
     "CaseShowcase": {
       "name": "CaseShowcase",
       "title": "Case cover",
-      "group": "landing",
-      "recipe": [
-        "cover",
-        "New delivery route",
-        [
-          "truck"
-        ]
-      ]
+      "group": "landing"
     },
     "SavingsCalculator": {
       "name": "SavingsCalculator",
       "title": "Calculation of savings",
-      "group": "landing",
-      "recipe": [
-        "range",
-        "Discount",
-        [
-          "25",
-          "%"
-        ]
-      ]
+      "group": "landing"
     },
     "PriceSlider": {
       "name": "PriceSlider",
       "title": "Volume tariff",
-      "group": "landing",
-      "recipe": [
-        "range",
-        "Users",
-        [
-          "35",
-          "people."
-        ]
-      ]
+      "group": "landing"
     },
     "PlanSelector": {
       "name": "PlanSelector",
       "title": "Rate selection",
-      "group": "landing",
-      "recipe": [
-        "choice",
-        "Subscription",
-        [
-          "Start",
-          "Profi",
-          "Business"
-        ]
-      ]
+      "group": "landing"
     },
     "OfferTimer": {
       "name": "OfferTimer",
       "title": "Time limit for the proposal",
-      "group": "landing",
-      "recipe": [
-        "ring",
-        "There’s time left",
-        [
-          "68",
-          "%"
-        ]
-      ]
+      "group": "landing"
     },
     "FeatureTabs": {
       "name": "FeatureTabs",
       "title": "Opportunity sections",
-      "group": "landing",
-      "recipe": [
-        "nav",
-        "Platform",
-        [
-          "Assembly",
-          "Launch",
-          "Analysis"
-        ]
-      ]
+      "group": "landing"
     },
     "IntegrationCloud": {
       "name": "IntegrationCloud",
       "title": "Integration",
-      "group": "landing",
-      "recipe": [
-        "net",
-        "Connections",
-        [
-          "flow"
-        ]
-      ]
+      "group": "landing"
     },
     "CustomerQuote": {
       "name": "CustomerQuote",
       "title": "Author of review",
-      "group": "landing",
-      "recipe": [
-        "person",
-        "Clients",
-        [
-          "Mira Lee",
-          "Jan Serov",
-          "Ilya Fomin"
-        ]
-      ]
+      "group": "landing"
     },
     "LaunchRoadmap": {
       "name": "LaunchRoadmap",
       "title": "Launch plan",
-      "group": "landing",
-      "recipe": [
-        "path",
-        "Stages",
-        [
-          "Test",
-          "Access",
-          "Release"
-        ]
-      ]
+      "group": "landing"
     },
     "InviteField": {
       "name": "InviteField",
@@ -6274,42 +3582,17 @@
     "StickyCta": {
       "name": "StickyCta",
       "title": "Fixed action",
-      "group": "landing",
-      "recipe": [
-        "tile",
-        "Leave the application",
-        [
-          "play"
-        ]
-      ]
+      "group": "landing"
     },
     "TrustMarkers": {
       "name": "TrustMarkers",
       "title": "Signs of trust",
-      "group": "landing",
-      "recipe": [
-        "team",
-        "Community",
-        [
-          "Art Lab",
-          "Line",
-          "South Wind"
-        ]
-      ]
+      "group": "landing"
     },
     "RoomSwitcher": {
       "name": "RoomSwitcher",
       "title": "Choosing a room",
-      "group": "home",
-      "recipe": [
-        "gallery",
-        "Premises",
-        [
-          "kitchen",
-          "sofa",
-          "bed"
-        ]
-      ]
+      "group": "home"
     },
     "Dimmer": {
       "name": "Dimmer",
@@ -6327,40 +3610,17 @@
     "WhiteBalance": {
       "name": "WhiteBalance",
       "title": "Warmth of light",
-      "group": "home",
-      "recipe": [
-        "range",
-        "Lamp",
-        [
-          "45",
-          "%"
-        ]
-      ]
+      "group": "home"
     },
     "LightColor": {
       "name": "LightColor",
       "title": "The color of the lights",
-      "group": "home",
-      "recipe": [
-        "colors",
-        "Tape",
-        []
-      ]
+      "group": "home"
     },
     "HeatingSchedule": {
       "name": "HeatingSchedule",
       "title": "Heating mode",
-      "group": "home",
-      "recipe": [
-        "picker",
-        "Start",
-        [
-          "6:30",
-          "8:00",
-          "10:00",
-          "12:30"
-        ]
-      ]
+      "group": "home"
     },
     "HumidityGauge": {
       "name": "HumidityGauge",
@@ -6378,150 +3638,57 @@
     "AirQuality": {
       "name": "AirQuality",
       "title": "Air quality",
-      "group": "home",
-      "recipe": [
-        "scan",
-        "CO₂",
-        [
-          "512",
-          "ppm"
-        ]
-      ]
+      "group": "home"
     },
     "FanModes": {
       "name": "FanModes",
       "title": "Extract",
-      "group": "home",
-      "recipe": [
-        "seg",
-        "Speed",
-        [
-          "Quietly",
-          "Norma",
-          "Turbo"
-        ]
-      ]
+      "group": "home"
     },
     "VacuumMap": {
       "name": "VacuumMap",
       "title": "Cleaning area",
-      "group": "home",
-      "recipe": [
-        "map",
-        "Robot",
-        [
-          "Hall",
-          "Hall",
-          "Kitchen"
-        ]
-      ]
+      "group": "home"
     },
     "CurtainPosition": {
       "name": "CurtainPosition",
       "title": "Provision of curtains",
-      "group": "home",
-      "recipe": [
-        "range",
-        "Open",
-        [
-          "54",
-          "%"
-        ]
-      ]
+      "group": "home"
     },
     "DoorSensor": {
       "name": "DoorSensor",
       "title": "Door sensor",
-      "group": "home",
-      "recipe": [
-        "presence",
-        "Warehouse",
-        [
-          "Closed",
-          "Open"
-        ]
-      ]
+      "group": "home"
     },
     "MotionTimeline": {
       "name": "MotionTimeline",
       "title": "Movement",
-      "group": "home",
-      "recipe": [
-        "history",
-        "Corridor",
-        [
-          "18",
-          "19",
-          "20",
-          "21",
-          "22"
-        ]
-      ]
+      "group": "home"
     },
     "LeakDetector": {
       "name": "LeakDetector",
       "title": "Leak sensors",
-      "group": "home",
-      "recipe": [
-        "matrix",
-        "Zones",
-        [
-          "water"
-        ]
-      ]
+      "group": "home"
     },
     "EnergyFlow": {
       "name": "EnergyFlow",
       "title": "Energy flows",
-      "group": "home",
-      "recipe": [
-        "net",
-        "Sources",
-        [
-          "energy"
-        ]
-      ]
+      "group": "home"
     },
     "SolarGeneration": {
       "name": "SolarGeneration",
       "title": "Panel generation",
-      "group": "home",
-      "recipe": [
-        "compare",
-        "One day",
-        [
-          "Produced",
-          "Spent"
-        ]
-      ]
+      "group": "home"
     },
     "WaterUsage": {
       "name": "WaterUsage",
       "title": "Water consumption",
-      "group": "home",
-      "recipe": [
-        "stacks",
-        "A month",
-        [
-          "Kitchen",
-          "Bathroom",
-          "Garden"
-        ]
-      ]
+      "group": "home"
     },
     "DevicePair": {
       "name": "DevicePair",
       "title": "Connecting the device",
-      "group": "home",
-      "recipe": [
-        "wizard",
-        "Lamp",
-        [
-          "Search",
-          "Connection",
-          "Done"
-        ]
-      ]
+      "group": "home"
     },
     "HomeModes": {
       "name": "HomeModes",
@@ -6540,62 +3707,22 @@
     "AutomationChain": {
       "name": "AutomationChain",
       "title": "Automation chain",
-      "group": "home",
-      "recipe": [
-        "path",
-        "Sunset",
-        [
-          "Event",
-          "Sensor",
-          "Light"
-        ]
-      ]
+      "group": "home"
     },
     "ScheduleWeek": {
       "name": "ScheduleWeek",
       "title": "Weekly regime",
-      "group": "home",
-      "recipe": [
-        "multi",
-        "Watering",
-        [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat",
-          "Sun"
-        ]
-      ]
+      "group": "home"
     },
     "ProductGallery": {
       "name": "ProductGallery",
       "title": "Merchandise gallery",
-      "group": "shop",
-      "recipe": [
-        "gallery",
-        "Set",
-        [
-          "lamp",
-          "sofa",
-          "bed"
-        ]
-      ]
+      "group": "shop"
     },
     "ProductZoom": {
       "name": "ProductZoom",
       "title": "Area of increase",
-      "group": "shop",
-      "recipe": [
-        "aspect",
-        "Fragment",
-        [
-          "1∶1",
-          "3∶2",
-          "4∶3"
-        ]
-      ]
+      "group": "shop"
     },
     "ColorVariant": {
       "name": "ColorVariant",
@@ -6610,109 +3737,42 @@
     "SizeGrid": {
       "name": "SizeGrid",
       "title": "Size availability",
-      "group": "shop",
-      "recipe": [
-        "picker",
-        "Size",
-        [
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL"
-        ]
-      ]
+      "group": "shop"
     },
     "BundleBuilder": {
       "name": "BundleBuilder",
       "title": "Set",
-      "group": "shop",
-      "recipe": [
-        "multi",
-        "Set",
-        [
-          "Base",
-          "Cover",
-          "Belt"
-        ]
-      ]
+      "group": "shop"
     },
     "StockLevel": {
       "name": "StockLevel",
       "title": "Residue of goods",
-      "group": "shop",
-      "recipe": [
-        "ring",
-        "In the warehouse",
-        [
-          "23",
-          "%"
-        ]
-      ]
+      "group": "shop"
     },
     "PriceHistory": {
       "name": "PriceHistory",
       "title": "History of price",
-      "group": "shop",
-      "recipe": [
-        "scan",
-        "Cost",
-        [
-          "1240",
-          "₽"
-        ]
-      ]
+      "group": "shop"
     },
     "InstallmentPicker": {
       "name": "InstallmentPicker",
       "title": "Term of payment",
-      "group": "shop",
-      "recipe": [
-        "choice",
-        "Payments",
-        [
-          "3 mo",
-          "6 mo",
-          "12 mo"
-        ]
-      ]
+      "group": "shop"
     },
     "SellerProfile": {
       "name": "SellerProfile",
       "title": "Shop representative",
-      "group": "shop",
-      "recipe": [
-        "person",
-        "Support",
-        [
-          "Wadim Lee",
-          "Mira Snowy"
-        ]
-      ]
+      "group": "shop"
     },
     "ReviewComposer": {
       "name": "ReviewComposer",
       "title": "Order evaluation",
-      "group": "shop",
-      "recipe": [
-        "rate",
-        "Your grade",
-        []
-      ]
+      "group": "shop"
     },
     "ReviewPhotos": {
       "name": "ReviewPhotos",
       "title": "Photos of buyers",
-      "group": "shop",
-      "recipe": [
-        "gallery",
-        "Reviews",
-        [
-          "image",
-          "lamp",
-          "room"
-        ]
-      ]
+      "group": "shop"
     },
     "CatalogSort": {
       "name": "CatalogSort",
@@ -6731,28 +3791,12 @@
     "FacetPrice": {
       "name": "FacetPrice",
       "title": "Price filter",
-      "group": "shop",
-      "recipe": [
-        "dual",
-        "Budget",
-        [
-          "15",
-          "85"
-        ]
-      ]
+      "group": "shop"
     },
     "ProductCompare": {
       "name": "ProductCompare",
       "title": "Differences in options",
-      "group": "shop",
-      "recipe": [
-        "diff",
-        "Power",
-        [
-          "12 Tue",
-          "18 Tue"
-        ]
-      ]
+      "group": "shop"
     },
     "AddToBasket": {
       "name": "AddToBasket",
@@ -6769,29 +3813,12 @@
     "FreeShipping": {
       "name": "FreeShipping",
       "title": "Until free delivery",
-      "group": "shop",
-      "recipe": [
-        "range",
-        "Thread",
-        [
-          "75",
-          "%"
-        ]
-      ]
+      "group": "shop"
     },
     "ShippingAddress": {
       "name": "ShippingAddress",
       "title": "Address of receipt",
-      "group": "shop",
-      "recipe": [
-        "address",
-        "Delivery",
-        [
-          "Lipetsk",
-          "Moscow",
-          "Tula"
-        ]
-      ]
+      "group": "shop"
     },
     "PaymentPicker": {
       "name": "PaymentPicker",
@@ -6809,352 +3836,132 @@
     "ReturnWizard": {
       "name": "ReturnWizard",
       "title": "Return of purchase",
-      "group": "shop",
-      "recipe": [
-        "wizard",
-        "Order 21",
-        [
-          "Goods",
-          "Reason",
-          "Request"
-        ]
-      ]
+      "group": "shop"
     },
     "LoyaltyWallet": {
       "name": "LoyaltyWallet",
       "title": "Bonus bill",
-      "group": "shop",
-      "recipe": [
-        "sheet",
-        "Balls",
-        [
-          "Available",
-          "Accrued",
-          "Write off"
-        ]
-      ]
+      "group": "shop"
     },
     "StepperButton": {
       "name": "StepperButton",
       "title": "Pair of step buttons",
-      "group": "basic",
-      "recipe": [
-        "qty",
-        "Copies",
-        [
-          "copy"
-        ]
-      ]
+      "group": "basic"
     },
     "LinkPreview": {
       "name": "LinkPreview",
       "title": "Icon reference",
-      "group": "basic",
-      "recipe": [
-        "tile",
-        "External resource",
-        [
-          "link"
-        ]
-      ]
+      "group": "basic"
     },
     "CountBubble": {
       "name": "CountBubble",
       "title": "Counter report",
-      "group": "basic",
-      "recipe": [
-        "badge",
-        "Notifications",
-        [
-          "bell"
-        ]
-      ]
+      "group": "basic"
     },
     "SymbolCluster": {
       "name": "SymbolCluster",
       "title": "Icon with a sign",
-      "group": "basic",
-      "recipe": [
-        "glyph",
-        "Verified",
-        [
-          "shield",
-          "check"
-        ]
-      ]
+      "group": "basic"
     },
     "InlineCode": {
       "name": "InlineCode",
       "title": "Fragment of the team",
-      "group": "basic",
-      "recipe": [
-        "copy",
-        "ui.toggle()",
-        []
-      ]
+      "group": "basic"
     },
     "ShapeSample": {
       "name": "ShapeSample",
       "title": "Corner shape",
-      "group": "basic",
-      "recipe": [
-        "shape",
-        "Card",
-        [
-          "4",
-          "12",
-          "24"
-        ]
-      ]
+      "group": "basic"
     },
     "AspectCrop": {
       "name": "AspectCrop",
       "title": "Frame mask",
-      "group": "basic",
-      "recipe": [
-        "aspect",
-        "Footage",
-        [
-          "4∶5",
-          "1∶1",
-          "16∶9"
-        ]
-      ]
+      "group": "basic"
     },
     "AlignmentGroup": {
       "name": "AlignmentGroup",
       "title": "Alignment",
-      "group": "basic",
-      "recipe": [
-        "tool",
-        "Axis",
-        [
-          "left",
-          "grid",
-          "right"
-        ]
-      ]
+      "group": "basic"
     },
     "ShadowSample": {
       "name": "ShadowSample",
       "title": "Depth of shadow",
-      "group": "basic",
-      "recipe": [
-        "layers",
-        "Height",
-        [
-          "0",
-          "1",
-          "2",
-          "3"
-        ]
-      ]
+      "group": "basic"
     },
     "SpacingRuler": {
       "name": "SpacingRuler",
       "title": "Detachment between blocks",
-      "group": "basic",
-      "recipe": [
-        "ruler",
-        "Distance",
-        [
-          "4",
-          "8",
-          "16",
-          "24",
-          "32"
-        ]
-      ]
+      "group": "basic"
     },
     "SizeScale": {
       "name": "SizeScale",
       "title": "Height scale",
-      "group": "basic",
-      "recipe": [
-        "scale",
-        "Action",
-        [
-          "20",
-          "24",
-          "32",
-          "40",
-          "48",
-          "56",
-          "64"
-        ]
-      ]
+      "group": "basic"
     },
     "BorderStyle": {
       "name": "BorderStyle",
       "title": "Contour style",
-      "group": "basic",
-      "recipe": [
-        "border",
-        "Flooding",
-        [
-          "solid",
-          "dashed",
-          "dotted"
-        ]
-      ]
+      "group": "basic"
     },
     "StrokeScale": {
       "name": "StrokeScale",
       "title": "Line thickness",
-      "group": "basic",
-      "recipe": [
-        "stroke",
-        "Stroke",
-        [
-          "1",
-          "2",
-          "3",
-          "4"
-        ]
-      ]
+      "group": "basic"
     },
     "GradientStops": {
       "name": "GradientStops",
       "title": "Color dots",
-      "group": "basic",
-      "recipe": [
-        "gradient",
-        "Combination",
-        [
-          "Indigo",
-          "Lyme",
-          "Copper"
-        ]
-      ]
+      "group": "basic"
     },
     "OpacityControl": {
       "name": "OpacityControl",
       "title": "Layer transparency",
-      "group": "basic",
-      "recipe": [
-        "opacity",
-        "Visibility",
-        [
-          "65",
-          "%"
-        ]
-      ]
+      "group": "basic"
     },
     "IconWell": {
       "name": "IconWell",
       "title": "Sign container",
-      "group": "basic",
-      "recipe": [
-        "tiles",
-        "Marker",
-        [
-          "flag",
-          "star",
-          "pin",
-          "heart"
-        ]
-      ]
+      "group": "basic"
     },
     "NumericDelta": {
       "name": "NumericDelta",
       "title": "Differences in values",
-      "group": "basic",
-      "recipe": [
-        "delta",
-        "Dynamics",
-        [
-          "3",
-          "9",
-          "16"
-        ]
-      ]
+      "group": "basic"
     },
     "StepMarker": {
       "name": "StepMarker",
       "title": "Position marker",
-      "group": "basic",
-      "recipe": [
-        "history",
-        "Phase",
-        [
-          "A",
-          "B",
-          "C"
-        ]
-      ]
+      "group": "basic"
     },
     "SampleText": {
       "name": "SampleText",
       "title": "Saturation of the text",
-      "group": "basic",
-      "recipe": [
-        "sample",
-        "Design · 042",
-        [
-          "400",
-          "700"
-        ]
-      ]
+      "group": "basic"
     },
     "UnitMark": {
       "name": "UnitMark",
       "title": "Suffixed number",
-      "group": "basic",
-      "recipe": [
-        "unit",
-        "Width",
-        [
-          "128",
-          "px"
-        ]
-      ]
+      "group": "basic"
     },
     "FieldLabel": {
       "name": "FieldLabel",
       "title": "Signature with explanation",
-      "group": "forms",
-      "recipe": [
-        "note",
-        "Object code",
-        [
-          "Just the numbers"
-        ]
-      ]
+      "group": "forms"
     },
     "ClearableInput": {
       "name": "ClearableInput",
       "title": "Cleared field",
-      "group": "forms",
-      "recipe": [
-        "clear",
-        "Search",
-        [
-          "Summer"
-        ]
-      ]
+      "group": "forms"
     },
     "PrefixInput": {
       "name": "PrefixInput",
       "title": "Static prefix",
-      "group": "forms",
-      "recipe": [
-        "prefix",
-        "Working area",
-        [
-          "ui.",
-          "studio"
-        ]
-      ]
+      "group": "forms"
     },
     "ValidationHint": {
       "name": "ValidationHint",
       "title": "Symbols counter",
-      "group": "forms",
-      "recipe": [
-        "validate",
-        "Signed",
-        []
-      ]
+      "group": "forms"
     },
     "SelectOption": {
       "name": "SelectOption",
@@ -7187,127 +3994,47 @@
     "ChoicePill": {
       "name": "ChoicePill",
       "title": "Choice of regime",
-      "group": "forms",
-      "recipe": [
-        "choice",
-        "Availability",
-        [
-          "Online",
-          "Busy",
-          "Moved away"
-        ]
-      ]
+      "group": "forms"
     },
     "SearchableMultiSelect": {
       "name": "SearchableMultiSelect",
       "title": "Search and a few meanings",
-      "group": "forms",
-      "recipe": [
-        "multicombo",
-        "Labels",
-        [
-          "Office",
-          "Home",
-          "Team",
-          "Media"
-        ]
-      ]
+      "group": "forms"
     },
     "TokenField": {
       "name": "TokenField",
       "title": "Value line",
-      "group": "forms",
-      "recipe": [
-        "tokens",
-        "Categories",
-        [
-          "Type",
-          "Mark"
-        ]
-      ]
+      "group": "forms"
     },
     "OperatorSelect": {
       "name": "OperatorSelect",
       "title": "Comparison operator",
-      "group": "forms",
-      "recipe": [
-        "select",
-        "Conditionalities",
-        [
-          "At least",
-          "At most",
-          "Equal to"
-        ]
-      ]
+      "group": "forms"
     },
     "FilterCondition": {
       "name": "FilterCondition",
       "title": "The numerical filter rule",
-      "group": "forms",
-      "recipe": [
-        "condition",
-        "Expenditure",
-        [
-          "Budget",
-          "Readiness",
-          "Deadline"
-        ]
-      ]
+      "group": "forms"
     },
     "ScaleInput": {
       "name": "ScaleInput",
       "title": "Input on a scale",
-      "group": "forms",
-      "recipe": [
-        "range",
-        "Coefficient",
-        [
-          "20",
-          "%"
-        ]
-      ]
+      "group": "forms"
     },
     "DateSegments": {
       "name": "DateSegments",
       "title": "Parts of date",
-      "group": "forms",
-      "recipe": [
-        "picker",
-        "A month",
-        [
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun"
-        ]
-      ]
+      "group": "forms"
     },
     "TimezoneOffset": {
       "name": "TimezoneOffset",
       "title": "Displacement UTC",
-      "group": "forms",
-      "recipe": [
-        "unit",
-        "Difference",
-        [
-          "3",
-          "h"
-        ]
-      ]
+      "group": "forms"
     },
     "ChoiceMatrix": {
       "name": "ChoiceMatrix",
       "title": "Cell coordinates",
-      "group": "forms",
-      "recipe": [
-        "matrix",
-        "Zone",
-        [
-          "grid"
-        ]
-      ]
+      "group": "forms"
     },
     "FileTypePicker": {
       "name": "FileTypePicker",
@@ -7327,126 +4054,47 @@
     "PathInput": {
       "name": "PathInput",
       "title": "Path and root catalogue",
-      "group": "forms",
-      "recipe": [
-        "address",
-        "Pathway",
-        [
-          "Home",
-          "Projects",
-          "Downloads"
-        ]
-      ]
+      "group": "forms"
     },
     "NameFields": {
       "name": "NameFields",
       "title": "Field of name",
-      "group": "forms",
-      "recipe": [
-        "repeat",
-        "Names",
-        []
-      ]
+      "group": "forms"
     },
     "ShortcutInput": {
       "name": "ShortcutInput",
       "title": "Entering a combination",
-      "group": "forms",
-      "recipe": [
-        "key",
-        "Quick access",
-        [
-          "Alt",
-          "K"
-        ]
-      ]
+      "group": "forms"
     },
     "RangePreset": {
       "name": "RangePreset",
       "title": "Ready intervals",
-      "group": "forms",
-      "recipe": [
-        "picker",
-        "Period",
-        [
-          "Today",
-          "7 days",
-          "30 days",
-          "Year"
-        ]
-      ]
+      "group": "forms"
     },
     "JumpList": {
       "name": "JumpList",
       "title": "Quick transition",
-      "group": "navigation",
-      "recipe": [
-        "search",
-        "Facilities",
-        [
-          "Calendar",
-          "Schedule",
-          "Places"
-        ]
-      ]
+      "group": "navigation"
     },
     "FilterTabs": {
       "name": "FilterTabs",
       "title": "Section filters",
-      "group": "navigation",
-      "recipe": [
-        "seg",
-        "Show me",
-        [
-          "All",
-          "Current",
-          "Archive"
-        ]
-      ]
+      "group": "navigation"
     },
     "DotPagination": {
       "name": "DotPagination",
       "title": "Carousel points",
-      "group": "navigation",
-      "recipe": [
-        "history",
-        "Slide",
-        [
-          "1",
-          "2",
-          "3",
-          "4"
-        ]
-      ]
+      "group": "navigation"
     },
     "SiteMap": {
       "name": "SiteMap",
       "title": "Partition map",
-      "group": "navigation",
-      "recipe": [
-        "hierarchy",
-        "Portal",
-        [
-          "Mainstream",
-          "Blog",
-          "Authors",
-          "Assistance"
-        ]
-      ]
+      "group": "navigation"
     },
     "NestedCommand": {
       "name": "NestedCommand",
       "title": "Intentional actions",
-      "group": "navigation",
-      "recipe": [
-        "menu",
-        "Add",
-        [
-          "Page",
-          "Reference",
-          "Section"
-        ]
-      ]
+      "group": "navigation"
     },
     "PivotGrid": {
       "name": "PivotGrid",
@@ -8241,7 +4889,7 @@
         "stages": [
           "Examination",
           "Repairs",
-          "Extradition"
+          "Pickup"
         ],
         "measure": "Labour costs",
         "unit": "h",
@@ -8267,7 +4915,7 @@
         "stages": [
           "Document",
           "Seal",
-          "Extradition"
+          "Pickup"
         ],
         "measure": "Circulation",
         "unit": "pcs.",
@@ -8641,7 +5289,7 @@
     },
     "AccountScene": {
       "name": "AccountScene",
-      "title": "Limit setting",
+      "title": "Set limits",
       "group": "scenarios",
       "icon": "card",
       "story": {
@@ -8771,7 +5419,7 @@
     },
     "LibraryScene": {
       "name": "LibraryScene",
-      "title": "Extradition from the fund",
+      "title": "Pickup from the fund",
       "group": "scenarios",
       "icon": "book",
       "story": {
@@ -8919,7 +5567,7 @@
           "Signal",
           "Verified"
         ],
-        "measure": "The load",
+        "measure": "Load",
         "unit": "kW",
         "base": 146,
         "verb": "Mark"
@@ -9768,7 +6416,7 @@
         "SolarScene",
         "RobotScene"
       ],
-      "name": "Scripts"
+      "name": "Scenarios"
     },
     "os": {
       "icon": "window",

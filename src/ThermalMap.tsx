@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ThermalMapView } from './patterns/views/ThermalMap'
 
-export const ThermalMap = createPattern({"name": "ThermalMap", "group": "infrastructure", "title": "Stand temperature", "preset": "matrix"})
+export type { ThermalMapProps } from './patterns/views/ThermalMap'
+
+/** Stand temperature. */
+export const ThermalMap = createPattern(ThermalMapView)

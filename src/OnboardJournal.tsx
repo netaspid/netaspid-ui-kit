@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardJournalView } from './patterns/views/OnboardJournal'
 
-export const OnboardJournal = createDomainPattern({"name": "OnboardJournal", "group": "app-onboard", "title": "Route history · Staff adaptation", "preset": "log"})
+export type { OnboardJournalProps } from './patterns/views/OnboardJournal'
+
+/** Route history / Staff adaptation. */
+export const OnboardJournal = createPattern(OnboardJournalView)

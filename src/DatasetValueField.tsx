@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetValueFieldView } from './patterns/views/DatasetValueField'
 
-export const DatasetValueField = createDomainPattern({"name": "DatasetValueField", "group": "app-dataset", "title": "Baseline deviation · Data markup", "preset": "unit"})
+export type { DatasetValueFieldProps } from './patterns/views/DatasetValueField'
+
+/** Baseline deviation / Data markup. */
+export const DatasetValueField = createPattern(DatasetValueFieldView)

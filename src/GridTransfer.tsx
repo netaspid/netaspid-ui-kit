@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridTransferView } from './patterns/views/GridTransfer'
 
-export const GridTransfer = createDomainPattern({"name": "GridTransfer", "group": "app-grid", "title": "Ownership transfer · The power grid", "preset": "handoff"})
+export type { GridTransferProps } from './patterns/views/GridTransfer'
+
+/** Ownership transfer / The power grid. */
+export const GridTransfer = createPattern(GridTransferView)

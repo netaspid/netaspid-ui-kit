@@ -1,10 +1,6 @@
 # Status
 
-Pass children as the status label and optionally choose success, warning, danger or neutral for the tone. The default tone is neutral.
-
-[Props and types](../../src/Status.tsx)
-
-## Usage
+Label with a neutral, success, warning or danger tone. The default tone is neutral.
 
 ```tsx
 import { Status } from 'netaspid-ui-kit'

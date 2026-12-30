@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProposalWizardView } from './patterns/views/ProposalWizard'
 
-export const ProposalWizard = createPattern({"name": "ProposalWizard", "group": "crm", "title": "Commercial offer", "preset": "wizard"})
+export type { ProposalWizardProps } from './patterns/views/ProposalWizard'
+
+/** Commercial offer. */
+export const ProposalWizard = createPattern(ProposalWizardView)

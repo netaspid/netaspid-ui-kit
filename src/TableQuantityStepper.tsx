@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableQuantityStepperView } from './patterns/views/TableQuantityStepper'
 
-export const TableQuantityStepper = createDomainPattern({"name": "TableQuantityStepper", "group": "app-table", "title": "Places · Restaurant", "preset": "special5"})
+export type { TableQuantityStepperProps } from './patterns/views/TableQuantityStepper'
+
+/** Places / Restaurant. */
+export const TableQuantityStepper = createPattern(TableQuantityStepperView)

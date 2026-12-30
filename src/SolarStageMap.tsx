@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarStageMapView } from './patterns/views/SolarStageMap'
 
-export const SolarStageMap = createDomainPattern({"name": "SolarStageMap", "group": "app-solar", "title": "Transition matrix · Solar power", "preset": "matrix"})
+export type { SolarStageMapProps } from './patterns/views/SolarStageMap'
+
+/** Transition matrix / Solar power. */
+export const SolarStageMap = createPattern(SolarStageMapView)

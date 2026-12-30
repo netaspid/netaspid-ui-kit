@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumRankView } from './patterns/views/MuseumRank'
 
-export const MuseumRank = createDomainPattern({"name": "MuseumRank", "group": "app-museum", "title": "Ranking · Museum funds", "preset": "rank"})
+export type { MuseumRankProps } from './patterns/views/MuseumRank'
+
+/** Ranking / Museum funds. */
+export const MuseumRank = createPattern(MuseumRankView)

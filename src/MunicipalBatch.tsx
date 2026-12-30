@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalBatchView } from './patterns/views/MunicipalBatch'
 
-export const MunicipalBatch = createDomainPattern({"name": "MunicipalBatch", "group": "app-municipal", "title": "Batch operation · Urban services", "preset": "bulk"})
+export type { MunicipalBatchProps } from './patterns/views/MunicipalBatch'
+
+/** Batch operation / Urban services. */
+export const MunicipalBatch = createPattern(MunicipalBatchView)

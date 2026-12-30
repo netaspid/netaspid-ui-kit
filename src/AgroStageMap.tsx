@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroStageMapView } from './patterns/views/AgroStageMap'
 
-export const AgroStageMap = createDomainPattern({"name": "AgroStageMap", "group": "app-agro", "title": "Transition matrix · Greenhouses", "preset": "matrix"})
+export type { AgroStageMapProps } from './patterns/views/AgroStageMap'
+
+/** Transition matrix / Greenhouses. */
+export const AgroStageMap = createPattern(AgroStageMapView)

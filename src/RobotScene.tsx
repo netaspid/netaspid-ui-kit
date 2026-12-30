@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotSceneView } from './patterns/views/RobotScene'
 
-export const RobotScene = createDomainPattern({"name": "RobotScene", "group": "scenarios", "title": "Cycle duration"})
+export type { RobotSceneProps } from './patterns/views/RobotScene'
+
+/** Cycle duration. */
+export const RobotScene = createPattern(RobotSceneView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateValueFieldView } from './patterns/views/EstateValueField'
 
-export const EstateValueField = createDomainPattern({"name": "EstateValueField", "group": "app-estate", "title": "Baseline deviation · Real estate", "preset": "unit"})
+export type { EstateValueFieldProps } from './patterns/views/EstateValueField'
+
+/** Baseline deviation / Real estate. */
+export const EstateValueField = createPattern(EstateValueFieldView)

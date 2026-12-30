@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DiskWearView } from './patterns/views/DiskWear'
 
-export const DiskWear = createPattern({"name": "DiskWear", "group": "infrastructure", "title": "Carrier wear and tear", "preset": "ring"})
+export type { DiskWearProps } from './patterns/views/DiskWear'
+
+/** Carrier wear and tear. */
+export const DiskWear = createPattern(DiskWearView)

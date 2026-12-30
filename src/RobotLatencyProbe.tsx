@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotLatencyProbeView } from './patterns/views/RobotLatencyProbe'
 
-export const RobotLatencyProbe = createDomainPattern({"name": "RobotLatencyProbe", "group": "app-robot", "title": "Measurement · Robotics", "preset": "special2"})
+export type { RobotLatencyProbeProps } from './patterns/views/RobotLatencyProbe'
+
+/** Measurement / Robotics. */
+export const RobotLatencyProbe = createPattern(RobotLatencyProbeView)

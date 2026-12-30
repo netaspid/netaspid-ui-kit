@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseRoomSelectorView } from './patterns/views/CourseRoomSelector'
 
-export const CourseRoomSelector = createDomainPattern({"name": "CourseRoomSelector", "group": "app-course", "title": "Premises · Online learning", "preset": "special4"})
+export type { CourseRoomSelectorProps } from './patterns/views/CourseRoomSelector'
+
+/** Premises / Online learning. */
+export const CourseRoomSelector = createPattern(CourseRoomSelectorView)

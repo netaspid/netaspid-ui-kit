@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ContactMergeView } from './patterns/views/ContactMerge'
 
-export const ContactMerge = createPattern({"name": "ContactMerge", "group": "crm", "title": "Consolidation", "preset": "diff"})
+export type { ContactMergeProps } from './patterns/views/ContactMerge'
+
+/** Consolidation. */
+export const ContactMerge = createPattern(ContactMergeView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillSceneView } from './patterns/views/FulfillScene'
 
-export const FulfillScene = createDomainPattern({"name": "FulfillScene", "group": "scenarios", "title": "Package in stock"})
+export type { FulfillSceneProps } from './patterns/views/FulfillScene'
+
+/** Package in stock. */
+export const FulfillScene = createPattern(FulfillSceneView)

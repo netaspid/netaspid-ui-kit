@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintValueFieldView } from './patterns/views/SprintValueField'
 
-export const SprintValueField = createDomainPattern({"name": "SprintValueField", "group": "app-sprint", "title": "Baseline deviation · Team resources", "preset": "unit"})
+export type { SprintValueFieldProps } from './patterns/views/SprintValueField'
+
+/** Baseline deviation / Team resources. */
+export const SprintValueField = createPattern(SprintValueFieldView)

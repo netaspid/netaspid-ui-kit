@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LockScreenView } from './patterns/views/LockScreen'
 
-export const LockScreen = createPattern({"name": "LockScreen", "group": "os", "title": "Lock screen", "preset": "keypad"})
+export type { LockScreenProps } from './patterns/views/LockScreen'
+
+/** Lock screen. */
+export const LockScreen = createPattern(LockScreenView)

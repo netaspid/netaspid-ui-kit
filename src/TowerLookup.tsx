@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerLookupView } from './patterns/views/TowerLookup'
 
-export const TowerLookup = createDomainPattern({"name": "TowerLookup", "group": "app-tower", "title": "Item lookup · Telecom", "preset": "finder"})
+export type { TowerLookupProps } from './patterns/views/TowerLookup'
+
+/** Item lookup / Telecom. */
+export const TowerLookup = createPattern(TowerLookupView)

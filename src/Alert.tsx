@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AlertView } from './patterns/views/Alert'
 
-export const Alert = createPattern({"name": "Alert", "group": "feedback", "title": "Alert"})
+export type { AlertProps } from './patterns/views/Alert'
+
+/** Alert. */
+export const Alert = createPattern(AlertView)

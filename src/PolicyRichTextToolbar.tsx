@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyRichTextToolbarView } from './patterns/views/PolicyRichTextToolbar'
 
-export const PolicyRichTextToolbar = createDomainPattern({"name": "PolicyRichTextToolbar", "group": "app-policy", "title": "Note · Insurance", "preset": "special4"})
+export type { PolicyRichTextToolbarProps } from './patterns/views/PolicyRichTextToolbar'
+
+/** Note / Insurance. */
+export const PolicyRichTextToolbar = createPattern(PolicyRichTextToolbarView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OtpInputView } from './patterns/views/OtpInput'
 
-export const OtpInput = createPattern({"name": "OtpInput", "group": "forms", "title": "Confirmation code", "preset": "otp"})
+export type { OtpInputProps } from './patterns/views/OtpInput'
+
+/** Confirmation code. */
+export const OtpInput = createPattern(OtpInputView)

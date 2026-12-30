@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VolumeMixerView } from './patterns/views/VolumeMixer'
 
-export const VolumeMixer = createPattern({"name": "VolumeMixer", "group": "os", "title": "Micksher", "preset": "tasks"})
+export type { VolumeMixerProps } from './patterns/views/VolumeMixer'
+
+/** Micksher. */
+export const VolumeMixer = createPattern(VolumeMixerView)

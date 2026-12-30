@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailRuleView } from './patterns/views/RailRule'
 
-export const RailRule = createDomainPattern({"name": "RailRule", "group": "app-rail", "title": "Selection rule · The railway", "preset": "filter"})
+export type { RailRuleProps } from './patterns/views/RailRule'
+
+/** Selection rule / The railway. */
+export const RailRule = createPattern(RailRuleView)

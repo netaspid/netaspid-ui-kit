@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudPercentInputView } from './patterns/views/CloudPercentInput'
 
-export const CloudPercentInput = createDomainPattern({"name": "CloudPercentInput", "group": "app-cloud", "title": "Share · Cloud resources", "preset": "special1"})
+export type { CloudPercentInputProps } from './patterns/views/CloudPercentInput'
+
+/** Share / Cloud resources. */
+export const CloudPercentInput = createPattern(CloudPercentInputView)

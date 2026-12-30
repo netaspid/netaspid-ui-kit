@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SectionMenuView } from './patterns/views/SectionMenu'
 
-export const SectionMenu = createPattern({"name": "SectionMenu", "group": "web", "title": "Section menu", "preset": "nav"})
+export type { SectionMenuProps } from './patterns/views/SectionMenu'
+
+/** Section menu. */
+export const SectionMenu = createPattern(SectionMenuView)

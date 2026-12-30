@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StreamgraphView } from './patterns/views/Streamgraph'
 
-export const Streamgraph = createPattern({"name": "Streamgraph", "group": "charts", "title": "Time streams", "preset": "stream"})
+export type { StreamgraphProps } from './patterns/views/Streamgraph'
+
+/** Time streams. */
+export const Streamgraph = createPattern(StreamgraphView)

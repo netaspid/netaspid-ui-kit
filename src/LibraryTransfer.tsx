@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryTransferView } from './patterns/views/LibraryTransfer'
 
-export const LibraryTransfer = createDomainPattern({"name": "LibraryTransfer", "group": "app-library", "title": "Ownership transfer · Library", "preset": "handoff"})
+export type { LibraryTransferProps } from './patterns/views/LibraryTransfer'
+
+/** Ownership transfer / Library. */
+export const LibraryTransfer = createPattern(LibraryTransferView)

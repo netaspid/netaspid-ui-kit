@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetOwnerView } from './patterns/views/MeetOwner'
 
-export const MeetOwner = createDomainPattern({"name": "MeetOwner", "group": "app-meet", "title": "Assignee selection · Negotiating", "preset": "assign"})
+export type { MeetOwnerProps } from './patterns/views/MeetOwner'
+
+/** Assignee selection / Negotiating. */
+export const MeetOwner = createPattern(MeetOwnerView)

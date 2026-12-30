@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopResourceTimelineView } from './patterns/views/WorkshopResourceTimeline'
 
-export const WorkshopResourceTimeline = createDomainPattern({"name": "WorkshopResourceTimeline", "group": "app-workshop", "title": "Deadline · Production", "preset": "special2"})
+export type { WorkshopResourceTimelineProps } from './patterns/views/WorkshopResourceTimeline'
+
+/** Deadline / Production. */
+export const WorkshopResourceTimeline = createPattern(WorkshopResourceTimelineView)

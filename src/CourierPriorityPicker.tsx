@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierPriorityPickerView } from './patterns/views/CourierPriorityPicker'
 
-export const CourierPriorityPicker = createDomainPattern({"name": "CourierPriorityPicker", "group": "app-courier", "title": "Urgentness · Courier delivery", "preset": "special3"})
+export type { CourierPriorityPickerProps } from './patterns/views/CourierPriorityPicker'
+
+/** Urgentness / Courier delivery. */
+export const CourierPriorityPicker = createPattern(CourierPriorityPickerView)

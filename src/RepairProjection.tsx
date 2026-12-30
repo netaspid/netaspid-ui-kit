@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairProjectionView } from './patterns/views/RepairProjection'
 
-export const RepairProjection = createDomainPattern({"name": "RepairProjection", "group": "app-repair", "title": "Period forecast · Repair of machinery", "preset": "forecast"})
+export type { RepairProjectionProps } from './patterns/views/RepairProjection'
+
+/** Period forecast / Repair of machinery. */
+export const RepairProjection = createPattern(RepairProjectionView)

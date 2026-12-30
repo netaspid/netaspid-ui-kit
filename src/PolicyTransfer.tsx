@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyTransferView } from './patterns/views/PolicyTransfer'
 
-export const PolicyTransfer = createDomainPattern({"name": "PolicyTransfer", "group": "app-policy", "title": "Ownership transfer · Insurance", "preset": "handoff"})
+export type { PolicyTransferProps } from './patterns/views/PolicyTransfer'
+
+/** Ownership transfer / Insurance. */
+export const PolicyTransfer = createPattern(PolicyTransferView)

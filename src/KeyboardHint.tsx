@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { KeyboardHintView } from './patterns/views/KeyboardHint'
 
-export const KeyboardHint = createPattern({"name": "KeyboardHint", "group": "basic", "title": "Tip of combination", "preset": "key"})
+export type { KeyboardHintProps } from './patterns/views/KeyboardHint'
+
+/** Tip of combination. */
+export const KeyboardHint = createPattern(KeyboardHintView)

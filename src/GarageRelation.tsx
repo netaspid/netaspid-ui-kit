@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageRelationView } from './patterns/views/GarageRelation'
 
-export const GarageRelation = createDomainPattern({"name": "GarageRelation", "group": "app-garage", "title": "Related item · Autoservice", "preset": "relation"})
+export type { GarageRelationProps } from './patterns/views/GarageRelation'
+
+/** Related item / Autoservice. */
+export const GarageRelation = createPattern(GarageRelationView)

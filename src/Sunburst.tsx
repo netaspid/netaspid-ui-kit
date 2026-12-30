@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SunburstView } from './patterns/views/Sunburst'
 
-export const Sunburst = createPattern({"name": "Sunburst", "group": "charts", "title": "Rings of hierarchy", "preset": "sun"})
+export type { SunburstProps } from './patterns/views/Sunburst'
+
+/** Rings of hierarchy. */
+export const Sunburst = createPattern(SunburstView)

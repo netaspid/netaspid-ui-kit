@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicStageFacetView } from './patterns/views/ClinicStageFacet'
 
-export const ClinicStageFacet = createDomainPattern({"name": "ClinicStageFacet", "group": "app-clinic", "title": "Stage filter · Enrollment in the clinic", "preset": "facet"})
+export type { ClinicStageFacetProps } from './patterns/views/ClinicStageFacet'
+
+/** Stage filter / Enrollment in the clinic. */
+export const ClinicStageFacet = createPattern(ClinicStageFacetView)

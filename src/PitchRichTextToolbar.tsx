@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchRichTextToolbarView } from './patterns/views/PitchRichTextToolbar'
 
-export const PitchRichTextToolbar = createDomainPattern({"name": "PitchRichTextToolbar", "group": "app-pitch", "title": "Note · Advertising agency", "preset": "special4"})
+export type { PitchRichTextToolbarProps } from './patterns/views/PitchRichTextToolbar'
+
+/** Note / Advertising agency. */
+export const PitchRichTextToolbar = createPattern(PitchRichTextToolbarView)

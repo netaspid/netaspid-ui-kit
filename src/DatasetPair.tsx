@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetPairView } from './patterns/views/DatasetPair'
 
-export const DatasetPair = createDomainPattern({"name": "DatasetPair", "group": "app-dataset", "title": "Record comparison · Data markup", "preset": "compare"})
+export type { DatasetPairProps } from './patterns/views/DatasetPair'
+
+/** Record comparison / Data markup. */
+export const DatasetPair = createPattern(DatasetPairView)

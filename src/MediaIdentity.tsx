@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaIdentityView } from './patterns/views/MediaIdentity'
 
-export const MediaIdentity = createDomainPattern({"name": "MediaIdentity", "group": "app-media", "title": "Item details · Media planning", "preset": "identity"})
+export type { MediaIdentityProps } from './patterns/views/MediaIdentity'
+
+/** Item details / Media planning. */
+export const MediaIdentity = createPattern(MediaIdentityView)

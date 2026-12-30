@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildBatchView } from './patterns/views/BuildBatch'
 
-export const BuildBatch = createDomainPattern({"name": "BuildBatch", "group": "app-build", "title": "Batch operation · Assembling systems", "preset": "bulk"})
+export type { BuildBatchProps } from './patterns/views/BuildBatch'
+
+/** Batch operation / Assembling systems. */
+export const BuildBatch = createPattern(BuildBatchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetStageFacetView } from './patterns/views/FleetStageFacet'
 
-export const FleetStageFacet = createDomainPattern({"name": "FleetStageFacet", "group": "app-fleet", "title": "Stage filter · Fleet management", "preset": "facet"})
+export type { FleetStageFacetProps } from './patterns/views/FleetStageFacet'
+
+/** Stage filter / Fleet management. */
+export const FleetStageFacet = createPattern(FleetStageFacetView)

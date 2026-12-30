@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardStageRailView } from './patterns/views/OnboardStageRail'
 
-export const OnboardStageRail = createDomainPattern({"name": "OnboardStageRail", "group": "app-onboard", "title": "Transition · Staff adaptation", "preset": "special0"})
+export type { OnboardStageRailProps } from './patterns/views/OnboardStageRail'
+
+/** Transition / Staff adaptation. */
+export const OnboardStageRail = createPattern(OnboardStageRailView)

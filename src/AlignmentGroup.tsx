@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AlignmentGroupView } from './patterns/views/AlignmentGroup'
 
-export const AlignmentGroup = createPattern({"name": "AlignmentGroup", "group": "basic", "title": "Alignment", "preset": "tool"})
+export type { AlignmentGroupProps } from './patterns/views/AlignmentGroup'
+
+/** Alignment. */
+export const AlignmentGroup = createPattern(AlignmentGroupView)

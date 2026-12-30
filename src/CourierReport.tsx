@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierReportView } from './patterns/views/CourierReport'
 
-export const CourierReport = createDomainPattern({"name": "CourierReport", "group": "app-courier", "title": "Field export · Courier delivery", "preset": "report"})
+export type { CourierReportProps } from './patterns/views/CourierReport'
+
+/** Export report / Courier delivery. */
+export const CourierReport = createPattern(CourierReportView)

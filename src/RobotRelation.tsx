@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotRelationView } from './patterns/views/RobotRelation'
 
-export const RobotRelation = createDomainPattern({"name": "RobotRelation", "group": "app-robot", "title": "Related item · Robotics", "preset": "relation"})
+export type { RobotRelationProps } from './patterns/views/RobotRelation'
+
+/** Related item / Robotics. */
+export const RobotRelation = createPattern(RobotRelationView)

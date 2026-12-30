@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumRuleView } from './patterns/views/MuseumRule'
 
-export const MuseumRule = createDomainPattern({"name": "MuseumRule", "group": "app-museum", "title": "Selection rule · Museum funds", "preset": "filter"})
+export type { MuseumRuleProps } from './patterns/views/MuseumRule'
+
+/** Selection rule / Museum funds. */
+export const MuseumRule = createPattern(MuseumRuleView)

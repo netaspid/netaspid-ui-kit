@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamSignalView } from './patterns/views/StreamSignal'
 
-export const StreamSignal = createDomainPattern({"name": "StreamSignal", "group": "app-stream", "title": "Analytics dashboard · Streaming", "preset": "trend"})
+export type { StreamSignalProps } from './patterns/views/StreamSignal'
+
+/** Analytics dashboard / Streaming. */
+export const StreamSignal = createPattern(StreamSignalView)

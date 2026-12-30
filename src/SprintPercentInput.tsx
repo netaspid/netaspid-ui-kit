@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintPercentInputView } from './patterns/views/SprintPercentInput'
 
-export const SprintPercentInput = createDomainPattern({"name": "SprintPercentInput", "group": "app-sprint", "title": "Share · Team resources", "preset": "special1"})
+export type { SprintPercentInputProps } from './patterns/views/SprintPercentInput'
+
+/** Share / Team resources. */
+export const SprintPercentInput = createPattern(SprintPercentInputView)

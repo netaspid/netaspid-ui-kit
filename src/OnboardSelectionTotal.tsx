@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardSelectionTotalView } from './patterns/views/OnboardSelectionTotal'
 
-export const OnboardSelectionTotal = createDomainPattern({"name": "OnboardSelectionTotal", "group": "app-onboard", "title": "Selection total · Staff adaptation", "preset": "sum"})
+export type { OnboardSelectionTotalProps } from './patterns/views/OnboardSelectionTotal'
+
+/** Selection total / Staff adaptation. */
+export const OnboardSelectionTotal = createPattern(OnboardSelectionTotalView)

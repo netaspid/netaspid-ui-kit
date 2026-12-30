@@ -1,8 +1,12 @@
 import { Input, type InputProps } from './Input'
 
+/** Props for Mask. */
 export interface MaskProps extends Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onChange'> {
+  /** Controlled WWN value. */
   value?: string
+  /** Initial value for uncontrolled use. */
   defaultValue?: string
+  /** Called with the formatted hexadecimal pairs. */
   onChange?: (value: string) => void
 }
 
@@ -11,6 +15,7 @@ function formatWWN(value: string) {
   return digits.match(/.{1,2}/g)?.join(':') ?? ''
 }
 
+/** Format a WWN as hexadecimal pairs. */
 export function Mask({ value, defaultValue, onChange, ...props }: MaskProps) {
   return (
     <Input {...props} spellCheck={false} value={value === undefined ? undefined : formatWWN(value)}

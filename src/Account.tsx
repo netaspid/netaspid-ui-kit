@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AccountView } from './patterns/views/Account'
 
-export const Account = createPattern({"name": "Account", "group": "templates", "title": "Personal office"})
+export type { AccountProps } from './patterns/views/Account'
+
+/** Personal account. */
+export const Account = createPattern(AccountView)

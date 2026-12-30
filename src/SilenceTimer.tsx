@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SilenceTimerView } from './patterns/views/SilenceTimer'
 
-export const SilenceTimer = createPattern({"name": "SilenceTimer", "group": "monitoring", "title": "Silence time", "preset": "picker"})
+export type { SilenceTimerProps } from './patterns/views/SilenceTimer'
+
+/** Silence time. */
+export const SilenceTimer = createPattern(SilenceTimerView)

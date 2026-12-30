@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AreaView } from './patterns/views/Area'
 
-export const Area = createPattern({"name": "Area", "group": "charts", "title": "Area"})
+export type { AreaProps } from './patterns/views/Area'
+
+/** Area. */
+export const Area = createPattern(AreaView)

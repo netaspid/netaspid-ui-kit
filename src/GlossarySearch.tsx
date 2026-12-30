@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GlossarySearchView } from './patterns/views/GlossarySearch'
 
-export const GlossarySearch = createPattern({"name": "GlossarySearch", "group": "web", "title": "Dictionary of terms", "preset": "search"})
+export type { GlossarySearchProps } from './patterns/views/GlossarySearch'
+
+/** Dictionary of terms. */
+export const GlossarySearch = createPattern(GlossarySearchView)

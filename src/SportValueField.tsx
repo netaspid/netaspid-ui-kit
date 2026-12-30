@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportValueFieldView } from './patterns/views/SportValueField'
 
-export const SportValueField = createDomainPattern({"name": "SportValueField", "group": "app-sport", "title": "Baseline deviation · Sports clubs", "preset": "unit"})
+export type { SportValueFieldProps } from './patterns/views/SportValueField'
+
+/** Baseline deviation / Sports clubs. */
+export const SportValueField = createPattern(SportValueFieldView)

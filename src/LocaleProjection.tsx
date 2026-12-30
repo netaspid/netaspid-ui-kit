@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleProjectionView } from './patterns/views/LocaleProjection'
 
-export const LocaleProjection = createDomainPattern({"name": "LocaleProjection", "group": "app-locale", "title": "Period forecast · Translations", "preset": "forecast"})
+export type { LocaleProjectionProps } from './patterns/views/LocaleProjection'
+
+/** Period forecast / Translations. */
+export const LocaleProjection = createPattern(LocaleProjectionView)

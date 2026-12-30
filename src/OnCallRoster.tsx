@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OnCallRosterView } from './patterns/views/OnCallRoster'
 
-export const OnCallRoster = createPattern({"name": "OnCallRoster", "group": "monitoring", "title": "Shift duty"})
+export type { OnCallRosterProps } from './patterns/views/OnCallRoster'
+
+/** Shift duty. */
+export const OnCallRoster = createPattern(OnCallRosterView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudSceneView } from './patterns/views/CloudScene'
 
-export const CloudScene = createDomainPattern({"name": "CloudScene", "group": "scenarios", "title": "Project quota"})
+export type { CloudSceneProps } from './patterns/views/CloudScene'
+
+/** Project quota. */
+export const CloudScene = createPattern(CloudSceneView)

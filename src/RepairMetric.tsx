@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairMetricView } from './patterns/views/RepairMetric'
 
-export const RepairMetric = createDomainPattern({"name": "RepairMetric", "group": "app-repair", "title": "Period indicator · Repair of machinery", "preset": "metric"})
+export type { RepairMetricProps } from './patterns/views/RepairMetric'
+
+/** Period indicator / Repair of machinery. */
+export const RepairMetric = createPattern(RepairMetricView)

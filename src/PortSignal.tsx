@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortSignalView } from './patterns/views/PortSignal'
 
-export const PortSignal = createDomainPattern({"name": "PortSignal", "group": "app-port", "title": "Analytics dashboard · Maritime logistics", "preset": "trend"})
+export type { PortSignalProps } from './patterns/views/PortSignal'
+
+/** Analytics dashboard / Maritime logistics. */
+export const PortSignal = createPattern(PortSignalView)

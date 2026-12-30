@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableProjectionView } from './patterns/views/TableProjection'
 
-export const TableProjection = createDomainPattern({"name": "TableProjection", "group": "app-table", "title": "Period forecast · Restaurant", "preset": "forecast"})
+export type { TableProjectionProps } from './patterns/views/TableProjection'
+
+/** Period forecast / Restaurant. */
+export const TableProjection = createPattern(TableProjectionView)

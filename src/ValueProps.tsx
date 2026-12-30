@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ValuePropsView } from './patterns/views/ValueProps'
 
-export const ValueProps = createPattern({"name": "ValueProps", "group": "landing", "title": "Advantages", "preset": "gallery"})
+export type { ValuePropsProps } from './patterns/views/ValueProps'
+
+/** Advantages. */
+export const ValueProps = createPattern(ValuePropsView)

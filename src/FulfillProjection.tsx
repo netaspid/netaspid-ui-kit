@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillProjectionView } from './patterns/views/FulfillProjection'
 
-export const FulfillProjection = createDomainPattern({"name": "FulfillProjection", "group": "app-fulfill", "title": "Period forecast · Warehouse and equipment", "preset": "forecast"})
+export type { FulfillProjectionProps } from './patterns/views/FulfillProjection'
+
+/** Period forecast / Warehouse and equipment. */
+export const FulfillProjection = createPattern(FulfillProjectionView)

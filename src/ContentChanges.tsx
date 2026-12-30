@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentChangesView } from './patterns/views/ContentChanges'
 
-export const ContentChanges = createDomainPattern({"name": "ContentChanges", "group": "app-content", "title": "Change preview · Editorial", "preset": "audit"})
+export type { ContentChangesProps } from './patterns/views/ContentChanges'
+
+/** Change preview / Editorial. */
+export const ContentChanges = createPattern(ContentChangesView)

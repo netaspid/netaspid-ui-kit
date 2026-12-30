@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortSelectionTotalView } from './patterns/views/PortSelectionTotal'
 
-export const PortSelectionTotal = createDomainPattern({"name": "PortSelectionTotal", "group": "app-port", "title": "Selection total · Maritime logistics", "preset": "sum"})
+export type { PortSelectionTotalProps } from './patterns/views/PortSelectionTotal'
+
+/** Selection total / Maritime logistics. */
+export const PortSelectionTotal = createPattern(PortSelectionTotalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ArticleCardView } from './patterns/views/ArticleCard'
 
-export const ArticleCard = createPattern({"name": "ArticleCard", "group": "web", "title": "Article card"})
+export type { ArticleCardProps } from './patterns/views/ArticleCard'
+
+/** Article card. */
+export const ArticleCard = createPattern(ArticleCardView)

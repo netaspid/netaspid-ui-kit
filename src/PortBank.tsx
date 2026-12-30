@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PortBankView } from './patterns/views/PortBank'
 
-export const PortBank = createPattern({"name": "PortBank", "group": "infrastructure", "title": "Bank of Ports", "preset": "matrix"})
+export type { PortBankProps } from './patterns/views/PortBank'
+
+/** Bank of Ports. */
+export const PortBank = createPattern(PortBankView)

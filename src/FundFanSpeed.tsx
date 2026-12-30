@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundFanSpeedView } from './patterns/views/FundFanSpeed'
 
-export const FundFanSpeed = createDomainPattern({"name": "FundFanSpeed", "group": "app-fund", "title": "Regulator · Charity", "preset": "special4"})
+export type { FundFanSpeedProps } from './patterns/views/FundFanSpeed'
+
+/** Regulator / Charity. */
+export const FundFanSpeed = createPattern(FundFanSpeedView)

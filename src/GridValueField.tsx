@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridValueFieldView } from './patterns/views/GridValueField'
 
-export const GridValueField = createDomainPattern({"name": "GridValueField", "group": "app-grid", "title": "Baseline deviation · The power grid", "preset": "unit"})
+export type { GridValueFieldProps } from './patterns/views/GridValueField'
+
+/** Baseline deviation / The power grid. */
+export const GridValueField = createPattern(GridValueFieldView)

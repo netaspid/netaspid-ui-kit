@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopTransferView } from './patterns/views/WorkshopTransfer'
 
-export const WorkshopTransfer = createDomainPattern({"name": "WorkshopTransfer", "group": "app-workshop", "title": "Ownership transfer · Production", "preset": "handoff"})
+export type { WorkshopTransferProps } from './patterns/views/WorkshopTransfer'
+
+/** Ownership transfer / Production. */
+export const WorkshopTransfer = createPattern(WorkshopTransferView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetTransferView } from './patterns/views/MeetTransfer'
 
-export const MeetTransfer = createDomainPattern({"name": "MeetTransfer", "group": "app-meet", "title": "Ownership transfer · Negotiating", "preset": "handoff"})
+export type { MeetTransferProps } from './patterns/views/MeetTransfer'
+
+/** Ownership transfer / Negotiating. */
+export const MeetTransfer = createPattern(MeetTransferView)

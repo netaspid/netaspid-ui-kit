@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevSceneView } from './patterns/views/DevScene'
 
-export const DevScene = createDomainPattern({"name": "DevScene", "group": "scenarios", "title": "Moving the sprint task"})
+export type { DevSceneProps } from './patterns/views/DevScene'
+
+/** Moving the sprint task. */
+export const DevScene = createPattern(DevSceneView)

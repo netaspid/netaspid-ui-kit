@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProjectMilestoneView } from './patterns/views/ProjectMilestone'
 
-export const ProjectMilestone = createPattern({"name": "ProjectMilestone", "group": "patterns", "title": "Project milestones", "preset": "path"})
+export type { ProjectMilestoneProps } from './patterns/views/ProjectMilestone'
+
+/** Project milestones. */
+export const ProjectMilestone = createPattern(ProjectMilestoneView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PathBarView } from './patterns/views/PathBar'
 
-export const PathBar = createPattern({"name": "PathBar", "group": "navigation", "title": "Line of path", "preset": "crumb"})
+export type { PathBarProps } from './patterns/views/PathBar'
+
+/** Line of path. */
+export const PathBar = createPattern(PathBarView)

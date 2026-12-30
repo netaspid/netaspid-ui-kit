@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstatePriorityPickerView } from './patterns/views/EstatePriorityPicker'
 
-export const EstatePriorityPicker = createDomainPattern({"name": "EstatePriorityPicker", "group": "app-estate", "title": "Priority · Real estate", "preset": "special3"})
+export type { EstatePriorityPickerProps } from './patterns/views/EstatePriorityPicker'
+
+/** Priority / Real estate. */
+export const EstatePriorityPicker = createPattern(EstatePriorityPickerView)

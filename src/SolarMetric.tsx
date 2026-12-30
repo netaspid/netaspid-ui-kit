@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarMetricView } from './patterns/views/SolarMetric'
 
-export const SolarMetric = createDomainPattern({"name": "SolarMetric", "group": "app-solar", "title": "Period indicator · Solar power", "preset": "metric"})
+export type { SolarMetricProps } from './patterns/views/SolarMetric'
+
+/** Period indicator / Solar power. */
+export const SolarMetric = createPattern(SolarMetricView)

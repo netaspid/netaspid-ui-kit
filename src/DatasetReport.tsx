@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetReportView } from './patterns/views/DatasetReport'
 
-export const DatasetReport = createDomainPattern({"name": "DatasetReport", "group": "app-dataset", "title": "Field export · Data markup", "preset": "report"})
+export type { DatasetReportProps } from './patterns/views/DatasetReport'
+
+/** Export report / Data markup. */
+export const DatasetReport = createPattern(DatasetReportView)

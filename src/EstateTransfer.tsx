@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateTransferView } from './patterns/views/EstateTransfer'
 
-export const EstateTransfer = createDomainPattern({"name": "EstateTransfer", "group": "app-estate", "title": "Ownership transfer · Real estate", "preset": "handoff"})
+export type { EstateTransferProps } from './patterns/views/EstateTransfer'
+
+/** Ownership transfer / Real estate. */
+export const EstateTransfer = createPattern(EstateTransferView)

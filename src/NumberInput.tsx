@@ -3,16 +3,25 @@ import { useId, useState } from 'react'
 import { Field, type FieldProps } from './Field'
 import { IconButton } from './IconButton'
 
+/** Props for NumberInput. */
 export interface NumberInputProps extends Omit<FieldProps, 'children'> {
+  /** Minimum value. Defaults to zero. */
   min?: number
+  /** Upper bound. Defaults to Infinity. */
   max?: number
+  /** Increment for each step. Defaults to one. */
   step?: number
+  /** Current controlled value. */
   value?: number
+  /** Initial value for uncontrolled use. */
   defaultValue?: number
+  /** Disable user interaction. */
   disabled?: boolean
+  /** Called with the new value after a user edit. */
   onChange?: (value: number) => void
 }
 
+/** Adjust a numeric value in steps. */
 export function NumberInput({ label, hint, error, id, min = 0, max = Infinity, step = 1,
   value, defaultValue = min, disabled, onChange }: NumberInputProps) {
   const { translate: t } = useLocale()

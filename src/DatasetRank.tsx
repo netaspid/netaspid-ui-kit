@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetRankView } from './patterns/views/DatasetRank'
 
-export const DatasetRank = createDomainPattern({"name": "DatasetRank", "group": "app-dataset", "title": "Ranking · Data markup", "preset": "rank"})
+export type { DatasetRankProps } from './patterns/views/DatasetRank'
+
+/** Ranking / Data markup. */
+export const DatasetRank = createPattern(DatasetRankView)

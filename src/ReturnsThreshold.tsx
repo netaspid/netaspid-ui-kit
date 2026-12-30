@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsThresholdView } from './patterns/views/ReturnsThreshold'
 
-export const ReturnsThreshold = createDomainPattern({"name": "ReturnsThreshold", "group": "app-returns", "title": "Threshold check · Reverse logistics", "preset": "limit"})
+export type { ReturnsThresholdProps } from './patterns/views/ReturnsThreshold'
+
+/** Threshold check / Reverse logistics. */
+export const ReturnsThreshold = createPattern(ReturnsThresholdView)

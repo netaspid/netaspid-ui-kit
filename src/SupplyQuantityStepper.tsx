@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyQuantityStepperView } from './patterns/views/SupplyQuantityStepper'
 
-export const SupplyQuantityStepper = createDomainPattern({"name": "SupplyQuantityStepper", "group": "app-supply", "title": "Package size · Procurement", "preset": "special0"})
+export type { SupplyQuantityStepperProps } from './patterns/views/SupplyQuantityStepper'
+
+/** Package size / Procurement. */
+export const SupplyQuantityStepper = createPattern(SupplyQuantityStepperView)

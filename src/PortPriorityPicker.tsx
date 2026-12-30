@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortPriorityPickerView } from './patterns/views/PortPriorityPicker'
 
-export const PortPriorityPicker = createDomainPattern({"name": "PortPriorityPicker", "group": "app-port", "title": "Urgentness · Maritime logistics", "preset": "special3"})
+export type { PortPriorityPickerProps } from './patterns/views/PortPriorityPicker'
+
+/** Urgentness / Maritime logistics. */
+export const PortPriorityPicker = createPattern(PortPriorityPickerView)

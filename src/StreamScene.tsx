@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamSceneView } from './patterns/views/StreamScene'
 
-export const StreamScene = createDomainPattern({"name": "StreamScene", "group": "scenarios", "title": "Audience analysis"})
+export type { StreamSceneProps } from './patterns/views/StreamScene'
+
+/** Audience analysis. */
+export const StreamScene = createPattern(StreamSceneView)

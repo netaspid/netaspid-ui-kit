@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoRelationView } from './patterns/views/CargoRelation'
 
-export const CargoRelation = createDomainPattern({"name": "CargoRelation", "group": "app-cargo", "title": "Related item · Transportation", "preset": "relation"})
+export type { CargoRelationProps } from './patterns/views/CargoRelation'
+
+/** Related item / Transportation. */
+export const CargoRelation = createPattern(CargoRelationView)

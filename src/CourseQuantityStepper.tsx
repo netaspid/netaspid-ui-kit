@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseQuantityStepperView } from './patterns/views/CourseQuantityStepper'
 
-export const CourseQuantityStepper = createDomainPattern({"name": "CourseQuantityStepper", "group": "app-course", "title": "Places · Online learning", "preset": "special5"})
+export type { CourseQuantityStepperProps } from './patterns/views/CourseQuantityStepper'
+
+/** Places / Online learning. */
+export const CourseQuantityStepper = createPattern(CourseQuantityStepperView)

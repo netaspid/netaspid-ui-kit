@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageCalendarGridView } from './patterns/views/GarageCalendarGrid'
 
-export const GarageCalendarGrid = createDomainPattern({"name": "GarageCalendarGrid", "group": "app-garage", "title": "Calendar · Autoservice", "preset": "special1"})
+export type { GarageCalendarGridProps } from './patterns/views/GarageCalendarGrid'
+
+/** Calendar / Autoservice. */
+export const GarageCalendarGrid = createPattern(GarageCalendarGridView)

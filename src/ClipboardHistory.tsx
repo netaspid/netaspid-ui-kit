@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ClipboardHistoryView } from './patterns/views/ClipboardHistory'
 
-export const ClipboardHistory = createPattern({"name": "ClipboardHistory", "group": "os", "title": "Buffer history", "preset": "feed"})
+export type { ClipboardHistoryProps } from './patterns/views/ClipboardHistory'
+
+/** Buffer history. */
+export const ClipboardHistory = createPattern(ClipboardHistoryView)

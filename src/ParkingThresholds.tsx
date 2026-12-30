@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingThresholdsView } from './patterns/views/ParkingThresholds'
 
-export const ParkingThresholds = createDomainPattern({"name": "ParkingThresholds", "group": "app-parking", "title": "Signal threshold · Parking", "preset": "special1"})
+export type { ParkingThresholdsProps } from './patterns/views/ParkingThresholds'
+
+/** Signal threshold / Parking. */
+export const ParkingThresholds = createPattern(ParkingThresholdsView)

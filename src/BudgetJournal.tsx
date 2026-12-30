@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetJournalView } from './patterns/views/BudgetJournal'
 
-export const BudgetJournal = createDomainPattern({"name": "BudgetJournal", "group": "app-budget", "title": "Route history · Budget planning", "preset": "log"})
+export type { BudgetJournalProps } from './patterns/views/BudgetJournal'
+
+/** Route history / Budget planning. */
+export const BudgetJournal = createPattern(BudgetJournalView)

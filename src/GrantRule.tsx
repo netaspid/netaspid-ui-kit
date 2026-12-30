@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantRuleView } from './patterns/views/GrantRule'
 
-export const GrantRule = createDomainPattern({"name": "GrantRule", "group": "app-grant", "title": "Selection rule · Grants", "preset": "filter"})
+export type { GrantRuleProps } from './patterns/views/GrantRule'
+
+/** Selection rule / Grants. */
+export const GrantRule = createPattern(GrantRuleView)

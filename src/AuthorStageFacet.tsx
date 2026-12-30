@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorStageFacetView } from './patterns/views/AuthorStageFacet'
 
-export const AuthorStageFacet = createDomainPattern({"name": "AuthorStageFacet", "group": "app-author", "title": "Stage filter · Publisher", "preset": "facet"})
+export type { AuthorStageFacetProps } from './patterns/views/AuthorStageFacet'
+
+/** Stage filter / Publisher. */
+export const AuthorStageFacet = createPattern(AuthorStageFacetView)

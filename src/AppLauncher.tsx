@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AppLauncherView } from './patterns/views/AppLauncher'
 
-export const AppLauncher = createPattern({"name": "AppLauncher", "group": "os", "title": "Appendix menu"})
+export type { AppLauncherProps } from './patterns/views/AppLauncher'
+
+/** Appendix menu. */
+export const AppLauncher = createPattern(AppLauncherView)

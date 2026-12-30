@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountFanSpeedView } from './patterns/views/AccountFanSpeed'
 
-export const AccountFanSpeed = createDomainPattern({"name": "AccountFanSpeed", "group": "app-account", "title": "Regulator · Banking", "preset": "special4"})
+export type { AccountFanSpeedProps } from './patterns/views/AccountFanSpeed'
+
+/** Regulator / Banking. */
+export const AccountFanSpeed = createPattern(AccountFanSpeedView)

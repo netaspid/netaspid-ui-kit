@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WaffleView } from './patterns/views/Waffle'
 
-export const Waffle = createPattern({"name": "Waffle", "group": "charts", "title": "Cellular lobe", "preset": "waffle"})
+export type { WaffleProps } from './patterns/views/Waffle'
+
+/** Cellular lobe. */
+export const Waffle = createPattern(WaffleView)

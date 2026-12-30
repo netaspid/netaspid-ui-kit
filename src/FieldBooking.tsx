@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldBookingView } from './patterns/views/FieldBooking'
 
-export const FieldBooking = createDomainPattern({"name": "FieldBooking", "group": "app-field", "title": "Scheduled action · On-site service", "preset": "plan"})
+export type { FieldBookingProps } from './patterns/views/FieldBooking'
+
+/** Scheduled action / On-site service. */
+export const FieldBooking = createPattern(FieldBookingView)

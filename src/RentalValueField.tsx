@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalValueFieldView } from './patterns/views/RentalValueField'
 
-export const RentalValueField = createDomainPattern({"name": "RentalValueField", "group": "app-rental", "title": "Baseline deviation · Rental of equipment", "preset": "unit"})
+export type { RentalValueFieldProps } from './patterns/views/RentalValueField'
+
+/** Baseline deviation / Rental of equipment. */
+export const RentalValueField = createPattern(RentalValueFieldView)

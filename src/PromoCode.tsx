@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PromoCodeView } from './patterns/views/PromoCode'
 
-export const PromoCode = createPattern({"name": "PromoCode", "group": "shop", "title": "Promo code"})
+export type { PromoCodeProps } from './patterns/views/PromoCode'
+
+/** Promo code. */
+export const PromoCode = createPattern(PromoCodeView)

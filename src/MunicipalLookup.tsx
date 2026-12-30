@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalLookupView } from './patterns/views/MunicipalLookup'
 
-export const MunicipalLookup = createDomainPattern({"name": "MunicipalLookup", "group": "app-municipal", "title": "Item lookup · Urban services", "preset": "finder"})
+export type { MunicipalLookupProps } from './patterns/views/MunicipalLookup'
+
+/** Item lookup / Urban services. */
+export const MunicipalLookup = createPattern(MunicipalLookupView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CableTraceView } from './patterns/views/CableTrace'
 
-export const CableTrace = createPattern({"name": "CableTrace", "group": "infrastructure", "title": "Cable route", "preset": "path"})
+export type { CableTraceProps } from './patterns/views/CableTrace'
+
+/** Cable route. */
+export const CableTrace = createPattern(CableTraceView)

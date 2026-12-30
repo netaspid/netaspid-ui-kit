@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundJournalView } from './patterns/views/FundJournal'
 
-export const FundJournal = createDomainPattern({"name": "FundJournal", "group": "app-fund", "title": "Route history · Charity", "preset": "log"})
+export type { FundJournalProps } from './patterns/views/FundJournal'
+
+/** Route history / Charity. */
+export const FundJournal = createPattern(FundJournalView)

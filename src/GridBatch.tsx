@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridBatchView } from './patterns/views/GridBatch'
 
-export const GridBatch = createDomainPattern({"name": "GridBatch", "group": "app-grid", "title": "Batch operation · The power grid", "preset": "bulk"})
+export type { GridBatchProps } from './patterns/views/GridBatch'
+
+/** Batch operation / The power grid. */
+export const GridBatch = createPattern(GridBatchView)

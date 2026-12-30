@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetChecklistView } from './patterns/views/DatasetChecklist'
 
-export const DatasetChecklist = createDomainPattern({"name": "DatasetChecklist", "group": "app-dataset", "title": "Completeness check · Data markup", "preset": "quality"})
+export type { DatasetChecklistProps } from './patterns/views/DatasetChecklist'
+
+/** Completeness check / Data markup. */
+export const DatasetChecklist = createPattern(DatasetChecklistView)

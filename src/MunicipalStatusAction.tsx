@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalStatusActionView } from './patterns/views/MunicipalStatusAction'
 
-export const MunicipalStatusAction = createDomainPattern({"name": "MunicipalStatusAction", "group": "app-municipal", "title": "Status action · Urban services", "preset": "action"})
+export type { MunicipalStatusActionProps } from './patterns/views/MunicipalStatusAction'
+
+/** Status action / Urban services. */
+export const MunicipalStatusAction = createPattern(MunicipalStatusActionView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CodeSnippetView } from './patterns/views/CodeSnippet'
 
-export const CodeSnippet = createPattern({"name": "CodeSnippet", "group": "web", "title": "Copying the code", "preset": "copy"})
+export type { CodeSnippetProps } from './patterns/views/CodeSnippet'
+
+/** Copying the code. */
+export const CodeSnippet = createPattern(CodeSnippetView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalShareView } from './patterns/views/MunicipalShare'
 
-export const MunicipalShare = createDomainPattern({"name": "MunicipalShare", "group": "app-municipal", "title": "Metric breakdown · Urban services", "preset": "split"})
+export type { MunicipalShareProps } from './patterns/views/MunicipalShare'
+
+/** Metric breakdown / Urban services. */
+export const MunicipalShare = createPattern(MunicipalShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetQuantityStepperView } from './patterns/views/BudgetQuantityStepper'
 
-export const BudgetQuantityStepper = createDomainPattern({"name": "BudgetQuantityStepper", "group": "app-budget", "title": "Package size · Budget planning", "preset": "special0"})
+export type { BudgetQuantityStepperProps } from './patterns/views/BudgetQuantityStepper'
+
+/** Package size / Budget planning. */
+export const BudgetQuantityStepper = createPattern(BudgetQuantityStepperView)

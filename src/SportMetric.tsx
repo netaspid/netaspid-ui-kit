@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportMetricView } from './patterns/views/SportMetric'
 
-export const SportMetric = createDomainPattern({"name": "SportMetric", "group": "app-sport", "title": "Period indicator · Sports clubs", "preset": "metric"})
+export type { SportMetricProps } from './patterns/views/SportMetric'
+
+/** Period indicator / Sports clubs. */
+export const SportMetric = createPattern(SportMetricView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueRoomSelectorView } from './patterns/views/VenueRoomSelector'
 
-export const VenueRoomSelector = createDomainPattern({"name": "VenueRoomSelector", "group": "app-venue", "title": "Premises · Tickets and events", "preset": "special4"})
+export type { VenueRoomSelectorProps } from './patterns/views/VenueRoomSelector'
+
+/** Premises / Tickets and events. */
+export const VenueRoomSelector = createPattern(VenueRoomSelectorView)

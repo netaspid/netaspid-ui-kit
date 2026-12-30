@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { KbdSequenceView } from './patterns/views/KbdSequence'
 
-export const KbdSequence = createPattern({"name": "KbdSequence", "group": "basic", "title": "Key sequences", "preset": "key"})
+export type { KbdSequenceProps } from './patterns/views/KbdSequence'
+
+/** Key sequences. */
+export const KbdSequence = createPattern(KbdSequenceView)

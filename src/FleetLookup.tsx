@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetLookupView } from './patterns/views/FleetLookup'
 
-export const FleetLookup = createDomainPattern({"name": "FleetLookup", "group": "app-fleet", "title": "Item lookup · Fleet management", "preset": "finder"})
+export type { FleetLookupProps } from './patterns/views/FleetLookup'
+
+/** Item lookup / Fleet management. */
+export const FleetLookup = createPattern(FleetLookupView)

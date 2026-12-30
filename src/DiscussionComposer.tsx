@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DiscussionComposerView } from './patterns/views/DiscussionComposer'
 
-export const DiscussionComposer = createPattern({"name": "DiscussionComposer", "group": "web", "title": "Discussion of the article", "preset": "mention"})
+export type { DiscussionComposerProps } from './patterns/views/DiscussionComposer'
+
+/** Discussion of the article. */
+export const DiscussionComposer = createPattern(DiscussionComposerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamLatencyProbeView } from './patterns/views/StreamLatencyProbe'
 
-export const StreamLatencyProbe = createDomainPattern({"name": "StreamLatencyProbe", "group": "app-stream", "title": "Measurement · Streaming", "preset": "special2"})
+export type { StreamLatencyProbeProps } from './patterns/views/StreamLatencyProbe'
+
+/** Measurement / Streaming. */
+export const StreamLatencyProbe = createPattern(StreamLatencyProbeView)

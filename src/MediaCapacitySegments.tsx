@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaCapacitySegmentsView } from './patterns/views/MediaCapacitySegments'
 
-export const MediaCapacitySegments = createDomainPattern({"name": "MediaCapacitySegments", "group": "app-media", "title": "Structure · Media planning", "preset": "special3"})
+export type { MediaCapacitySegmentsProps } from './patterns/views/MediaCapacitySegments'
+
+/** Structure / Media planning. */
+export const MediaCapacitySegments = createPattern(MediaCapacitySegmentsView)

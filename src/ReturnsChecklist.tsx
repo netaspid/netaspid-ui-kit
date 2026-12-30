@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsChecklistView } from './patterns/views/ReturnsChecklist'
 
-export const ReturnsChecklist = createDomainPattern({"name": "ReturnsChecklist", "group": "app-returns", "title": "Completeness check · Reverse logistics", "preset": "quality"})
+export type { ReturnsChecklistProps } from './patterns/views/ReturnsChecklist'
+
+/** Completeness check / Reverse logistics. */
+export const ReturnsChecklist = createPattern(ReturnsChecklistView)

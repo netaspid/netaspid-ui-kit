@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalPriorityPickerView } from './patterns/views/MunicipalPriorityPicker'
 
-export const MunicipalPriorityPicker = createDomainPattern({"name": "MunicipalPriorityPicker", "group": "app-municipal", "title": "Priority · Urban services", "preset": "special3"})
+export type { MunicipalPriorityPickerProps } from './patterns/views/MunicipalPriorityPicker'
+
+/** Priority / Urban services. */
+export const MunicipalPriorityPicker = createPattern(MunicipalPriorityPickerView)

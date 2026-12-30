@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PersonPickerView } from './patterns/views/PersonPicker'
 
-export const PersonPicker = createPattern({"name": "PersonPicker", "group": "forms", "title": "Selection of staff", "preset": "person"})
+export type { PersonPickerProps } from './patterns/views/PersonPicker'
+
+/** Selection of staff. */
+export const PersonPicker = createPattern(PersonPickerView)

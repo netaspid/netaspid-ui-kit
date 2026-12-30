@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TerritoryMapView } from './patterns/views/TerritoryMap'
 
-export const TerritoryMap = createPattern({"name": "TerritoryMap", "group": "crm", "title": "Sales zones", "preset": "map"})
+export type { TerritoryMapProps } from './patterns/views/TerritoryMap'
+
+/** Sales zones. */
+export const TerritoryMap = createPattern(TerritoryMapView)

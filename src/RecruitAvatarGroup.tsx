@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitAvatarGroupView } from './patterns/views/RecruitAvatarGroup'
 
-export const RecruitAvatarGroup = createDomainPattern({"name": "RecruitAvatarGroup", "group": "app-recruit", "title": "Team · Staff selection", "preset": "special4"})
+export type { RecruitAvatarGroupProps } from './patterns/views/RecruitAvatarGroup'
+
+/** Team / Staff selection. */
+export const RecruitAvatarGroup = createPattern(RecruitAvatarGroupView)

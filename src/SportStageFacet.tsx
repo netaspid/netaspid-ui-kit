@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportStageFacetView } from './patterns/views/SportStageFacet'
 
-export const SportStageFacet = createDomainPattern({"name": "SportStageFacet", "group": "app-sport", "title": "Stage filter · Sports clubs", "preset": "facet"})
+export type { SportStageFacetProps } from './patterns/views/SportStageFacet'
+
+/** Stage filter / Sports clubs. */
+export const SportStageFacet = createPattern(SportStageFacetView)

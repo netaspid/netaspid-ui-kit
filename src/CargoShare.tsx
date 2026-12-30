@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoShareView } from './patterns/views/CargoShare'
 
-export const CargoShare = createDomainPattern({"name": "CargoShare", "group": "app-cargo", "title": "Metric breakdown · Transportation", "preset": "split"})
+export type { CargoShareProps } from './patterns/views/CargoShare'
+
+/** Metric breakdown / Transportation. */
+export const CargoShare = createPattern(CargoShareView)

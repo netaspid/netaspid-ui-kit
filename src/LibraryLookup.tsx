@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryLookupView } from './patterns/views/LibraryLookup'
 
-export const LibraryLookup = createDomainPattern({"name": "LibraryLookup", "group": "app-library", "title": "Item lookup · Library", "preset": "finder"})
+export type { LibraryLookupProps } from './patterns/views/LibraryLookup'
+
+/** Item lookup / Library. */
+export const LibraryLookup = createPattern(LibraryLookupView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PoolQuotaView } from './patterns/views/PoolQuota'
 
-export const PoolQuota = createPattern({"name": "PoolQuota", "group": "infrastructure", "title": "Capacity limit", "preset": "range"})
+export type { PoolQuotaProps } from './patterns/views/PoolQuota'
+
+/** Capacity limit. */
+export const PoolQuota = createPattern(PoolQuotaView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopIdentityView } from './patterns/views/WorkshopIdentity'
 
-export const WorkshopIdentity = createDomainPattern({"name": "WorkshopIdentity", "group": "app-workshop", "title": "Item details · Production", "preset": "identity"})
+export type { WorkshopIdentityProps } from './patterns/views/WorkshopIdentity'
+
+/** Item details / Production. */
+export const WorkshopIdentity = createPattern(WorkshopIdentityView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintPriorityPickerView } from './patterns/views/PrintPriorityPicker'
 
-export const PrintPriorityPicker = createDomainPattern({"name": "PrintPriorityPicker", "group": "app-print", "title": "Priority · Printing", "preset": "special3"})
+export type { PrintPriorityPickerProps } from './patterns/views/PrintPriorityPicker'
+
+/** Priority / Printing. */
+export const PrintPriorityPicker = createPattern(PrintPriorityPickerView)

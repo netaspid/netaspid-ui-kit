@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitBatchView } from './patterns/views/RecruitBatch'
 
-export const RecruitBatch = createDomainPattern({"name": "RecruitBatch", "group": "app-recruit", "title": "Batch operation · Staff selection", "preset": "bulk"})
+export type { RecruitBatchProps } from './patterns/views/RecruitBatch'
+
+/** Batch operation / Staff selection. */
+export const RecruitBatch = createPattern(RecruitBatchView)

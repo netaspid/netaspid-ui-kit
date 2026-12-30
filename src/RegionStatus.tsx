@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RegionStatusView } from './patterns/views/RegionStatus'
 
-export const RegionStatus = createPattern({"name": "RegionStatus", "group": "monitoring", "title": "Status of regions", "preset": "map"})
+export type { RegionStatusProps } from './patterns/views/RegionStatus'
+
+/** Status of regions. */
+export const RegionStatus = createPattern(RegionStatusView)

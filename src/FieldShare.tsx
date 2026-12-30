@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldShareView } from './patterns/views/FieldShare'
 
-export const FieldShare = createDomainPattern({"name": "FieldShare", "group": "app-field", "title": "Metric breakdown · On-site service", "preset": "split"})
+export type { FieldShareProps } from './patterns/views/FieldShare'
+
+/** Metric breakdown / On-site service. */
+export const FieldShare = createPattern(FieldShareView)

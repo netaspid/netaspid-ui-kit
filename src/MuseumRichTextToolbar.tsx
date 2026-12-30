@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumRichTextToolbarView } from './patterns/views/MuseumRichTextToolbar'
 
-export const MuseumRichTextToolbar = createDomainPattern({"name": "MuseumRichTextToolbar", "group": "app-museum", "title": "Note · Museum funds", "preset": "special4"})
+export type { MuseumRichTextToolbarProps } from './patterns/views/MuseumRichTextToolbar'
+
+/** Note / Museum funds. */
+export const MuseumRichTextToolbar = createPattern(MuseumRichTextToolbarView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CatalogSortView } from './patterns/views/CatalogSort'
 
-export const CatalogSort = createPattern({"name": "CatalogSort", "group": "shop", "title": "Sorting of extradition", "preset": "select"})
+export type { CatalogSortProps } from './patterns/views/CatalogSort'
+
+/** Sorting of extradition. */
+export const CatalogSort = createPattern(CatalogSortView)

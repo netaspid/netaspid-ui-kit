@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirBatchView } from './patterns/views/AirBatch'
 
-export const AirBatch = createDomainPattern({"name": "AirBatch", "group": "app-air", "title": "Batch operation · Air quality", "preset": "bulk"})
+export type { AirBatchProps } from './patterns/views/AirBatch'
+
+/** Batch operation / Air quality. */
+export const AirBatch = createPattern(AirBatchView)

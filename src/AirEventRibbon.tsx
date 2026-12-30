@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirEventRibbonView } from './patterns/views/AirEventRibbon'
 
-export const AirEventRibbon = createDomainPattern({"name": "AirEventRibbon", "group": "app-air", "title": "History · Air quality", "preset": "special3"})
+export type { AirEventRibbonProps } from './patterns/views/AirEventRibbon'
+
+/** History / Air quality. */
+export const AirEventRibbon = createPattern(AirEventRibbonView)

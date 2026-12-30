@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetSignalView } from './patterns/views/DatasetSignal'
 
-export const DatasetSignal = createDomainPattern({"name": "DatasetSignal", "group": "app-dataset", "title": "Analytics dashboard · Data markup", "preset": "trend"})
+export type { DatasetSignalProps } from './patterns/views/DatasetSignal'
+
+/** Analytics dashboard / Data markup. */
+export const DatasetSignal = createPattern(DatasetSignalView)

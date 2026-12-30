@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsPairView } from './patterns/views/ReturnsPair'
 
-export const ReturnsPair = createDomainPattern({"name": "ReturnsPair", "group": "app-returns", "title": "Record comparison · Reverse logistics", "preset": "compare"})
+export type { ReturnsPairProps } from './patterns/views/ReturnsPair'
+
+/** Record comparison / Reverse logistics. */
+export const ReturnsPair = createPattern(ReturnsPairView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortSceneView } from './patterns/views/PortScene'
 
-export const PortScene = createDomainPattern({"name": "PortScene", "group": "scenarios", "title": "Transshipment"})
+export type { PortSceneProps } from './patterns/views/PortScene'
+
+/** Transshipment. */
+export const PortScene = createPattern(PortSceneView)

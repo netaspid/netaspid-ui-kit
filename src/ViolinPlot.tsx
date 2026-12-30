@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ViolinPlotView } from './patterns/views/ViolinPlot'
 
-export const ViolinPlot = createPattern({"name": "ViolinPlot", "group": "charts", "title": "Violin chart", "preset": "violin"})
+export type { ViolinPlotProps } from './patterns/views/ViolinPlot'
+
+/** Violin chart. */
+export const ViolinPlot = createPattern(ViolinPlotView)

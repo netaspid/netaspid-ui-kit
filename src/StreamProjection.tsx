@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamProjectionView } from './patterns/views/StreamProjection'
 
-export const StreamProjection = createDomainPattern({"name": "StreamProjection", "group": "app-stream", "title": "Period forecast · Streaming", "preset": "forecast"})
+export type { StreamProjectionProps } from './patterns/views/StreamProjection'
+
+/** Period forecast / Streaming. */
+export const StreamProjection = createPattern(StreamProjectionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarBatchView } from './patterns/views/SolarBatch'
 
-export const SolarBatch = createDomainPattern({"name": "SolarBatch", "group": "app-solar", "title": "Batch operation · Solar power", "preset": "bulk"})
+export type { SolarBatchProps } from './patterns/views/SolarBatch'
+
+/** Batch operation / Solar power. */
+export const SolarBatch = createPattern(SolarBatchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintSignalView } from './patterns/views/PrintSignal'
 
-export const PrintSignal = createDomainPattern({"name": "PrintSignal", "group": "app-print", "title": "Analytics dashboard · Printing", "preset": "trend"})
+export type { PrintSignalProps } from './patterns/views/PrintSignal'
+
+/** Analytics dashboard / Printing. */
+export const PrintSignal = createPattern(PrintSignalView)

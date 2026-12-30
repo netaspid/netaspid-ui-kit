@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopReportView } from './patterns/views/WorkshopReport'
 
-export const WorkshopReport = createDomainPattern({"name": "WorkshopReport", "group": "app-workshop", "title": "Field export · Production", "preset": "report"})
+export type { WorkshopReportProps } from './patterns/views/WorkshopReport'
+
+/** Export report / Production. */
+export const WorkshopReport = createPattern(WorkshopReportView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyOwnerView } from './patterns/views/SupplyOwner'
 
-export const SupplyOwner = createDomainPattern({"name": "SupplyOwner", "group": "app-supply", "title": "Assignee selection · Procurement", "preset": "assign"})
+export type { SupplyOwnerProps } from './patterns/views/SupplyOwner'
+
+/** Assignee selection / Procurement. */
+export const SupplyOwner = createPattern(SupplyOwnerView)

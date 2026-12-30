@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintMetricView } from './patterns/views/PrintMetric'
 
-export const PrintMetric = createDomainPattern({"name": "PrintMetric", "group": "app-print", "title": "Period indicator · Printing", "preset": "metric"})
+export type { PrintMetricProps } from './patterns/views/PrintMetric'
+
+/** Period indicator / Printing. */
+export const PrintMetric = createPattern(PrintMetricView)

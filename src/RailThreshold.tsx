@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailThresholdView } from './patterns/views/RailThreshold'
 
-export const RailThreshold = createDomainPattern({"name": "RailThreshold", "group": "app-rail", "title": "Threshold check · The railway", "preset": "limit"})
+export type { RailThresholdProps } from './patterns/views/RailThreshold'
+
+/** Threshold check / The railway. */
+export const RailThreshold = createPattern(RailThresholdView)

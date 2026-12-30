@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SnapGridView } from './patterns/views/SnapGrid'
 
-export const SnapGrid = createPattern({"name": "SnapGrid", "group": "advanced", "title": "Grid binding", "preset": "matrix"})
+export type { SnapGridProps } from './patterns/views/SnapGrid'
+
+/** Grid binding. */
+export const SnapGrid = createPattern(SnapGridView)

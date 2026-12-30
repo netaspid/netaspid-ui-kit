@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopKanbanLaneView } from './patterns/views/WorkshopKanbanLane'
 
-export const WorkshopKanbanLane = createDomainPattern({"name": "WorkshopKanbanLane", "group": "app-workshop", "title": "Queue · Production", "preset": "special1"})
+export type { WorkshopKanbanLaneProps } from './patterns/views/WorkshopKanbanLane'
+
+/** Queue / Production. */
+export const WorkshopKanbanLane = createPattern(WorkshopKanbanLaneView)

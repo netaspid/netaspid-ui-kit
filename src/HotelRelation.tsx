@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelRelationView } from './patterns/views/HotelRelation'
 
-export const HotelRelation = createDomainPattern({"name": "HotelRelation", "group": "app-hotel", "title": "Related item · Hotels", "preset": "relation"})
+export type { HotelRelationProps } from './patterns/views/HotelRelation'
+
+/** Related item / Hotels. */
+export const HotelRelation = createPattern(HotelRelationView)

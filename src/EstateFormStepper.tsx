@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateFormStepperView } from './patterns/views/EstateFormStepper'
 
-export const EstateFormStepper = createDomainPattern({"name": "EstateFormStepper", "group": "app-estate", "title": "Stages · Real estate", "preset": "special5"})
+export type { EstateFormStepperProps } from './patterns/views/EstateFormStepper'
+
+/** Stages / Real estate. */
+export const EstateFormStepper = createPattern(EstateFormStepperView)

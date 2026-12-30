@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WorkspaceSwitcherView } from './patterns/views/WorkspaceSwitcher'
 
-export const WorkspaceSwitcher = createPattern({"name": "WorkspaceSwitcher", "group": "advanced", "title": "Workspaces"})
+export type { WorkspaceSwitcherProps } from './patterns/views/WorkspaceSwitcher'
+
+/** Workspaces. */
+export const WorkspaceSwitcher = createPattern(WorkspaceSwitcherView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalMetricView } from './patterns/views/RentalMetric'
 
-export const RentalMetric = createDomainPattern({"name": "RentalMetric", "group": "app-rental", "title": "Period indicator · Rental of equipment", "preset": "metric"})
+export type { RentalMetricProps } from './patterns/views/RentalMetric'
+
+/** Period indicator / Rental of equipment. */
+export const RentalMetric = createPattern(RentalMetricView)

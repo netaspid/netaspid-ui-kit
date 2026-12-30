@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitStatusActionView } from './patterns/views/RecruitStatusAction'
 
-export const RecruitStatusAction = createDomainPattern({"name": "RecruitStatusAction", "group": "app-recruit", "title": "Status action · Staff selection", "preset": "action"})
+export type { RecruitStatusActionProps } from './patterns/views/RecruitStatusAction'
+
+/** Status action / Staff selection. */
+export const RecruitStatusAction = createPattern(RecruitStatusActionView)

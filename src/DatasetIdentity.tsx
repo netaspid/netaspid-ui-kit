@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetIdentityView } from './patterns/views/DatasetIdentity'
 
-export const DatasetIdentity = createDomainPattern({"name": "DatasetIdentity", "group": "app-dataset", "title": "Item details · Data markup", "preset": "identity"})
+export type { DatasetIdentityProps } from './patterns/views/DatasetIdentity'
+
+/** Item details / Data markup. */
+export const DatasetIdentity = createPattern(DatasetIdentityView)

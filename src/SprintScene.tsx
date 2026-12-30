@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintSceneView } from './patterns/views/SprintScene'
 
-export const SprintScene = createDomainPattern({"name": "SprintScene", "group": "scenarios", "title": "Load balance"})
+export type { SprintSceneProps } from './patterns/views/SprintScene'
+
+/** Load balance. */
+export const SprintScene = createPattern(SprintSceneView)

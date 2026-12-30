@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterEventRibbonView } from './patterns/views/WaterEventRibbon'
 
-export const WaterEventRibbon = createDomainPattern({"name": "WaterEventRibbon", "group": "app-water", "title": "History · Water supply", "preset": "special3"})
+export type { WaterEventRibbonProps } from './patterns/views/WaterEventRibbon'
+
+/** History / Water supply. */
+export const WaterEventRibbon = createPattern(WaterEventRibbonView)

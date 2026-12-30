@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitStageRailView } from './patterns/views/RecruitStageRail'
 
-export const RecruitStageRail = createDomainPattern({"name": "RecruitStageRail", "group": "app-recruit", "title": "Transition · Staff selection", "preset": "special0"})
+export type { RecruitStageRailProps } from './patterns/views/RecruitStageRail'
+
+/** Transition / Staff selection. */
+export const RecruitStageRail = createPattern(RecruitStageRailView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantSignalView } from './patterns/views/GrantSignal'
 
-export const GrantSignal = createDomainPattern({"name": "GrantSignal", "group": "app-grant", "title": "Analytics dashboard · Grants", "preset": "trend"})
+export type { GrantSignalProps } from './patterns/views/GrantSignal'
+
+/** Analytics dashboard / Grants. */
+export const GrantSignal = createPattern(GrantSignalView)

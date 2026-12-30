@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ChangeSetView } from './patterns/views/ChangeSet'
 
-export const ChangeSet = createPattern({"name": "ChangeSet", "group": "patterns", "title": "Preview of edits"})
+export type { ChangeSetProps } from './patterns/views/ChangeSet'
+
+/** Preview of edits. */
+export const ChangeSet = createPattern(ChangeSetView)

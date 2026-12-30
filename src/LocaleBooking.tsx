@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleBookingView } from './patterns/views/LocaleBooking'
 
-export const LocaleBooking = createDomainPattern({"name": "LocaleBooking", "group": "app-locale", "title": "Scheduled action · Translations", "preset": "plan"})
+export type { LocaleBookingProps } from './patterns/views/LocaleBooking'
+
+/** Scheduled action / Translations. */
+export const LocaleBooking = createPattern(LocaleBookingView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardPriorityPickerView } from './patterns/views/OnboardPriorityPicker'
 
-export const OnboardPriorityPicker = createDomainPattern({"name": "OnboardPriorityPicker", "group": "app-onboard", "title": "Priority · Staff adaptation", "preset": "special3"})
+export type { OnboardPriorityPickerProps } from './patterns/views/OnboardPriorityPicker'
+
+/** Priority / Staff adaptation. */
+export const OnboardPriorityPicker = createPattern(OnboardPriorityPickerView)

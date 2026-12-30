@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarRankView } from './patterns/views/SolarRank'
 
-export const SolarRank = createDomainPattern({"name": "SolarRank", "group": "app-solar", "title": "Ranking · Solar power", "preset": "rank"})
+export type { SolarRankProps } from './patterns/views/SolarRank'
+
+/** Ranking / Solar power. */
+export const SolarRank = createPattern(SolarRankView)

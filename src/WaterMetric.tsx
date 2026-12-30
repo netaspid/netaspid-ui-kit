@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterMetricView } from './patterns/views/WaterMetric'
 
-export const WaterMetric = createDomainPattern({"name": "WaterMetric", "group": "app-water", "title": "Period indicator · Water supply", "preset": "metric"})
+export type { WaterMetricProps } from './patterns/views/WaterMetric'
+
+/** Period indicator / Water supply. */
+export const WaterMetric = createPattern(WaterMetricView)

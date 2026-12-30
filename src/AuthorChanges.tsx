@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorChangesView } from './patterns/views/AuthorChanges'
 
-export const AuthorChanges = createDomainPattern({"name": "AuthorChanges", "group": "app-author", "title": "Change preview · Publisher", "preset": "audit"})
+export type { AuthorChangesProps } from './patterns/views/AuthorChanges'
+
+/** Change preview / Publisher. */
+export const AuthorChanges = createPattern(AuthorChangesView)

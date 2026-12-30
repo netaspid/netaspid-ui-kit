@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaSelectionTotalView } from './patterns/views/MediaSelectionTotal'
 
-export const MediaSelectionTotal = createDomainPattern({"name": "MediaSelectionTotal", "group": "app-media", "title": "Selection total · Media planning", "preset": "sum"})
+export type { MediaSelectionTotalProps } from './patterns/views/MediaSelectionTotal'
+
+/** Selection total / Media planning. */
+export const MediaSelectionTotal = createPattern(MediaSelectionTotalView)

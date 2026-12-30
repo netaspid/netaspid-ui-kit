@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateRuleView } from './patterns/views/EstateRule'
 
-export const EstateRule = createDomainPattern({"name": "EstateRule", "group": "app-estate", "title": "Selection rule · Real estate", "preset": "filter"})
+export type { EstateRuleProps } from './patterns/views/EstateRule'
+
+/** Selection rule / Real estate. */
+export const EstateRule = createPattern(EstateRuleView)

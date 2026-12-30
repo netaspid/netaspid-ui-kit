@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonResourceTimelineView } from './patterns/views/SalonResourceTimeline'
 
-export const SalonResourceTimeline = createDomainPattern({"name": "SalonResourceTimeline", "group": "app-salon", "title": "Timeline · Salons and services", "preset": "special3"})
+export type { SalonResourceTimelineProps } from './patterns/views/SalonResourceTimeline'
+
+/** Timeline / Salons and services. */
+export const SalonResourceTimeline = createPattern(SalonResourceTimelineView)

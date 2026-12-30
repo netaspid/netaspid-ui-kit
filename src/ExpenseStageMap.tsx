@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseStageMapView } from './patterns/views/ExpenseStageMap'
 
-export const ExpenseStageMap = createDomainPattern({"name": "ExpenseStageMap", "group": "app-expense", "title": "Transition matrix · Advance reports", "preset": "matrix"})
+export type { ExpenseStageMapProps } from './patterns/views/ExpenseStageMap'
+
+/** Transition matrix / Advance reports. */
+export const ExpenseStageMap = createPattern(ExpenseStageMapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortStatusActionView } from './patterns/views/PortStatusAction'
 
-export const PortStatusAction = createDomainPattern({"name": "PortStatusAction", "group": "app-port", "title": "Status action · Maritime logistics", "preset": "action"})
+export type { PortStatusActionProps } from './patterns/views/PortStatusAction'
+
+/** Status action / Maritime logistics. */
+export const PortStatusAction = createPattern(PortStatusActionView)

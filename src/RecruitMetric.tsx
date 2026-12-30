@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitMetricView } from './patterns/views/RecruitMetric'
 
-export const RecruitMetric = createDomainPattern({"name": "RecruitMetric", "group": "app-recruit", "title": "Period indicator · Staff selection", "preset": "metric"})
+export type { RecruitMetricProps } from './patterns/views/RecruitMetric'
+
+/** Period indicator / Staff selection. */
+export const RecruitMetric = createPattern(RecruitMetricView)

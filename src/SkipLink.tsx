@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SkipLinkView } from './patterns/views/SkipLink'
 
-export const SkipLink = createPattern({"name": "SkipLink", "group": "navigation", "title": "Navigation pass", "preset": "focus"})
+export type { SkipLinkProps } from './patterns/views/SkipLink'
+
+/** Navigation pass. */
+export const SkipLink = createPattern(SkipLinkView)

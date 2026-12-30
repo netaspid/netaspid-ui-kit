@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldLookupView } from './patterns/views/FieldLookup'
 
-export const FieldLookup = createDomainPattern({"name": "FieldLookup", "group": "app-field", "title": "Item lookup · On-site service", "preset": "finder"})
+export type { FieldLookupProps } from './patterns/views/FieldLookup'
+
+/** Item lookup / On-site service. */
+export const FieldLookup = createPattern(FieldLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalQuantityStepperView } from './patterns/views/RentalQuantityStepper'
 
-export const RentalQuantityStepper = createDomainPattern({"name": "RentalQuantityStepper", "group": "app-rental", "title": "Package size · Rental of equipment", "preset": "special0"})
+export type { RentalQuantityStepperProps } from './patterns/views/RentalQuantityStepper'
+
+/** Package size / Rental of equipment. */
+export const RentalQuantityStepper = createPattern(RentalQuantityStepperView)

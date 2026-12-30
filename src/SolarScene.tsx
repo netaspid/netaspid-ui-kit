@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarSceneView } from './patterns/views/SolarScene'
 
-export const SolarScene = createDomainPattern({"name": "SolarScene", "group": "scenarios", "title": "Analysis of output"})
+export type { SolarSceneProps } from './patterns/views/SolarScene'
+
+/** Analysis of output. */
+export const SolarScene = createPattern(SolarSceneView)

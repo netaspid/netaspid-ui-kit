@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantStageMapView } from './patterns/views/GrantStageMap'
 
-export const GrantStageMap = createDomainPattern({"name": "GrantStageMap", "group": "app-grant", "title": "Transition matrix · Grants", "preset": "matrix"})
+export type { GrantStageMapProps } from './patterns/views/GrantStageMap'
+
+/** Transition matrix / Grants. */
+export const GrantStageMap = createPattern(GrantStageMapView)

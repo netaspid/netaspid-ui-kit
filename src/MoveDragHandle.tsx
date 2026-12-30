@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveDragHandleView } from './patterns/views/MoveDragHandle'
 
-export const MoveDragHandle = createDomainPattern({"name": "MoveDragHandle", "group": "app-move", "title": "Stops · Relocations", "preset": "special4"})
+export type { MoveDragHandleProps } from './patterns/views/MoveDragHandle'
+
+/** Stops / Relocations. */
+export const MoveDragHandle = createPattern(MoveDragHandleView)

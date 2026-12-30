@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalFanSpeedView } from './patterns/views/RentalFanSpeed'
 
-export const RentalFanSpeed = createDomainPattern({"name": "RentalFanSpeed", "group": "app-rental", "title": "Regulator · Rental of equipment", "preset": "special4"})
+export type { RentalFanSpeedProps } from './patterns/views/RentalFanSpeed'
+
+/** Regulator / Rental of equipment. */
+export const RentalFanSpeed = createPattern(RentalFanSpeedView)

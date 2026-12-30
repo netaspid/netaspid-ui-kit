@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicMetricView } from './patterns/views/ClinicMetric'
 
-export const ClinicMetric = createDomainPattern({"name": "ClinicMetric", "group": "app-clinic", "title": "Period indicator · Enrollment in the clinic", "preset": "metric"})
+export type { ClinicMetricProps } from './patterns/views/ClinicMetric'
+
+/** Period indicator / Enrollment in the clinic. */
+export const ClinicMetric = createPattern(ClinicMetricView)

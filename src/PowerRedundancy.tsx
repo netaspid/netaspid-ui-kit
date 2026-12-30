@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PowerRedundancyView } from './patterns/views/PowerRedundancy'
 
-export const PowerRedundancy = createPattern({"name": "PowerRedundancy", "group": "infrastructure", "title": "Power reserve", "preset": "compare"})
+export type { PowerRedundancyProps } from './patterns/views/PowerRedundancy'
+
+/** Power reserve. */
+export const PowerRedundancy = createPattern(PowerRedundancyView)

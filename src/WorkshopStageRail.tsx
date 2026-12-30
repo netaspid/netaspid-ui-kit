@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopStageRailView } from './patterns/views/WorkshopStageRail'
 
-export const WorkshopStageRail = createDomainPattern({"name": "WorkshopStageRail", "group": "app-workshop", "title": "Transition · Production", "preset": "special0"})
+export type { WorkshopStageRailProps } from './patterns/views/WorkshopStageRail'
+
+/** Transition / Production. */
+export const WorkshopStageRail = createPattern(WorkshopStageRailView)

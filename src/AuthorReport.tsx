@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorReportView } from './patterns/views/AuthorReport'
 
-export const AuthorReport = createDomainPattern({"name": "AuthorReport", "group": "app-author", "title": "Field export · Publisher", "preset": "report"})
+export type { AuthorReportProps } from './patterns/views/AuthorReport'
+
+/** Export report / Publisher. */
+export const AuthorReport = createPattern(AuthorReportView)

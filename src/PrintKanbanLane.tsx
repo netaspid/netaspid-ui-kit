@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintKanbanLaneView } from './patterns/views/PrintKanbanLane'
 
-export const PrintKanbanLane = createDomainPattern({"name": "PrintKanbanLane", "group": "app-print", "title": "Queue · Printing", "preset": "special1"})
+export type { PrintKanbanLaneProps } from './patterns/views/PrintKanbanLane'
+
+/** Queue / Printing. */
+export const PrintKanbanLane = createPattern(PrintKanbanLaneView)

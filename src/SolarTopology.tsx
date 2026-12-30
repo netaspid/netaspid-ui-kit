@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarTopologyView } from './patterns/views/SolarTopology'
 
-export const SolarTopology = createDomainPattern({"name": "SolarTopology", "group": "app-solar", "title": "Links · Solar power", "preset": "special5"})
+export type { SolarTopologyProps } from './patterns/views/SolarTopology'
+
+/** Links / Solar power. */
+export const SolarTopology = createPattern(SolarTopologyView)

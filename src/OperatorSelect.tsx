@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OperatorSelectView } from './patterns/views/OperatorSelect'
 
-export const OperatorSelect = createPattern({"name": "OperatorSelect", "group": "forms", "title": "Comparison operator", "preset": "select"})
+export type { OperatorSelectProps } from './patterns/views/OperatorSelect'
+
+/** Comparison operator. */
+export const OperatorSelect = createPattern(OperatorSelectView)

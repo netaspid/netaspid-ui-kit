@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaShareView } from './patterns/views/MediaShare'
 
-export const MediaShare = createDomainPattern({"name": "MediaShare", "group": "app-media", "title": "Metric breakdown · Media planning", "preset": "split"})
+export type { MediaShareProps } from './patterns/views/MediaShare'
+
+/** Metric breakdown / Media planning. */
+export const MediaShare = createPattern(MediaShareView)

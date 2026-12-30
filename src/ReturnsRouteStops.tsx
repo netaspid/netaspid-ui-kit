@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsRouteStopsView } from './patterns/views/ReturnsRouteStops'
 
-export const ReturnsRouteStops = createDomainPattern({"name": "ReturnsRouteStops", "group": "app-returns", "title": "Pathway · Reverse logistics", "preset": "special1"})
+export type { ReturnsRouteStopsProps } from './patterns/views/ReturnsRouteStops'
+
+/** Pathway / Reverse logistics. */
+export const ReturnsRouteStops = createPattern(ReturnsRouteStopsView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HealthView } from './patterns/views/Health'
 
-export const Health = createPattern({"name": "Health", "group": "infrastructure", "title": "Status of system"})
+export type { HealthProps } from './patterns/views/Health'
+
+/** Status of system. */
+export const Health = createPattern(HealthView)

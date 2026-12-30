@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortRuleView } from './patterns/views/PortRule'
 
-export const PortRule = createDomainPattern({"name": "PortRule", "group": "app-port", "title": "Selection rule · Maritime logistics", "preset": "filter"})
+export type { PortRuleProps } from './patterns/views/PortRule'
+
+/** Selection rule / Maritime logistics. */
+export const PortRule = createPattern(PortRuleView)

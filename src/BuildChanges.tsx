@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildChangesView } from './patterns/views/BuildChanges'
 
-export const BuildChanges = createDomainPattern({"name": "BuildChanges", "group": "app-build", "title": "Change preview · Assembling systems", "preset": "audit"})
+export type { BuildChangesProps } from './patterns/views/BuildChanges'
+
+/** Change preview / Assembling systems. */
+export const BuildChanges = createPattern(BuildChangesView)

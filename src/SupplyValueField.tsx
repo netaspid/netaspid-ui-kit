@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyValueFieldView } from './patterns/views/SupplyValueField'
 
-export const SupplyValueField = createDomainPattern({"name": "SupplyValueField", "group": "app-supply", "title": "Baseline deviation · Procurement", "preset": "unit"})
+export type { SupplyValueFieldProps } from './patterns/views/SupplyValueField'
+
+/** Baseline deviation / Procurement. */
+export const SupplyValueField = createPattern(SupplyValueFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierIdentityView } from './patterns/views/CourierIdentity'
 
-export const CourierIdentity = createDomainPattern({"name": "CourierIdentity", "group": "app-courier", "title": "Item details · Courier delivery", "preset": "identity"})
+export type { CourierIdentityProps } from './patterns/views/CourierIdentity'
+
+/** Item details / Courier delivery. */
+export const CourierIdentity = createPattern(CourierIdentityView)

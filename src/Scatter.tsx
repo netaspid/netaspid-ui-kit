@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ScatterView } from './patterns/views/Scatter'
 
-export const Scatter = createPattern({"name": "Scatter", "group": "charts", "title": "Point diagram"})
+export type { ScatterProps } from './patterns/views/Scatter'
+
+/** Point diagram. */
+export const Scatter = createPattern(ScatterView)

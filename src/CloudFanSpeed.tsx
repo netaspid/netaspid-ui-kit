@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudFanSpeedView } from './patterns/views/CloudFanSpeed'
 
-export const CloudFanSpeed = createDomainPattern({"name": "CloudFanSpeed", "group": "app-cloud", "title": "Regulator · Cloud resources", "preset": "special4"})
+export type { CloudFanSpeedProps } from './patterns/views/CloudFanSpeed'
+
+/** Regulator / Cloud resources. */
+export const CloudFanSpeed = createPattern(CloudFanSpeedView)

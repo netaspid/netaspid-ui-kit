@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoLookupView } from './patterns/views/CargoLookup'
 
-export const CargoLookup = createDomainPattern({"name": "CargoLookup", "group": "app-cargo", "title": "Item lookup · Transportation", "preset": "finder"})
+export type { CargoLookupProps } from './patterns/views/CargoLookup'
+
+/** Item lookup / Transportation. */
+export const CargoLookup = createPattern(CargoLookupView)

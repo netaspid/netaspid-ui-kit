@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumTransferView } from './patterns/views/MuseumTransfer'
 
-export const MuseumTransfer = createDomainPattern({"name": "MuseumTransfer", "group": "app-museum", "title": "Ownership transfer · Museum funds", "preset": "handoff"})
+export type { MuseumTransferProps } from './patterns/views/MuseumTransfer'
+
+/** Ownership transfer / Museum funds. */
+export const MuseumTransfer = createPattern(MuseumTransferView)

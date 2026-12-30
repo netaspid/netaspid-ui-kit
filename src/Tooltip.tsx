@@ -1,10 +1,14 @@
 import { useId, useState, type ReactNode } from 'react'
 
+/** Props for Tooltip. */
 export interface TooltipProps {
+  /** Content rendered inside the component. */
   children: ReactNode
+  /** Tooltip content. */
   content: ReactNode
 }
 
+/** Show supporting content on hover or focus. */
 export function Tooltip({ children, content }: TooltipProps) {
   const id = useId()
   const [visible, setVisible] = useState(false)

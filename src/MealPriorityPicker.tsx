@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealPriorityPickerView } from './patterns/views/MealPriorityPicker'
 
-export const MealPriorityPicker = createDomainPattern({"name": "MealPriorityPicker", "group": "app-meal", "title": "Urgentness · Delivery of food", "preset": "special3"})
+export type { MealPriorityPickerProps } from './patterns/views/MealPriorityPicker'
+
+/** Urgentness / Delivery of food. */
+export const MealPriorityPicker = createPattern(MealPriorityPickerView)

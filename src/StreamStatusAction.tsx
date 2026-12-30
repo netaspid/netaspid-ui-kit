@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamStatusActionView } from './patterns/views/StreamStatusAction'
 
-export const StreamStatusAction = createDomainPattern({"name": "StreamStatusAction", "group": "app-stream", "title": "Status action · Streaming", "preset": "action"})
+export type { StreamStatusActionProps } from './patterns/views/StreamStatusAction'
+
+/** Status action / Streaming. */
+export const StreamStatusAction = createPattern(StreamStatusActionView)

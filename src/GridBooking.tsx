@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridBookingView } from './patterns/views/GridBooking'
 
-export const GridBooking = createDomainPattern({"name": "GridBooking", "group": "app-grid", "title": "Scheduled action · The power grid", "preset": "plan"})
+export type { GridBookingProps } from './patterns/views/GridBooking'
+
+/** Scheduled action / The power grid. */
+export const GridBooking = createPattern(GridBookingView)

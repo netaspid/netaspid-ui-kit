@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridRelationView } from './patterns/views/GridRelation'
 
-export const GridRelation = createDomainPattern({"name": "GridRelation", "group": "app-grid", "title": "Related item · The power grid", "preset": "relation"})
+export type { GridRelationProps } from './patterns/views/GridRelation'
+
+/** Related item / The power grid. */
+export const GridRelation = createPattern(GridRelationView)

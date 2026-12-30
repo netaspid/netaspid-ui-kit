@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TreeNavigationView } from './patterns/views/TreeNavigation'
 
-export const TreeNavigation = createPattern({"name": "TreeNavigation", "group": "navigation", "title": "Section tree"})
+export type { TreeNavigationProps } from './patterns/views/TreeNavigation'
+
+/** Section tree. */
+export const TreeNavigation = createPattern(TreeNavigationView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirJournalView } from './patterns/views/AirJournal'
 
-export const AirJournal = createDomainPattern({"name": "AirJournal", "group": "app-air", "title": "Route history · Air quality", "preset": "log"})
+export type { AirJournalProps } from './patterns/views/AirJournal'
+
+/** Route history / Air quality. */
+export const AirJournal = createPattern(AirJournalView)

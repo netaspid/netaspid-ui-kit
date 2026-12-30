@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldMetricView } from './patterns/views/FieldMetric'
 
-export const FieldMetric = createDomainPattern({"name": "FieldMetric", "group": "app-field", "title": "Period indicator · On-site service", "preset": "metric"})
+export type { FieldMetricProps } from './patterns/views/FieldMetric'
+
+/** Period indicator / On-site service. */
+export const FieldMetric = createPattern(FieldMetricView)

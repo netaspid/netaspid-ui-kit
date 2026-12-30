@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetSelectionTotalView } from './patterns/views/DatasetSelectionTotal'
 
-export const DatasetSelectionTotal = createDomainPattern({"name": "DatasetSelectionTotal", "group": "app-dataset", "title": "Selection total · Data markup", "preset": "sum"})
+export type { DatasetSelectionTotalProps } from './patterns/views/DatasetSelectionTotal'
+
+/** Selection total / Data markup. */
+export const DatasetSelectionTotal = createPattern(DatasetSelectionTotalView)

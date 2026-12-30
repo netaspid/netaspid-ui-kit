@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailSlotMatrixView } from './patterns/views/RailSlotMatrix'
 
-export const RailSlotMatrix = createDomainPattern({"name": "RailSlotMatrix", "group": "app-rail", "title": "Placement · The railway", "preset": "special2"})
+export type { RailSlotMatrixProps } from './patterns/views/RailSlotMatrix'
+
+/** Placement / The railway. */
+export const RailSlotMatrix = createPattern(RailSlotMatrixView)

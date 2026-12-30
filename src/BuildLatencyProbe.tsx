@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildLatencyProbeView } from './patterns/views/BuildLatencyProbe'
 
-export const BuildLatencyProbe = createDomainPattern({"name": "BuildLatencyProbe", "group": "app-build", "title": "Measurement · Assembling systems", "preset": "special2"})
+export type { BuildLatencyProbeProps } from './patterns/views/BuildLatencyProbe'
+
+/** Measurement / Assembling systems. */
+export const BuildLatencyProbe = createPattern(BuildLatencyProbeView)

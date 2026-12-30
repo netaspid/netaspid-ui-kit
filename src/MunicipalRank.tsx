@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalRankView } from './patterns/views/MunicipalRank'
 
-export const MunicipalRank = createDomainPattern({"name": "MunicipalRank", "group": "app-municipal", "title": "Ranking · Urban services", "preset": "rank"})
+export type { MunicipalRankProps } from './patterns/views/MunicipalRank'
+
+/** Ranking / Urban services. */
+export const MunicipalRank = createPattern(MunicipalRankView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CheckInView } from './patterns/views/CheckIn'
 
-export const CheckIn = createPattern({"name": "CheckIn", "group": "patterns", "title": "Confirmation of visit", "preset": "otp"})
+export type { CheckInProps } from './patterns/views/CheckIn'
+
+/** Confirmation of visit. */
+export const CheckIn = createPattern(CheckInView)

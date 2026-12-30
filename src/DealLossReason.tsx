@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DealLossReasonView } from './patterns/views/DealLossReason'
 
-export const DealLossReason = createPattern({"name": "DealLossReason", "group": "crm", "title": "Reason for refusal", "preset": "select"})
+export type { DealLossReasonProps } from './patterns/views/DealLossReason'
+
+/** Reason for refusal. */
+export const DealLossReason = createPattern(DealLossReasonView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridSignalView } from './patterns/views/GridSignal'
 
-export const GridSignal = createDomainPattern({"name": "GridSignal", "group": "app-grid", "title": "Analytics dashboard · The power grid", "preset": "trend"})
+export type { GridSignalProps } from './patterns/views/GridSignal'
+
+/** Analytics dashboard / The power grid. */
+export const GridSignal = createPattern(GridSignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountChoiceCardsView } from './patterns/views/AccountChoiceCards'
 
-export const AccountChoiceCards = createDomainPattern({"name": "AccountChoiceCards", "group": "app-account", "title": "Regime · Banking", "preset": "special5"})
+export type { AccountChoiceCardsProps } from './patterns/views/AccountChoiceCards'
+
+/** Regime / Banking. */
+export const AccountChoiceCards = createPattern(AccountChoiceCardsView)

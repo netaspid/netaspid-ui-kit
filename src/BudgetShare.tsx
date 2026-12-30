@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetShareView } from './patterns/views/BudgetShare'
 
-export const BudgetShare = createDomainPattern({"name": "BudgetShare", "group": "app-budget", "title": "Metric breakdown · Budget planning", "preset": "split"})
+export type { BudgetShareProps } from './patterns/views/BudgetShare'
+
+/** Metric breakdown / Budget planning. */
+export const BudgetShare = createPattern(BudgetShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorValueFieldView } from './patterns/views/AuthorValueField'
 
-export const AuthorValueField = createDomainPattern({"name": "AuthorValueField", "group": "app-author", "title": "Baseline deviation · Publisher", "preset": "unit"})
+export type { AuthorValueFieldProps } from './patterns/views/AuthorValueField'
+
+/** Baseline deviation / Publisher. */
+export const AuthorValueField = createPattern(AuthorValueFieldView)

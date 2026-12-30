@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ViewSwitcherView } from './patterns/views/ViewSwitcher'
 
-export const ViewSwitcher = createPattern({"name": "ViewSwitcher", "group": "navigation", "title": "View switcher", "preset": "views"})
+export type { ViewSwitcherProps } from './patterns/views/ViewSwitcher'
+
+/** View switcher. */
+export const ViewSwitcher = createPattern(ViewSwitcherView)

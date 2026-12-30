@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ControllerView } from './patterns/views/Controller'
 
-export const Controller = createPattern({"name": "Controller", "group": "infrastructure", "title": "Controller"})
+export type { ControllerProps } from './patterns/views/Controller'
+
+/** Controller. */
+export const Controller = createPattern(ControllerView)

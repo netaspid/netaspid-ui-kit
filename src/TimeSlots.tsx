@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimeSlotsView } from './patterns/views/TimeSlots'
 
-export const TimeSlots = createPattern({"name": "TimeSlots", "group": "forms", "title": "Time slots", "preset": "picker"})
+export type { TimeSlotsProps } from './patterns/views/TimeSlots'
+
+/** Time slots. */
+export const TimeSlots = createPattern(TimeSlotsView)

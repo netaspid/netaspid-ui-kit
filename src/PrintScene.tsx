@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintSceneView } from './patterns/views/PrintScene'
 
-export const PrintScene = createDomainPattern({"name": "PrintScene", "group": "scenarios", "title": "Issue of circulation"})
+export type { PrintSceneProps } from './patterns/views/PrintScene'
+
+/** Issue of circulation. */
+export const PrintScene = createPattern(PrintSceneView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsReportView } from './patterns/views/ReturnsReport'
 
-export const ReturnsReport = createDomainPattern({"name": "ReturnsReport", "group": "app-returns", "title": "Field export · Reverse logistics", "preset": "report"})
+export type { ReturnsReportProps } from './patterns/views/ReturnsReport'
+
+/** Export report / Reverse logistics. */
+export const ReturnsReport = createPattern(ReturnsReportView)

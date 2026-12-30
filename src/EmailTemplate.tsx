@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EmailTemplateView } from './patterns/views/EmailTemplate'
 
-export const EmailTemplate = createPattern({"name": "EmailTemplate", "group": "crm", "title": "Letter patterns", "preset": "menu"})
+export type { EmailTemplateProps } from './patterns/views/EmailTemplate'
+
+/** Letter patterns. */
+export const EmailTemplate = createPattern(EmailTemplateView)

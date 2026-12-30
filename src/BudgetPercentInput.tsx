@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetPercentInputView } from './patterns/views/BudgetPercentInput'
 
-export const BudgetPercentInput = createDomainPattern({"name": "BudgetPercentInput", "group": "app-budget", "title": "Share · Budget planning", "preset": "special1"})
+export type { BudgetPercentInputProps } from './patterns/views/BudgetPercentInput'
+
+/** Share / Budget planning. */
+export const BudgetPercentInput = createPattern(BudgetPercentInputView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentFormStepperView } from './patterns/views/ContentFormStepper'
 
-export const ContentFormStepper = createDomainPattern({"name": "ContentFormStepper", "group": "app-content", "title": "Stages · Editorial", "preset": "special5"})
+export type { ContentFormStepperProps } from './patterns/views/ContentFormStepper'
+
+/** Stages / Editorial. */
+export const ContentFormStepper = createPattern(ContentFormStepperView)

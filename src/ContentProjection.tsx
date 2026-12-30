@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentProjectionView } from './patterns/views/ContentProjection'
 
-export const ContentProjection = createDomainPattern({"name": "ContentProjection", "group": "app-content", "title": "Period forecast · Editorial", "preset": "forecast"})
+export type { ContentProjectionProps } from './patterns/views/ContentProjection'
+
+/** Period forecast / Editorial. */
+export const ContentProjection = createPattern(ContentProjectionView)

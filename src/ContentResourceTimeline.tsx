@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentResourceTimelineView } from './patterns/views/ContentResourceTimeline'
 
-export const ContentResourceTimeline = createDomainPattern({"name": "ContentResourceTimeline", "group": "app-content", "title": "Deadline · Editorial", "preset": "special2"})
+export type { ContentResourceTimelineProps } from './patterns/views/ContentResourceTimeline'
+
+/** Deadline / Editorial. */
+export const ContentResourceTimeline = createPattern(ContentResourceTimelineView)

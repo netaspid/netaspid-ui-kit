@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProvisioningFormView } from './patterns/views/ProvisioningForm'
 
-export const ProvisioningForm = createPattern({"name": "ProvisioningForm", "group": "infrastructure", "title": "Allocation of resources", "preset": "wizard"})
+export type { ProvisioningFormProps } from './patterns/views/ProvisioningForm'
+
+/** Allocation of resources. */
+export const ProvisioningForm = createPattern(ProvisioningFormView)

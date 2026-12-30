@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterSignalView } from './patterns/views/WaterSignal'
 
-export const WaterSignal = createDomainPattern({"name": "WaterSignal", "group": "app-water", "title": "Analytics dashboard · Water supply", "preset": "trend"})
+export type { WaterSignalProps } from './patterns/views/WaterSignal'
+
+/** Analytics dashboard / Water supply. */
+export const WaterSignal = createPattern(WaterSignalView)

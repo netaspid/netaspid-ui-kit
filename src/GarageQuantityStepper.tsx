@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageQuantityStepperView } from './patterns/views/GarageQuantityStepper'
 
-export const GarageQuantityStepper = createDomainPattern({"name": "GarageQuantityStepper", "group": "app-garage", "title": "Places · Autoservice", "preset": "special5"})
+export type { GarageQuantityStepperProps } from './patterns/views/GarageQuantityStepper'
+
+/** Places / Autoservice. */
+export const GarageQuantityStepper = createPattern(GarageQuantityStepperView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridSelectionTotalView } from './patterns/views/GridSelectionTotal'
 
-export const GridSelectionTotal = createDomainPattern({"name": "GridSelectionTotal", "group": "app-grid", "title": "Selection total · The power grid", "preset": "sum"})
+export type { GridSelectionTotalProps } from './patterns/views/GridSelectionTotal'
+
+/** Selection total / The power grid. */
+export const GridSelectionTotal = createPattern(GridSelectionTotalView)

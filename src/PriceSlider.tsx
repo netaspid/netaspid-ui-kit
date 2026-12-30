@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PriceSliderView } from './patterns/views/PriceSlider'
 
-export const PriceSlider = createPattern({"name": "PriceSlider", "group": "landing", "title": "Volume tariff", "preset": "range"})
+export type { PriceSliderProps } from './patterns/views/PriceSlider'
+
+/** Volume tariff. */
+export const PriceSlider = createPattern(PriceSliderView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantBatchView } from './patterns/views/GrantBatch'
 
-export const GrantBatch = createDomainPattern({"name": "GrantBatch", "group": "app-grant", "title": "Batch operation · Grants", "preset": "bulk"})
+export type { GrantBatchProps } from './patterns/views/GrantBatch'
+
+/** Batch operation / Grants. */
+export const GrantBatch = createPattern(GrantBatchView)

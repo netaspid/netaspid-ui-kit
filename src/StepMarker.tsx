@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StepMarkerView } from './patterns/views/StepMarker'
 
-export const StepMarker = createPattern({"name": "StepMarker", "group": "basic", "title": "Position marker", "preset": "history"})
+export type { StepMarkerProps } from './patterns/views/StepMarker'
+
+/** Position marker. */
+export const StepMarker = createPattern(StepMarkerView)

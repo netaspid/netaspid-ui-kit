@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractStageMapView } from './patterns/views/ContractStageMap'
 
-export const ContractStageMap = createDomainPattern({"name": "ContractStageMap", "group": "app-contract", "title": "Transition matrix · Contracts", "preset": "matrix"})
+export type { ContractStageMapProps } from './patterns/views/ContractStageMap'
+
+/** Transition matrix / Contracts. */
+export const ContractStageMap = createPattern(ContractStageMapView)

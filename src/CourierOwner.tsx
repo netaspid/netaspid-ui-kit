@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierOwnerView } from './patterns/views/CourierOwner'
 
-export const CourierOwner = createDomainPattern({"name": "CourierOwner", "group": "app-courier", "title": "Assignee selection · Courier delivery", "preset": "assign"})
+export type { CourierOwnerProps } from './patterns/views/CourierOwner'
+
+/** Assignee selection / Courier delivery. */
+export const CourierOwner = createPattern(CourierOwnerView)

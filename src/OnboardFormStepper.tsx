@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardFormStepperView } from './patterns/views/OnboardFormStepper'
 
-export const OnboardFormStepper = createDomainPattern({"name": "OnboardFormStepper", "group": "app-onboard", "title": "Stages · Staff adaptation", "preset": "special5"})
+export type { OnboardFormStepperProps } from './patterns/views/OnboardFormStepper'
+
+/** Stages / Staff adaptation. */
+export const OnboardFormStepper = createPattern(OnboardFormStepperView)

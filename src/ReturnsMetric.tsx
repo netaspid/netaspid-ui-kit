@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsMetricView } from './patterns/views/ReturnsMetric'
 
-export const ReturnsMetric = createDomainPattern({"name": "ReturnsMetric", "group": "app-returns", "title": "Period indicator · Reverse logistics", "preset": "metric"})
+export type { ReturnsMetricProps } from './patterns/views/ReturnsMetric'
+
+/** Period indicator / Reverse logistics. */
+export const ReturnsMetric = createPattern(ReturnsMetricView)

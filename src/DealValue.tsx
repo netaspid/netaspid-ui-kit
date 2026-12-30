@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DealValueView } from './patterns/views/DealValue'
 
-export const DealValue = createPattern({"name": "DealValue", "group": "crm", "title": "Amount of transaction", "preset": "unit"})
+export type { DealValueProps } from './patterns/views/DealValue'
+
+/** Amount of transaction. */
+export const DealValue = createPattern(DealValueView)

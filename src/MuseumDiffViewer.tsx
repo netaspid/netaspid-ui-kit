@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumDiffViewerView } from './patterns/views/MuseumDiffViewer'
 
-export const MuseumDiffViewer = createDomainPattern({"name": "MuseumDiffViewer", "group": "app-museum", "title": "Difference · Museum funds", "preset": "special0"})
+export type { MuseumDiffViewerProps } from './patterns/views/MuseumDiffViewer'
+
+/** Difference / Museum funds. */
+export const MuseumDiffViewer = createPattern(MuseumDiffViewerView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TaskDependencyView } from './patterns/views/TaskDependency'
 
-export const TaskDependency = createPattern({"name": "TaskDependency", "group": "patterns", "title": "Dependence of tasks", "preset": "net"})
+export type { TaskDependencyProps } from './patterns/views/TaskDependency'
+
+/** Dependence of tasks. */
+export const TaskDependency = createPattern(TaskDependencyView)

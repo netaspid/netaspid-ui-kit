@@ -1,10 +1,6 @@
 # Menu
 
-Supply items with a value, a label and optional icon and disabled state. Customize the trigger with IconButton props. Selecting an enabled item closes the popover, returns focus to the trigger and calls `onSelect(value)`. Requires the HTML Popover API.
-
-[Props and types](../../src/Menu.tsx)
-
-## Usage
+Each item has a value and label. Selecting an enabled item closes the popover and passes the key to `onSelect`.
 
 ```tsx
 import { Menu } from 'netaspid-ui-kit'

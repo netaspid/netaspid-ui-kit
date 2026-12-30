@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportSignalView } from './patterns/views/SportSignal'
 
-export const SportSignal = createDomainPattern({"name": "SportSignal", "group": "app-sport", "title": "Analytics dashboard · Sports clubs", "preset": "trend"})
+export type { SportSignalProps } from './patterns/views/SportSignal'
+
+/** Analytics dashboard / Sports clubs. */
+export const SportSignal = createPattern(SportSignalView)

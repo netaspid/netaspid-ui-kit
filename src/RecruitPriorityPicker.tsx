@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitPriorityPickerView } from './patterns/views/RecruitPriorityPicker'
 
-export const RecruitPriorityPicker = createDomainPattern({"name": "RecruitPriorityPicker", "group": "app-recruit", "title": "Priority · Staff selection", "preset": "special3"})
+export type { RecruitPriorityPickerProps } from './patterns/views/RecruitPriorityPicker'
+
+/** Priority / Staff selection. */
+export const RecruitPriorityPicker = createPattern(RecruitPriorityPickerView)

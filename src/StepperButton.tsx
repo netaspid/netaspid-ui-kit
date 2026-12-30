@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StepperButtonView } from './patterns/views/StepperButton'
 
-export const StepperButton = createPattern({"name": "StepperButton", "group": "basic", "title": "Pair of step buttons", "preset": "qty"})
+export type { StepperButtonProps } from './patterns/views/StepperButton'
+
+/** Pair of step buttons. */
+export const StepperButton = createPattern(StepperButtonView)

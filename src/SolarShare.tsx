@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarShareView } from './patterns/views/SolarShare'
 
-export const SolarShare = createDomainPattern({"name": "SolarShare", "group": "app-solar", "title": "Metric breakdown · Solar power", "preset": "split"})
+export type { SolarShareProps } from './patterns/views/SolarShare'
+
+/** Metric breakdown / Solar power. */
+export const SolarShare = createPattern(SolarShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantValueFieldView } from './patterns/views/GrantValueField'
 
-export const GrantValueField = createDomainPattern({"name": "GrantValueField", "group": "app-grant", "title": "Baseline deviation · Grants", "preset": "unit"})
+export type { GrantValueFieldProps } from './patterns/views/GrantValueField'
+
+/** Baseline deviation / Grants. */
+export const GrantValueField = createPattern(GrantValueFieldView)

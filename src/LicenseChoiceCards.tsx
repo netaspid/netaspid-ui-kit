@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseChoiceCardsView } from './patterns/views/LicenseChoiceCards'
 
-export const LicenseChoiceCards = createDomainPattern({"name": "LicenseChoiceCards", "group": "app-license", "title": "Regime · Subscriptions and licences", "preset": "special5"})
+export type { LicenseChoiceCardsProps } from './patterns/views/LicenseChoiceCards'
+
+/** Regime / Subscriptions and licences. */
+export const LicenseChoiceCards = createPattern(LicenseChoiceCardsView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorConfirmButtonView } from './patterns/views/AuthorConfirmButton'
 
-export const AuthorConfirmButton = createDomainPattern({"name": "AuthorConfirmButton", "group": "app-author", "title": "Confirmation · Publisher", "preset": "special3"})
+export type { AuthorConfirmButtonProps } from './patterns/views/AuthorConfirmButton'
+
+/** Confirmation / Publisher. */
+export const AuthorConfirmButton = createPattern(AuthorConfirmButtonView)

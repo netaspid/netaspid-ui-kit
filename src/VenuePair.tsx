@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenuePairView } from './patterns/views/VenuePair'
 
-export const VenuePair = createDomainPattern({"name": "VenuePair", "group": "app-venue", "title": "Record comparison · Tickets and events", "preset": "compare"})
+export type { VenuePairProps } from './patterns/views/VenuePair'
+
+/** Record comparison / Tickets and events. */
+export const VenuePair = createPattern(VenuePairView)

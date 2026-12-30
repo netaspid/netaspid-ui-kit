@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarThresholdView } from './patterns/views/SolarThreshold'
 
-export const SolarThreshold = createDomainPattern({"name": "SolarThreshold", "group": "app-solar", "title": "Threshold check · Solar power", "preset": "limit"})
+export type { SolarThresholdProps } from './patterns/views/SolarThreshold'
+
+/** Threshold check / Solar power. */
+export const SolarThreshold = createPattern(SolarThresholdView)

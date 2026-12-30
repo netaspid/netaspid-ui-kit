@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingValueFieldView } from './patterns/views/ParkingValueField'
 
-export const ParkingValueField = createDomainPattern({"name": "ParkingValueField", "group": "app-parking", "title": "Baseline deviation · Parking", "preset": "unit"})
+export type { ParkingValueFieldProps } from './patterns/views/ParkingValueField'
+
+/** Baseline deviation / Parking. */
+export const ParkingValueField = createPattern(ParkingValueFieldView)

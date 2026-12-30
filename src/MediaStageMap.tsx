@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaStageMapView } from './patterns/views/MediaStageMap'
 
-export const MediaStageMap = createDomainPattern({"name": "MediaStageMap", "group": "app-media", "title": "Transition matrix · Media planning", "preset": "matrix"})
+export type { MediaStageMapProps } from './patterns/views/MediaStageMap'
+
+/** Transition matrix / Media planning. */
+export const MediaStageMap = createPattern(MediaStageMapView)

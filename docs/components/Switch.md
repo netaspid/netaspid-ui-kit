@@ -1,10 +1,6 @@
 # Switch
 
-A labeled checkbox with the switch role. Use `defaultChecked` for the initial value or `checked` for a controlled switch. Read the new state from `event.target.checked`.
-
-[Props and types](../../src/Switch.tsx)
-
-## Usage
+A labeled switch. Use `checked` or `defaultChecked`. The change event provides the boolean in `event.target.checked`.
 
 ```tsx
 import { Switch } from 'netaspid-ui-kit'

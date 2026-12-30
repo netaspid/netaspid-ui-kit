@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetCalendarGridView } from './patterns/views/MeetCalendarGrid'
 
-export const MeetCalendarGrid = createDomainPattern({"name": "MeetCalendarGrid", "group": "app-meet", "title": "Calendar · Negotiating", "preset": "special1"})
+export type { MeetCalendarGridProps } from './patterns/views/MeetCalendarGrid'
+
+/** Calendar / Negotiating. */
+export const MeetCalendarGrid = createPattern(MeetCalendarGridView)

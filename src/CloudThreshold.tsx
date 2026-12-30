@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudThresholdView } from './patterns/views/CloudThreshold'
 
-export const CloudThreshold = createDomainPattern({"name": "CloudThreshold", "group": "app-cloud", "title": "Threshold check · Cloud resources", "preset": "limit"})
+export type { CloudThresholdProps } from './patterns/views/CloudThreshold'
+
+/** Threshold check / Cloud resources. */
+export const CloudThreshold = createPattern(CloudThresholdView)

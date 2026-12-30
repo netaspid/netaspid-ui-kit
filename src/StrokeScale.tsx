@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StrokeScaleView } from './patterns/views/StrokeScale'
 
-export const StrokeScale = createPattern({"name": "StrokeScale", "group": "basic", "title": "Line thickness", "preset": "stroke"})
+export type { StrokeScaleProps } from './patterns/views/StrokeScale'
+
+/** Line thickness. */
+export const StrokeScale = createPattern(StrokeScaleView)

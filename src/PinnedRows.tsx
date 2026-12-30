@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PinnedRowsView } from './patterns/views/PinnedRows'
 
-export const PinnedRows = createPattern({"name": "PinnedRows", "group": "data", "title": "Fixed records"})
+export type { PinnedRowsProps } from './patterns/views/PinnedRows'
+
+/** Fixed records. */
+export const PinnedRows = createPattern(PinnedRowsView)

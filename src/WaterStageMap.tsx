@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterStageMapView } from './patterns/views/WaterStageMap'
 
-export const WaterStageMap = createDomainPattern({"name": "WaterStageMap", "group": "app-water", "title": "Transition matrix · Water supply", "preset": "matrix"})
+export type { WaterStageMapProps } from './patterns/views/WaterStageMap'
+
+/** Transition matrix / Water supply. */
+export const WaterStageMap = createPattern(WaterStageMapView)

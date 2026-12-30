@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StatView } from './patterns/views/Stat'
 
-export const Stat = createPattern({"name": "Stat", "group": "charts", "title": "Meaning of the metric"})
+export type { StatProps } from './patterns/views/Stat'
+
+/** Meaning of the metric. */
+export const Stat = createPattern(StatView)

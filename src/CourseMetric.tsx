@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseMetricView } from './patterns/views/CourseMetric'
 
-export const CourseMetric = createDomainPattern({"name": "CourseMetric", "group": "app-course", "title": "Period indicator · Online learning", "preset": "metric"})
+export type { CourseMetricProps } from './patterns/views/CourseMetric'
+
+/** Period indicator / Online learning. */
+export const CourseMetric = createPattern(CourseMetricView)

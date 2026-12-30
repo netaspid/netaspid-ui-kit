@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaSignalView } from './patterns/views/MediaSignal'
 
-export const MediaSignal = createDomainPattern({"name": "MediaSignal", "group": "app-media", "title": "Analytics dashboard · Media planning", "preset": "trend"})
+export type { MediaSignalProps } from './patterns/views/MediaSignal'
+
+/** Analytics dashboard / Media planning. */
+export const MediaSignal = createPattern(MediaSignalView)

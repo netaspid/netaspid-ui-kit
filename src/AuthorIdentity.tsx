@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorIdentityView } from './patterns/views/AuthorIdentity'
 
-export const AuthorIdentity = createDomainPattern({"name": "AuthorIdentity", "group": "app-author", "title": "Item details · Publisher", "preset": "identity"})
+export type { AuthorIdentityProps } from './patterns/views/AuthorIdentity'
+
+/** Item details / Publisher. */
+export const AuthorIdentity = createPattern(AuthorIdentityView)

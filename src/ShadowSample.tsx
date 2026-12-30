@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ShadowSampleView } from './patterns/views/ShadowSample'
 
-export const ShadowSample = createPattern({"name": "ShadowSample", "group": "basic", "title": "Depth of shadow", "preset": "layers"})
+export type { ShadowSampleProps } from './patterns/views/ShadowSample'
+
+/** Depth of shadow. */
+export const ShadowSample = createPattern(ShadowSampleView)

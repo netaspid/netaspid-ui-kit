@@ -1,10 +1,6 @@
 # Chip
 
-A toggle button using the secondary Button style. Use `selected` or `defaultSelected` (false by default). Activation updates `aria-pressed` and calls `onSelectedChange(selected)`. Calling `preventDefault()` in `onClick` cancels the toggle.
-
-[Props and types](../../src/Chip.tsx)
-
-## Usage
+Toggle a secondary button with `selected` or `defaultSelected`. `onSelectedChange` reports the next boolean.
 
 ```tsx
 import { Chip } from 'netaspid-ui-kit'

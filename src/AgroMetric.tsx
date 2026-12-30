@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroMetricView } from './patterns/views/AgroMetric'
 
-export const AgroMetric = createDomainPattern({"name": "AgroMetric", "group": "app-agro", "title": "Period indicator · Greenhouses", "preset": "metric"})
+export type { AgroMetricProps } from './patterns/views/AgroMetric'
+
+/** Period indicator / Greenhouses. */
+export const AgroMetric = createPattern(AgroMetricView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantLookupView } from './patterns/views/GrantLookup'
 
-export const GrantLookup = createDomainPattern({"name": "GrantLookup", "group": "app-grant", "title": "Item lookup · Grants", "preset": "finder"})
+export type { GrantLookupProps } from './patterns/views/GrantLookup'
+
+/** Item lookup / Grants. */
+export const GrantLookup = createPattern(GrantLookupView)

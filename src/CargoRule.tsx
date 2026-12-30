@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoRuleView } from './patterns/views/CargoRule'
 
-export const CargoRule = createDomainPattern({"name": "CargoRule", "group": "app-cargo", "title": "Selection rule · Transportation", "preset": "filter"})
+export type { CargoRuleProps } from './patterns/views/CargoRule'
+
+/** Selection rule / Transportation. */
+export const CargoRule = createPattern(CargoRuleView)

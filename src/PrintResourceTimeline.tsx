@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintResourceTimelineView } from './patterns/views/PrintResourceTimeline'
 
-export const PrintResourceTimeline = createDomainPattern({"name": "PrintResourceTimeline", "group": "app-print", "title": "Deadline · Printing", "preset": "special2"})
+export type { PrintResourceTimelineProps } from './patterns/views/PrintResourceTimeline'
+
+/** Deadline / Printing. */
+export const PrintResourceTimeline = createPattern(PrintResourceTimelineView)

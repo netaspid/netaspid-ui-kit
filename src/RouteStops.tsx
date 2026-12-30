@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RouteStopsView } from './patterns/views/RouteStops'
 
-export const RouteStops = createPattern({"name": "RouteStops", "group": "patterns", "title": "Stops", "preset": "reorder"})
+export type { RouteStopsProps } from './patterns/views/RouteStops'
+
+/** Stops. */
+export const RouteStops = createPattern(RouteStopsView)

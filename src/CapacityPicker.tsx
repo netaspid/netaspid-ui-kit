@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CapacityPickerView } from './patterns/views/CapacityPicker'
 
-export const CapacityPicker = createPattern({"name": "CapacityPicker", "group": "patterns", "title": "Capacity", "preset": "qty"})
+export type { CapacityPickerProps } from './patterns/views/CapacityPicker'
+
+/** Capacity. */
+export const CapacityPicker = createPattern(CapacityPickerView)

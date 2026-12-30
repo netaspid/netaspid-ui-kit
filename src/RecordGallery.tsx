@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RecordGalleryView } from './patterns/views/RecordGallery'
 
-export const RecordGallery = createPattern({"name": "RecordGallery", "group": "data", "title": "Project gallery"})
+export type { RecordGalleryProps } from './patterns/views/RecordGallery'
+
+/** Project gallery. */
+export const RecordGallery = createPattern(RecordGalleryView)

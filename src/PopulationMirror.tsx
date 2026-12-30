@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PopulationMirrorView } from './patterns/views/PopulationMirror'
 
-export const PopulationMirror = createPattern({"name": "PopulationMirror", "group": "charts", "title": "Group comparison", "preset": "mirror"})
+export type { PopulationMirrorProps } from './patterns/views/PopulationMirror'
+
+/** Group comparison. */
+export const PopulationMirror = createPattern(PopulationMirrorView)

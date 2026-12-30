@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RetryPanelView } from './patterns/views/RetryPanel'
 
-export const RetryPanel = createPattern({"name": "RetryPanel", "group": "feedback", "title": "Repeated operation", "preset": "retry"})
+export type { RetryPanelProps } from './patterns/views/RetryPanel'
+
+/** Retry an operation. */
+export const RetryPanel = createPattern(RetryPanelView)

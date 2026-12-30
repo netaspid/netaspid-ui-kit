@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerShareView } from './patterns/views/TowerShare'
 
-export const TowerShare = createDomainPattern({"name": "TowerShare", "group": "app-tower", "title": "Metric breakdown · Telecom", "preset": "split"})
+export type { TowerShareProps } from './patterns/views/TowerShare'
+
+/** Metric breakdown / Telecom. */
+export const TowerShare = createPattern(TowerShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotRuleView } from './patterns/views/RobotRule'
 
-export const RobotRule = createDomainPattern({"name": "RobotRule", "group": "app-robot", "title": "Selection rule · Robotics", "preset": "filter"})
+export type { RobotRuleProps } from './patterns/views/RobotRule'
+
+/** Selection rule / Robotics. */
+export const RobotRule = createPattern(RobotRuleView)

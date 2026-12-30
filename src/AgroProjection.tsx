@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroProjectionView } from './patterns/views/AgroProjection'
 
-export const AgroProjection = createDomainPattern({"name": "AgroProjection", "group": "app-agro", "title": "Period forecast · Greenhouses", "preset": "forecast"})
+export type { AgroProjectionProps } from './patterns/views/AgroProjection'
+
+/** Period forecast / Greenhouses. */
+export const AgroProjection = createPattern(AgroProjectionView)

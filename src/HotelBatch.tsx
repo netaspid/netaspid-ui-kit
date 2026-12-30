@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelBatchView } from './patterns/views/HotelBatch'
 
-export const HotelBatch = createDomainPattern({"name": "HotelBatch", "group": "app-hotel", "title": "Batch operation · Hotels", "preset": "bulk"})
+export type { HotelBatchProps } from './patterns/views/HotelBatch'
+
+/** Batch operation / Hotels. */
+export const HotelBatch = createPattern(HotelBatchView)

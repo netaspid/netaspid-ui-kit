@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirThresholdView } from './patterns/views/AirThreshold'
 
-export const AirThreshold = createDomainPattern({"name": "AirThreshold", "group": "app-air", "title": "Threshold check · Air quality", "preset": "limit"})
+export type { AirThresholdProps } from './patterns/views/AirThreshold'
+
+/** Threshold check / Air quality. */
+export const AirThreshold = createPattern(AirThresholdView)

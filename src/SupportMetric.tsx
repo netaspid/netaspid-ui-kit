@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportMetricView } from './patterns/views/SupportMetric'
 
-export const SupportMetric = createDomainPattern({"name": "SupportMetric", "group": "app-support", "title": "Period indicator · Support", "preset": "metric"})
+export type { SupportMetricProps } from './patterns/views/SupportMetric'
+
+/** Period indicator / Support. */
+export const SupportMetric = createPattern(SupportMetricView)

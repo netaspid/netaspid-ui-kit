@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseMetricView } from './patterns/views/LicenseMetric'
 
-export const LicenseMetric = createDomainPattern({"name": "LicenseMetric", "group": "app-license", "title": "Period indicator · Subscriptions and licences", "preset": "metric"})
+export type { LicenseMetricProps } from './patterns/views/LicenseMetric'
+
+/** Period indicator / Subscriptions and licences. */
+export const LicenseMetric = createPattern(LicenseMetricView)

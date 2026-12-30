@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueRuleView } from './patterns/views/VenueRule'
 
-export const VenueRule = createDomainPattern({"name": "VenueRule", "group": "app-venue", "title": "Selection rule · Tickets and events", "preset": "filter"})
+export type { VenueRuleProps } from './patterns/views/VenueRule'
+
+/** Selection rule / Tickets and events. */
+export const VenueRule = createPattern(VenueRuleView)

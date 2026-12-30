@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GradientStopsView } from './patterns/views/GradientStops'
 
-export const GradientStops = createPattern({"name": "GradientStops", "group": "basic", "title": "Color dots", "preset": "gradient"})
+export type { GradientStopsProps } from './patterns/views/GradientStops'
+
+/** Color dots. */
+export const GradientStops = createPattern(GradientStopsView)

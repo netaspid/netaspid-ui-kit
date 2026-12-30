@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryQuantityStepperView } from './patterns/views/LibraryQuantityStepper'
 
-export const LibraryQuantityStepper = createDomainPattern({"name": "LibraryQuantityStepper", "group": "app-library", "title": "Package size · Library", "preset": "special0"})
+export type { LibraryQuantityStepperProps } from './patterns/views/LibraryQuantityStepper'
+
+/** Package size / Library. */
+export const LibraryQuantityStepper = createPattern(LibraryQuantityStepperView)

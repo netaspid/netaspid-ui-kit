@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierRelationView } from './patterns/views/CourierRelation'
 
-export const CourierRelation = createDomainPattern({"name": "CourierRelation", "group": "app-courier", "title": "Related item · Courier delivery", "preset": "relation"})
+export type { CourierRelationProps } from './patterns/views/CourierRelation'
+
+/** Related item / Courier delivery. */
+export const CourierRelation = createPattern(CourierRelationView)

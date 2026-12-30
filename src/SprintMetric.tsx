@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintMetricView } from './patterns/views/SprintMetric'
 
-export const SprintMetric = createDomainPattern({"name": "SprintMetric", "group": "app-sprint", "title": "Period indicator · Team resources", "preset": "metric"})
+export type { SprintMetricProps } from './patterns/views/SprintMetric'
+
+/** Period indicator / Team resources. */
+export const SprintMetric = createPattern(SprintMetricView)

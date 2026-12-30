@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentStageRailView } from './patterns/views/ContentStageRail'
 
-export const ContentStageRail = createDomainPattern({"name": "ContentStageRail", "group": "app-content", "title": "Transition · Editorial", "preset": "special0"})
+export type { ContentStageRailProps } from './patterns/views/ContentStageRail'
+
+/** Transition / Editorial. */
+export const ContentStageRail = createPattern(ContentStageRailView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractValueFieldView } from './patterns/views/ContractValueField'
 
-export const ContractValueField = createDomainPattern({"name": "ContractValueField", "group": "app-contract", "title": "Baseline deviation · Contracts", "preset": "unit"})
+export type { ContractValueFieldProps } from './patterns/views/ContractValueField'
+
+/** Baseline deviation / Contracts. */
+export const ContractValueField = createPattern(ContractValueFieldView)

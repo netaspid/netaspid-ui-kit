@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryShareView } from './patterns/views/LibraryShare'
 
-export const LibraryShare = createDomainPattern({"name": "LibraryShare", "group": "app-library", "title": "Metric breakdown · Library", "preset": "split"})
+export type { LibraryShareProps } from './patterns/views/LibraryShare'
+
+/** Metric breakdown / Library. */
+export const LibraryShare = createPattern(LibraryShareView)

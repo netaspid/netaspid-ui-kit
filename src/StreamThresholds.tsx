@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamThresholdsView } from './patterns/views/StreamThresholds'
 
-export const StreamThresholds = createDomainPattern({"name": "StreamThresholds", "group": "app-stream", "title": "Signal threshold · Streaming", "preset": "special1"})
+export type { StreamThresholdsProps } from './patterns/views/StreamThresholds'
+
+/** Signal threshold / Streaming. */
+export const StreamThresholds = createPattern(StreamThresholdsView)

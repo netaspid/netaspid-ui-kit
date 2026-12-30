@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DivergingBarView } from './patterns/views/DivergingBar'
 
-export const DivergingBar = createPattern({"name": "DivergingBar", "group": "charts", "title": "Deviations from zero", "preset": "diverge"})
+export type { DivergingBarProps } from './patterns/views/DivergingBar'
+
+/** Deviations from zero. */
+export const DivergingBar = createPattern(DivergingBarView)

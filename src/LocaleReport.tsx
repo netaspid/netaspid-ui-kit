@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleReportView } from './patterns/views/LocaleReport'
 
-export const LocaleReport = createDomainPattern({"name": "LocaleReport", "group": "app-locale", "title": "Field export · Translations", "preset": "report"})
+export type { LocaleReportProps } from './patterns/views/LocaleReport'
+
+/** Export report / Translations. */
+export const LocaleReport = createPattern(LocaleReportView)

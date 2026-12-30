@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportChecklistView } from './patterns/views/SportChecklist'
 
-export const SportChecklist = createDomainPattern({"name": "SportChecklist", "group": "app-sport", "title": "Completeness check · Sports clubs", "preset": "quality"})
+export type { SportChecklistProps } from './patterns/views/SportChecklist'
+
+/** Completeness check / Sports clubs. */
+export const SportChecklist = createPattern(SportChecklistView)

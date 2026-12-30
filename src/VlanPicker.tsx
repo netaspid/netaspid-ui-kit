@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { VlanPickerView } from './patterns/views/VlanPicker'
 
-export const VlanPicker = createPattern({"name": "VlanPicker", "group": "infrastructure", "title": "Network segment", "preset": "select"})
+export type { VlanPickerProps } from './patterns/views/VlanPicker'
+
+/** Network segment. */
+export const VlanPicker = createPattern(VlanPickerView)

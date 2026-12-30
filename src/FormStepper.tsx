@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FormStepperView } from './patterns/views/FormStepper'
 
-export const FormStepper = createPattern({"name": "FormStepper", "group": "forms", "title": "Steps of form", "preset": "wizard"})
+export type { FormStepperProps } from './patterns/views/FormStepper'
+
+/** Steps of form. */
+export const FormStepper = createPattern(FormStepperView)

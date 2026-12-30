@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitJournalView } from './patterns/views/RecruitJournal'
 
-export const RecruitJournal = createDomainPattern({"name": "RecruitJournal", "group": "app-recruit", "title": "Route history · Staff selection", "preset": "log"})
+export type { RecruitJournalProps } from './patterns/views/RecruitJournal'
+
+/** Route history / Staff selection. */
+export const RecruitJournal = createPattern(RecruitJournalView)

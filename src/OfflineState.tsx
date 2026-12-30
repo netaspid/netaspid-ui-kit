@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OfflineStateView } from './patterns/views/OfflineState'
 
-export const OfflineState = createPattern({"name": "OfflineState", "group": "feedback", "title": "No, no"})
+export type { OfflineStateProps } from './patterns/views/OfflineState'
+
+/** Offline. */
+export const OfflineState = createPattern(OfflineStateView)

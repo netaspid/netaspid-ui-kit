@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailChangesView } from './patterns/views/RailChanges'
 
-export const RailChanges = createDomainPattern({"name": "RailChanges", "group": "app-rail", "title": "Change preview · The railway", "preset": "audit"})
+export type { RailChangesProps } from './patterns/views/RailChanges'
+
+/** Change preview / The railway. */
+export const RailChanges = createPattern(RailChangesView)

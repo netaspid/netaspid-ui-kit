@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamSelectionTotalView } from './patterns/views/StreamSelectionTotal'
 
-export const StreamSelectionTotal = createDomainPattern({"name": "StreamSelectionTotal", "group": "app-stream", "title": "Selection total · Streaming", "preset": "sum"})
+export type { StreamSelectionTotalProps } from './patterns/views/StreamSelectionTotal'
+
+/** Selection total / Streaming. */
+export const StreamSelectionTotal = createPattern(StreamSelectionTotalView)

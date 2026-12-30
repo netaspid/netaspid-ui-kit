@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillLookupView } from './patterns/views/FulfillLookup'
 
-export const FulfillLookup = createDomainPattern({"name": "FulfillLookup", "group": "app-fulfill", "title": "Item lookup · Warehouse and equipment", "preset": "finder"})
+export type { FulfillLookupProps } from './patterns/views/FulfillLookup'
+
+/** Item lookup / Warehouse and equipment. */
+export const FulfillLookup = createPattern(FulfillLookupView)

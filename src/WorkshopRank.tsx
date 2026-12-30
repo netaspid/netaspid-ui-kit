@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopRankView } from './patterns/views/WorkshopRank'
 
-export const WorkshopRank = createDomainPattern({"name": "WorkshopRank", "group": "app-workshop", "title": "Ranking · Production", "preset": "rank"})
+export type { WorkshopRankProps } from './patterns/views/WorkshopRank'
+
+/** Ranking / Production. */
+export const WorkshopRank = createPattern(WorkshopRankView)

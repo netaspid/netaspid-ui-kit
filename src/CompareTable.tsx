@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CompareTableView } from './patterns/views/CompareTable'
 
-export const CompareTable = createPattern({"name": "CompareTable", "group": "patterns", "title": "Comparison of objects"})
+export type { CompareTableProps } from './patterns/views/CompareTable'
+
+/** Comparison of objects. */
+export const CompareTable = createPattern(CompareTableView)

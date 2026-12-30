@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetThresholdView } from './patterns/views/FleetThreshold'
 
-export const FleetThreshold = createDomainPattern({"name": "FleetThreshold", "group": "app-fleet", "title": "Threshold check · Fleet management", "preset": "limit"})
+export type { FleetThresholdProps } from './patterns/views/FleetThreshold'
+
+/** Threshold check / Fleet management. */
+export const FleetThreshold = createPattern(FleetThresholdView)

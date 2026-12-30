@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GlobalSearchView } from './patterns/views/GlobalSearch'
 
-export const GlobalSearch = createPattern({"name": "GlobalSearch", "group": "advanced", "title": "Search by section", "preset": "search"})
+export type { GlobalSearchProps } from './patterns/views/GlobalSearch'
+
+/** Search by section. */
+export const GlobalSearch = createPattern(GlobalSearchView)

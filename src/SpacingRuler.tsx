@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SpacingRulerView } from './patterns/views/SpacingRuler'
 
-export const SpacingRuler = createPattern({"name": "SpacingRuler", "group": "basic", "title": "Detachment between blocks", "preset": "ruler"})
+export type { SpacingRulerProps } from './patterns/views/SpacingRuler'
+
+/** Detachment between blocks. */
+export const SpacingRuler = createPattern(SpacingRulerView)

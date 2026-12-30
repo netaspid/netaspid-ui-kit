@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldSignalView } from './patterns/views/FieldSignal'
 
-export const FieldSignal = createDomainPattern({"name": "FieldSignal", "group": "app-field", "title": "Analytics dashboard · On-site service", "preset": "trend"})
+export type { FieldSignalProps } from './patterns/views/FieldSignal'
+
+/** Analytics dashboard / On-site service. */
+export const FieldSignal = createPattern(FieldSignalView)

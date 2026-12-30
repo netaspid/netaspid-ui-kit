@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelChecklistView } from './patterns/views/HotelChecklist'
 
-export const HotelChecklist = createDomainPattern({"name": "HotelChecklist", "group": "app-hotel", "title": "Completeness check · Hotels", "preset": "quality"})
+export type { HotelChecklistProps } from './patterns/views/HotelChecklist'
+
+/** Completeness check / Hotels. */
+export const HotelChecklist = createPattern(HotelChecklistView)

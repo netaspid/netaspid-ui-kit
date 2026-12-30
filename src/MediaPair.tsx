@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaPairView } from './patterns/views/MediaPair'
 
-export const MediaPair = createDomainPattern({"name": "MediaPair", "group": "app-media", "title": "Record comparison · Media planning", "preset": "compare"})
+export type { MediaPairProps } from './patterns/views/MediaPair'
+
+/** Record comparison / Media planning. */
+export const MediaPair = createPattern(MediaPairView)

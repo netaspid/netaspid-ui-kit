@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaRuleView } from './patterns/views/MediaRule'
 
-export const MediaRule = createDomainPattern({"name": "MediaRule", "group": "app-media", "title": "Selection rule · Media planning", "preset": "filter"})
+export type { MediaRuleProps } from './patterns/views/MediaRule'
+
+/** Selection rule / Media planning. */
+export const MediaRule = createPattern(MediaRuleView)

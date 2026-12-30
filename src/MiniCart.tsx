@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MiniCartView } from './patterns/views/MiniCart'
 
-export const MiniCart = createPattern({"name": "MiniCart", "group": "shop", "title": "Mini basket"})
+export type { MiniCartProps } from './patterns/views/MiniCart'
+
+/** Mini basket. */
+export const MiniCart = createPattern(MiniCartView)

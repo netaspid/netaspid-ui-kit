@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentValueFieldView } from './patterns/views/ContentValueField'
 
-export const ContentValueField = createDomainPattern({"name": "ContentValueField", "group": "app-content", "title": "Baseline deviation · Editorial", "preset": "unit"})
+export type { ContentValueFieldProps } from './patterns/views/ContentValueField'
+
+/** Baseline deviation / Editorial. */
+export const ContentValueField = createPattern(ContentValueFieldView)

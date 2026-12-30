@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsOwnerView } from './patterns/views/ReturnsOwner'
 
-export const ReturnsOwner = createDomainPattern({"name": "ReturnsOwner", "group": "app-returns", "title": "Assignee selection · Reverse logistics", "preset": "assign"})
+export type { ReturnsOwnerProps } from './patterns/views/ReturnsOwner'
+
+/** Assignee selection / Reverse logistics. */
+export const ReturnsOwner = createPattern(ReturnsOwnerView)

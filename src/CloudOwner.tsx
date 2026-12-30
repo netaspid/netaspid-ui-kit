@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudOwnerView } from './patterns/views/CloudOwner'
 
-export const CloudOwner = createDomainPattern({"name": "CloudOwner", "group": "app-cloud", "title": "Assignee selection · Cloud resources", "preset": "assign"})
+export type { CloudOwnerProps } from './patterns/views/CloudOwner'
+
+/** Assignee selection / Cloud resources. */
+export const CloudOwner = createPattern(CloudOwnerView)

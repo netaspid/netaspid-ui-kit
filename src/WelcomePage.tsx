@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WelcomePageView } from './patterns/views/WelcomePage'
 
-export const WelcomePage = createPattern({"name": "WelcomePage", "group": "templates", "title": "Greeting", "preset": "cover"})
+export type { WelcomePageProps } from './patterns/views/WelcomePage'
+
+/** Greeting. */
+export const WelcomePage = createPattern(WelcomePageView)

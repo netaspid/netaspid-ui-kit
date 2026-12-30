@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyChecklistView } from './patterns/views/PolicyChecklist'
 
-export const PolicyChecklist = createDomainPattern({"name": "PolicyChecklist", "group": "app-policy", "title": "Completeness check · Insurance", "preset": "quality"})
+export type { PolicyChecklistProps } from './patterns/views/PolicyChecklist'
+
+/** Completeness check / Insurance. */
+export const PolicyChecklist = createPattern(PolicyChecklistView)

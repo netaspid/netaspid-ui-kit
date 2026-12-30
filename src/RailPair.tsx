@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailPairView } from './patterns/views/RailPair'
 
-export const RailPair = createDomainPattern({"name": "RailPair", "group": "app-rail", "title": "Record comparison · The railway", "preset": "compare"})
+export type { RailPairProps } from './patterns/views/RailPair'
+
+/** Record comparison / The railway. */
+export const RailPair = createPattern(RailPairView)

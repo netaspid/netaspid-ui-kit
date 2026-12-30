@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetJournalView } from './patterns/views/FleetJournal'
 
-export const FleetJournal = createDomainPattern({"name": "FleetJournal", "group": "app-fleet", "title": "Route history · Fleet management", "preset": "log"})
+export type { FleetJournalProps } from './patterns/views/FleetJournal'
+
+/** Route history / Fleet management. */
+export const FleetJournal = createPattern(FleetJournalView)

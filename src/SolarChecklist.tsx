@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarChecklistView } from './patterns/views/SolarChecklist'
 
-export const SolarChecklist = createDomainPattern({"name": "SolarChecklist", "group": "app-solar", "title": "Completeness check · Solar power", "preset": "quality"})
+export type { SolarChecklistProps } from './patterns/views/SolarChecklist'
+
+/** Completeness check / Solar power. */
+export const SolarChecklist = createPattern(SolarChecklistView)

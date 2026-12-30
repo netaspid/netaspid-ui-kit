@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintSignalView } from './patterns/views/SprintSignal'
 
-export const SprintSignal = createDomainPattern({"name": "SprintSignal", "group": "app-sprint", "title": "Analytics dashboard · Team resources", "preset": "trend"})
+export type { SprintSignalProps } from './patterns/views/SprintSignal'
+
+/** Analytics dashboard / Team resources. */
+export const SprintSignal = createPattern(SprintSignalView)

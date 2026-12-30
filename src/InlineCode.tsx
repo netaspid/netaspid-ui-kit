@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InlineCodeView } from './patterns/views/InlineCode'
 
-export const InlineCode = createPattern({"name": "InlineCode", "group": "basic", "title": "Fragment of the team", "preset": "copy"})
+export type { InlineCodeProps } from './patterns/views/InlineCode'
+
+/** Fragment of the team. */
+export const InlineCode = createPattern(InlineCodeView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopRelationView } from './patterns/views/WorkshopRelation'
 
-export const WorkshopRelation = createDomainPattern({"name": "WorkshopRelation", "group": "app-workshop", "title": "Related item · Production", "preset": "relation"})
+export type { WorkshopRelationProps } from './patterns/views/WorkshopRelation'
+
+/** Related item / Production. */
+export const WorkshopRelation = createPattern(WorkshopRelationView)

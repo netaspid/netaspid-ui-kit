@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WindowFrameView } from './patterns/views/WindowFrame'
 
-export const WindowFrame = createPattern({"name": "WindowFrame", "group": "os", "title": "Application window"})
+export type { WindowFrameProps } from './patterns/views/WindowFrame'
+
+/** Application window. */
+export const WindowFrame = createPattern(WindowFrameView)

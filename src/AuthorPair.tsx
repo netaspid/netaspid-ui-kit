@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorPairView } from './patterns/views/AuthorPair'
 
-export const AuthorPair = createDomainPattern({"name": "AuthorPair", "group": "app-author", "title": "Record comparison · Publisher", "preset": "compare"})
+export type { AuthorPairProps } from './patterns/views/AuthorPair'
+
+/** Record comparison / Publisher. */
+export const AuthorPair = createPattern(AuthorPairView)

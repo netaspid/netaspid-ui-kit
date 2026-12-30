@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealSlotMatrixView } from './patterns/views/MealSlotMatrix'
 
-export const MealSlotMatrix = createDomainPattern({"name": "MealSlotMatrix", "group": "app-meal", "title": "Placement · Delivery of food", "preset": "special2"})
+export type { MealSlotMatrixProps } from './patterns/views/MealSlotMatrix'
+
+/** Placement / Delivery of food. */
+export const MealSlotMatrix = createPattern(MealSlotMatrixView)

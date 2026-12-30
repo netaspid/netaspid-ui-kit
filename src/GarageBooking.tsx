@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageBookingView } from './patterns/views/GarageBooking'
 
-export const GarageBooking = createDomainPattern({"name": "GarageBooking", "group": "app-garage", "title": "Scheduled action · Autoservice", "preset": "plan"})
+export type { GarageBookingProps } from './patterns/views/GarageBooking'
+
+/** Scheduled action / Autoservice. */
+export const GarageBooking = createPattern(GarageBookingView)

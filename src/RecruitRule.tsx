@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitRuleView } from './patterns/views/RecruitRule'
 
-export const RecruitRule = createDomainPattern({"name": "RecruitRule", "group": "app-recruit", "title": "Selection rule · Staff selection", "preset": "filter"})
+export type { RecruitRuleProps } from './patterns/views/RecruitRule'
+
+/** Selection rule / Staff selection. */
+export const RecruitRule = createPattern(RecruitRuleView)

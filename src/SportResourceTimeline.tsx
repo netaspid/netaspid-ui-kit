@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportResourceTimelineView } from './patterns/views/SportResourceTimeline'
 
-export const SportResourceTimeline = createDomainPattern({"name": "SportResourceTimeline", "group": "app-sport", "title": "Timeline · Sports clubs", "preset": "special3"})
+export type { SportResourceTimelineProps } from './patterns/views/SportResourceTimeline'
+
+/** Timeline / Sports clubs. */
+export const SportResourceTimeline = createPattern(SportResourceTimelineView)

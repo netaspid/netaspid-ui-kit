@@ -1,10 +1,6 @@
 # Badge
 
-Wrap content in Badge and supply a numeric count. Zero and negative counts hide the badge. Counts above `max` display the maximum followed by a plus sign. The default maximum is 99.
-
-[Props and types](../../src/Badge.tsx)
-
-## Usage
+A count beside the content. Positive counts appear up to `max`, which defaults to 99. Larger values display a plus sign.
 
 ```tsx
 import { Badge } from 'netaspid-ui-kit'

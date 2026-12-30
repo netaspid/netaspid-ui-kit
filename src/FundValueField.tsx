@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundValueFieldView } from './patterns/views/FundValueField'
 
-export const FundValueField = createDomainPattern({"name": "FundValueField", "group": "app-fund", "title": "Baseline deviation · Charity", "preset": "unit"})
+export type { FundValueFieldProps } from './patterns/views/FundValueField'
+
+/** Baseline deviation / Charity. */
+export const FundValueField = createPattern(FundValueFieldView)

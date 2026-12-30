@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveSceneView } from './patterns/views/MoveScene'
 
-export const MoveScene = createDomainPattern({"name": "MoveScene", "group": "scenarios", "title": "Transport of property"})
+export type { MoveSceneProps } from './patterns/views/MoveScene'
+
+/** Transport of property. */
+export const MoveScene = createPattern(MoveSceneView)

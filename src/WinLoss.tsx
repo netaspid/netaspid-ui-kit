@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WinLossView } from './patterns/views/WinLoss'
 
-export const WinLoss = createPattern({"name": "WinLoss", "group": "charts", "title": "Victories and defeats", "preset": "wins"})
+export type { WinLossProps } from './patterns/views/WinLoss'
+
+/** Victories and defeats. */
+export const WinLoss = createPattern(WinLossView)

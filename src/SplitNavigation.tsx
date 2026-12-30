@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SplitNavigationView } from './patterns/views/SplitNavigation'
 
-export const SplitNavigation = createPattern({"name": "SplitNavigation", "group": "navigation", "title": "Two-level navigation", "preset": "nav"})
+export type { SplitNavigationProps } from './patterns/views/SplitNavigation'
+
+/** Two-level navigation. */
+export const SplitNavigation = createPattern(SplitNavigationView)

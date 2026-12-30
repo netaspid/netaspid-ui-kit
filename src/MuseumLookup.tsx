@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumLookupView } from './patterns/views/MuseumLookup'
 
-export const MuseumLookup = createDomainPattern({"name": "MuseumLookup", "group": "app-museum", "title": "Item lookup · Museum funds", "preset": "finder"})
+export type { MuseumLookupProps } from './patterns/views/MuseumLookup'
+
+/** Item lookup / Museum funds. */
+export const MuseumLookup = createPattern(MuseumLookupView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RidgelineView } from './patterns/views/Ridgeline'
 
-export const Ridgeline = createPattern({"name": "Ridgeline", "group": "charts", "title": "Row distributions", "preset": "ridges"})
+export type { RidgelineProps } from './patterns/views/Ridgeline'
+
+/** Row distributions. */
+export const Ridgeline = createPattern(RidgelineView)

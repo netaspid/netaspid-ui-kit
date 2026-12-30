@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetStatusActionView } from './patterns/views/BudgetStatusAction'
 
-export const BudgetStatusAction = createDomainPattern({"name": "BudgetStatusAction", "group": "app-budget", "title": "Status action · Budget planning", "preset": "action"})
+export type { BudgetStatusActionProps } from './patterns/views/BudgetStatusAction'
+
+/** Status action / Budget planning. */
+export const BudgetStatusAction = createPattern(BudgetStatusActionView)

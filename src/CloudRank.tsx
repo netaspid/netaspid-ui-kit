@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudRankView } from './patterns/views/CloudRank'
 
-export const CloudRank = createDomainPattern({"name": "CloudRank", "group": "app-cloud", "title": "Ranking · Cloud resources", "preset": "rank"})
+export type { CloudRankProps } from './patterns/views/CloudRank'
+
+/** Ranking / Cloud resources. */
+export const CloudRank = createPattern(CloudRankView)

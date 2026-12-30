@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopSignalView } from './patterns/views/WorkshopSignal'
 
-export const WorkshopSignal = createDomainPattern({"name": "WorkshopSignal", "group": "app-workshop", "title": "Analytics dashboard · Production", "preset": "trend"})
+export type { WorkshopSignalProps } from './patterns/views/WorkshopSignal'
+
+/** Analytics dashboard / Production. */
+export const WorkshopSignal = createPattern(WorkshopSignalView)

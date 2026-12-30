@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetProjectionView } from './patterns/views/FleetProjection'
 
-export const FleetProjection = createDomainPattern({"name": "FleetProjection", "group": "app-fleet", "title": "Period forecast · Fleet management", "preset": "forecast"})
+export type { FleetProjectionProps } from './patterns/views/FleetProjection'
+
+/** Period forecast / Fleet management. */
+export const FleetProjection = createPattern(FleetProjectionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyRuleView } from './patterns/views/PolicyRule'
 
-export const PolicyRule = createDomainPattern({"name": "PolicyRule", "group": "app-policy", "title": "Selection rule · Insurance", "preset": "filter"})
+export type { PolicyRuleProps } from './patterns/views/PolicyRule'
+
+/** Selection rule / Insurance. */
+export const PolicyRule = createPattern(PolicyRuleView)

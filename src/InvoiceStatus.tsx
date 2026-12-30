@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InvoiceStatusView } from './patterns/views/InvoiceStatus'
 
-export const InvoiceStatus = createPattern({"name": "InvoiceStatus", "group": "patterns", "title": "Status of account", "preset": "steps"})
+export type { InvoiceStatusProps } from './patterns/views/InvoiceStatus'
+
+/** Status of account. */
+export const InvoiceStatus = createPattern(InvoiceStatusView)

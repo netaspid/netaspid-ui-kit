@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicLookupView } from './patterns/views/ClinicLookup'
 
-export const ClinicLookup = createDomainPattern({"name": "ClinicLookup", "group": "app-clinic", "title": "Item lookup · Enrollment in the clinic", "preset": "finder"})
+export type { ClinicLookupProps } from './patterns/views/ClinicLookup'
+
+/** Item lookup / Enrollment in the clinic. */
+export const ClinicLookup = createPattern(ClinicLookupView)

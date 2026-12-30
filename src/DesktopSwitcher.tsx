@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DesktopSwitcherView } from './patterns/views/DesktopSwitcher'
 
-export const DesktopSwitcher = createPattern({"name": "DesktopSwitcher", "group": "os", "title": "Virtual tables"})
+export type { DesktopSwitcherProps } from './patterns/views/DesktopSwitcher'
+
+/** Virtual tables. */
+export const DesktopSwitcher = createPattern(DesktopSwitcherView)

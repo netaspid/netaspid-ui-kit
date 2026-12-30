@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseDiffViewerView } from './patterns/views/ExpenseDiffViewer'
 
-export const ExpenseDiffViewer = createDomainPattern({"name": "ExpenseDiffViewer", "group": "app-expense", "title": "Difference · Advance reports", "preset": "special0"})
+export type { ExpenseDiffViewerProps } from './patterns/views/ExpenseDiffViewer'
+
+/** Difference / Advance reports. */
+export const ExpenseDiffViewer = createPattern(ExpenseDiffViewerView)

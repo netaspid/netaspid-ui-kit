@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseShareView } from './patterns/views/ExpenseShare'
 
-export const ExpenseShare = createDomainPattern({"name": "ExpenseShare", "group": "app-expense", "title": "Metric breakdown · Advance reports", "preset": "split"})
+export type { ExpenseShareProps } from './patterns/views/ExpenseShare'
+
+/** Metric breakdown / Advance reports. */
+export const ExpenseShare = createPattern(ExpenseShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchSignalView } from './patterns/views/PitchSignal'
 
-export const PitchSignal = createDomainPattern({"name": "PitchSignal", "group": "app-pitch", "title": "Analytics dashboard · Advertising agency", "preset": "trend"})
+export type { PitchSignalProps } from './patterns/views/PitchSignal'
+
+/** Analytics dashboard / Advertising agency. */
+export const PitchSignal = createPattern(PitchSignalView)

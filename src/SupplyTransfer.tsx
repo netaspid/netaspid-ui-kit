@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyTransferView } from './patterns/views/SupplyTransfer'
 
-export const SupplyTransfer = createDomainPattern({"name": "SupplyTransfer", "group": "app-supply", "title": "Ownership transfer · Procurement", "preset": "handoff"})
+export type { SupplyTransferProps } from './patterns/views/SupplyTransfer'
+
+/** Ownership transfer / Procurement. */
+export const SupplyTransfer = createPattern(SupplyTransferView)

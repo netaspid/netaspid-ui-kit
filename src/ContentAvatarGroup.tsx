@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentAvatarGroupView } from './patterns/views/ContentAvatarGroup'
 
-export const ContentAvatarGroup = createDomainPattern({"name": "ContentAvatarGroup", "group": "app-content", "title": "Team · Editorial", "preset": "special4"})
+export type { ContentAvatarGroupProps } from './patterns/views/ContentAvatarGroup'
+
+/** Team / Editorial. */
+export const ContentAvatarGroup = createPattern(ContentAvatarGroupView)

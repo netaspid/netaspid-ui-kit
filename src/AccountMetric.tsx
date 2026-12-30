@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountMetricView } from './patterns/views/AccountMetric'
 
-export const AccountMetric = createDomainPattern({"name": "AccountMetric", "group": "app-account", "title": "Period indicator · Banking", "preset": "metric"})
+export type { AccountMetricProps } from './patterns/views/AccountMetric'
+
+/** Period indicator / Banking. */
+export const AccountMetric = createPattern(AccountMetricView)

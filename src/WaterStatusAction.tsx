@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterStatusActionView } from './patterns/views/WaterStatusAction'
 
-export const WaterStatusAction = createDomainPattern({"name": "WaterStatusAction", "group": "app-water", "title": "Status action · Water supply", "preset": "action"})
+export type { WaterStatusActionProps } from './patterns/views/WaterStatusAction'
+
+/** Status action / Water supply. */
+export const WaterStatusAction = createPattern(WaterStatusActionView)

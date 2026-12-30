@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridChangesView } from './patterns/views/GridChanges'
 
-export const GridChanges = createDomainPattern({"name": "GridChanges", "group": "app-grid", "title": "Change preview · The power grid", "preset": "audit"})
+export type { GridChangesProps } from './patterns/views/GridChanges'
+
+/** Change preview / The power grid. */
+export const GridChanges = createPattern(GridChangesView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioProjectionView } from './patterns/views/StudioProjection'
 
-export const StudioProjection = createDomainPattern({"name": "StudioProjection", "group": "app-studio", "title": "Period forecast · Photo studios", "preset": "forecast"})
+export type { StudioProjectionProps } from './patterns/views/StudioProjection'
+
+/** Period forecast / Photo studios. */
+export const StudioProjection = createPattern(StudioProjectionView)

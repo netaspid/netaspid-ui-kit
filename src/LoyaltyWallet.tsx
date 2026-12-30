@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LoyaltyWalletView } from './patterns/views/LoyaltyWallet'
 
-export const LoyaltyWallet = createPattern({"name": "LoyaltyWallet", "group": "shop", "title": "Bonus bill", "preset": "sheet"})
+export type { LoyaltyWalletProps } from './patterns/views/LoyaltyWallet'
+
+/** Bonus bill. */
+export const LoyaltyWallet = createPattern(LoyaltyWalletView)

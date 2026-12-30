@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildReportView } from './patterns/views/BuildReport'
 
-export const BuildReport = createDomainPattern({"name": "BuildReport", "group": "app-build", "title": "Field export · Assembling systems", "preset": "report"})
+export type { BuildReportProps } from './patterns/views/BuildReport'
+
+/** Export report / Assembling systems. */
+export const BuildReport = createPattern(BuildReportView)

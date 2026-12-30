@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailStatusActionView } from './patterns/views/RailStatusAction'
 
-export const RailStatusAction = createDomainPattern({"name": "RailStatusAction", "group": "app-rail", "title": "Status action · The railway", "preset": "action"})
+export type { RailStatusActionProps } from './patterns/views/RailStatusAction'
+
+/** Status action / The railway. */
+export const RailStatusAction = createPattern(RailStatusActionView)

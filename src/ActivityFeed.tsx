@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ActivityFeedView } from './patterns/views/ActivityFeed'
 
-export const ActivityFeed = createPattern({"name": "ActivityFeed", "group": "patterns", "title": "History of the object"})
+export type { ActivityFeedProps } from './patterns/views/ActivityFeed'
+
+/** Activity history. */
+export const ActivityFeed = createPattern(ActivityFeedView)

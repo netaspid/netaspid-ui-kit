@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignDiffViewerView } from './patterns/views/DesignDiffViewer'
 
-export const DesignDiffViewer = createDomainPattern({"name": "DesignDiffViewer", "group": "app-design", "title": "Difference · Designing", "preset": "special0"})
+export type { DesignDiffViewerProps } from './patterns/views/DesignDiffViewer'
+
+/** Difference / Designing. */
+export const DesignDiffViewer = createPattern(DesignDiffViewerView)

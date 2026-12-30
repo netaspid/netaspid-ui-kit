@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroRankView } from './patterns/views/AgroRank'
 
-export const AgroRank = createDomainPattern({"name": "AgroRank", "group": "app-agro", "title": "Ranking · Greenhouses", "preset": "rank"})
+export type { AgroRankProps } from './patterns/views/AgroRank'
+
+/** Ranking / Greenhouses. */
+export const AgroRank = createPattern(AgroRankView)

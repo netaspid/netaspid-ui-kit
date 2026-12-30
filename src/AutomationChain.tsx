@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AutomationChainView } from './patterns/views/AutomationChain'
 
-export const AutomationChain = createPattern({"name": "AutomationChain", "group": "home", "title": "Automation chain", "preset": "path"})
+export type { AutomationChainProps } from './patterns/views/AutomationChain'
+
+/** Automation chain. */
+export const AutomationChain = createPattern(AutomationChainView)

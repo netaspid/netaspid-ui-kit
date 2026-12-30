@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { JumpListView } from './patterns/views/JumpList'
 
-export const JumpList = createPattern({"name": "JumpList", "group": "navigation", "title": "Quick transition", "preset": "search"})
+export type { JumpListProps } from './patterns/views/JumpList'
+
+/** Quick transition. */
+export const JumpList = createPattern(JumpListView)

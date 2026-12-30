@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterValueFieldView } from './patterns/views/WaterValueField'
 
-export const WaterValueField = createDomainPattern({"name": "WaterValueField", "group": "app-water", "title": "Baseline deviation · Water supply", "preset": "unit"})
+export type { WaterValueFieldProps } from './patterns/views/WaterValueField'
+
+/** Baseline deviation / Water supply. */
+export const WaterValueField = createPattern(WaterValueFieldView)

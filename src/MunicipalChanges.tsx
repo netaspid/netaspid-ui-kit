@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalChangesView } from './patterns/views/MunicipalChanges'
 
-export const MunicipalChanges = createDomainPattern({"name": "MunicipalChanges", "group": "app-municipal", "title": "Change preview · Urban services", "preset": "audit"})
+export type { MunicipalChangesProps } from './patterns/views/MunicipalChanges'
+
+/** Change preview / Urban services. */
+export const MunicipalChanges = createPattern(MunicipalChangesView)

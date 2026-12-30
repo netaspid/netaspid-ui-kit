@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridLatencyProbeView } from './patterns/views/GridLatencyProbe'
 
-export const GridLatencyProbe = createDomainPattern({"name": "GridLatencyProbe", "group": "app-grid", "title": "Measurement · The power grid", "preset": "special2"})
+export type { GridLatencyProbeProps } from './patterns/views/GridLatencyProbe'
+
+/** Measurement / The power grid. */
+export const GridLatencyProbe = createPattern(GridLatencyProbeView)

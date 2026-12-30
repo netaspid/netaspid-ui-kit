@@ -2,12 +2,17 @@ import { useState } from 'react'
 import { ChoiceField, type SelectProps } from './Select'
 import { Tag } from './Tag'
 
+/** Props for MultiSelect. */
 export interface MultiSelectProps extends Omit<SelectProps, 'value' | 'defaultValue' | 'onChange'> {
+  /** Controlled list of selected values. */
   value?: readonly string[]
+  /** Initial selection. Defaults to an empty list. */
   defaultValue?: readonly string[]
+  /** Called with the full selection after a toggle. */
   onChange?: (values: string[]) => void
 }
 
+/** Choose multiple options from a list. */
 export function MultiSelect({ value, defaultValue = [], onChange, ...props }: MultiSelectProps) {
   const [current, setCurrent] = useState(defaultValue)
   const selected = value ?? current

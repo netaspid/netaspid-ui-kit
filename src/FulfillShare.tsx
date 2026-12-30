@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillShareView } from './patterns/views/FulfillShare'
 
-export const FulfillShare = createDomainPattern({"name": "FulfillShare", "group": "app-fulfill", "title": "Metric breakdown · Warehouse and equipment", "preset": "split"})
+export type { FulfillShareProps } from './patterns/views/FulfillShare'
+
+/** Metric breakdown / Warehouse and equipment. */
+export const FulfillShare = createPattern(FulfillShareView)

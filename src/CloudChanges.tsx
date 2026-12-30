@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudChangesView } from './patterns/views/CloudChanges'
 
-export const CloudChanges = createDomainPattern({"name": "CloudChanges", "group": "app-cloud", "title": "Change preview · Cloud resources", "preset": "audit"})
+export type { CloudChangesProps } from './patterns/views/CloudChanges'
+
+/** Change preview / Cloud resources. */
+export const CloudChanges = createPattern(CloudChangesView)

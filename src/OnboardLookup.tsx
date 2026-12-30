@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardLookupView } from './patterns/views/OnboardLookup'
 
-export const OnboardLookup = createDomainPattern({"name": "OnboardLookup", "group": "app-onboard", "title": "Item lookup · Staff adaptation", "preset": "finder"})
+export type { OnboardLookupProps } from './patterns/views/OnboardLookup'
+
+/** Item lookup / Staff adaptation. */
+export const OnboardLookup = createPattern(OnboardLookupView)

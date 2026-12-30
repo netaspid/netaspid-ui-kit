@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SnapshotView } from './patterns/views/Snapshot'
 
-export const Snapshot = createPattern({"name": "Snapshot", "group": "infrastructure", "title": "Picture"})
+export type { SnapshotProps } from './patterns/views/Snapshot'
+
+/** Picture. */
+export const Snapshot = createPattern(SnapshotView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RichTextToolbarView } from './patterns/views/RichTextToolbar'
 
-export const RichTextToolbar = createPattern({"name": "RichTextToolbar", "group": "forms", "title": "Formatting text", "preset": "format"})
+export type { RichTextToolbarProps } from './patterns/views/RichTextToolbar'
+
+/** Formatting text. */
+export const RichTextToolbar = createPattern(RichTextToolbarView)

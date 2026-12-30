@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetRoomSelectorView } from './patterns/views/MeetRoomSelector'
 
-export const MeetRoomSelector = createDomainPattern({"name": "MeetRoomSelector", "group": "app-meet", "title": "Premises · Negotiating", "preset": "special4"})
+export type { MeetRoomSelectorProps } from './patterns/views/MeetRoomSelector'
+
+/** Premises / Negotiating. */
+export const MeetRoomSelector = createPattern(MeetRoomSelectorView)

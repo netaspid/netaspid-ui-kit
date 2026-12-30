@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractSceneView } from './patterns/views/ContractScene'
 
-export const ContractScene = createDomainPattern({"name": "ContractScene", "group": "scenarios", "title": "Reconciliation of treaty wording"})
+export type { ContractSceneProps } from './patterns/views/ContractScene'
+
+/** Reconciliation of treaty wording. */
+export const ContractScene = createPattern(ContractSceneView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetShareView } from './patterns/views/MeetShare'
 
-export const MeetShare = createDomainPattern({"name": "MeetShare", "group": "app-meet", "title": "Metric breakdown · Negotiating", "preset": "split"})
+export type { MeetShareProps } from './patterns/views/MeetShare'
+
+/** Metric breakdown / Negotiating. */
+export const MeetShare = createPattern(MeetShareView)

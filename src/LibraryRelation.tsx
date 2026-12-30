@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryRelationView } from './patterns/views/LibraryRelation'
 
-export const LibraryRelation = createDomainPattern({"name": "LibraryRelation", "group": "app-library", "title": "Related item · Library", "preset": "relation"})
+export type { LibraryRelationProps } from './patterns/views/LibraryRelation'
+
+/** Related item / Library. */
+export const LibraryRelation = createPattern(LibraryRelationView)

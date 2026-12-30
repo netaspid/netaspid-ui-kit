@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingMetricView } from './patterns/views/ParkingMetric'
 
-export const ParkingMetric = createDomainPattern({"name": "ParkingMetric", "group": "app-parking", "title": "Period indicator · Parking", "preset": "metric"})
+export type { ParkingMetricProps } from './patterns/views/ParkingMetric'
+
+/** Period indicator / Parking. */
+export const ParkingMetric = createPattern(ParkingMetricView)

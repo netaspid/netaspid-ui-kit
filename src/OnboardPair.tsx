@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardPairView } from './patterns/views/OnboardPair'
 
-export const OnboardPair = createDomainPattern({"name": "OnboardPair", "group": "app-onboard", "title": "Record comparison · Staff adaptation", "preset": "compare"})
+export type { OnboardPairProps } from './patterns/views/OnboardPair'
+
+/** Record comparison / Staff adaptation. */
+export const OnboardPair = createPattern(OnboardPairView)

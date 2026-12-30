@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchRelationView } from './patterns/views/PitchRelation'
 
-export const PitchRelation = createDomainPattern({"name": "PitchRelation", "group": "app-pitch", "title": "Related item · Advertising agency", "preset": "relation"})
+export type { PitchRelationProps } from './patterns/views/PitchRelation'
+
+/** Related item / Advertising agency. */
+export const PitchRelation = createPattern(PitchRelationView)

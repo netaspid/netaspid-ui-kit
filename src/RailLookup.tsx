@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailLookupView } from './patterns/views/RailLookup'
 
-export const RailLookup = createDomainPattern({"name": "RailLookup", "group": "app-rail", "title": "Item lookup · The railway", "preset": "finder"})
+export type { RailLookupProps } from './patterns/views/RailLookup'
+
+/** Item lookup / The railway. */
+export const RailLookup = createPattern(RailLookupView)

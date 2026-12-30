@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SilenceRuleView } from './patterns/views/SilenceRule'
 
-export const SilenceRule = createPattern({"name": "SilenceRule", "group": "monitoring", "title": "Notification pause"})
+export type { SilenceRuleProps } from './patterns/views/SilenceRule'
+
+/** Notification pause. */
+export const SilenceRule = createPattern(SilenceRuleView)

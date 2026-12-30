@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WizardView } from './patterns/views/Wizard'
 
-export const Wizard = createPattern({"name": "Wizard", "group": "advanced", "title": "Master of settings"})
+export type { WizardProps } from './patterns/views/Wizard'
+
+/** Master of settings. */
+export const Wizard = createPattern(WizardView)

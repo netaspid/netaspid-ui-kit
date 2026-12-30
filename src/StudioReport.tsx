@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioReportView } from './patterns/views/StudioReport'
 
-export const StudioReport = createDomainPattern({"name": "StudioReport", "group": "app-studio", "title": "Field export · Photo studios", "preset": "report"})
+export type { StudioReportProps } from './patterns/views/StudioReport'
+
+/** Export report / Photo studios. */
+export const StudioReport = createPattern(StudioReportView)

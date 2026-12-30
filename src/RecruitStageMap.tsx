@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitStageMapView } from './patterns/views/RecruitStageMap'
 
-export const RecruitStageMap = createDomainPattern({"name": "RecruitStageMap", "group": "app-recruit", "title": "Transition matrix · Staff selection", "preset": "matrix"})
+export type { RecruitStageMapProps } from './patterns/views/RecruitStageMap'
+
+/** Transition matrix / Staff selection. */
+export const RecruitStageMap = createPattern(RecruitStageMapView)

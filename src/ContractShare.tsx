@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractShareView } from './patterns/views/ContractShare'
 
-export const ContractShare = createDomainPattern({"name": "ContractShare", "group": "app-contract", "title": "Metric breakdown · Contracts", "preset": "split"})
+export type { ContractShareProps } from './patterns/views/ContractShare'
+
+/** Metric breakdown / Contracts. */
+export const ContractShare = createPattern(ContractShareView)

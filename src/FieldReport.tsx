@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldReportView } from './patterns/views/FieldReport'
 
-export const FieldReport = createDomainPattern({"name": "FieldReport", "group": "app-field", "title": "Field export · On-site service", "preset": "report"})
+export type { FieldReportProps } from './patterns/views/FieldReport'
+
+/** Export report / On-site service. */
+export const FieldReport = createPattern(FieldReportView)

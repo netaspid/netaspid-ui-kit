@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ScaleInputView } from './patterns/views/ScaleInput'
 
-export const ScaleInput = createPattern({"name": "ScaleInput", "group": "forms", "title": "Input on a scale", "preset": "range"})
+export type { ScaleInputProps } from './patterns/views/ScaleInput'
+
+/** Input on a scale. */
+export const ScaleInput = createPattern(ScaleInputView)

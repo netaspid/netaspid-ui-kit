@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HotkeyCaptureView } from './patterns/views/HotkeyCapture'
 
-export const HotkeyCapture = createPattern({"name": "HotkeyCapture", "group": "advanced", "title": "Recording the combination", "preset": "key"})
+export type { HotkeyCaptureProps } from './patterns/views/HotkeyCapture'
+
+/** Recording the combination. */
+export const HotkeyCapture = createPattern(HotkeyCaptureView)

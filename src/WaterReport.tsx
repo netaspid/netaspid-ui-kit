@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterReportView } from './patterns/views/WaterReport'
 
-export const WaterReport = createDomainPattern({"name": "WaterReport", "group": "app-water", "title": "Field export · Water supply", "preset": "report"})
+export type { WaterReportProps } from './patterns/views/WaterReport'
+
+/** Export report / Water supply. */
+export const WaterReport = createPattern(WaterReportView)

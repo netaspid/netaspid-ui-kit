@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WorkflowBuilderView } from './patterns/views/WorkflowBuilder'
 
-export const WorkflowBuilder = createPattern({"name": "WorkflowBuilder", "group": "advanced", "title": "Process editor", "preset": "path"})
+export type { WorkflowBuilderProps } from './patterns/views/WorkflowBuilder'
+
+/** Process editor. */
+export const WorkflowBuilder = createPattern(WorkflowBuilderView)

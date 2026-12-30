@@ -14,8 +14,6 @@
 npm install netaspid-ui-kit
 ```
 
-Use `npm install --save-exact netaspid-ui-kit@latest` for the current stable release. Use `@next` when a preview has been published, or specify an exact version.
-
 ## Use
 
 ```tsx
@@ -32,6 +30,6 @@ export function App() {
 }
 ```
 
-Browser bundlers include the stylesheet automatically. English is the default. Set the locale and supply a message dictionary once around the application.
+Browser imports include the stylesheet. English is the default locale. Composite views mount inside a shadow root in the browser. Server rendering supplies their host element.
 
-[Component reference](docs/README.md) · [Localization](docs/localization.md) · [Publishing](.github/PUBLISHING.md)
+[Components](docs/README.md) | [Localization](docs/localization.md) | [Publishing](.github/PUBLISHING.md)

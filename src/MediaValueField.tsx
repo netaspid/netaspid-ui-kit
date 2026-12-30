@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaValueFieldView } from './patterns/views/MediaValueField'
 
-export const MediaValueField = createDomainPattern({"name": "MediaValueField", "group": "app-media", "title": "Baseline deviation · Media planning", "preset": "unit"})
+export type { MediaValueFieldProps } from './patterns/views/MediaValueField'
+
+/** Baseline deviation / Media planning. */
+export const MediaValueField = createPattern(MediaValueFieldView)

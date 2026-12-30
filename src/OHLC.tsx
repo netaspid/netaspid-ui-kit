@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OHLCView } from './patterns/views/OHLC'
 
-export const OHLC = createPattern({"name": "OHLC", "group": "charts", "title": "Price touches", "preset": "ticks"})
+export type { OHLCProps } from './patterns/views/OHLC'
+
+/** Price touches. */
+export const OHLC = createPattern(OHLCView)

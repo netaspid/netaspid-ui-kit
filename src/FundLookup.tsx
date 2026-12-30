@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundLookupView } from './patterns/views/FundLookup'
 
-export const FundLookup = createDomainPattern({"name": "FundLookup", "group": "app-fund", "title": "Item lookup · Charity", "preset": "finder"})
+export type { FundLookupProps } from './patterns/views/FundLookup'
+
+/** Item lookup / Charity. */
+export const FundLookup = createPattern(FundLookupView)

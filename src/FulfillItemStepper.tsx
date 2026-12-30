@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillItemStepperView } from './patterns/views/FulfillItemStepper'
 
-export const FulfillItemStepper = createDomainPattern({"name": "FulfillItemStepper", "group": "app-fulfill", "title": "Number of seats · Warehouse and equipment", "preset": "special5"})
+export type { FulfillItemStepperProps } from './patterns/views/FulfillItemStepper'
+
+/** Number of seats / Warehouse and equipment. */
+export const FulfillItemStepper = createPattern(FulfillItemStepperView)

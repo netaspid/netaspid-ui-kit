@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealSignalView } from './patterns/views/MealSignal'
 
-export const MealSignal = createDomainPattern({"name": "MealSignal", "group": "app-meal", "title": "Analytics dashboard · Delivery of food", "preset": "trend"})
+export type { MealSignalProps } from './patterns/views/MealSignal'
+
+/** Analytics dashboard / Delivery of food. */
+export const MealSignal = createPattern(MealSignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillSlotMatrixView } from './patterns/views/FulfillSlotMatrix'
 
-export const FulfillSlotMatrix = createDomainPattern({"name": "FulfillSlotMatrix", "group": "app-fulfill", "title": "Placement · Warehouse and equipment", "preset": "special2"})
+export type { FulfillSlotMatrixProps } from './patterns/views/FulfillSlotMatrix'
+
+/** Placement / Warehouse and equipment. */
+export const FulfillSlotMatrix = createPattern(FulfillSlotMatrixView)

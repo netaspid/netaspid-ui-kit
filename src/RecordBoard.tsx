@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RecordBoardView } from './patterns/views/RecordBoard'
 
-export const RecordBoard = createPattern({"name": "RecordBoard", "group": "data", "title": "Stage board"})
+export type { RecordBoardProps } from './patterns/views/RecordBoard'
+
+/** Stage board. */
+export const RecordBoard = createPattern(RecordBoardView)

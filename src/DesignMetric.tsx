@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DesignMetricView } from './patterns/views/DesignMetric'
 
-export const DesignMetric = createDomainPattern({"name": "DesignMetric", "group": "app-design", "title": "Period indicator · Designing", "preset": "metric"})
+export type { DesignMetricProps } from './patterns/views/DesignMetric'
+
+/** Period indicator / Designing. */
+export const DesignMetric = createPattern(DesignMetricView)

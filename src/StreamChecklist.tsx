@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamChecklistView } from './patterns/views/StreamChecklist'
 
-export const StreamChecklist = createDomainPattern({"name": "StreamChecklist", "group": "app-stream", "title": "Completeness check · Streaming", "preset": "quality"})
+export type { StreamChecklistProps } from './patterns/views/StreamChecklist'
+
+/** Completeness check / Streaming. */
+export const StreamChecklist = createPattern(StreamChecklistView)

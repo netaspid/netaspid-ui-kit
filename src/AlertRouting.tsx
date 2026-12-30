@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AlertRoutingView } from './patterns/views/AlertRouting'
 
-export const AlertRouting = createPattern({"name": "AlertRouting", "group": "monitoring", "title": "Alert channels", "preset": "multi"})
+export type { AlertRoutingProps } from './patterns/views/AlertRouting'
+
+/** Alert channels. */
+export const AlertRouting = createPattern(AlertRoutingView)

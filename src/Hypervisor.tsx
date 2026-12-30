@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HypervisorView } from './patterns/views/Hypervisor'
 
-export const Hypervisor = createPattern({"name": "Hypervisor", "group": "infrastructure", "title": "Virtual machines", "preset": "rack"})
+export type { HypervisorProps } from './patterns/views/Hypervisor'
+
+/** Virtual machines. */
+export const Hypervisor = createPattern(HypervisorView)

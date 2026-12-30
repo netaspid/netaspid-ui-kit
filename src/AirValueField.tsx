@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirValueFieldView } from './patterns/views/AirValueField'
 
-export const AirValueField = createDomainPattern({"name": "AirValueField", "group": "app-air", "title": "Baseline deviation · Air quality", "preset": "unit"})
+export type { AirValueFieldProps } from './patterns/views/AirValueField'
+
+/** Baseline deviation / Air quality. */
+export const AirValueField = createPattern(AirValueFieldView)

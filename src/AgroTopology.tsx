@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroTopologyView } from './patterns/views/AgroTopology'
 
-export const AgroTopology = createDomainPattern({"name": "AgroTopology", "group": "app-agro", "title": "Links · Greenhouses", "preset": "special5"})
+export type { AgroTopologyProps } from './patterns/views/AgroTopology'
+
+/** Links / Greenhouses. */
+export const AgroTopology = createPattern(AgroTopologyView)

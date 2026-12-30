@@ -1,10 +1,6 @@
 # RangePicker
 
-Two native date inputs accept optional initial start and end dates in `YYYY-MM-DD` format. Both are empty by default. The status reports an incomplete or reversed range. `onChange(start, end)` runs when either field changes, including while the range is incomplete or reversed.
-
-[Props and types](../../src/RangePicker.tsx)
-
-## Usage
+Initial dates use `YYYY-MM-DD`. `onChange(start, end)` reports both values as either field changes.
 
 ```tsx
 import { RangePicker } from 'netaspid-ui-kit'

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ClusterTopologyView } from './patterns/views/ClusterTopology'
 
-export const ClusterTopology = createPattern({"name": "ClusterTopology", "group": "infrastructure", "title": "Cluster of nodes", "preset": "net"})
+export type { ClusterTopologyProps } from './patterns/views/ClusterTopology'
+
+/** Cluster of nodes. */
+export const ClusterTopology = createPattern(ClusterTopologyView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalChecklistView } from './patterns/views/MunicipalChecklist'
 
-export const MunicipalChecklist = createDomainPattern({"name": "MunicipalChecklist", "group": "app-municipal", "title": "Completeness check · Urban services", "preset": "quality"})
+export type { MunicipalChecklistProps } from './patterns/views/MunicipalChecklist'
+
+/** Completeness check / Urban services. */
+export const MunicipalChecklist = createPattern(MunicipalChecklistView)

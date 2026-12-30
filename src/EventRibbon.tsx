@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EventRibbonView } from './patterns/views/EventRibbon'
 
-export const EventRibbon = createPattern({"name": "EventRibbon", "group": "patterns", "title": "A ribbon of states"})
+export type { EventRibbonProps } from './patterns/views/EventRibbon'
+
+/** A ribbon of states. */
+export const EventRibbon = createPattern(EventRibbonView)

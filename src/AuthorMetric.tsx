@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorMetricView } from './patterns/views/AuthorMetric'
 
-export const AuthorMetric = createDomainPattern({"name": "AuthorMetric", "group": "app-author", "title": "Period indicator · Publisher", "preset": "metric"})
+export type { AuthorMetricProps } from './patterns/views/AuthorMetric'
+
+/** Period indicator / Publisher. */
+export const AuthorMetric = createPattern(AuthorMetricView)

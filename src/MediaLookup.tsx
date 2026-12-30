@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaLookupView } from './patterns/views/MediaLookup'
 
-export const MediaLookup = createDomainPattern({"name": "MediaLookup", "group": "app-media", "title": "Item lookup · Media planning", "preset": "finder"})
+export type { MediaLookupProps } from './patterns/views/MediaLookup'
+
+/** Item lookup / Media planning. */
+export const MediaLookup = createPattern(MediaLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortRouteTraceView } from './patterns/views/PortRouteTrace'
 
-export const PortRouteTrace = createDomainPattern({"name": "PortRouteTrace", "group": "app-port", "title": "Map · Maritime logistics", "preset": "special0"})
+export type { PortRouteTraceProps } from './patterns/views/PortRouteTrace'
+
+/** Map / Maritime logistics. */
+export const PortRouteTrace = createPattern(PortRouteTraceView)

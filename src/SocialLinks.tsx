@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SocialLinksView } from './patterns/views/SocialLinks'
 
-export const SocialLinks = createPattern({"name": "SocialLinks", "group": "web", "title": "Social references", "preset": "tiles"})
+export type { SocialLinksProps } from './patterns/views/SocialLinks'
+
+/** Social references. */
+export const SocialLinks = createPattern(SocialLinksView)

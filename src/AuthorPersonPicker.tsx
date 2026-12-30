@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorPersonPickerView } from './patterns/views/AuthorPersonPicker'
 
-export const AuthorPersonPicker = createDomainPattern({"name": "AuthorPersonPicker", "group": "app-author", "title": "Expert · Publisher", "preset": "special5"})
+export type { AuthorPersonPickerProps } from './patterns/views/AuthorPersonPicker'
+
+/** Expert / Publisher. */
+export const AuthorPersonPicker = createPattern(AuthorPersonPickerView)

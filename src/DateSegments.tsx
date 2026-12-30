@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DateSegmentsView } from './patterns/views/DateSegments'
 
-export const DateSegments = createPattern({"name": "DateSegments", "group": "forms", "title": "Parts of date", "preset": "picker"})
+export type { DateSegmentsProps } from './patterns/views/DateSegments'
+
+/** Parts of date. */
+export const DateSegments = createPattern(DateSegmentsView)

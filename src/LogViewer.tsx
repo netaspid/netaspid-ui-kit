@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LogViewerView } from './patterns/views/LogViewer'
 
-export const LogViewer = createPattern({"name": "LogViewer", "group": "data", "title": "The flow of events"})
+export type { LogViewerProps } from './patterns/views/LogViewer'
+
+/** The flow of events. */
+export const LogViewer = createPattern(LogViewerView)

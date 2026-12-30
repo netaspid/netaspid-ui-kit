@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CompareSliderView } from './patterns/views/CompareSlider'
 
-export const CompareSlider = createPattern({"name": "CompareSlider", "group": "patterns", "title": "Limit of comparison", "preset": "dual"})
+export type { CompareSliderProps } from './patterns/views/CompareSlider'
+
+/** Limit of comparison. */
+export const CompareSlider = createPattern(CompareSliderView)

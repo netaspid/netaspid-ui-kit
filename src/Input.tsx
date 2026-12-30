@@ -1,12 +1,16 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { Field, type FieldProps } from './Field'
 
+/** Props for Input. */
 export interface InputProps extends Omit<ComponentPropsWithRef<'input'>, 'size' | 'children'>,
   Pick<FieldProps, 'label' | 'hint' | 'error'> {
+  /** Icon displayed with the label. */
   icon?: ReactNode
+  /** Action placed after the input. */
   action?: ReactNode
 }
 
+/** Render a labeled input with an optional icon and action. */
 export function Input({ label, hint, error, id, icon, action, className = '', ...props }: InputProps) {
   const generated = useId()
   const inputId = id ?? generated

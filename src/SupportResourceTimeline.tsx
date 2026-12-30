@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportResourceTimelineView } from './patterns/views/SupportResourceTimeline'
 
-export const SupportResourceTimeline = createDomainPattern({"name": "SupportResourceTimeline", "group": "app-support", "title": "Deadline · Support", "preset": "special2"})
+export type { SupportResourceTimelineProps } from './patterns/views/SupportResourceTimeline'
+
+/** Deadline / Support. */
+export const SupportResourceTimeline = createPattern(SupportResourceTimelineView)

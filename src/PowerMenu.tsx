@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PowerMenuView } from './patterns/views/PowerMenu'
 
-export const PowerMenu = createPattern({"name": "PowerMenu", "group": "os", "title": "Conclusion of session", "preset": "menu"})
+export type { PowerMenuProps } from './patterns/views/PowerMenu'
+
+/** Conclusion of session. */
+export const PowerMenu = createPattern(PowerMenuView)

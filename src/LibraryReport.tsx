@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryReportView } from './patterns/views/LibraryReport'
 
-export const LibraryReport = createDomainPattern({"name": "LibraryReport", "group": "app-library", "title": "Field export · Library", "preset": "report"})
+export type { LibraryReportProps } from './patterns/views/LibraryReport'
+
+/** Export report / Library. */
+export const LibraryReport = createPattern(LibraryReportView)

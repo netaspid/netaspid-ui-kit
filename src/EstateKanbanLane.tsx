@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateKanbanLaneView } from './patterns/views/EstateKanbanLane'
 
-export const EstateKanbanLane = createDomainPattern({"name": "EstateKanbanLane", "group": "app-estate", "title": "Queue · Real estate", "preset": "special1"})
+export type { EstateKanbanLaneProps } from './patterns/views/EstateKanbanLane'
+
+/** Queue / Real estate. */
+export const EstateKanbanLane = createPattern(EstateKanbanLaneView)

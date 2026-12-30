@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseResourceTimelineView } from './patterns/views/CourseResourceTimeline'
 
-export const CourseResourceTimeline = createDomainPattern({"name": "CourseResourceTimeline", "group": "app-course", "title": "Timeline · Online learning", "preset": "special3"})
+export type { CourseResourceTimelineProps } from './patterns/views/CourseResourceTimeline'
+
+/** Timeline / Online learning. */
+export const CourseResourceTimeline = createPattern(CourseResourceTimelineView)

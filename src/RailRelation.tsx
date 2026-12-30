@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailRelationView } from './patterns/views/RailRelation'
 
-export const RailRelation = createDomainPattern({"name": "RailRelation", "group": "app-rail", "title": "Related item · The railway", "preset": "relation"})
+export type { RailRelationProps } from './patterns/views/RailRelation'
+
+/** Related item / The railway. */
+export const RailRelation = createPattern(RailRelationView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WorkspaceStudioView } from './patterns/views/WorkspaceStudio'
 
-export const WorkspaceStudio = createPattern({"name": "WorkspaceStudio", "group": "scenarios", "title": "Interface profiles"})
+export type { WorkspaceStudioProps } from './patterns/views/WorkspaceStudio'
+
+/** Interface profiles. */
+export const WorkspaceStudio = createPattern(WorkspaceStudioView)

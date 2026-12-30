@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumThresholdView } from './patterns/views/MuseumThreshold'
 
-export const MuseumThreshold = createDomainPattern({"name": "MuseumThreshold", "group": "app-museum", "title": "Threshold check · Museum funds", "preset": "limit"})
+export type { MuseumThresholdProps } from './patterns/views/MuseumThreshold'
+
+/** Threshold check / Museum funds. */
+export const MuseumThreshold = createPattern(MuseumThresholdView)

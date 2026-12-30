@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DoorSensorView } from './patterns/views/DoorSensor'
 
-export const DoorSensor = createPattern({"name": "DoorSensor", "group": "home", "title": "Door sensor", "preset": "presence"})
+export type { DoorSensorProps } from './patterns/views/DoorSensor'
+
+/** Door sensor. */
+export const DoorSensor = createPattern(DoorSensorView)

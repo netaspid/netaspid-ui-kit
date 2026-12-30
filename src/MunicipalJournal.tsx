@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalJournalView } from './patterns/views/MunicipalJournal'
 
-export const MunicipalJournal = createDomainPattern({"name": "MunicipalJournal", "group": "app-municipal", "title": "Route history · Urban services", "preset": "log"})
+export type { MunicipalJournalProps } from './patterns/views/MunicipalJournal'
+
+/** Route history / Urban services. */
+export const MunicipalJournal = createPattern(MunicipalJournalView)

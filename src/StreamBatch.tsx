@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamBatchView } from './patterns/views/StreamBatch'
 
-export const StreamBatch = createDomainPattern({"name": "StreamBatch", "group": "app-stream", "title": "Batch operation · Streaming", "preset": "bulk"})
+export type { StreamBatchProps } from './patterns/views/StreamBatch'
+
+/** Batch operation / Streaming. */
+export const StreamBatch = createPattern(StreamBatchView)

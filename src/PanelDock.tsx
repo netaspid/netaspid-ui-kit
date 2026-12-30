@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PanelDockView } from './patterns/views/PanelDock'
 
-export const PanelDock = createPattern({"name": "PanelDock", "group": "advanced", "title": "Panel dock", "preset": "dock"})
+export type { PanelDockProps } from './patterns/views/PanelDock'
+
+/** Panel dock. */
+export const PanelDock = createPattern(PanelDockView)

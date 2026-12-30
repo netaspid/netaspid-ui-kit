@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableRuleView } from './patterns/views/TableRule'
 
-export const TableRule = createDomainPattern({"name": "TableRule", "group": "app-table", "title": "Selection rule · Restaurant", "preset": "filter"})
+export type { TableRuleProps } from './patterns/views/TableRule'
+
+/** Selection rule / Restaurant. */
+export const TableRule = createPattern(TableRuleView)

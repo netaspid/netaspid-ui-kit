@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundMetricView } from './patterns/views/FundMetric'
 
-export const FundMetric = createDomainPattern({"name": "FundMetric", "group": "app-fund", "title": "Period indicator · Charity", "preset": "metric"})
+export type { FundMetricProps } from './patterns/views/FundMetric'
+
+/** Period indicator / Charity. */
+export const FundMetric = createPattern(FundMetricView)

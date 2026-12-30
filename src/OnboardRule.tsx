@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardRuleView } from './patterns/views/OnboardRule'
 
-export const OnboardRule = createDomainPattern({"name": "OnboardRule", "group": "app-onboard", "title": "Selection rule · Staff adaptation", "preset": "filter"})
+export type { OnboardRuleProps } from './patterns/views/OnboardRule'
+
+/** Selection rule / Staff adaptation. */
+export const OnboardRule = createPattern(OnboardRuleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalSignalView } from './patterns/views/MunicipalSignal'
 
-export const MunicipalSignal = createDomainPattern({"name": "MunicipalSignal", "group": "app-municipal", "title": "Analytics dashboard · Urban services", "preset": "trend"})
+export type { MunicipalSignalProps } from './patterns/views/MunicipalSignal'
+
+/** Analytics dashboard / Urban services. */
+export const MunicipalSignal = createPattern(MunicipalSignalView)

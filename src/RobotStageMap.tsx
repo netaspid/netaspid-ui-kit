@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotStageMapView } from './patterns/views/RobotStageMap'
 
-export const RobotStageMap = createDomainPattern({"name": "RobotStageMap", "group": "app-robot", "title": "Transition matrix · Robotics", "preset": "matrix"})
+export type { RobotStageMapProps } from './patterns/views/RobotStageMap'
+
+/** Transition matrix / Robotics. */
+export const RobotStageMap = createPattern(RobotStageMapView)

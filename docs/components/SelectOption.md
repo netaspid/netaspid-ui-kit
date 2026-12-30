@@ -1,10 +1,6 @@
 # SelectOption
 
-Supply a value and label, with an optional description, icon, ID and disabled state. The selected flag controls the selection mark and the active flag controls tab focus. Choosing an enabled option calls `onSelect(value)`.
-
-[Props and types](../../src/SelectOption.tsx)
-
-## Usage
+An option with a stable key, label and optional description or icon. `onSelect` receives the key.
 
 ```tsx
 import { SelectOption } from 'netaspid-ui-kit'

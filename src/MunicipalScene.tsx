@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalSceneView } from './patterns/views/MunicipalScene'
 
-export const MunicipalScene = createDomainPattern({"name": "MunicipalScene", "group": "scenarios", "title": "Processing of the city application"})
+export type { MunicipalSceneProps } from './patterns/views/MunicipalScene'
+
+/** Processing of the city application. */
+export const MunicipalScene = createPattern(MunicipalSceneView)

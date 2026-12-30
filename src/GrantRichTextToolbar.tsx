@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantRichTextToolbarView } from './patterns/views/GrantRichTextToolbar'
 
-export const GrantRichTextToolbar = createDomainPattern({"name": "GrantRichTextToolbar", "group": "app-grant", "title": "Note · Grants", "preset": "special4"})
+export type { GrantRichTextToolbarProps } from './patterns/views/GrantRichTextToolbar'
+
+/** Note / Grants. */
+export const GrantRichTextToolbar = createPattern(GrantRichTextToolbarView)

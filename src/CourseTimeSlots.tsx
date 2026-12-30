@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseTimeSlotsView } from './patterns/views/CourseTimeSlots'
 
-export const CourseTimeSlots = createDomainPattern({"name": "CourseTimeSlots", "group": "app-course", "title": "Slots · Online learning", "preset": "special0"})
+export type { CourseTimeSlotsProps } from './patterns/views/CourseTimeSlots'
+
+/** Slots / Online learning. */
+export const CourseTimeSlots = createPattern(CourseTimeSlotsView)

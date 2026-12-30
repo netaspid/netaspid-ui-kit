@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintRuleView } from './patterns/views/PrintRule'
 
-export const PrintRule = createDomainPattern({"name": "PrintRule", "group": "app-print", "title": "Selection rule · Printing", "preset": "filter"})
+export type { PrintRuleProps } from './patterns/views/PrintRule'
+
+/** Selection rule / Printing. */
+export const PrintRule = createPattern(PrintRuleView)

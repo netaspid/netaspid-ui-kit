@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailReportView } from './patterns/views/RailReport'
 
-export const RailReport = createDomainPattern({"name": "RailReport", "group": "app-rail", "title": "Field export · The railway", "preset": "report"})
+export type { RailReportProps } from './patterns/views/RailReport'
+
+/** Export report / The railway. */
+export const RailReport = createPattern(RailReportView)

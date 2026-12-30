@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueShareView } from './patterns/views/VenueShare'
 
-export const VenueShare = createDomainPattern({"name": "VenueShare", "group": "app-venue", "title": "Metric breakdown · Tickets and events", "preset": "split"})
+export type { VenueShareProps } from './patterns/views/VenueShare'
+
+/** Metric breakdown / Tickets and events. */
+export const VenueShare = createPattern(VenueShareView)

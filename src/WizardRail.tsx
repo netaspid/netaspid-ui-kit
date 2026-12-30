@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WizardRailView } from './patterns/views/WizardRail'
 
-export const WizardRail = createPattern({"name": "WizardRail", "group": "navigation", "title": "Navigation of the master", "preset": "steps"})
+export type { WizardRailProps } from './patterns/views/WizardRail'
+
+/** Navigation of the master. */
+export const WizardRail = createPattern(WizardRailView)

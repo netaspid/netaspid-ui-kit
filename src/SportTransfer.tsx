@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportTransferView } from './patterns/views/SportTransfer'
 
-export const SportTransfer = createDomainPattern({"name": "SportTransfer", "group": "app-sport", "title": "Ownership transfer · Sports clubs", "preset": "handoff"})
+export type { SportTransferProps } from './patterns/views/SportTransfer'
+
+/** Ownership transfer / Sports clubs. */
+export const SportTransfer = createPattern(SportTransferView)

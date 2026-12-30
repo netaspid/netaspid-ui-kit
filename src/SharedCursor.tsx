@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SharedCursorView } from './patterns/views/SharedCursor'
 
-export const SharedCursor = createPattern({"name": "SharedCursor", "group": "advanced", "title": "Common cursor"})
+export type { SharedCursorProps } from './patterns/views/SharedCursor'
+
+/** Common cursor. */
+export const SharedCursor = createPattern(SharedCursorView)

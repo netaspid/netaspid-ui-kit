@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InlineEditView } from './patterns/views/InlineEdit'
 
-export const InlineEdit = createPattern({"name": "InlineEdit", "group": "data", "title": "Cell editing"})
+export type { InlineEditProps } from './patterns/views/InlineEdit'
+
+/** Cell editing. */
+export const InlineEdit = createPattern(InlineEditView)

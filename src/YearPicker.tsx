@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { YearPickerView } from './patterns/views/YearPicker'
 
-export const YearPicker = createPattern({"name": "YearPicker", "group": "forms", "title": "Year of report", "preset": "picker"})
+export type { YearPickerProps } from './patterns/views/YearPicker'
+
+/** Year of report. */
+export const YearPicker = createPattern(YearPickerView)

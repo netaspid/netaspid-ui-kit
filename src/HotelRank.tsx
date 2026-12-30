@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelRankView } from './patterns/views/HotelRank'
 
-export const HotelRank = createDomainPattern({"name": "HotelRank", "group": "app-hotel", "title": "Ranking · Hotels", "preset": "rank"})
+export type { HotelRankProps } from './patterns/views/HotelRank'
+
+/** Ranking / Hotels. */
+export const HotelRank = createPattern(HotelRankView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveBatchView } from './patterns/views/MoveBatch'
 
-export const MoveBatch = createDomainPattern({"name": "MoveBatch", "group": "app-move", "title": "Batch operation · Relocations", "preset": "bulk"})
+export type { MoveBatchProps } from './patterns/views/MoveBatch'
+
+/** Batch operation / Relocations. */
+export const MoveBatch = createPattern(MoveBatchView)

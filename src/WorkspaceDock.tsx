@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WorkspaceDockView } from './patterns/views/WorkspaceDock'
 
-export const WorkspaceDock = createPattern({"name": "WorkspaceDock", "group": "os", "title": "Application dock", "preset": "dock"})
+export type { WorkspaceDockProps } from './patterns/views/WorkspaceDock'
+
+/** Application dock. */
+export const WorkspaceDock = createPattern(WorkspaceDockView)

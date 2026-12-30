@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudValueFieldView } from './patterns/views/CloudValueField'
 
-export const CloudValueField = createDomainPattern({"name": "CloudValueField", "group": "app-cloud", "title": "Baseline deviation · Cloud resources", "preset": "unit"})
+export type { CloudValueFieldProps } from './patterns/views/CloudValueField'
+
+/** Baseline deviation / Cloud resources. */
+export const CloudValueField = createPattern(CloudValueFieldView)

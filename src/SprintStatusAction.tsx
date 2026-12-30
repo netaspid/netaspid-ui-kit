@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintStatusActionView } from './patterns/views/SprintStatusAction'
 
-export const SprintStatusAction = createDomainPattern({"name": "SprintStatusAction", "group": "app-sprint", "title": "Status action · Team resources", "preset": "action"})
+export type { SprintStatusActionProps } from './patterns/views/SprintStatusAction'
+
+/** Status action / Team resources. */
+export const SprintStatusAction = createPattern(SprintStatusActionView)

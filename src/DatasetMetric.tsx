@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetMetricView } from './patterns/views/DatasetMetric'
 
-export const DatasetMetric = createDomainPattern({"name": "DatasetMetric", "group": "app-dataset", "title": "Period indicator · Data markup", "preset": "metric"})
+export type { DatasetMetricProps } from './patterns/views/DatasetMetric'
+
+/** Period indicator / Data markup. */
+export const DatasetMetric = createPattern(DatasetMetricView)

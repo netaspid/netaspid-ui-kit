@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumSceneView } from './patterns/views/MuseumScene'
 
-export const MuseumScene = createDomainPattern({"name": "MuseumScene", "group": "scenarios", "title": "Recording"})
+export type { MuseumSceneProps } from './patterns/views/MuseumScene'
+
+/** Recording. */
+export const MuseumScene = createPattern(MuseumSceneView)

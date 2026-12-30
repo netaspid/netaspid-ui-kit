@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NetworkFabricView } from './patterns/views/NetworkFabric'
 
-export const NetworkFabric = createPattern({"name": "NetworkFabric", "group": "infrastructure", "title": "Network factory", "preset": "net"})
+export type { NetworkFabricProps } from './patterns/views/NetworkFabric'
+
+/** Network factory. */
+export const NetworkFabric = createPattern(NetworkFabricView)

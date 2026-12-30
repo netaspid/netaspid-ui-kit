@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirAnomalyMapView } from './patterns/views/AirAnomalyMap'
 
-export const AirAnomalyMap = createDomainPattern({"name": "AirAnomalyMap", "group": "app-air", "title": "Map of events · Air quality", "preset": "special0"})
+export type { AirAnomalyMapProps } from './patterns/views/AirAnomalyMap'
+
+/** Map of events / Air quality. */
+export const AirAnomalyMap = createPattern(AirAnomalyMapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorSceneView } from './patterns/views/AuthorScene'
 
-export const AuthorScene = createDomainPattern({"name": "AuthorScene", "group": "scenarios", "title": "Verification of the manuscript"})
+export type { AuthorSceneProps } from './patterns/views/AuthorScene'
+
+/** Verification of the manuscript. */
+export const AuthorScene = createPattern(AuthorSceneView)

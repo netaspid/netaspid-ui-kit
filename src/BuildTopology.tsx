@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildTopologyView } from './patterns/views/BuildTopology'
 
-export const BuildTopology = createDomainPattern({"name": "BuildTopology", "group": "app-build", "title": "Links · Assembling systems", "preset": "special5"})
+export type { BuildTopologyProps } from './patterns/views/BuildTopology'
+
+/** Links / Assembling systems. */
+export const BuildTopology = createPattern(BuildTopologyView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillRankView } from './patterns/views/FulfillRank'
 
-export const FulfillRank = createDomainPattern({"name": "FulfillRank", "group": "app-fulfill", "title": "Ranking · Warehouse and equipment", "preset": "rank"})
+export type { FulfillRankProps } from './patterns/views/FulfillRank'
+
+/** Ranking / Warehouse and equipment. */
+export const FulfillRank = createPattern(FulfillRankView)

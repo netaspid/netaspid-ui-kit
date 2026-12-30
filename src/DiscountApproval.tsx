@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DiscountApprovalView } from './patterns/views/DiscountApproval'
 
-export const DiscountApproval = createPattern({"name": "DiscountApproval", "group": "crm", "title": "Harmonization of the discount", "preset": "confirm"})
+export type { DiscountApprovalProps } from './patterns/views/DiscountApproval'
+
+/** Harmonization of the discount. */
+export const DiscountApproval = createPattern(DiscountApprovalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PickupPointView } from './patterns/views/PickupPoint'
 
-export const PickupPoint = createPattern({"name": "PickupPoint", "group": "shop", "title": "Point of issue"})
+export type { PickupPointProps } from './patterns/views/PickupPoint'
+
+/** Point of issue. */
+export const PickupPoint = createPattern(PickupPointView)

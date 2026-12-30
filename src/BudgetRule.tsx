@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BudgetRuleView } from './patterns/views/BudgetRule'
 
-export const BudgetRule = createDomainPattern({"name": "BudgetRule", "group": "app-budget", "title": "Selection rule · Budget planning", "preset": "filter"})
+export type { BudgetRuleProps } from './patterns/views/BudgetRule'
+
+/** Selection rule / Budget planning. */
+export const BudgetRule = createPattern(BudgetRuleView)

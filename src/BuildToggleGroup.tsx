@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildToggleGroupView } from './patterns/views/BuildToggleGroup'
 
-export const BuildToggleGroup = createDomainPattern({"name": "BuildToggleGroup", "group": "app-build", "title": "Channels · Assembling systems", "preset": "special4"})
+export type { BuildToggleGroupProps } from './patterns/views/BuildToggleGroup'
+
+/** Channels / Assembling systems. */
+export const BuildToggleGroup = createPattern(BuildToggleGroupView)

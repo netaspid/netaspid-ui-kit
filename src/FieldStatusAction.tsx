@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldStatusActionView } from './patterns/views/FieldStatusAction'
 
-export const FieldStatusAction = createDomainPattern({"name": "FieldStatusAction", "group": "app-field", "title": "Status action · On-site service", "preset": "action"})
+export type { FieldStatusActionProps } from './patterns/views/FieldStatusAction'
+
+/** Status action / On-site service. */
+export const FieldStatusAction = createPattern(FieldStatusActionView)

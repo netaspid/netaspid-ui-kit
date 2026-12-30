@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitSignalView } from './patterns/views/RecruitSignal'
 
-export const RecruitSignal = createDomainPattern({"name": "RecruitSignal", "group": "app-recruit", "title": "Analytics dashboard · Staff selection", "preset": "trend"})
+export type { RecruitSignalProps } from './patterns/views/RecruitSignal'
+
+/** Analytics dashboard / Staff selection. */
+export const RecruitSignal = createPattern(RecruitSignalView)

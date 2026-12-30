@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocalePairView } from './patterns/views/LocalePair'
 
-export const LocalePair = createDomainPattern({"name": "LocalePair", "group": "app-locale", "title": "Record comparison · Translations", "preset": "compare"})
+export type { LocalePairProps } from './patterns/views/LocalePair'
+
+/** Record comparison / Translations. */
+export const LocalePair = createPattern(LocalePairView)

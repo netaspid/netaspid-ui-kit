@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IndeterminateProgressView } from './patterns/views/IndeterminateProgress'
 
-export const IndeterminateProgress = createPattern({"name": "IndeterminateProgress", "group": "feedback", "title": "Indefinite duration", "preset": "busy"})
+export type { IndeterminateProgressProps } from './patterns/views/IndeterminateProgress'
+
+/** Indefinite duration. */
+export const IndeterminateProgress = createPattern(IndeterminateProgressView)

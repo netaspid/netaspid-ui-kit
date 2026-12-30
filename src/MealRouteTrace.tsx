@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealRouteTraceView } from './patterns/views/MealRouteTrace'
 
-export const MealRouteTrace = createDomainPattern({"name": "MealRouteTrace", "group": "app-meal", "title": "Map · Delivery of food", "preset": "special0"})
+export type { MealRouteTraceProps } from './patterns/views/MealRouteTrace'
+
+/** Map / Delivery of food. */
+export const MealRouteTrace = createPattern(MealRouteTraceView)

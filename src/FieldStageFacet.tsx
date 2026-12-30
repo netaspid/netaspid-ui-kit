@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldStageFacetView } from './patterns/views/FieldStageFacet'
 
-export const FieldStageFacet = createDomainPattern({"name": "FieldStageFacet", "group": "app-field", "title": "Stage filter · On-site service", "preset": "facet"})
+export type { FieldStageFacetProps } from './patterns/views/FieldStageFacet'
+
+/** Stage filter / On-site service. */
+export const FieldStageFacet = createPattern(FieldStageFacetView)

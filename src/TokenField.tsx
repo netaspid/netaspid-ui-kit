@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TokenFieldView } from './patterns/views/TokenField'
 
-export const TokenField = createPattern({"name": "TokenField", "group": "forms", "title": "Value line", "preset": "tokens"})
+export type { TokenFieldProps } from './patterns/views/TokenField'
+
+/** Value line. */
+export const TokenField = createPattern(TokenFieldView)

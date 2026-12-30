@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailRouteTraceView } from './patterns/views/RailRouteTrace'
 
-export const RailRouteTrace = createDomainPattern({"name": "RailRouteTrace", "group": "app-rail", "title": "Map · The railway", "preset": "special0"})
+export type { RailRouteTraceProps } from './patterns/views/RailRouteTrace'
+
+/** Map / The railway. */
+export const RailRouteTrace = createPattern(RailRouteTraceView)

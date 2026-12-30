@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetShareView } from './patterns/views/DatasetShare'
 
-export const DatasetShare = createDomainPattern({"name": "DatasetShare", "group": "app-dataset", "title": "Metric breakdown · Data markup", "preset": "split"})
+export type { DatasetShareProps } from './patterns/views/DatasetShare'
+
+/** Metric breakdown / Data markup. */
+export const DatasetShare = createPattern(DatasetShareView)

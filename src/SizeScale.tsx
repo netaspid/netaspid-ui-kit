@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SizeScaleView } from './patterns/views/SizeScale'
 
-export const SizeScale = createPattern({"name": "SizeScale", "group": "basic", "title": "Height scale", "preset": "scale"})
+export type { SizeScaleProps } from './patterns/views/SizeScale'
+
+/** Height scale. */
+export const SizeScale = createPattern(SizeScaleView)

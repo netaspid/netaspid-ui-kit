@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DragHandleView } from './patterns/views/DragHandle'
 
-export const DragHandle = createPattern({"name": "DragHandle", "group": "basic", "title": "Transfer handle", "preset": "reorder"})
+export type { DragHandleProps } from './patterns/views/DragHandle'
+
+/** Transfer handle. */
+export const DragHandle = createPattern(DragHandleView)

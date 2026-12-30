@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintReportView } from './patterns/views/PrintReport'
 
-export const PrintReport = createDomainPattern({"name": "PrintReport", "group": "app-print", "title": "Field export · Printing", "preset": "report"})
+export type { PrintReportProps } from './patterns/views/PrintReport'
+
+/** Export report / Printing. */
+export const PrintReport = createPattern(PrintReportView)

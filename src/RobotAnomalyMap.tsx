@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotAnomalyMapView } from './patterns/views/RobotAnomalyMap'
 
-export const RobotAnomalyMap = createDomainPattern({"name": "RobotAnomalyMap", "group": "app-robot", "title": "Map of events · Robotics", "preset": "special0"})
+export type { RobotAnomalyMapProps } from './patterns/views/RobotAnomalyMap'
+
+/** Map of events / Robotics. */
+export const RobotAnomalyMap = createPattern(RobotAnomalyMapView)

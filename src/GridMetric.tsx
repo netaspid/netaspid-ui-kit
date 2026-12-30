@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridMetricView } from './patterns/views/GridMetric'
 
-export const GridMetric = createDomainPattern({"name": "GridMetric", "group": "app-grid", "title": "Period indicator · The power grid", "preset": "metric"})
+export type { GridMetricProps } from './patterns/views/GridMetric'
+
+/** Period indicator / The power grid. */
+export const GridMetric = createPattern(GridMetricView)

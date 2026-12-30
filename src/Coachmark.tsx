@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CoachmarkView } from './patterns/views/Coachmark'
 
-export const Coachmark = createPattern({"name": "Coachmark", "group": "feedback", "title": "Teaching clue", "preset": "stepHint"})
+export type { CoachmarkProps } from './patterns/views/Coachmark'
+
+/** Teaching clue. */
+export const Coachmark = createPattern(CoachmarkView)

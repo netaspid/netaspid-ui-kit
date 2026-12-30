@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SolarGenerationView } from './patterns/views/SolarGeneration'
 
-export const SolarGeneration = createPattern({"name": "SolarGeneration", "group": "home", "title": "Panel generation", "preset": "compare"})
+export type { SolarGenerationProps } from './patterns/views/SolarGeneration'
+
+/** Panel generation. */
+export const SolarGeneration = createPattern(SolarGenerationView)

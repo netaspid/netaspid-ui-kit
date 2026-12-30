@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WaterfallView } from './patterns/views/Waterfall'
 
-export const Waterfall = createPattern({"name": "Waterfall", "group": "charts", "title": "Cascade diagram"})
+export type { WaterfallProps } from './patterns/views/Waterfall'
+
+/** Cascade diagram. */
+export const Waterfall = createPattern(WaterfallView)

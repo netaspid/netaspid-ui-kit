@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ItemStepperView } from './patterns/views/ItemStepper'
 
-export const ItemStepper = createPattern({"name": "ItemStepper", "group": "patterns", "title": "Merchandise counter"})
+export type { ItemStepperProps } from './patterns/views/ItemStepper'
+
+/** Merchandise counter. */
+export const ItemStepper = createPattern(ItemStepperView)

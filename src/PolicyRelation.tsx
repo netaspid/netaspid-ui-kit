@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyRelationView } from './patterns/views/PolicyRelation'
 
-export const PolicyRelation = createDomainPattern({"name": "PolicyRelation", "group": "app-policy", "title": "Related item · Insurance", "preset": "relation"})
+export type { PolicyRelationProps } from './patterns/views/PolicyRelation'
+
+/** Related item / Insurance. */
+export const PolicyRelation = createPattern(PolicyRelationView)

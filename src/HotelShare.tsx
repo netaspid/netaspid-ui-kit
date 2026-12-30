@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelShareView } from './patterns/views/HotelShare'
 
-export const HotelShare = createDomainPattern({"name": "HotelShare", "group": "app-hotel", "title": "Metric breakdown · Hotels", "preset": "split"})
+export type { HotelShareProps } from './patterns/views/HotelShare'
+
+/** Metric breakdown / Hotels. */
+export const HotelShare = createPattern(HotelShareView)

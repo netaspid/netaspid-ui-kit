@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortSlotMatrixView } from './patterns/views/PortSlotMatrix'
 
-export const PortSlotMatrix = createDomainPattern({"name": "PortSlotMatrix", "group": "app-port", "title": "Placement · Maritime logistics", "preset": "special2"})
+export type { PortSlotMatrixProps } from './patterns/views/PortSlotMatrix'
+
+/** Placement / Maritime logistics. */
+export const PortSlotMatrix = createPattern(PortSlotMatrixView)

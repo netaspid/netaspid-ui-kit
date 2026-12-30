@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalReportView } from './patterns/views/MunicipalReport'
 
-export const MunicipalReport = createDomainPattern({"name": "MunicipalReport", "group": "app-municipal", "title": "Field export · Urban services", "preset": "report"})
+export type { MunicipalReportProps } from './patterns/views/MunicipalReport'
+
+/** Export report / Urban services. */
+export const MunicipalReport = createPattern(MunicipalReportView)

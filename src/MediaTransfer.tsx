@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaTransferView } from './patterns/views/MediaTransfer'
 
-export const MediaTransfer = createDomainPattern({"name": "MediaTransfer", "group": "app-media", "title": "Ownership transfer · Media planning", "preset": "handoff"})
+export type { MediaTransferProps } from './patterns/views/MediaTransfer'
+
+/** Ownership transfer / Media planning. */
+export const MediaTransfer = createPattern(MediaTransferView)

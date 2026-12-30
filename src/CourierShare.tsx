@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierShareView } from './patterns/views/CourierShare'
 
-export const CourierShare = createDomainPattern({"name": "CourierShare", "group": "app-courier", "title": "Metric breakdown · Courier delivery", "preset": "split"})
+export type { CourierShareProps } from './patterns/views/CourierShare'
+
+/** Metric breakdown / Courier delivery. */
+export const CourierShare = createPattern(CourierShareView)

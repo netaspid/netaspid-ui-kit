@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ResourceMatrixView } from './patterns/views/ResourceMatrix'
 
-export const ResourceMatrix = createPattern({"name": "ResourceMatrix", "group": "data", "title": "Team loading"})
+export type { ResourceMatrixProps } from './patterns/views/ResourceMatrix'
+
+/** Team loading. */
+export const ResourceMatrix = createPattern(ResourceMatrixView)

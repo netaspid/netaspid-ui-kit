@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchStageMapView } from './patterns/views/PitchStageMap'
 
-export const PitchStageMap = createDomainPattern({"name": "PitchStageMap", "group": "app-pitch", "title": "Transition matrix · Advertising agency", "preset": "matrix"})
+export type { PitchStageMapProps } from './patterns/views/PitchStageMap'
+
+/** Transition matrix / Advertising agency. */
+export const PitchStageMap = createPattern(PitchStageMapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintQuantityStepperView } from './patterns/views/SprintQuantityStepper'
 
-export const SprintQuantityStepper = createDomainPattern({"name": "SprintQuantityStepper", "group": "app-sprint", "title": "Package size · Team resources", "preset": "special0"})
+export type { SprintQuantityStepperProps } from './patterns/views/SprintQuantityStepper'
+
+/** Package size / Team resources. */
+export const SprintQuantityStepper = createPattern(SprintQuantityStepperView)

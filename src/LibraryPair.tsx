@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryPairView } from './patterns/views/LibraryPair'
 
-export const LibraryPair = createDomainPattern({"name": "LibraryPair", "group": "app-library", "title": "Record comparison · Library", "preset": "compare"})
+export type { LibraryPairProps } from './patterns/views/LibraryPair'
+
+/** Record comparison / Library. */
+export const LibraryPair = createPattern(LibraryPairView)

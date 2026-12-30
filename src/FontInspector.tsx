@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FontInspectorView } from './patterns/views/FontInspector'
 
-export const FontInspector = createPattern({"name": "FontInspector", "group": "advanced", "title": "Type size", "preset": "range"})
+export type { FontInspectorProps } from './patterns/views/FontInspector'
+
+/** Type size. */
+export const FontInspector = createPattern(FontInspectorView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoDragHandleView } from './patterns/views/CargoDragHandle'
 
-export const CargoDragHandle = createDomainPattern({"name": "CargoDragHandle", "group": "app-cargo", "title": "Stops · Transportation", "preset": "special4"})
+export type { CargoDragHandleProps } from './patterns/views/CargoDragHandle'
+
+/** Stops / Transportation. */
+export const CargoDragHandle = createPattern(CargoDragHandleView)

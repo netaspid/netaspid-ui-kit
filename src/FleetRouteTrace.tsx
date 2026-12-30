@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetRouteTraceView } from './patterns/views/FleetRouteTrace'
 
-export const FleetRouteTrace = createDomainPattern({"name": "FleetRouteTrace", "group": "app-fleet", "title": "Map · Fleet management", "preset": "special0"})
+export type { FleetRouteTraceProps } from './patterns/views/FleetRouteTrace'
+
+/** Map / Fleet management. */
+export const FleetRouteTrace = createPattern(FleetRouteTraceView)

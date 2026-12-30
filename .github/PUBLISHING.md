@@ -1,10 +1,10 @@
 # Publishing
 
-The public npm package is `netaspid-ui-kit`. Both release channels are built from `master`. A stable version uses the `latest` dist-tag. Versions ending in `-next.N` use `next`.
+Use a clean checkout of `master`. Stable versions use `latest`. Preview versions ending in `-next.N` use `next`.
 
-1. On a clean `master`, choose a version increment. For a stable fix run `npm version patch`. For the first preview of a new minor release run `npm version preminor --preid=next`. Use `npm version prerelease --preid=next` for subsequent previews and `npm version minor` to promote that minor version to stable.
-2. Push the branch and its new version tag. For example, `git push --atomic origin master v0.2.0`.
-3. Wait for the GitHub Release archive. To publish that exact archive to npm, run `gh workflow run publish.yml --ref v0.2.0` with the release tag you just pushed.
-4. Verify the channel with `npm view netaspid-ui-kit dist-tags`.
-
-For the first npm publication, sign in with `npm login` and run `npm publish ./netaspid-ui-kit-0.2.0.tgz --access public --tag latest` using the release archive. In the npm package settings, add a GitHub Actions trusted publisher for owner `netaspid`, repository `netaspid-ui-kit`, workflow `publish.yml`, with permission to publish directly. Future releases can then use step 3. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+1. Run `npm ci` and check `npm view netaspid-ui-kit versions dist-tags`.
+2. Run `npm version patch` for a fix or `npm version minor` for a feature release. Start a preview with `npm version preminor --preid=next` and advance it with `npm version prerelease --preid=next`.
+3. Run `npm pack`. Install the archive in a separate React 19 app and verify its types, browser styles and Node.js entry.
+4. Push the branch and new tag together. For version 0.3.0 use `git push --atomic origin master v0.3.0`.
+5. Check the GitHub Release archive. Run `gh workflow run publish.yml --ref v0.3.0` with the selected tag for trusted publishing. For an authenticated CLI upload, download the release archive and run `npm publish ./netaspid-ui-kit-0.3.0.tgz --access public --tag latest` with the appropriate version and channel.
+6. Verify `npm view netaspid-ui-kit dist-tags` and install the published version by name.

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldPriorityPickerView } from './patterns/views/FieldPriorityPicker'
 
-export const FieldPriorityPicker = createDomainPattern({"name": "FieldPriorityPicker", "group": "app-field", "title": "Urgentness · On-site service", "preset": "special3"})
+export type { FieldPriorityPickerProps } from './patterns/views/FieldPriorityPicker'
+
+/** Urgentness / On-site service. */
+export const FieldPriorityPicker = createPattern(FieldPriorityPickerView)

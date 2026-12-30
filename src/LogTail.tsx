@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LogTailView } from './patterns/views/LogTail'
 
-export const LogTail = createPattern({"name": "LogTail", "group": "advanced", "title": "The flow of events", "preset": "feed"})
+export type { LogTailProps } from './patterns/views/LogTail'
+
+/** The flow of events. */
+export const LogTail = createPattern(LogTailView)

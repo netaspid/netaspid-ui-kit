@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TopologyView } from './patterns/views/Topology'
 
-export const Topology = createPattern({"name": "Topology", "group": "infrastructure", "title": "Topology"})
+export type { TopologyProps } from './patterns/views/Topology'
+
+/** Topology. */
+export const Topology = createPattern(TopologyView)

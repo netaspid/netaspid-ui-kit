@@ -1,21 +1,33 @@
 import { useState, type KeyboardEvent } from 'react'
 import { Button, type ButtonSize } from './Button'
 
+/** One choice in a button group. */
 export interface ButtonGroupOption {
+  /** Unique identifier for this option. */
   value: string
+  /** Label for the control. */
   label: string
+  /** Disable user interaction. */
   disabled?: boolean
 }
 
+/** Props for ButtonGroup. */
 export interface ButtonGroupProps {
+  /** Options in display order. */
   options: readonly ButtonGroupOption[]
+  /** Label for the control. */
   label: string
+  /** Control height. The current density sets the default. */
   size?: ButtonSize
+  /** Current controlled value. */
   value?: string
+  /** Initial value for uncontrolled use. */
   defaultValue?: string
+  /** Called with the new value after a user edit. */
   onChange?: (value: string) => void
 }
 
+/** Select one option using buttons and arrow keys. */
 export function ButtonGroup({ options, label, size, value, defaultValue, onChange }: ButtonGroupProps) {
   const [selected, setSelected] = useState(defaultValue)
   const active = options.find(item => item.value === (value ?? selected) && !item.disabled)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamJournalView } from './patterns/views/StreamJournal'
 
-export const StreamJournal = createDomainPattern({"name": "StreamJournal", "group": "app-stream", "title": "Route history · Streaming", "preset": "log"})
+export type { StreamJournalProps } from './patterns/views/StreamJournal'
+
+/** Route history / Streaming. */
+export const StreamJournal = createPattern(StreamJournalView)

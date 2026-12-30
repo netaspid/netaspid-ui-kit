@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintJournalView } from './patterns/views/PrintJournal'
 
-export const PrintJournal = createDomainPattern({"name": "PrintJournal", "group": "app-print", "title": "Route history · Printing", "preset": "log"})
+export type { PrintJournalProps } from './patterns/views/PrintJournal'
+
+/** Route history / Printing. */
+export const PrintJournal = createPattern(PrintJournalView)

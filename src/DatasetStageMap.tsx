@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetStageMapView } from './patterns/views/DatasetStageMap'
 
-export const DatasetStageMap = createDomainPattern({"name": "DatasetStageMap", "group": "app-dataset", "title": "Transition matrix · Data markup", "preset": "matrix"})
+export type { DatasetStageMapProps } from './patterns/views/DatasetStageMap'
+
+/** Transition matrix / Data markup. */
+export const DatasetStageMap = createPattern(DatasetStageMapView)

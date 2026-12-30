@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroBookingView } from './patterns/views/AgroBooking'
 
-export const AgroBooking = createDomainPattern({"name": "AgroBooking", "group": "app-agro", "title": "Scheduled action · Greenhouses", "preset": "plan"})
+export type { AgroBookingProps } from './patterns/views/AgroBooking'
+
+/** Scheduled action / Greenhouses. */
+export const AgroBooking = createPattern(AgroBookingView)

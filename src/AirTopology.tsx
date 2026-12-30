@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirTopologyView } from './patterns/views/AirTopology'
 
-export const AirTopology = createDomainPattern({"name": "AirTopology", "group": "app-air", "title": "Links · Air quality", "preset": "special5"})
+export type { AirTopologyProps } from './patterns/views/AirTopology'
+
+/** Links / Air quality. */
+export const AirTopology = createPattern(AirTopologyView)

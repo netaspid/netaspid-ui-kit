@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintRankView } from './patterns/views/SprintRank'
 
-export const SprintRank = createDomainPattern({"name": "SprintRank", "group": "app-sprint", "title": "Ranking · Team resources", "preset": "rank"})
+export type { SprintRankProps } from './patterns/views/SprintRank'
+
+/** Ranking / Team resources. */
+export const SprintRank = createPattern(SprintRankView)

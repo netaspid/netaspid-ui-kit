@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ToolbarView } from './patterns/views/Toolbar'
 
-export const Toolbar = createPattern({"name": "Toolbar", "group": "basic", "title": "Toolbar", "preset": "tool"})
+export type { ToolbarProps } from './patterns/views/Toolbar'
+
+/** Toolbar. */
+export const Toolbar = createPattern(ToolbarView)

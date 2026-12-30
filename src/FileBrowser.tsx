@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FileBrowserView } from './patterns/views/FileBrowser'
 
-export const FileBrowser = createPattern({"name": "FileBrowser", "group": "os", "title": "File Manager"})
+export type { FileBrowserProps } from './patterns/views/FileBrowser'
+
+/** File Manager. */
+export const FileBrowser = createPattern(FileBrowserView)

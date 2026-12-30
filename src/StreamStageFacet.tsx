@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamStageFacetView } from './patterns/views/StreamStageFacet'
 
-export const StreamStageFacet = createDomainPattern({"name": "StreamStageFacet", "group": "app-stream", "title": "Stage filter · Streaming", "preset": "facet"})
+export type { StreamStageFacetProps } from './patterns/views/StreamStageFacet'
+
+/** Stage filter / Streaming. */
+export const StreamStageFacet = createPattern(StreamStageFacetView)

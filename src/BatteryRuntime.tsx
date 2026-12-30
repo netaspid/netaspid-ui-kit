@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BatteryRuntimeView } from './patterns/views/BatteryRuntime'
 
-export const BatteryRuntime = createPattern({"name": "BatteryRuntime", "group": "infrastructure", "title": "Remnant charge", "preset": "ring"})
+export type { BatteryRuntimeProps } from './patterns/views/BatteryRuntime'
+
+/** Remnant charge. */
+export const BatteryRuntime = createPattern(BatteryRuntimeView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CustomerPortalView } from './patterns/views/CustomerPortal'
 
-export const CustomerPortal = createPattern({"name": "CustomerPortal", "group": "templates", "title": "Client’s office", "preset": "sheet"})
+export type { CustomerPortalProps } from './patterns/views/CustomerPortal'
+
+/** Client’s office. */
+export const CustomerPortal = createPattern(CustomerPortalView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DensityCurveView } from './patterns/views/DensityCurve'
 
-export const DensityCurve = createPattern({"name": "DensityCurve", "group": "charts", "title": "Density curve", "preset": "density"})
+export type { DensityCurveProps } from './patterns/views/DensityCurve'
+
+/** Density curve. */
+export const DensityCurve = createPattern(DensityCurveView)

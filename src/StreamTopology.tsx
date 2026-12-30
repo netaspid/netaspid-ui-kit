@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamTopologyView } from './patterns/views/StreamTopology'
 
-export const StreamTopology = createDomainPattern({"name": "StreamTopology", "group": "app-stream", "title": "Links · Streaming", "preset": "special5"})
+export type { StreamTopologyProps } from './patterns/views/StreamTopology'
+
+/** Links / Streaming. */
+export const StreamTopology = createPattern(StreamTopologyView)

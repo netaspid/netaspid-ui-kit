@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EmptySearchView } from './patterns/views/EmptySearch'
 
-export const EmptySearch = createPattern({"name": "EmptySearch", "group": "feedback", "title": "Empty search result", "preset": "search"})
+export type { EmptySearchProps } from './patterns/views/EmptySearch'
+
+/** Empty search result. */
+export const EmptySearch = createPattern(EmptySearchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleIdentityView } from './patterns/views/LocaleIdentity'
 
-export const LocaleIdentity = createDomainPattern({"name": "LocaleIdentity", "group": "app-locale", "title": "Item details · Translations", "preset": "identity"})
+export type { LocaleIdentityProps } from './patterns/views/LocaleIdentity'
+
+/** Item details / Translations. */
+export const LocaleIdentity = createPattern(LocaleIdentityView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BackupWindowView } from './patterns/views/BackupWindow'
 
-export const BackupWindow = createPattern({"name": "BackupWindow", "group": "infrastructure", "title": "Copy window", "preset": "calendar"})
+export type { BackupWindowProps } from './patterns/views/BackupWindow'
+
+/** Copy window. */
+export const BackupWindow = createPattern(BackupWindowView)

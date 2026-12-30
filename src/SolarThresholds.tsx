@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarThresholdsView } from './patterns/views/SolarThresholds'
 
-export const SolarThresholds = createDomainPattern({"name": "SolarThresholds", "group": "app-solar", "title": "Signal threshold · Solar power", "preset": "special1"})
+export type { SolarThresholdsProps } from './patterns/views/SolarThresholds'
+
+/** Signal threshold / Solar power. */
+export const SolarThresholds = createPattern(SolarThresholdsView)

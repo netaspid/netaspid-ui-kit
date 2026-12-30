@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerLatencyProbeView } from './patterns/views/TowerLatencyProbe'
 
-export const TowerLatencyProbe = createDomainPattern({"name": "TowerLatencyProbe", "group": "app-tower", "title": "Measurement · Telecom", "preset": "special2"})
+export type { TowerLatencyProbeProps } from './patterns/views/TowerLatencyProbe'
+
+/** Measurement / Telecom. */
+export const TowerLatencyProbe = createPattern(TowerLatencyProbeView)

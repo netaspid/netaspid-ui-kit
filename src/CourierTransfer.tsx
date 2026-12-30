@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierTransferView } from './patterns/views/CourierTransfer'
 
-export const CourierTransfer = createDomainPattern({"name": "CourierTransfer", "group": "app-courier", "title": "Ownership transfer · Courier delivery", "preset": "handoff"})
+export type { CourierTransferProps } from './patterns/views/CourierTransfer'
+
+/** Ownership transfer / Courier delivery. */
+export const CourierTransfer = createPattern(CourierTransferView)

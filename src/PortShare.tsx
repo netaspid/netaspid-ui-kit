@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortShareView } from './patterns/views/PortShare'
 
-export const PortShare = createDomainPattern({"name": "PortShare", "group": "app-port", "title": "Metric breakdown · Maritime logistics", "preset": "split"})
+export type { PortShareProps } from './patterns/views/PortShare'
+
+/** Metric breakdown / Maritime logistics. */
+export const PortShare = createPattern(PortShareView)

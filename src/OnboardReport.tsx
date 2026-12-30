@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardReportView } from './patterns/views/OnboardReport'
 
-export const OnboardReport = createDomainPattern({"name": "OnboardReport", "group": "app-onboard", "title": "Field export · Staff adaptation", "preset": "report"})
+export type { OnboardReportProps } from './patterns/views/OnboardReport'
+
+/** Export report / Staff adaptation. */
+export const OnboardReport = createPattern(OnboardReportView)

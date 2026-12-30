@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StockLevelView } from './patterns/views/StockLevel'
 
-export const StockLevel = createPattern({"name": "StockLevel", "group": "shop", "title": "Residue of goods", "preset": "ring"})
+export type { StockLevelProps } from './patterns/views/StockLevel'
+
+/** Residue of goods. */
+export const StockLevel = createPattern(StockLevelView)

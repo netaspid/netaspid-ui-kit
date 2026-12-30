@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ConnectedScatterView } from './patterns/views/ConnectedScatter'
 
-export const ConnectedScatter = createPattern({"name": "ConnectedScatter", "group": "charts", "title": "Trajectory of observations", "preset": "trace"})
+export type { ConnectedScatterProps } from './patterns/views/ConnectedScatter'
+
+/** Trajectory of observations. */
+export const ConnectedScatter = createPattern(ConnectedScatterView)

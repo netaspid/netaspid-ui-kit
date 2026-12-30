@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyReportView } from './patterns/views/PolicyReport'
 
-export const PolicyReport = createDomainPattern({"name": "PolicyReport", "group": "app-policy", "title": "Field export · Insurance", "preset": "report"})
+export type { PolicyReportProps } from './patterns/views/PolicyReport'
+
+/** Export report / Insurance. */
+export const PolicyReport = createPattern(PolicyReportView)

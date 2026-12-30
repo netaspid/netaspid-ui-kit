@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundStageFacetView } from './patterns/views/FundStageFacet'
 
-export const FundStageFacet = createDomainPattern({"name": "FundStageFacet", "group": "app-fund", "title": "Stage filter · Charity", "preset": "facet"})
+export type { FundStageFacetProps } from './patterns/views/FundStageFacet'
+
+/** Stage filter / Charity. */
+export const FundStageFacet = createPattern(FundStageFacetView)

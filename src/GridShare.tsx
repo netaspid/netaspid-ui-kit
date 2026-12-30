@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridShareView } from './patterns/views/GridShare'
 
-export const GridShare = createDomainPattern({"name": "GridShare", "group": "app-grid", "title": "Metric breakdown · The power grid", "preset": "split"})
+export type { GridShareProps } from './patterns/views/GridShare'
+
+/** Metric breakdown / The power grid. */
+export const GridShare = createPattern(GridShareView)

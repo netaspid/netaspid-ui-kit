@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LedgerDiffView } from './patterns/views/LedgerDiff'
 
-export const LedgerDiff = createPattern({"name": "LedgerDiff", "group": "patterns", "title": "Verification of wiring", "preset": "diff"})
+export type { LedgerDiffProps } from './patterns/views/LedgerDiff'
+
+/** Verification of wiring. */
+export const LedgerDiff = createPattern(LedgerDiffView)

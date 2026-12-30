@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveItemStepperView } from './patterns/views/MoveItemStepper'
 
-export const MoveItemStepper = createDomainPattern({"name": "MoveItemStepper", "group": "app-move", "title": "Number of seats · Relocations", "preset": "special5"})
+export type { MoveItemStepperProps } from './patterns/views/MoveItemStepper'
+
+/** Number of seats / Relocations. */
+export const MoveItemStepper = createPattern(MoveItemStepperView)

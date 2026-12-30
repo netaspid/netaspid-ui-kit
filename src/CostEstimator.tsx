@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CostEstimatorView } from './patterns/views/CostEstimator'
 
-export const CostEstimator = createPattern({"name": "CostEstimator", "group": "patterns", "title": "Cost assessment", "preset": "unit"})
+export type { CostEstimatorProps } from './patterns/views/CostEstimator'
+
+/** Cost assessment. */
+export const CostEstimator = createPattern(CostEstimatorView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroEventRibbonView } from './patterns/views/AgroEventRibbon'
 
-export const AgroEventRibbon = createDomainPattern({"name": "AgroEventRibbon", "group": "app-agro", "title": "History · Greenhouses", "preset": "special3"})
+export type { AgroEventRibbonProps } from './patterns/views/AgroEventRibbon'
+
+/** History / Greenhouses. */
+export const AgroEventRibbon = createPattern(AgroEventRibbonView)

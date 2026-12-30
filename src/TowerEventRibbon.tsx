@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerEventRibbonView } from './patterns/views/TowerEventRibbon'
 
-export const TowerEventRibbon = createDomainPattern({"name": "TowerEventRibbon", "group": "app-tower", "title": "History · Telecom", "preset": "special3"})
+export type { TowerEventRibbonProps } from './patterns/views/TowerEventRibbon'
+
+/** History / Telecom. */
+export const TowerEventRibbon = createPattern(TowerEventRibbonView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { QuickLinksView } from './patterns/views/QuickLinks'
 
-export const QuickLinks = createPattern({"name": "QuickLinks", "group": "navigation", "title": "Quick links", "preset": "tiles"})
+export type { QuickLinksProps } from './patterns/views/QuickLinks'
+
+/** Quick links. */
+export const QuickLinks = createPattern(QuickLinksView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetStageMapView } from './patterns/views/MeetStageMap'
 
-export const MeetStageMap = createDomainPattern({"name": "MeetStageMap", "group": "app-meet", "title": "Transition matrix · Negotiating", "preset": "matrix"})
+export type { MeetStageMapProps } from './patterns/views/MeetStageMap'
+
+/** Transition matrix / Negotiating. */
+export const MeetStageMap = createPattern(MeetStageMapView)

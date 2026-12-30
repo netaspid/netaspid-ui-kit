@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PriorityPickerView } from './patterns/views/PriorityPicker'
 
-export const PriorityPicker = createPattern({"name": "PriorityPicker", "group": "patterns", "title": "Priority", "preset": "choice"})
+export type { PriorityPickerProps } from './patterns/views/PriorityPicker'
+
+/** Priority. */
+export const PriorityPicker = createPattern(PriorityPickerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveLookupView } from './patterns/views/MoveLookup'
 
-export const MoveLookup = createDomainPattern({"name": "MoveLookup", "group": "app-move", "title": "Item lookup · Relocations", "preset": "finder"})
+export type { MoveLookupProps } from './patterns/views/MoveLookup'
+
+/** Item lookup / Relocations. */
+export const MoveLookup = createPattern(MoveLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractPairView } from './patterns/views/ContractPair'
 
-export const ContractPair = createDomainPattern({"name": "ContractPair", "group": "app-contract", "title": "Record comparison · Contracts", "preset": "compare"})
+export type { ContractPairProps } from './patterns/views/ContractPair'
+
+/** Record comparison / Contracts. */
+export const ContractPair = createPattern(ContractPairView)

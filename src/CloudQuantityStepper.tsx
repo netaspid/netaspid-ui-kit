@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudQuantityStepperView } from './patterns/views/CloudQuantityStepper'
 
-export const CloudQuantityStepper = createDomainPattern({"name": "CloudQuantityStepper", "group": "app-cloud", "title": "Package size · Cloud resources", "preset": "special0"})
+export type { CloudQuantityStepperProps } from './patterns/views/CloudQuantityStepper'
+
+/** Package size / Cloud resources. */
+export const CloudQuantityStepper = createPattern(CloudQuantityStepperView)

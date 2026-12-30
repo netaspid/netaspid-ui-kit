@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ZoomControlView } from './patterns/views/ZoomControl'
 
-export const ZoomControl = createPattern({"name": "ZoomControl", "group": "advanced", "title": "Scale of the canvas", "preset": "range"})
+export type { ZoomControlProps } from './patterns/views/ZoomControl'
+
+/** Scale of the canvas. */
+export const ZoomControl = createPattern(ZoomControlView)

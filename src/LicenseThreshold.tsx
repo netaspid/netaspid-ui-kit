@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseThresholdView } from './patterns/views/LicenseThreshold'
 
-export const LicenseThreshold = createDomainPattern({"name": "LicenseThreshold", "group": "app-license", "title": "Threshold check · Subscriptions and licences", "preset": "limit"})
+export type { LicenseThresholdProps } from './patterns/views/LicenseThreshold'
+
+/** Threshold check / Subscriptions and licences. */
+export const LicenseThreshold = createPattern(LicenseThresholdView)

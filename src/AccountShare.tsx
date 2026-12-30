@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountShareView } from './patterns/views/AccountShare'
 
-export const AccountShare = createDomainPattern({"name": "AccountShare", "group": "app-account", "title": "Metric breakdown · Banking", "preset": "split"})
+export type { AccountShareProps } from './patterns/views/AccountShare'
+
+/** Metric breakdown / Banking. */
+export const AccountShare = createPattern(AccountShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicResourceTimelineView } from './patterns/views/ClinicResourceTimeline'
 
-export const ClinicResourceTimeline = createDomainPattern({"name": "ClinicResourceTimeline", "group": "app-clinic", "title": "Timeline · Enrollment in the clinic", "preset": "special3"})
+export type { ClinicResourceTimelineProps } from './patterns/views/ClinicResourceTimeline'
+
+/** Timeline / Enrollment in the clinic. */
+export const ClinicResourceTimeline = createPattern(ClinicResourceTimelineView)

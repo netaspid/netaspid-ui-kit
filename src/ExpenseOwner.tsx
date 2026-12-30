@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseOwnerView } from './patterns/views/ExpenseOwner'
 
-export const ExpenseOwner = createDomainPattern({"name": "ExpenseOwner", "group": "app-expense", "title": "Assignee selection · Advance reports", "preset": "assign"})
+export type { ExpenseOwnerProps } from './patterns/views/ExpenseOwner'
+
+/** Assignee selection / Advance reports. */
+export const ExpenseOwner = createPattern(ExpenseOwnerView)

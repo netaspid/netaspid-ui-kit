@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BeforeAfterView } from './patterns/views/BeforeAfter'
 
-export const BeforeAfter = createPattern({"name": "BeforeAfter", "group": "landing", "title": "Comparison of boundaries", "preset": "dual"})
+export type { BeforeAfterProps } from './patterns/views/BeforeAfter'
+
+/** Comparison of boundaries. */
+export const BeforeAfter = createPattern(BeforeAfterView)

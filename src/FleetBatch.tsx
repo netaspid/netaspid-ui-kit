@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetBatchView } from './patterns/views/FleetBatch'
 
-export const FleetBatch = createDomainPattern({"name": "FleetBatch", "group": "app-fleet", "title": "Batch operation · Fleet management", "preset": "bulk"})
+export type { FleetBatchProps } from './patterns/views/FleetBatch'
+
+/** Batch operation / Fleet management. */
+export const FleetBatch = createPattern(FleetBatchView)

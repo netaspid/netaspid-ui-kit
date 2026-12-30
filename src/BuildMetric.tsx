@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildMetricView } from './patterns/views/BuildMetric'
 
-export const BuildMetric = createDomainPattern({"name": "BuildMetric", "group": "app-build", "title": "Period indicator · Assembling systems", "preset": "metric"})
+export type { BuildMetricProps } from './patterns/views/BuildMetric'
+
+/** Period indicator / Assembling systems. */
+export const BuildMetric = createPattern(BuildMetricView)

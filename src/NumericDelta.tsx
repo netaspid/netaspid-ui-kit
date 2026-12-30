@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NumericDeltaView } from './patterns/views/NumericDelta'
 
-export const NumericDelta = createPattern({"name": "NumericDelta", "group": "basic", "title": "Differences in values", "preset": "delta"})
+export type { NumericDeltaProps } from './patterns/views/NumericDelta'
+
+/** Differences in values. */
+export const NumericDelta = createPattern(NumericDeltaView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableBatchView } from './patterns/views/TableBatch'
 
-export const TableBatch = createDomainPattern({"name": "TableBatch", "group": "app-table", "title": "Batch operation · Restaurant", "preset": "bulk"})
+export type { TableBatchProps } from './patterns/views/TableBatch'
+
+/** Batch operation / Restaurant. */
+export const TableBatch = createPattern(TableBatchView)

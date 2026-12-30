@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyOwnerView } from './patterns/views/PolicyOwner'
 
-export const PolicyOwner = createDomainPattern({"name": "PolicyOwner", "group": "app-policy", "title": "Assignee selection · Insurance", "preset": "assign"})
+export type { PolicyOwnerProps } from './patterns/views/PolicyOwner'
+
+/** Assignee selection / Insurance. */
+export const PolicyOwner = createPattern(PolicyOwnerView)

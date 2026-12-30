@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CapacitySegmentsView } from './patterns/views/CapacitySegments'
 
-export const CapacitySegments = createPattern({"name": "CapacitySegments", "group": "patterns", "title": "Container composition"})
+export type { CapacitySegmentsProps } from './patterns/views/CapacitySegments'
+
+/** Container composition. */
+export const CapacitySegments = createPattern(CapacitySegmentsView)

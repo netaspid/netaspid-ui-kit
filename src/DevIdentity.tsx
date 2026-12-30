@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevIdentityView } from './patterns/views/DevIdentity'
 
-export const DevIdentity = createDomainPattern({"name": "DevIdentity", "group": "app-dev", "title": "Item details · Development of software", "preset": "identity"})
+export type { DevIdentityProps } from './patterns/views/DevIdentity'
+
+/** Item details / Development of software. */
+export const DevIdentity = createPattern(DevIdentityView)

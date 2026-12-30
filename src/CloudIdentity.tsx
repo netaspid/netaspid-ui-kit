@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudIdentityView } from './patterns/views/CloudIdentity'
 
-export const CloudIdentity = createDomainPattern({"name": "CloudIdentity", "group": "app-cloud", "title": "Item details · Cloud resources", "preset": "identity"})
+export type { CloudIdentityProps } from './patterns/views/CloudIdentity'
+
+/** Item details / Cloud resources. */
+export const CloudIdentity = createPattern(CloudIdentityView)

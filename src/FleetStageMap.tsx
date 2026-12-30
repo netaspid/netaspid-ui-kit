@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetStageMapView } from './patterns/views/FleetStageMap'
 
-export const FleetStageMap = createDomainPattern({"name": "FleetStageMap", "group": "app-fleet", "title": "Transition matrix · Fleet management", "preset": "matrix"})
+export type { FleetStageMapProps } from './patterns/views/FleetStageMap'
+
+/** Transition matrix / Fleet management. */
+export const FleetStageMap = createPattern(FleetStageMapView)

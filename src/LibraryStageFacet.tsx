@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryStageFacetView } from './patterns/views/LibraryStageFacet'
 
-export const LibraryStageFacet = createDomainPattern({"name": "LibraryStageFacet", "group": "app-library", "title": "Stage filter · Library", "preset": "facet"})
+export type { LibraryStageFacetProps } from './patterns/views/LibraryStageFacet'
+
+/** Stage filter / Library. */
+export const LibraryStageFacet = createPattern(LibraryStageFacetView)

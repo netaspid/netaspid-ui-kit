@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaJournalView } from './patterns/views/MediaJournal'
 
-export const MediaJournal = createDomainPattern({"name": "MediaJournal", "group": "app-media", "title": "Route history · Media planning", "preset": "log"})
+export type { MediaJournalProps } from './patterns/views/MediaJournal'
+
+/** Route history / Media planning. */
+export const MediaJournal = createPattern(MediaJournalView)

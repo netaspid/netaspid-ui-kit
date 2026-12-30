@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseSceneView } from './patterns/views/LicenseScene'
 
-export const LicenseScene = createDomainPattern({"name": "LicenseScene", "group": "scenarios", "title": "Distribution of licences"})
+export type { LicenseSceneProps } from './patterns/views/LicenseScene'
+
+/** Distribution of licences. */
+export const LicenseScene = createPattern(LicenseSceneView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetShareView } from './patterns/views/FleetShare'
 
-export const FleetShare = createDomainPattern({"name": "FleetShare", "group": "app-fleet", "title": "Metric breakdown · Fleet management", "preset": "split"})
+export type { FleetShareProps } from './patterns/views/FleetShare'
+
+/** Metric breakdown / Fleet management. */
+export const FleetShare = createPattern(FleetShareView)

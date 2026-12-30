@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetSignalView } from './patterns/views/MeetSignal'
 
-export const MeetSignal = createDomainPattern({"name": "MeetSignal", "group": "app-meet", "title": "Analytics dashboard · Negotiating", "preset": "trend"})
+export type { MeetSignalProps } from './patterns/views/MeetSignal'
+
+/** Analytics dashboard / Negotiating. */
+export const MeetSignal = createPattern(MeetSignalView)

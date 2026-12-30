@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealThresholdView } from './patterns/views/MealThreshold'
 
-export const MealThreshold = createDomainPattern({"name": "MealThreshold", "group": "app-meal", "title": "Threshold check · Delivery of food", "preset": "limit"})
+export type { MealThresholdProps } from './patterns/views/MealThreshold'
+
+/** Threshold check / Delivery of food. */
+export const MealThreshold = createPattern(MealThresholdView)

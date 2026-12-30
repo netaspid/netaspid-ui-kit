@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseJournalView } from './patterns/views/LicenseJournal'
 
-export const LicenseJournal = createDomainPattern({"name": "LicenseJournal", "group": "app-license", "title": "Route history · Subscriptions and licences", "preset": "log"})
+export type { LicenseJournalProps } from './patterns/views/LicenseJournal'
+
+/** Route history / Subscriptions and licences. */
+export const LicenseJournal = createPattern(LicenseJournalView)

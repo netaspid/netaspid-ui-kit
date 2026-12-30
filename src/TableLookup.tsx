@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableLookupView } from './patterns/views/TableLookup'
 
-export const TableLookup = createDomainPattern({"name": "TableLookup", "group": "app-table", "title": "Item lookup · Restaurant", "preset": "finder"})
+export type { TableLookupProps } from './patterns/views/TableLookup'
+
+/** Item lookup / Restaurant. */
+export const TableLookup = createPattern(TableLookupView)

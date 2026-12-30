@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProcessListView } from './patterns/views/ProcessList'
 
-export const ProcessList = createPattern({"name": "ProcessList", "group": "os", "title": "Process Manager"})
+export type { ProcessListProps } from './patterns/views/ProcessList'
+
+/** Process Manager. */
+export const ProcessList = createPattern(ProcessListView)

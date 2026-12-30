@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalTransferView } from './patterns/views/MunicipalTransfer'
 
-export const MunicipalTransfer = createDomainPattern({"name": "MunicipalTransfer", "group": "app-municipal", "title": "Ownership transfer · Urban services", "preset": "handoff"})
+export type { MunicipalTransferProps } from './patterns/views/MunicipalTransfer'
+
+/** Ownership transfer / Urban services. */
+export const MunicipalTransfer = createPattern(MunicipalTransferView)

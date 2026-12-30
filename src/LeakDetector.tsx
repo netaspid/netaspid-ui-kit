@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LeakDetectorView } from './patterns/views/LeakDetector'
 
-export const LeakDetector = createPattern({"name": "LeakDetector", "group": "home", "title": "Leak sensors", "preset": "matrix"})
+export type { LeakDetectorProps } from './patterns/views/LeakDetector'
+
+/** Leak sensors. */
+export const LeakDetector = createPattern(LeakDetectorView)

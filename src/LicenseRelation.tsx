@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseRelationView } from './patterns/views/LicenseRelation'
 
-export const LicenseRelation = createDomainPattern({"name": "LicenseRelation", "group": "app-license", "title": "Related item · Subscriptions and licences", "preset": "relation"})
+export type { LicenseRelationProps } from './patterns/views/LicenseRelation'
+
+/** Related item / Subscriptions and licences. */
+export const LicenseRelation = createPattern(LicenseRelationView)

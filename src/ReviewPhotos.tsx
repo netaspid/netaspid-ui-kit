@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ReviewPhotosView } from './patterns/views/ReviewPhotos'
 
-export const ReviewPhotos = createPattern({"name": "ReviewPhotos", "group": "shop", "title": "Photos of buyers", "preset": "gallery"})
+export type { ReviewPhotosProps } from './patterns/views/ReviewPhotos'
+
+/** Photos of buyers. */
+export const ReviewPhotos = createPattern(ReviewPhotosView)

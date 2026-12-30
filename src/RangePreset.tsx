@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RangePresetView } from './patterns/views/RangePreset'
 
-export const RangePreset = createPattern({"name": "RangePreset", "group": "forms", "title": "Ready intervals", "preset": "picker"})
+export type { RangePresetProps } from './patterns/views/RangePreset'
+
+/** Ready intervals. */
+export const RangePreset = createPattern(RangePresetView)

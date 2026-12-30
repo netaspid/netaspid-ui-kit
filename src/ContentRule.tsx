@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentRuleView } from './patterns/views/ContentRule'
 
-export const ContentRule = createDomainPattern({"name": "ContentRule", "group": "app-content", "title": "Selection rule · Editorial", "preset": "filter"})
+export type { ContentRuleProps } from './patterns/views/ContentRule'
+
+/** Selection rule / Editorial. */
+export const ContentRule = createPattern(ContentRuleView)

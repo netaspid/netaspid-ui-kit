@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FilePermissionView } from './patterns/views/FilePermission'
 
-export const FilePermission = createPattern({"name": "FilePermission", "group": "patterns", "title": "Access to the file", "preset": "choice"})
+export type { FilePermissionProps } from './patterns/views/FilePermission'
+
+/** Access to the file. */
+export const FilePermission = createPattern(FilePermissionView)

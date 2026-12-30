@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetMentionsView } from './patterns/views/DatasetMentions'
 
-export const DatasetMentions = createDomainPattern({"name": "DatasetMentions", "group": "app-dataset", "title": "Editing · Data markup", "preset": "special2"})
+export type { DatasetMentionsProps } from './patterns/views/DatasetMentions'
+
+/** Editing / Data markup. */
+export const DatasetMentions = createPattern(DatasetMentionsView)

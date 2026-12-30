@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsDragHandleView } from './patterns/views/ReturnsDragHandle'
 
-export const ReturnsDragHandle = createDomainPattern({"name": "ReturnsDragHandle", "group": "app-returns", "title": "Stops · Reverse logistics", "preset": "special4"})
+export type { ReturnsDragHandleProps } from './patterns/views/ReturnsDragHandle'
+
+/** Stops / Reverse logistics. */
+export const ReturnsDragHandle = createPattern(ReturnsDragHandleView)

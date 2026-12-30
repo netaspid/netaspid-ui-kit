@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryThresholdView } from './patterns/views/LibraryThreshold'
 
-export const LibraryThreshold = createDomainPattern({"name": "LibraryThreshold", "group": "app-library", "title": "Threshold check · Library", "preset": "limit"})
+export type { LibraryThresholdProps } from './patterns/views/LibraryThreshold'
+
+/** Threshold check / Library. */
+export const LibraryThreshold = createPattern(LibraryThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumRelationView } from './patterns/views/MuseumRelation'
 
-export const MuseumRelation = createDomainPattern({"name": "MuseumRelation", "group": "app-museum", "title": "Related item · Museum funds", "preset": "relation"})
+export type { MuseumRelationProps } from './patterns/views/MuseumRelation'
+
+/** Related item / Museum funds. */
+export const MuseumRelation = createPattern(MuseumRelationView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalIdentityView } from './patterns/views/MunicipalIdentity'
 
-export const MunicipalIdentity = createDomainPattern({"name": "MunicipalIdentity", "group": "app-municipal", "title": "Item details · Urban services", "preset": "identity"})
+export type { MunicipalIdentityProps } from './patterns/views/MunicipalIdentity'
+
+/** Item details / Urban services. */
+export const MunicipalIdentity = createPattern(MunicipalIdentityView)

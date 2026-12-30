@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicCalendarGridView } from './patterns/views/ClinicCalendarGrid'
 
-export const ClinicCalendarGrid = createDomainPattern({"name": "ClinicCalendarGrid", "group": "app-clinic", "title": "Calendar · Enrollment in the clinic", "preset": "special1"})
+export type { ClinicCalendarGridProps } from './patterns/views/ClinicCalendarGrid'
+
+/** Calendar / Enrollment in the clinic. */
+export const ClinicCalendarGrid = createPattern(ClinicCalendarGridView)

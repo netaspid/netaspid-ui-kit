@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierBatchView } from './patterns/views/CourierBatch'
 
-export const CourierBatch = createDomainPattern({"name": "CourierBatch", "group": "app-courier", "title": "Batch operation · Courier delivery", "preset": "bulk"})
+export type { CourierBatchProps } from './patterns/views/CourierBatch'
+
+/** Batch operation / Courier delivery. */
+export const CourierBatch = createPattern(CourierBatchView)

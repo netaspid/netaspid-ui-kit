@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentSignalView } from './patterns/views/ContentSignal'
 
-export const ContentSignal = createDomainPattern({"name": "ContentSignal", "group": "app-content", "title": "Analytics dashboard · Editorial", "preset": "trend"})
+export type { ContentSignalProps } from './patterns/views/ContentSignal'
+
+/** Analytics dashboard / Editorial. */
+export const ContentSignal = createPattern(ContentSignalView)

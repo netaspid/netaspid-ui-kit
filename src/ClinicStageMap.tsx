@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicStageMapView } from './patterns/views/ClinicStageMap'
 
-export const ClinicStageMap = createDomainPattern({"name": "ClinicStageMap", "group": "app-clinic", "title": "Transition matrix · Enrollment in the clinic", "preset": "matrix"})
+export type { ClinicStageMapProps } from './patterns/views/ClinicStageMap'
+
+/** Transition matrix / Enrollment in the clinic. */
+export const ClinicStageMap = createPattern(ClinicStageMapView)

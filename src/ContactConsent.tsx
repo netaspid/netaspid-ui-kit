@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ContactConsentView } from './patterns/views/ContactConsent'
 
-export const ContactConsent = createPattern({"name": "ContactConsent", "group": "crm", "title": "Customer consent", "preset": "tri"})
+export type { ContactConsentProps } from './patterns/views/ContactConsent'
+
+/** Customer consent. */
+export const ContactConsent = createPattern(ContactConsentView)

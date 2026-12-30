@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorLookupView } from './patterns/views/AuthorLookup'
 
-export const AuthorLookup = createDomainPattern({"name": "AuthorLookup", "group": "app-author", "title": "Item lookup · Publisher", "preset": "finder"})
+export type { AuthorLookupProps } from './patterns/views/AuthorLookup'
+
+/** Item lookup / Publisher. */
+export const AuthorLookup = createPattern(AuthorLookupView)

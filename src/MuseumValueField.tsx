@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumValueFieldView } from './patterns/views/MuseumValueField'
 
-export const MuseumValueField = createDomainPattern({"name": "MuseumValueField", "group": "app-museum", "title": "Baseline deviation · Museum funds", "preset": "unit"})
+export type { MuseumValueFieldProps } from './patterns/views/MuseumValueField'
+
+/** Baseline deviation / Museum funds. */
+export const MuseumValueField = createPattern(MuseumValueFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicValueFieldView } from './patterns/views/ClinicValueField'
 
-export const ClinicValueField = createDomainPattern({"name": "ClinicValueField", "group": "app-clinic", "title": "Baseline deviation · Enrollment in the clinic", "preset": "unit"})
+export type { ClinicValueFieldProps } from './patterns/views/ClinicValueField'
+
+/** Baseline deviation / Enrollment in the clinic. */
+export const ClinicValueField = createPattern(ClinicValueFieldView)

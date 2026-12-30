@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamRuleView } from './patterns/views/StreamRule'
 
-export const StreamRule = createDomainPattern({"name": "StreamRule", "group": "app-stream", "title": "Selection rule · Streaming", "preset": "filter"})
+export type { StreamRuleProps } from './patterns/views/StreamRule'
+
+/** Selection rule / Streaming. */
+export const StreamRule = createPattern(StreamRuleView)

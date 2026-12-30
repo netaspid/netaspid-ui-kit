@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ErrorBudgetView } from './patterns/views/ErrorBudget'
 
-export const ErrorBudget = createPattern({"name": "ErrorBudget", "group": "monitoring", "title": "Error budget", "preset": "ring"})
+export type { ErrorBudgetProps } from './patterns/views/ErrorBudget'
+
+/** Error budget. */
+export const ErrorBudget = createPattern(ErrorBudgetView)

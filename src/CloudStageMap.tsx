@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudStageMapView } from './patterns/views/CloudStageMap'
 
-export const CloudStageMap = createDomainPattern({"name": "CloudStageMap", "group": "app-cloud", "title": "Transition matrix · Cloud resources", "preset": "matrix"})
+export type { CloudStageMapProps } from './patterns/views/CloudStageMap'
+
+/** Transition matrix / Cloud resources. */
+export const CloudStageMap = createPattern(CloudStageMapView)

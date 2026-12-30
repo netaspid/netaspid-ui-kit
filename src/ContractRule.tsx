@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractRuleView } from './patterns/views/ContractRule'
 
-export const ContractRule = createDomainPattern({"name": "ContractRule", "group": "app-contract", "title": "Selection rule · Contracts", "preset": "filter"})
+export type { ContractRuleProps } from './patterns/views/ContractRule'
+
+/** Selection rule / Contracts. */
+export const ContractRule = createPattern(ContractRuleView)

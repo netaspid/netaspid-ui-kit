@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildAnomalyMapView } from './patterns/views/BuildAnomalyMap'
 
-export const BuildAnomalyMap = createDomainPattern({"name": "BuildAnomalyMap", "group": "app-build", "title": "Map of events · Assembling systems", "preset": "special0"})
+export type { BuildAnomalyMapProps } from './patterns/views/BuildAnomalyMap'
+
+/** Map of events / Assembling systems. */
+export const BuildAnomalyMap = createPattern(BuildAnomalyMapView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopRuleView } from './patterns/views/WorkshopRule'
 
-export const WorkshopRule = createDomainPattern({"name": "WorkshopRule", "group": "app-workshop", "title": "Selection rule · Production", "preset": "filter"})
+export type { WorkshopRuleProps } from './patterns/views/WorkshopRule'
+
+/** Selection rule / Production. */
+export const WorkshopRule = createPattern(WorkshopRuleView)

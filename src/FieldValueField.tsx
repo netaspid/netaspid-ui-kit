@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldValueFieldView } from './patterns/views/FieldValueField'
 
-export const FieldValueField = createDomainPattern({"name": "FieldValueField", "group": "app-field", "title": "Baseline deviation · On-site service", "preset": "unit"})
+export type { FieldValueFieldProps } from './patterns/views/FieldValueField'
+
+/** Baseline deviation / On-site service. */
+export const FieldValueField = createPattern(FieldValueFieldView)

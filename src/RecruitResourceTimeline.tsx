@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitResourceTimelineView } from './patterns/views/RecruitResourceTimeline'
 
-export const RecruitResourceTimeline = createDomainPattern({"name": "RecruitResourceTimeline", "group": "app-recruit", "title": "Deadline · Staff selection", "preset": "special2"})
+export type { RecruitResourceTimelineProps } from './patterns/views/RecruitResourceTimeline'
+
+/** Deadline / Staff selection. */
+export const RecruitResourceTimeline = createPattern(RecruitResourceTimelineView)

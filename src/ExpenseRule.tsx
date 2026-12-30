@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseRuleView } from './patterns/views/ExpenseRule'
 
-export const ExpenseRule = createDomainPattern({"name": "ExpenseRule", "group": "app-expense", "title": "Selection rule · Advance reports", "preset": "filter"})
+export type { ExpenseRuleProps } from './patterns/views/ExpenseRule'
+
+/** Selection rule / Advance reports. */
+export const ExpenseRule = createPattern(ExpenseRuleView)

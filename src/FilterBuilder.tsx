@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FilterBuilderView } from './patterns/views/FilterBuilder'
 
-export const FilterBuilder = createPattern({"name": "FilterBuilder", "group": "data", "title": "Condition designer"})
+export type { FilterBuilderProps } from './patterns/views/FilterBuilder'
+
+/** Condition designer. */
+export const FilterBuilder = createPattern(FilterBuilderView)

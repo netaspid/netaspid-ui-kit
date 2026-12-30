@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LollipopView } from './patterns/views/Lollipop'
 
-export const Lollipop = createPattern({"name": "Lollipop", "group": "charts", "title": "Lines with points", "preset": "lollipop"})
+export type { LollipopProps } from './patterns/views/Lollipop'
+
+/** Lines with points. */
+export const Lollipop = createPattern(LollipopView)

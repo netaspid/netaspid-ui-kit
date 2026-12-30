@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseRangeSliderView } from './patterns/views/LicenseRangeSlider'
 
-export const LicenseRangeSlider = createDomainPattern({"name": "LicenseRangeSlider", "group": "app-license", "title": "Boundaries · Subscriptions and licences", "preset": "special2"})
+export type { LicenseRangeSliderProps } from './patterns/views/LicenseRangeSlider'
+
+/** Boundaries / Subscriptions and licences. */
+export const LicenseRangeSlider = createPattern(LicenseRangeSliderView)

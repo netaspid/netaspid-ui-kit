@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseLookupView } from './patterns/views/LicenseLookup'
 
-export const LicenseLookup = createDomainPattern({"name": "LicenseLookup", "group": "app-license", "title": "Item lookup · Subscriptions and licences", "preset": "finder"})
+export type { LicenseLookupProps } from './patterns/views/LicenseLookup'
+
+/** Item lookup / Subscriptions and licences. */
+export const LicenseLookup = createPattern(LicenseLookupView)

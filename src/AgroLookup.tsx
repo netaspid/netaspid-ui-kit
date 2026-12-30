@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroLookupView } from './patterns/views/AgroLookup'
 
-export const AgroLookup = createDomainPattern({"name": "AgroLookup", "group": "app-agro", "title": "Item lookup · Greenhouses", "preset": "finder"})
+export type { AgroLookupProps } from './patterns/views/AgroLookup'
+
+/** Item lookup / Greenhouses. */
+export const AgroLookup = createPattern(AgroLookupView)

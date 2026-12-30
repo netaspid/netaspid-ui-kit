@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CalendarHeatmapView } from './patterns/views/CalendarHeatmap'
 
-export const CalendarHeatmap = createPattern({"name": "CalendarHeatmap", "group": "charts", "title": "Calendar activity", "preset": "calendarHeat"})
+export type { CalendarHeatmapProps } from './patterns/views/CalendarHeatmap'
+
+/** Calendar activity. */
+export const CalendarHeatmap = createPattern(CalendarHeatmapView)

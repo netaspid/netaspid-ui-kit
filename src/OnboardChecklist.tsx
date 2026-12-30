@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardChecklistView } from './patterns/views/OnboardChecklist'
 
-export const OnboardChecklist = createDomainPattern({"name": "OnboardChecklist", "group": "app-onboard", "title": "Completeness check · Staff adaptation", "preset": "quality"})
+export type { OnboardChecklistProps } from './patterns/views/OnboardChecklist'
+
+/** Completeness check / Staff adaptation. */
+export const OnboardChecklist = createPattern(OnboardChecklistView)

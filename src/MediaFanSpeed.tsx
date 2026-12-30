@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaFanSpeedView } from './patterns/views/MediaFanSpeed'
 
-export const MediaFanSpeed = createDomainPattern({"name": "MediaFanSpeed", "group": "app-media", "title": "Regulator · Media planning", "preset": "special4"})
+export type { MediaFanSpeedProps } from './patterns/views/MediaFanSpeed'
+
+/** Regulator / Media planning. */
+export const MediaFanSpeed = createPattern(MediaFanSpeedView)

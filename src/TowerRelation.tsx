@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerRelationView } from './patterns/views/TowerRelation'
 
-export const TowerRelation = createDomainPattern({"name": "TowerRelation", "group": "app-tower", "title": "Related item · Telecom", "preset": "relation"})
+export type { TowerRelationProps } from './patterns/views/TowerRelation'
+
+/** Related item / Telecom. */
+export const TowerRelation = createPattern(TowerRelationView)

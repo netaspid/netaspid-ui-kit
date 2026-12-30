@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorThresholdView } from './patterns/views/AuthorThreshold'
 
-export const AuthorThreshold = createDomainPattern({"name": "AuthorThreshold", "group": "app-author", "title": "Threshold check · Publisher", "preset": "limit"})
+export type { AuthorThresholdProps } from './patterns/views/AuthorThreshold'
+
+/** Threshold check / Publisher. */
+export const AuthorThreshold = createPattern(AuthorThresholdView)

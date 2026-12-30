@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleStageFacetView } from './patterns/views/LocaleStageFacet'
 
-export const LocaleStageFacet = createDomainPattern({"name": "LocaleStageFacet", "group": "app-locale", "title": "Stage filter · Translations", "preset": "facet"})
+export type { LocaleStageFacetProps } from './patterns/views/LocaleStageFacet'
+
+/** Stage filter / Translations. */
+export const LocaleStageFacet = createPattern(LocaleStageFacetView)

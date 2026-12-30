@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LeadCardView } from './patterns/views/LeadCard'
 
-export const LeadCard = createPattern({"name": "LeadCard", "group": "crm", "title": "Lida card"})
+export type { LeadCardProps } from './patterns/views/LeadCard'
+
+/** Lida card. */
+export const LeadCard = createPattern(LeadCardView)

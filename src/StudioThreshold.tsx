@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioThresholdView } from './patterns/views/StudioThreshold'
 
-export const StudioThreshold = createDomainPattern({"name": "StudioThreshold", "group": "app-studio", "title": "Threshold check · Photo studios", "preset": "limit"})
+export type { StudioThresholdProps } from './patterns/views/StudioThreshold'
+
+/** Threshold check / Photo studios. */
+export const StudioThreshold = createPattern(StudioThresholdView)

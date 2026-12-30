@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ToggleGroupView } from './patterns/views/ToggleGroup'
 
-export const ToggleGroup = createPattern({"name": "ToggleGroup", "group": "basic", "title": "Group of flags", "preset": "multi"})
+export type { ToggleGroupProps } from './patterns/views/ToggleGroup'
+
+/** Group of flags. */
+export const ToggleGroup = createPattern(ToggleGroupView)

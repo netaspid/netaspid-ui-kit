@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableStatusActionView } from './patterns/views/TableStatusAction'
 
-export const TableStatusAction = createDomainPattern({"name": "TableStatusAction", "group": "app-table", "title": "Status action · Restaurant", "preset": "action"})
+export type { TableStatusActionProps } from './patterns/views/TableStatusAction'
+
+/** Status action / Restaurant. */
+export const TableStatusAction = createPattern(TableStatusActionView)

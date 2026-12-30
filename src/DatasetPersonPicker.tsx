@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetPersonPickerView } from './patterns/views/DatasetPersonPicker'
 
-export const DatasetPersonPicker = createDomainPattern({"name": "DatasetPersonPicker", "group": "app-dataset", "title": "Expert · Data markup", "preset": "special5"})
+export type { DatasetPersonPickerProps } from './patterns/views/DatasetPersonPicker'
+
+/** Expert / Data markup. */
+export const DatasetPersonPicker = createPattern(DatasetPersonPickerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroShareView } from './patterns/views/AgroShare'
 
-export const AgroShare = createDomainPattern({"name": "AgroShare", "group": "app-agro", "title": "Metric breakdown · Greenhouses", "preset": "split"})
+export type { AgroShareProps } from './patterns/views/AgroShare'
+
+/** Metric breakdown / Greenhouses. */
+export const AgroShare = createPattern(AgroShareView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MetricTokenView } from './patterns/views/MetricToken'
 
-export const MetricToken = createPattern({"name": "MetricToken", "group": "patterns", "title": "Indicator card"})
+export type { MetricTokenProps } from './patterns/views/MetricToken'
+
+/** Indicator card. */
+export const MetricToken = createPattern(MetricTokenView)

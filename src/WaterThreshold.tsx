@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterThresholdView } from './patterns/views/WaterThreshold'
 
-export const WaterThreshold = createDomainPattern({"name": "WaterThreshold", "group": "app-water", "title": "Threshold check · Water supply", "preset": "limit"})
+export type { WaterThresholdProps } from './patterns/views/WaterThreshold'
+
+/** Threshold check / Water supply. */
+export const WaterThreshold = createPattern(WaterThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveChangesView } from './patterns/views/MoveChanges'
 
-export const MoveChanges = createDomainPattern({"name": "MoveChanges", "group": "app-move", "title": "Change preview · Relocations", "preset": "audit"})
+export type { MoveChangesProps } from './patterns/views/MoveChanges'
+
+/** Change preview / Relocations. */
+export const MoveChanges = createPattern(MoveChangesView)

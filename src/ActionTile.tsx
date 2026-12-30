@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ActionTileView } from './patterns/views/ActionTile'
 
-export const ActionTile = createPattern({"name": "ActionTile", "group": "basic", "title": "Action tiles", "preset": "tile"})
+export type { ActionTileProps } from './patterns/views/ActionTile'
+
+/** Action tiles. */
+export const ActionTile = createPattern(ActionTileView)

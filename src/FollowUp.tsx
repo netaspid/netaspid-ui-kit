@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FollowUpView } from './patterns/views/FollowUp'
 
-export const FollowUp = createPattern({"name": "FollowUp", "group": "crm", "title": "Time of contact", "preset": "picker"})
+export type { FollowUpProps } from './patterns/views/FollowUp'
+
+/** Time of contact. */
+export const FollowUp = createPattern(FollowUpView)

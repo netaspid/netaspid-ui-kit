@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldTransferView } from './patterns/views/FieldTransfer'
 
-export const FieldTransfer = createDomainPattern({"name": "FieldTransfer", "group": "app-field", "title": "Ownership transfer · On-site service", "preset": "handoff"})
+export type { FieldTransferProps } from './patterns/views/FieldTransfer'
+
+/** Ownership transfer / On-site service. */
+export const FieldTransfer = createPattern(FieldTransferView)

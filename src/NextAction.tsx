@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NextActionView } from './patterns/views/NextAction'
 
-export const NextAction = createPattern({"name": "NextAction", "group": "crm", "title": "Next contact"})
+export type { NextActionProps } from './patterns/views/NextAction'
+
+/** Next contact. */
+export const NextAction = createPattern(NextActionView)

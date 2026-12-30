@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RadialBarView } from './patterns/views/RadialBar'
 
-export const RadialBar = createPattern({"name": "RadialBar", "group": "charts", "title": "Radial columns", "preset": "radial"})
+export type { RadialBarProps } from './patterns/views/RadialBar'
+
+/** Radial columns. */
+export const RadialBar = createPattern(RadialBarView)

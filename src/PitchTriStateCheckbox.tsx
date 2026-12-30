@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchTriStateCheckboxView } from './patterns/views/PitchTriStateCheckbox'
 
-export const PitchTriStateCheckbox = createDomainPattern({"name": "PitchTriStateCheckbox", "group": "app-pitch", "title": "Review · Advertising agency", "preset": "special1"})
+export type { PitchTriStateCheckboxProps } from './patterns/views/PitchTriStateCheckbox'
+
+/** Review / Advertising agency. */
+export const PitchTriStateCheckbox = createPattern(PitchTriStateCheckboxView)

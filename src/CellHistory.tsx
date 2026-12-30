@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CellHistoryView } from './patterns/views/CellHistory'
 
-export const CellHistory = createPattern({"name": "CellHistory", "group": "data", "title": "History of significance"})
+export type { CellHistoryProps } from './patterns/views/CellHistory'
+
+/** History of significance. */
+export const CellHistory = createPattern(CellHistoryView)

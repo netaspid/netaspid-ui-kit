@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PageJumperView } from './patterns/views/PageJumper'
 
-export const PageJumper = createPattern({"name": "PageJumper", "group": "navigation", "title": "Number crossing", "preset": "pager"})
+export type { PageJumperProps } from './patterns/views/PageJumper'
+
+/** Number crossing. */
+export const PageJumper = createPattern(PageJumperView)

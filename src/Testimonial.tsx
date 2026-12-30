@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TestimonialView } from './patterns/views/Testimonial'
 
-export const Testimonial = createPattern({"name": "Testimonial", "group": "landing", "title": "Customer review"})
+export type { TestimonialProps } from './patterns/views/Testimonial'
+
+/** Customer review. */
+export const Testimonial = createPattern(TestimonialView)

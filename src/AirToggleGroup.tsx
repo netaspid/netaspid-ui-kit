@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirToggleGroupView } from './patterns/views/AirToggleGroup'
 
-export const AirToggleGroup = createDomainPattern({"name": "AirToggleGroup", "group": "app-air", "title": "Channels · Air quality", "preset": "special4"})
+export type { AirToggleGroupProps } from './patterns/views/AirToggleGroup'
+
+/** Channels / Air quality. */
+export const AirToggleGroup = createPattern(AirToggleGroupView)

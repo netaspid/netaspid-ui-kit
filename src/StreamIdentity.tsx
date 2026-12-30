@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamIdentityView } from './patterns/views/StreamIdentity'
 
-export const StreamIdentity = createDomainPattern({"name": "StreamIdentity", "group": "app-stream", "title": "Item details · Streaming", "preset": "identity"})
+export type { StreamIdentityProps } from './patterns/views/StreamIdentity'
+
+/** Item details / Streaming. */
+export const StreamIdentity = createPattern(StreamIdentityView)

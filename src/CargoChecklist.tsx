@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoChecklistView } from './patterns/views/CargoChecklist'
 
-export const CargoChecklist = createDomainPattern({"name": "CargoChecklist", "group": "app-cargo", "title": "Completeness check · Transportation", "preset": "quality"})
+export type { CargoChecklistProps } from './patterns/views/CargoChecklist'
+
+/** Completeness check / Transportation. */
+export const CargoChecklist = createPattern(CargoChecklistView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldJournalView } from './patterns/views/FieldJournal'
 
-export const FieldJournal = createDomainPattern({"name": "FieldJournal", "group": "app-field", "title": "Route history · On-site service", "preset": "log"})
+export type { FieldJournalProps } from './patterns/views/FieldJournal'
+
+/** Route history / On-site service. */
+export const FieldJournal = createPattern(FieldJournalView)

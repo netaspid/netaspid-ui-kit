@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintAvatarGroupView } from './patterns/views/PrintAvatarGroup'
 
-export const PrintAvatarGroup = createDomainPattern({"name": "PrintAvatarGroup", "group": "app-print", "title": "Team · Printing", "preset": "special4"})
+export type { PrintAvatarGroupProps } from './patterns/views/PrintAvatarGroup'
+
+/** Team / Printing. */
+export const PrintAvatarGroup = createPattern(PrintAvatarGroupView)

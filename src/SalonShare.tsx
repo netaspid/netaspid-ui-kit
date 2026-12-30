@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonShareView } from './patterns/views/SalonShare'
 
-export const SalonShare = createDomainPattern({"name": "SalonShare", "group": "app-salon", "title": "Metric breakdown · Salons and services", "preset": "split"})
+export type { SalonShareProps } from './patterns/views/SalonShare'
+
+/** Metric breakdown / Salons and services. */
+export const SalonShare = createPattern(SalonShareView)

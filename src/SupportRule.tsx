@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportRuleView } from './patterns/views/SupportRule'
 
-export const SupportRule = createDomainPattern({"name": "SupportRule", "group": "app-support", "title": "Selection rule · Support", "preset": "filter"})
+export type { SupportRuleProps } from './patterns/views/SupportRule'
+
+/** Selection rule / Support. */
+export const SupportRule = createPattern(SupportRuleView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseStageFacetView } from './patterns/views/ExpenseStageFacet'
 
-export const ExpenseStageFacet = createDomainPattern({"name": "ExpenseStageFacet", "group": "app-expense", "title": "Stage filter · Advance reports", "preset": "facet"})
+export type { ExpenseStageFacetProps } from './patterns/views/ExpenseStageFacet'
+
+/** Stage filter / Advance reports. */
+export const ExpenseStageFacet = createPattern(ExpenseStageFacetView)

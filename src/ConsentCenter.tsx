@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ConsentCenterView } from './patterns/views/ConsentCenter'
 
-export const ConsentCenter = createPattern({"name": "ConsentCenter", "group": "web", "title": "Consent centre", "preset": "tri"})
+export type { ConsentCenterProps } from './patterns/views/ConsentCenter'
+
+/** Consent centre. */
+export const ConsentCenter = createPattern(ConsentCenterView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoIdentityView } from './patterns/views/CargoIdentity'
 
-export const CargoIdentity = createDomainPattern({"name": "CargoIdentity", "group": "app-cargo", "title": "Item details · Transportation", "preset": "identity"})
+export type { CargoIdentityProps } from './patterns/views/CargoIdentity'
+
+/** Item details / Transportation. */
+export const CargoIdentity = createPattern(CargoIdentityView)

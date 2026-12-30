@@ -1,10 +1,6 @@
 # Link
 
-Supply an href, children and optionally a leading decorative icon. Standard anchor attributes and click events are supported. The browser handles navigation.
-
-[Props and types](../../src/Link.tsx)
-
-## Usage
+An anchor with a destination and optional decorative icon. Standard anchor attributes and events apply.
 
 ```tsx
 import { Link } from 'netaspid-ui-kit'

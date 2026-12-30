@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamShareView } from './patterns/views/StreamShare'
 
-export const StreamShare = createDomainPattern({"name": "StreamShare", "group": "app-stream", "title": "Metric breakdown · Streaming", "preset": "split"})
+export type { StreamShareProps } from './patterns/views/StreamShare'
+
+/** Metric breakdown / Streaming. */
+export const StreamShare = createPattern(StreamShareView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RangeSliderView } from './patterns/views/RangeSlider'
 
-export const RangeSlider = createPattern({"name": "RangeSlider", "group": "forms", "title": "Two limiters", "preset": "dual"})
+export type { RangeSliderProps } from './patterns/views/RangeSlider'
+
+/** Two limiters. */
+export const RangeSlider = createPattern(RangeSliderView)

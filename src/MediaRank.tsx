@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaRankView } from './patterns/views/MediaRank'
 
-export const MediaRank = createDomainPattern({"name": "MediaRank", "group": "app-media", "title": "Ranking · Media planning", "preset": "rank"})
+export type { MediaRankProps } from './patterns/views/MediaRank'
+
+/** Ranking / Media planning. */
+export const MediaRank = createPattern(MediaRankView)

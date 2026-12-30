@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillPairView } from './patterns/views/FulfillPair'
 
-export const FulfillPair = createDomainPattern({"name": "FulfillPair", "group": "app-fulfill", "title": "Record comparison · Warehouse and equipment", "preset": "compare"})
+export type { FulfillPairProps } from './patterns/views/FulfillPair'
+
+/** Record comparison / Warehouse and equipment. */
+export const FulfillPair = createPattern(FulfillPairView)

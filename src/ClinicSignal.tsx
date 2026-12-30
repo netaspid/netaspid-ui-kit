@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ClinicSignalView } from './patterns/views/ClinicSignal'
 
-export const ClinicSignal = createDomainPattern({"name": "ClinicSignal", "group": "app-clinic", "title": "Analytics dashboard · Enrollment in the clinic", "preset": "trend"})
+export type { ClinicSignalProps } from './patterns/views/ClinicSignal'
+
+/** Analytics dashboard / Enrollment in the clinic. */
+export const ClinicSignal = createPattern(ClinicSignalView)

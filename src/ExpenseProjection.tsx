@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseProjectionView } from './patterns/views/ExpenseProjection'
 
-export const ExpenseProjection = createDomainPattern({"name": "ExpenseProjection", "group": "app-expense", "title": "Period forecast · Advance reports", "preset": "forecast"})
+export type { ExpenseProjectionProps } from './patterns/views/ExpenseProjection'
+
+/** Period forecast / Advance reports. */
+export const ExpenseProjection = createPattern(ExpenseProjectionView)

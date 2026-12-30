@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableStageFacetView } from './patterns/views/TableStageFacet'
 
-export const TableStageFacet = createDomainPattern({"name": "TableStageFacet", "group": "app-table", "title": "Stage filter · Restaurant", "preset": "facet"})
+export type { TableStageFacetProps } from './patterns/views/TableStageFacet'
+
+/** Stage filter / Restaurant. */
+export const TableStageFacet = createPattern(TableStageFacetView)

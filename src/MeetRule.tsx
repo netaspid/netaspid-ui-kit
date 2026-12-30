@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetRuleView } from './patterns/views/MeetRule'
 
-export const MeetRule = createDomainPattern({"name": "MeetRule", "group": "app-meet", "title": "Selection rule · Negotiating", "preset": "filter"})
+export type { MeetRuleProps } from './patterns/views/MeetRule'
+
+/** Selection rule / Negotiating. */
+export const MeetRule = createPattern(MeetRuleView)

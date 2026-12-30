@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleBatchView } from './patterns/views/LocaleBatch'
 
-export const LocaleBatch = createDomainPattern({"name": "LocaleBatch", "group": "app-locale", "title": "Batch operation · Translations", "preset": "bulk"})
+export type { LocaleBatchProps } from './patterns/views/LocaleBatch'
+
+/** Batch operation / Translations. */
+export const LocaleBatch = createPattern(LocaleBatchView)

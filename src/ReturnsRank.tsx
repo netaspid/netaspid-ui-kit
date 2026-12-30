@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsRankView } from './patterns/views/ReturnsRank'
 
-export const ReturnsRank = createDomainPattern({"name": "ReturnsRank", "group": "app-returns", "title": "Ranking · Reverse logistics", "preset": "rank"})
+export type { ReturnsRankProps } from './patterns/views/ReturnsRank'
+
+/** Ranking / Reverse logistics. */
+export const ReturnsRank = createPattern(ReturnsRankView)

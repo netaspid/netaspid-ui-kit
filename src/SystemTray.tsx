@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SystemTrayView } from './patterns/views/SystemTray'
 
-export const SystemTray = createPattern({"name": "SystemTray", "group": "os", "title": "System tray"})
+export type { SystemTrayProps } from './patterns/views/SystemTray'
+
+/** System tray. */
+export const SystemTray = createPattern(SystemTrayView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AddressInputView } from './patterns/views/AddressInput'
 
-export const AddressInput = createPattern({"name": "AddressInput", "group": "forms", "title": "Composite address", "preset": "address"})
+export type { AddressInputProps } from './patterns/views/AddressInput'
+
+/** Composite address. */
+export const AddressInput = createPattern(AddressInputView)

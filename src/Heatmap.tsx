@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HeatmapView } from './patterns/views/Heatmap'
 
-export const Heatmap = createPattern({"name": "Heatmap", "group": "charts", "title": "Heat map"})
+export type { HeatmapProps } from './patterns/views/Heatmap'
+
+/** Heat map. */
+export const Heatmap = createPattern(HeatmapView)

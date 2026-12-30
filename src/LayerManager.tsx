@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LayerManagerView } from './patterns/views/LayerManager'
 
-export const LayerManager = createPattern({"name": "LayerManager", "group": "advanced", "title": "Canvas layers", "preset": "reorder"})
+export type { LayerManagerProps } from './patterns/views/LayerManager'
+
+/** Canvas layers. */
+export const LayerManager = createPattern(LayerManagerView)

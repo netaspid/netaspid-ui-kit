@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridProjectionView } from './patterns/views/GridProjection'
 
-export const GridProjection = createDomainPattern({"name": "GridProjection", "group": "app-grid", "title": "Period forecast · The power grid", "preset": "forecast"})
+export type { GridProjectionProps } from './patterns/views/GridProjection'
+
+/** Period forecast / The power grid. */
+export const GridProjection = createPattern(GridProjectionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierMetricView } from './patterns/views/CourierMetric'
 
-export const CourierMetric = createDomainPattern({"name": "CourierMetric", "group": "app-courier", "title": "Period indicator · Courier delivery", "preset": "metric"})
+export type { CourierMetricProps } from './patterns/views/CourierMetric'
+
+/** Period indicator / Courier delivery. */
+export const CourierMetric = createPattern(CourierMetricView)

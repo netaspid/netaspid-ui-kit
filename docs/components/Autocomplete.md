@@ -1,10 +1,6 @@
 # Autocomplete
 
-Select one item from a searchable list. Supply a label and options with a value and display label. Filtering matches labels and descriptions. The optional placeholder defaults to “Type part of a name”. Supports the same controlled and uncontrolled values as Select. Requires the HTML Popover API. `onChange(value)` receives the selected key.
-
-[Props and types](../../src/Autocomplete.tsx)
-
-## Usage
+A searchable dropdown that matches option labels and descriptions. `onChange` receives the selected key.
 
 ```tsx
 import { Autocomplete } from 'netaspid-ui-kit'

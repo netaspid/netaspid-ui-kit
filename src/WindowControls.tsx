@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WindowControlsView } from './patterns/views/WindowControls'
 
-export const WindowControls = createPattern({"name": "WindowControls", "group": "os", "title": "Window buttons", "preset": "tool"})
+export type { WindowControlsProps } from './patterns/views/WindowControls'
+
+/** Window buttons. */
+export const WindowControls = createPattern(WindowControlsView)

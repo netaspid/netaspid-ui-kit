@@ -1,10 +1,6 @@
 # Input
 
-A labeled text input with optional hint, error, leading icon and action. An error takes precedence over the hint. A missing ID is generated automatically. Standard input attributes are supported except size and children. Read the entered text from `event.target.value`.
-
-[Props and types](../../src/Input.tsx)
-
-## Usage
+A labeled input with optional hint, error, icon and action. The error takes precedence over the hint.
 
 ```tsx
 import { Input } from 'netaspid-ui-kit'

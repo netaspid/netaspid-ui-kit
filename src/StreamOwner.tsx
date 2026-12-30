@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamOwnerView } from './patterns/views/StreamOwner'
 
-export const StreamOwner = createDomainPattern({"name": "StreamOwner", "group": "app-stream", "title": "Assignee selection · Streaming", "preset": "assign"})
+export type { StreamOwnerProps } from './patterns/views/StreamOwner'
+
+/** Assignee selection / Streaming. */
+export const StreamOwner = createPattern(StreamOwnerView)

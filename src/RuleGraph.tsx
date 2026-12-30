@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RuleGraphView } from './patterns/views/RuleGraph'
 
-export const RuleGraph = createPattern({"name": "RuleGraph", "group": "advanced", "title": "Visual graph of rules", "preset": "net"})
+export type { RuleGraphProps } from './patterns/views/RuleGraph'
+
+/** Visual graph of rules. */
+export const RuleGraph = createPattern(RuleGraphView)

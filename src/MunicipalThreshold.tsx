@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalThresholdView } from './patterns/views/MunicipalThreshold'
 
-export const MunicipalThreshold = createDomainPattern({"name": "MunicipalThreshold", "group": "app-municipal", "title": "Threshold check · Urban services", "preset": "limit"})
+export type { MunicipalThresholdProps } from './patterns/views/MunicipalThreshold'
+
+/** Threshold check / Urban services. */
+export const MunicipalThreshold = createPattern(MunicipalThresholdView)

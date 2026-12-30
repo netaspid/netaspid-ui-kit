@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioChangesView } from './patterns/views/StudioChanges'
 
-export const StudioChanges = createDomainPattern({"name": "StudioChanges", "group": "app-studio", "title": "Change preview · Photo studios", "preset": "audit"})
+export type { StudioChangesProps } from './patterns/views/StudioChanges'
+
+/** Change preview / Photo studios. */
+export const StudioChanges = createPattern(StudioChangesView)

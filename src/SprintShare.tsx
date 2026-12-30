@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintShareView } from './patterns/views/SprintShare'
 
-export const SprintShare = createDomainPattern({"name": "SprintShare", "group": "app-sprint", "title": "Metric breakdown · Team resources", "preset": "split"})
+export type { SprintShareProps } from './patterns/views/SprintShare'
+
+/** Metric breakdown / Team resources. */
+export const SprintShare = createPattern(SprintShareView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorRelationView } from './patterns/views/AuthorRelation'
 
-export const AuthorRelation = createDomainPattern({"name": "AuthorRelation", "group": "app-author", "title": "Related item · Publisher", "preset": "relation"})
+export type { AuthorRelationProps } from './patterns/views/AuthorRelation'
+
+/** Related item / Publisher. */
+export const AuthorRelation = createPattern(AuthorRelationView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DocumentReviewView } from './patterns/views/DocumentReview'
 
-export const DocumentReview = createPattern({"name": "DocumentReview", "group": "scenarios", "title": "Editing and harmonization"})
+export type { DocumentReviewProps } from './patterns/views/DocumentReview'
+
+/** Editing and harmonization. */
+export const DocumentReview = createPattern(DocumentReviewView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotToggleGroupView } from './patterns/views/RobotToggleGroup'
 
-export const RobotToggleGroup = createDomainPattern({"name": "RobotToggleGroup", "group": "app-robot", "title": "Channels · Robotics", "preset": "special4"})
+export type { RobotToggleGroupProps } from './patterns/views/RobotToggleGroup'
+
+/** Channels / Robotics. */
+export const RobotToggleGroup = createPattern(RobotToggleGroupView)

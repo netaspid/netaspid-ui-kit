@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorMentionsView } from './patterns/views/AuthorMentions'
 
-export const AuthorMentions = createDomainPattern({"name": "AuthorMentions", "group": "app-author", "title": "Editing · Publisher", "preset": "special2"})
+export type { AuthorMentionsProps } from './patterns/views/AuthorMentions'
+
+/** Editing / Publisher. */
+export const AuthorMentions = createPattern(AuthorMentionsView)

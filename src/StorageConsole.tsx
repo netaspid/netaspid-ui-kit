@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StorageConsoleView } from './patterns/views/StorageConsole'
 
-export const StorageConsole = createPattern({"name": "StorageConsole", "group": "templates", "title": "CDS console"})
+export type { StorageConsoleProps } from './patterns/views/StorageConsole'
+
+/** CDS console. */
+export const StorageConsole = createPattern(StorageConsoleView)

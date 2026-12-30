@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseStageFacetView } from './patterns/views/LicenseStageFacet'
 
-export const LicenseStageFacet = createDomainPattern({"name": "LicenseStageFacet", "group": "app-license", "title": "Stage filter · Subscriptions and licences", "preset": "facet"})
+export type { LicenseStageFacetProps } from './patterns/views/LicenseStageFacet'
+
+/** Stage filter / Subscriptions and licences. */
+export const LicenseStageFacet = createPattern(LicenseStageFacetView)

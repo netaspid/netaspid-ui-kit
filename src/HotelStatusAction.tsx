@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelStatusActionView } from './patterns/views/HotelStatusAction'
 
-export const HotelStatusAction = createDomainPattern({"name": "HotelStatusAction", "group": "app-hotel", "title": "Status action · Hotels", "preset": "action"})
+export type { HotelStatusActionProps } from './patterns/views/HotelStatusAction'
+
+/** Status action / Hotels. */
+export const HotelStatusAction = createPattern(HotelStatusActionView)

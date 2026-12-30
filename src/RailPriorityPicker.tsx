@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailPriorityPickerView } from './patterns/views/RailPriorityPicker'
 
-export const RailPriorityPicker = createDomainPattern({"name": "RailPriorityPicker", "group": "app-rail", "title": "Urgentness · The railway", "preset": "special3"})
+export type { RailPriorityPickerProps } from './patterns/views/RailPriorityPicker'
+
+/** Urgentness / The railway. */
+export const RailPriorityPicker = createPattern(RailPriorityPickerView)

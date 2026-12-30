@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WaterUsageView } from './patterns/views/WaterUsage'
 
-export const WaterUsage = createPattern({"name": "WaterUsage", "group": "home", "title": "Water consumption", "preset": "stacks"})
+export type { WaterUsageProps } from './patterns/views/WaterUsage'
+
+/** Water consumption. */
+export const WaterUsage = createPattern(WaterUsageView)

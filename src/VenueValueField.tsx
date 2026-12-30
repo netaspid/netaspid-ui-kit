@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueValueFieldView } from './patterns/views/VenueValueField'
 
-export const VenueValueField = createDomainPattern({"name": "VenueValueField", "group": "app-venue", "title": "Baseline deviation · Tickets and events", "preset": "unit"})
+export type { VenueValueFieldProps } from './patterns/views/VenueValueField'
+
+/** Baseline deviation / Tickets and events. */
+export const VenueValueField = createPattern(VenueValueFieldView)

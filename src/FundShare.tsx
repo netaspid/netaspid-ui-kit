@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundShareView } from './patterns/views/FundShare'
 
-export const FundShare = createDomainPattern({"name": "FundShare", "group": "app-fund", "title": "Metric breakdown · Charity", "preset": "split"})
+export type { FundShareProps } from './patterns/views/FundShare'
+
+/** Metric breakdown / Charity. */
+export const FundShare = createPattern(FundShareView)

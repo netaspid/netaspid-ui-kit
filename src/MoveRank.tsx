@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveRankView } from './patterns/views/MoveRank'
 
-export const MoveRank = createDomainPattern({"name": "MoveRank", "group": "app-move", "title": "Ranking · Relocations", "preset": "rank"})
+export type { MoveRankProps } from './patterns/views/MoveRank'
+
+/** Ranking / Relocations. */
+export const MoveRank = createPattern(MoveRankView)

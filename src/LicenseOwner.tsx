@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseOwnerView } from './patterns/views/LicenseOwner'
 
-export const LicenseOwner = createDomainPattern({"name": "LicenseOwner", "group": "app-license", "title": "Assignee selection · Subscriptions and licences", "preset": "assign"})
+export type { LicenseOwnerProps } from './patterns/views/LicenseOwner'
+
+/** Assignee selection / Subscriptions and licences. */
+export const LicenseOwner = createPattern(LicenseOwnerView)

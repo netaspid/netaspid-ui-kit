@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudShareView } from './patterns/views/CloudShare'
 
-export const CloudShare = createDomainPattern({"name": "CloudShare", "group": "app-cloud", "title": "Metric breakdown · Cloud resources", "preset": "split"})
+export type { CloudShareProps } from './patterns/views/CloudShare'
+
+/** Metric breakdown / Cloud resources. */
+export const CloudShare = createPattern(CloudShareView)

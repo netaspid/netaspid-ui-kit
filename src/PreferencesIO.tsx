@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PreferencesIOView } from './patterns/views/PreferencesIO'
 
-export const PreferencesIO = createPattern({"name": "PreferencesIO", "group": "advanced", "title": "Profile settings"})
+export type { PreferencesIOProps } from './patterns/views/PreferencesIO'
+
+/** Profile settings. */
+export const PreferencesIO = createPattern(PreferencesIOView)

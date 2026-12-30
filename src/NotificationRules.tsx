@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NotificationRulesView } from './patterns/views/NotificationRules'
 
-export const NotificationRules = createPattern({"name": "NotificationRules", "group": "patterns", "title": "Notification rules", "preset": "tri"})
+export type { NotificationRulesProps } from './patterns/views/NotificationRules'
+
+/** Notification rules. */
+export const NotificationRules = createPattern(NotificationRulesView)

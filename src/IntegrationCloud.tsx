@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IntegrationCloudView } from './patterns/views/IntegrationCloud'
 
-export const IntegrationCloud = createPattern({"name": "IntegrationCloud", "group": "landing", "title": "Integration", "preset": "net"})
+export type { IntegrationCloudProps } from './patterns/views/IntegrationCloud'
+
+/** Integration. */
+export const IntegrationCloud = createPattern(IntegrationCloudView)

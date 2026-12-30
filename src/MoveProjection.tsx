@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveProjectionView } from './patterns/views/MoveProjection'
 
-export const MoveProjection = createDomainPattern({"name": "MoveProjection", "group": "app-move", "title": "Period forecast · Relocations", "preset": "forecast"})
+export type { MoveProjectionProps } from './patterns/views/MoveProjection'
+
+/** Period forecast / Relocations. */
+export const MoveProjection = createPattern(MoveProjectionView)

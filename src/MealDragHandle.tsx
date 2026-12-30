@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealDragHandleView } from './patterns/views/MealDragHandle'
 
-export const MealDragHandle = createDomainPattern({"name": "MealDragHandle", "group": "app-meal", "title": "Stops · Delivery of food", "preset": "special4"})
+export type { MealDragHandleProps } from './patterns/views/MealDragHandle'
+
+/** Stops / Delivery of food. */
+export const MealDragHandle = createPattern(MealDragHandleView)

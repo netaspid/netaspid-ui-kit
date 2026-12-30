@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountThresholdView } from './patterns/views/AccountThreshold'
 
-export const AccountThreshold = createDomainPattern({"name": "AccountThreshold", "group": "app-account", "title": "Threshold check · Banking", "preset": "limit"})
+export type { AccountThresholdProps } from './patterns/views/AccountThreshold'
+
+/** Threshold check / Banking. */
+export const AccountThreshold = createPattern(AccountThresholdView)

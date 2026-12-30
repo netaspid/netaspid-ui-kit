@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildPairView } from './patterns/views/BuildPair'
 
-export const BuildPair = createDomainPattern({"name": "BuildPair", "group": "app-build", "title": "Record comparison · Assembling systems", "preset": "compare"})
+export type { BuildPairProps } from './patterns/views/BuildPair'
+
+/** Record comparison / Assembling systems. */
+export const BuildPair = createPattern(BuildPairView)

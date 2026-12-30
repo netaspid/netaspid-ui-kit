@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateBatchView } from './patterns/views/EstateBatch'
 
-export const EstateBatch = createDomainPattern({"name": "EstateBatch", "group": "app-estate", "title": "Batch operation · Real estate", "preset": "bulk"})
+export type { EstateBatchProps } from './patterns/views/EstateBatch'
+
+/** Batch operation / Real estate. */
+export const EstateBatch = createPattern(EstateBatchView)

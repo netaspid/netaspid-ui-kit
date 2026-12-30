@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyThresholdView } from './patterns/views/PolicyThreshold'
 
-export const PolicyThreshold = createDomainPattern({"name": "PolicyThreshold", "group": "app-policy", "title": "Threshold check · Insurance", "preset": "limit"})
+export type { PolicyThresholdProps } from './patterns/views/PolicyThreshold'
+
+/** Threshold check / Insurance. */
+export const PolicyThreshold = createPattern(PolicyThresholdView)

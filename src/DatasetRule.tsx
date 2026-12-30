@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetRuleView } from './patterns/views/DatasetRule'
 
-export const DatasetRule = createDomainPattern({"name": "DatasetRule", "group": "app-dataset", "title": "Selection rule · Data markup", "preset": "filter"})
+export type { DatasetRuleProps } from './patterns/views/DatasetRule'
+
+/** Selection rule / Data markup. */
+export const DatasetRule = createPattern(DatasetRuleView)

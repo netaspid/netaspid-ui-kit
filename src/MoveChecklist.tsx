@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveChecklistView } from './patterns/views/MoveChecklist'
 
-export const MoveChecklist = createDomainPattern({"name": "MoveChecklist", "group": "app-move", "title": "Completeness check · Relocations", "preset": "quality"})
+export type { MoveChecklistProps } from './patterns/views/MoveChecklist'
+
+/** Completeness check / Relocations. */
+export const MoveChecklist = createPattern(MoveChecklistView)

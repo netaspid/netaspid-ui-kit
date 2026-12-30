@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaPercentInputView } from './patterns/views/MediaPercentInput'
 
-export const MediaPercentInput = createDomainPattern({"name": "MediaPercentInput", "group": "app-media", "title": "Share · Media planning", "preset": "special1"})
+export type { MediaPercentInputProps } from './patterns/views/MediaPercentInput'
+
+/** Share / Media planning. */
+export const MediaPercentInput = createPattern(MediaPercentInputView)

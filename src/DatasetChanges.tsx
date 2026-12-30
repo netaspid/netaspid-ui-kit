@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetChangesView } from './patterns/views/DatasetChanges'
 
-export const DatasetChanges = createDomainPattern({"name": "DatasetChanges", "group": "app-dataset", "title": "Change preview · Data markup", "preset": "audit"})
+export type { DatasetChangesProps } from './patterns/views/DatasetChanges'
+
+/** Change preview / Data markup. */
+export const DatasetChanges = createPattern(DatasetChangesView)

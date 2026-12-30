@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ResizablePaneView } from './patterns/views/ResizablePane'
 
-export const ResizablePane = createPattern({"name": "ResizablePane", "group": "advanced", "title": "Variable panels"})
+export type { ResizablePaneProps } from './patterns/views/ResizablePane'
+
+/** Variable panels. */
+export const ResizablePane = createPattern(ResizablePaneView)

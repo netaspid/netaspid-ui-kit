@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AutomationRuleView } from './patterns/views/AutomationRule'
 
-export const AutomationRule = createPattern({"name": "AutomationRule", "group": "home", "title": "Automation rule"})
+export type { AutomationRuleProps } from './patterns/views/AutomationRule'
+
+/** Automation rule. */
+export const AutomationRule = createPattern(AutomationRuleView)

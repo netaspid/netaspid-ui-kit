@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportRelationView } from './patterns/views/SupportRelation'
 
-export const SupportRelation = createDomainPattern({"name": "SupportRelation", "group": "app-support", "title": "Related item · Support", "preset": "relation"})
+export type { SupportRelationProps } from './patterns/views/SupportRelation'
+
+/** Related item / Support. */
+export const SupportRelation = createPattern(SupportRelationView)

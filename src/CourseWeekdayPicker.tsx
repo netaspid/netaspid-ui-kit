@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseWeekdayPickerView } from './patterns/views/CourseWeekdayPicker'
 
-export const CourseWeekdayPicker = createDomainPattern({"name": "CourseWeekdayPicker", "group": "app-course", "title": "Repeat · Online learning", "preset": "special2"})
+export type { CourseWeekdayPickerProps } from './patterns/views/CourseWeekdayPicker'
+
+/** Recurrence / Online learning. */
+export const CourseWeekdayPicker = createPattern(CourseWeekdayPickerView)

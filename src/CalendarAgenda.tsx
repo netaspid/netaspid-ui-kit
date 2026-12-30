@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CalendarAgendaView } from './patterns/views/CalendarAgenda'
 
-export const CalendarAgenda = createPattern({"name": "CalendarAgenda", "group": "patterns", "title": "Schedule", "preset": "feed"})
+export type { CalendarAgendaProps } from './patterns/views/CalendarAgenda'
+
+/** Schedule. */
+export const CalendarAgenda = createPattern(CalendarAgendaView)

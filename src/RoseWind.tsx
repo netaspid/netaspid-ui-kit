@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RoseWindView } from './patterns/views/RoseWind'
 
-export const RoseWind = createPattern({"name": "RoseWind", "group": "charts", "title": "The wind rose", "preset": "rose"})
+export type { RoseWindProps } from './patterns/views/RoseWind'
+
+/** The wind rose. */
+export const RoseWind = createPattern(RoseWindView)

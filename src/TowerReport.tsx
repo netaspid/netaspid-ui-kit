@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerReportView } from './patterns/views/TowerReport'
 
-export const TowerReport = createDomainPattern({"name": "TowerReport", "group": "app-tower", "title": "Field export · Telecom", "preset": "report"})
+export type { TowerReportProps } from './patterns/views/TowerReport'
+
+/** Export report / Telecom. */
+export const TowerReport = createPattern(TowerReportView)

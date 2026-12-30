@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetBatchView } from './patterns/views/DatasetBatch'
 
-export const DatasetBatch = createDomainPattern({"name": "DatasetBatch", "group": "app-dataset", "title": "Batch operation · Data markup", "preset": "bulk"})
+export type { DatasetBatchProps } from './patterns/views/DatasetBatch'
+
+/** Batch operation / Data markup. */
+export const DatasetBatch = createPattern(DatasetBatchView)

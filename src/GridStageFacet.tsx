@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridStageFacetView } from './patterns/views/GridStageFacet'
 
-export const GridStageFacet = createDomainPattern({"name": "GridStageFacet", "group": "app-grid", "title": "Stage filter · The power grid", "preset": "facet"})
+export type { GridStageFacetProps } from './patterns/views/GridStageFacet'
+
+/** Stage filter / The power grid. */
+export const GridStageFacet = createPattern(GridStageFacetView)

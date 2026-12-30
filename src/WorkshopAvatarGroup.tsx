@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopAvatarGroupView } from './patterns/views/WorkshopAvatarGroup'
 
-export const WorkshopAvatarGroup = createDomainPattern({"name": "WorkshopAvatarGroup", "group": "app-workshop", "title": "Team · Production", "preset": "special4"})
+export type { WorkshopAvatarGroupProps } from './patterns/views/WorkshopAvatarGroup'
+
+/** Team / Production. */
+export const WorkshopAvatarGroup = createPattern(WorkshopAvatarGroupView)

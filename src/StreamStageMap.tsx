@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamStageMapView } from './patterns/views/StreamStageMap'
 
-export const StreamStageMap = createDomainPattern({"name": "StreamStageMap", "group": "app-stream", "title": "Transition matrix · Streaming", "preset": "matrix"})
+export type { StreamStageMapProps } from './patterns/views/StreamStageMap'
+
+/** Transition matrix / Streaming. */
+export const StreamStageMap = createPattern(StreamStageMapView)

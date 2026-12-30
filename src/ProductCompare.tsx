@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProductCompareView } from './patterns/views/ProductCompare'
 
-export const ProductCompare = createPattern({"name": "ProductCompare", "group": "shop", "title": "Differences in options", "preset": "diff"})
+export type { ProductCompareProps } from './patterns/views/ProductCompare'
+
+/** Differences in options. */
+export const ProductCompare = createPattern(ProductCompareView)

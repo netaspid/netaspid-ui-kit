@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintBatchView } from './patterns/views/SprintBatch'
 
-export const SprintBatch = createDomainPattern({"name": "SprintBatch", "group": "app-sprint", "title": "Batch operation · Team resources", "preset": "bulk"})
+export type { SprintBatchProps } from './patterns/views/SprintBatch'
+
+/** Batch operation / Team resources. */
+export const SprintBatch = createPattern(SprintBatchView)

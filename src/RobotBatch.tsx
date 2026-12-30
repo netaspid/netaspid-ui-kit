@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotBatchView } from './patterns/views/RobotBatch'
 
-export const RobotBatch = createDomainPattern({"name": "RobotBatch", "group": "app-robot", "title": "Batch operation · Robotics", "preset": "bulk"})
+export type { RobotBatchProps } from './patterns/views/RobotBatch'
+
+/** Batch operation / Robotics. */
+export const RobotBatch = createPattern(RobotBatchView)

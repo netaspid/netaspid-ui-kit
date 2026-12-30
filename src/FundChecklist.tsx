@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FundChecklistView } from './patterns/views/FundChecklist'
 
-export const FundChecklist = createDomainPattern({"name": "FundChecklist", "group": "app-fund", "title": "Completeness check · Charity", "preset": "quality"})
+export type { FundChecklistProps } from './patterns/views/FundChecklist'
+
+/** Completeness check / Charity. */
+export const FundChecklist = createPattern(FundChecklistView)

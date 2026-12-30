@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillSelectionTotalView } from './patterns/views/FulfillSelectionTotal'
 
-export const FulfillSelectionTotal = createDomainPattern({"name": "FulfillSelectionTotal", "group": "app-fulfill", "title": "Selection total · Warehouse and equipment", "preset": "sum"})
+export type { FulfillSelectionTotalProps } from './patterns/views/FulfillSelectionTotal'
+
+/** Selection total / Warehouse and equipment. */
+export const FulfillSelectionTotal = createPattern(FulfillSelectionTotalView)

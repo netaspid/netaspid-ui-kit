@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { EstateMetricView } from './patterns/views/EstateMetric'
 
-export const EstateMetric = createDomainPattern({"name": "EstateMetric", "group": "app-estate", "title": "Period indicator · Real estate", "preset": "metric"})
+export type { EstateMetricProps } from './patterns/views/EstateMetric'
+
+/** Period indicator / Real estate. */
+export const EstateMetric = createPattern(EstateMetricView)

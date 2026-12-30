@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ToggleButtonView } from './patterns/views/ToggleButton'
 
-export const ToggleButton = createPattern({"name": "ToggleButton", "group": "basic", "title": "Fixed button", "preset": "toggle"})
+export type { ToggleButtonProps } from './patterns/views/ToggleButton'
+
+/** Fixed button. */
+export const ToggleButton = createPattern(ToggleButtonView)

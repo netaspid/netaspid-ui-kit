@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintStageMapView } from './patterns/views/SprintStageMap'
 
-export const SprintStageMap = createDomainPattern({"name": "SprintStageMap", "group": "app-sprint", "title": "Transition matrix · Team resources", "preset": "matrix"})
+export type { SprintStageMapProps } from './patterns/views/SprintStageMap'
+
+/** Transition matrix / Team resources. */
+export const SprintStageMap = createPattern(SprintStageMapView)

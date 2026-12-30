@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailTransferView } from './patterns/views/RailTransfer'
 
-export const RailTransfer = createDomainPattern({"name": "RailTransfer", "group": "app-rail", "title": "Ownership transfer · The railway", "preset": "handoff"})
+export type { RailTransferProps } from './patterns/views/RailTransfer'
+
+/** Ownership transfer / The railway. */
+export const RailTransfer = createPattern(RailTransferView)

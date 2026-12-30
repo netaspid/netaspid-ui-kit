@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SkeletonCardView } from './patterns/views/SkeletonCard'
 
-export const SkeletonCard = createPattern({"name": "SkeletonCard", "group": "feedback", "title": "Skeleton cards", "preset": "loading"})
+export type { SkeletonCardProps } from './patterns/views/SkeletonCard'
+
+/** Skeleton cards. */
+export const SkeletonCard = createPattern(SkeletonCardView)

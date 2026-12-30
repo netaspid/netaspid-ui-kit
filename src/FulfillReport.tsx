@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillReportView } from './patterns/views/FulfillReport'
 
-export const FulfillReport = createDomainPattern({"name": "FulfillReport", "group": "app-fulfill", "title": "Field export · Warehouse and equipment", "preset": "report"})
+export type { FulfillReportProps } from './patterns/views/FulfillReport'
+
+/** Export report / Warehouse and equipment. */
+export const FulfillReport = createPattern(FulfillReportView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonCalendarGridView } from './patterns/views/SalonCalendarGrid'
 
-export const SalonCalendarGrid = createDomainPattern({"name": "SalonCalendarGrid", "group": "app-salon", "title": "Calendar · Salons and services", "preset": "special1"})
+export type { SalonCalendarGridProps } from './patterns/views/SalonCalendarGrid'
+
+/** Calendar / Salons and services. */
+export const SalonCalendarGrid = createPattern(SalonCalendarGridView)

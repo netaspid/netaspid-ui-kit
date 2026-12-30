@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardIdentityView } from './patterns/views/OnboardIdentity'
 
-export const OnboardIdentity = createDomainPattern({"name": "OnboardIdentity", "group": "app-onboard", "title": "Item details · Staff adaptation", "preset": "identity"})
+export type { OnboardIdentityProps } from './patterns/views/OnboardIdentity'
+
+/** Item details / Staff adaptation. */
+export const OnboardIdentity = createPattern(OnboardIdentityView)

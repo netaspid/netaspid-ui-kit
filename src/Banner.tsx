@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BannerView } from './patterns/views/Banner'
 
-export const Banner = createPattern({"name": "Banner", "group": "feedback", "title": "Banner"})
+export type { BannerProps } from './patterns/views/Banner'
+
+/** Banner. */
+export const Banner = createPattern(BannerView)

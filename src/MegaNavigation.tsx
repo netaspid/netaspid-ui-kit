@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MegaNavigationView } from './patterns/views/MegaNavigation'
 
-export const MegaNavigation = createPattern({"name": "MegaNavigation", "group": "navigation", "title": "Big menu", "preset": "menu"})
+export type { MegaNavigationProps } from './patterns/views/MegaNavigation'
+
+/** Big menu. */
+export const MegaNavigation = createPattern(MegaNavigationView)

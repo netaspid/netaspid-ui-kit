@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudBatchView } from './patterns/views/CloudBatch'
 
-export const CloudBatch = createDomainPattern({"name": "CloudBatch", "group": "app-cloud", "title": "Batch operation · Cloud resources", "preset": "bulk"})
+export type { CloudBatchProps } from './patterns/views/CloudBatch'
+
+/** Batch operation / Cloud resources. */
+export const CloudBatch = createPattern(CloudBatchView)

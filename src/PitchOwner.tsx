@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchOwnerView } from './patterns/views/PitchOwner'
 
-export const PitchOwner = createDomainPattern({"name": "PitchOwner", "group": "app-pitch", "title": "Assignee selection · Advertising agency", "preset": "assign"})
+export type { PitchOwnerProps } from './patterns/views/PitchOwner'
+
+/** Assignee selection / Advertising agency. */
+export const PitchOwner = createPattern(PitchOwnerView)

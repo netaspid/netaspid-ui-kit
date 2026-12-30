@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EquipmentMapView } from './patterns/views/EquipmentMap'
 
-export const EquipmentMap = createPattern({"name": "EquipmentMap", "group": "scenarios", "title": "Equipment map"})
+export type { EquipmentMapProps } from './patterns/views/EquipmentMap'
+
+/** Equipment map. */
+export const EquipmentMap = createPattern(EquipmentMapView)

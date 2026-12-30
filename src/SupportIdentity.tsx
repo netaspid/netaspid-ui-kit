@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupportIdentityView } from './patterns/views/SupportIdentity'
 
-export const SupportIdentity = createDomainPattern({"name": "SupportIdentity", "group": "app-support", "title": "Item details · Support", "preset": "identity"})
+export type { SupportIdentityProps } from './patterns/views/SupportIdentity'
+
+/** Item details / Support. */
+export const SupportIdentity = createPattern(SupportIdentityView)

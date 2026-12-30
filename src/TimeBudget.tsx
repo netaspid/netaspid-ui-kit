@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimeBudgetView } from './patterns/views/TimeBudget'
 
-export const TimeBudget = createPattern({"name": "TimeBudget", "group": "patterns", "title": "Budget time", "preset": "range"})
+export type { TimeBudgetProps } from './patterns/views/TimeBudget'
+
+/** Budget time. */
+export const TimeBudget = createPattern(TimeBudgetView)

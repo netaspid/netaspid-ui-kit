@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LibraryRangeSliderView } from './patterns/views/LibraryRangeSlider'
 
-export const LibraryRangeSlider = createDomainPattern({"name": "LibraryRangeSlider", "group": "app-library", "title": "Boundaries · Library", "preset": "special2"})
+export type { LibraryRangeSliderProps } from './patterns/views/LibraryRangeSlider'
+
+/** Boundaries / Library. */
+export const LibraryRangeSlider = createPattern(LibraryRangeSliderView)

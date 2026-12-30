@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MovePairView } from './patterns/views/MovePair'
 
-export const MovePair = createDomainPattern({"name": "MovePair", "group": "app-move", "title": "Record comparison · Relocations", "preset": "compare"})
+export type { MovePairProps } from './patterns/views/MovePair'
+
+/** Record comparison / Relocations. */
+export const MovePair = createPattern(MovePairView)

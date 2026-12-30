@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SortStackView } from './patterns/views/SortStack'
 
-export const SortStack = createPattern({"name": "SortStack", "group": "data", "title": "Sorting by level"})
+export type { SortStackProps } from './patterns/views/SortStack'
+
+/** Sorting by level. */
+export const SortStack = createPattern(SortStackView)

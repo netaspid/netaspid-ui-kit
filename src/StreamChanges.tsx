@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamChangesView } from './patterns/views/StreamChanges'
 
-export const StreamChanges = createDomainPattern({"name": "StreamChanges", "group": "app-stream", "title": "Change preview · Streaming", "preset": "audit"})
+export type { StreamChangesProps } from './patterns/views/StreamChanges'
+
+/** Change preview / Streaming. */
+export const StreamChanges = createPattern(StreamChangesView)

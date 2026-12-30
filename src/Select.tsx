@@ -4,22 +4,35 @@ import { Icon } from './Icon'
 import { OptionList } from './OptionList'
 import type { SelectOptionData } from './SelectOption'
 
+/** Props for Select. */
 export interface SelectProps {
+  /** Options in display order. */
   options: readonly SelectOptionData[]
+  /** Label for the control. */
   label: string
+  /** Text displayed before a selection. */
   placeholder?: string
+  /** Disable user interaction. */
   disabled?: boolean
+  /** Current controlled value. */
   value?: string
+  /** Initial value for uncontrolled use. */
   defaultValue?: string
+  /** Called with the new value after a user edit. */
   onChange?: (value: string) => void
 }
 
+/** Props for ChoiceField. */
 export interface ChoiceFieldProps extends Omit<SelectProps, 'value' | 'defaultValue' | 'onChange'> {
+  /** Selected option values. */
   selected: readonly string[]
+  /** Called with the activated item value. */
   onSelect: (value: string) => void
+  /** Enable multiple selection. */
   multiple?: boolean
 }
 
+/** Filter and select items in a shared choice field. */
 export function ChoiceField({ options, label, placeholder: customPlaceholder, disabled,
   selected, onSelect, multiple }: ChoiceFieldProps) {
   const { translate: t } = useLocale()
@@ -58,7 +71,7 @@ export function ChoiceField({ options, label, placeholder: customPlaceholder, di
         <span>{multiple ? choices.length : Math.max(0, options.indexOf(choices[0]) + 1)} / {options.length}</span>
       </div>
       <button type="button" ref={trigger} className="ns-choice-trigger" disabled={disabled}
-        aria-label={label + ' · ' + (choices[0]?.label ?? placeholder)}
+        aria-label={label + ' | ' + (choices[0]?.label ?? placeholder)}
         aria-haspopup="listbox" aria-expanded={open} aria-controls={panelId}
         onClick={() => open ? close() : show()}
         onKeyDown={event => {
@@ -95,6 +108,7 @@ export function ChoiceField({ options, label, placeholder: customPlaceholder, di
   )
 }
 
+/** Choose one option from a list. */
 export function Select({ value, defaultValue, onChange, ...props }: SelectProps) {
   const [current, setCurrent] = useState(defaultValue)
   const selected = value ?? current

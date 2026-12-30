@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleMetricView } from './patterns/views/LocaleMetric'
 
-export const LocaleMetric = createDomainPattern({"name": "LocaleMetric", "group": "app-locale", "title": "Period indicator · Translations", "preset": "metric"})
+export type { LocaleMetricProps } from './patterns/views/LocaleMetric'
+
+/** Period indicator / Translations. */
+export const LocaleMetric = createPattern(LocaleMetricView)

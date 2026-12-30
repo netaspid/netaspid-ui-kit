@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AccessMatrixView } from './patterns/views/AccessMatrix'
 
-export const AccessMatrix = createPattern({"name": "AccessMatrix", "group": "scenarios", "title": "Rights and inheritance"})
+export type { AccessMatrixProps } from './patterns/views/AccessMatrix'
+
+/** Rights and inheritance. */
+export const AccessMatrix = createPattern(AccessMatrixView)

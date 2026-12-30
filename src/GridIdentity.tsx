@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridIdentityView } from './patterns/views/GridIdentity'
 
-export const GridIdentity = createDomainPattern({"name": "GridIdentity", "group": "app-grid", "title": "Item details · The power grid", "preset": "identity"})
+export type { GridIdentityProps } from './patterns/views/GridIdentity'
+
+/** Item details / The power grid. */
+export const GridIdentity = createPattern(GridIdentityView)

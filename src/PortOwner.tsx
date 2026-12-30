@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortOwnerView } from './patterns/views/PortOwner'
 
-export const PortOwner = createDomainPattern({"name": "PortOwner", "group": "app-port", "title": "Assignee selection · Maritime logistics", "preset": "assign"})
+export type { PortOwnerProps } from './patterns/views/PortOwner'
+
+/** Assignee selection / Maritime logistics. */
+export const PortOwner = createPattern(PortOwnerView)

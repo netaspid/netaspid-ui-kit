@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { HostMappingView } from './patterns/views/HostMapping'
 
-export const HostMapping = createPattern({"name": "HostMapping", "group": "infrastructure", "title": "Access to nodes", "preset": "matrix"})
+export type { HostMappingProps } from './patterns/views/HostMapping'
+
+/** Access to nodes. */
+export const HostMapping = createPattern(HostMappingView)

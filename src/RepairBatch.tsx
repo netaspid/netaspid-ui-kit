@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairBatchView } from './patterns/views/RepairBatch'
 
-export const RepairBatch = createDomainPattern({"name": "RepairBatch", "group": "app-repair", "title": "Batch operation · Repair of machinery", "preset": "bulk"})
+export type { RepairBatchProps } from './patterns/views/RepairBatch'
+
+/** Batch operation / Repair of machinery. */
+export const RepairBatch = createPattern(RepairBatchView)

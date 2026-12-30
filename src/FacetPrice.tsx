@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FacetPriceView } from './patterns/views/FacetPrice'
 
-export const FacetPrice = createPattern({"name": "FacetPrice", "group": "shop", "title": "Price filter", "preset": "dual"})
+export type { FacetPriceProps } from './patterns/views/FacetPrice'
+
+/** Price filter. */
+export const FacetPrice = createPattern(FacetPriceView)

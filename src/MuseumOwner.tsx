@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumOwnerView } from './patterns/views/MuseumOwner'
 
-export const MuseumOwner = createDomainPattern({"name": "MuseumOwner", "group": "app-museum", "title": "Assignee selection · Museum funds", "preset": "assign"})
+export type { MuseumOwnerProps } from './patterns/views/MuseumOwner'
+
+/** Assignee selection / Museum funds. */
+export const MuseumOwner = createPattern(MuseumOwnerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumSignalView } from './patterns/views/MuseumSignal'
 
-export const MuseumSignal = createDomainPattern({"name": "MuseumSignal", "group": "app-museum", "title": "Analytics dashboard · Museum funds", "preset": "trend"})
+export type { MuseumSignalProps } from './patterns/views/MuseumSignal'
+
+/** Analytics dashboard / Museum funds. */
+export const MuseumSignal = createPattern(MuseumSignalView)

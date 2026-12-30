@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumPersonPickerView } from './patterns/views/MuseumPersonPicker'
 
-export const MuseumPersonPicker = createDomainPattern({"name": "MuseumPersonPicker", "group": "app-museum", "title": "Expert · Museum funds", "preset": "special5"})
+export type { MuseumPersonPickerProps } from './patterns/views/MuseumPersonPicker'
+
+/** Expert / Museum funds. */
+export const MuseumPersonPicker = createPattern(MuseumPersonPickerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudRangeSliderView } from './patterns/views/CloudRangeSlider'
 
-export const CloudRangeSlider = createDomainPattern({"name": "CloudRangeSlider", "group": "app-cloud", "title": "Boundaries · Cloud resources", "preset": "special2"})
+export type { CloudRangeSliderProps } from './patterns/views/CloudRangeSlider'
+
+/** Boundaries / Cloud resources. */
+export const CloudRangeSlider = createPattern(CloudRangeSliderView)

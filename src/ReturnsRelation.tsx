@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsRelationView } from './patterns/views/ReturnsRelation'
 
-export const ReturnsRelation = createDomainPattern({"name": "ReturnsRelation", "group": "app-returns", "title": "Related item · Reverse logistics", "preset": "relation"})
+export type { ReturnsRelationProps } from './patterns/views/ReturnsRelation'
+
+/** Related item / Reverse logistics. */
+export const ReturnsRelation = createPattern(ReturnsRelationView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { InviteFieldView } from './patterns/views/InviteField'
 
-export const InviteField = createPattern({"name": "InviteField", "group": "landing", "title": "Request for an invitation", "preset": "email"})
+export type { InviteFieldProps } from './patterns/views/InviteField'
+
+/** Request for an invitation. */
+export const InviteField = createPattern(InviteFieldView)

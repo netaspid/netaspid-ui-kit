@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseRichTextToolbarView } from './patterns/views/ExpenseRichTextToolbar'
 
-export const ExpenseRichTextToolbar = createDomainPattern({"name": "ExpenseRichTextToolbar", "group": "app-expense", "title": "Note · Advance reports", "preset": "special4"})
+export type { ExpenseRichTextToolbarProps } from './patterns/views/ExpenseRichTextToolbar'
+
+/** Note / Advance reports. */
+export const ExpenseRichTextToolbar = createPattern(ExpenseRichTextToolbarView)

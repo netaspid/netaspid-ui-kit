@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldItemStepperView } from './patterns/views/FieldItemStepper'
 
-export const FieldItemStepper = createDomainPattern({"name": "FieldItemStepper", "group": "app-field", "title": "Number of seats · On-site service", "preset": "special5"})
+export type { FieldItemStepperProps } from './patterns/views/FieldItemStepper'
+
+/** Number of seats / On-site service. */
+export const FieldItemStepper = createPattern(FieldItemStepperView)

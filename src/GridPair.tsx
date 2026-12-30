@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridPairView } from './patterns/views/GridPair'
 
-export const GridPair = createDomainPattern({"name": "GridPair", "group": "app-grid", "title": "Record comparison · The power grid", "preset": "compare"})
+export type { GridPairProps } from './patterns/views/GridPair'
+
+/** Record comparison / The power grid. */
+export const GridPair = createPattern(GridPairView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MasterDetailView } from './patterns/views/MasterDetail'
 
-export const MasterDetail = createPattern({"name": "MasterDetail", "group": "data", "title": "Two related areas"})
+export type { MasterDetailProps } from './patterns/views/MasterDetail'
+
+/** Two related areas. */
+export const MasterDetail = createPattern(MasterDetailView)

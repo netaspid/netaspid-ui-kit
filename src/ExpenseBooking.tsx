@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ExpenseBookingView } from './patterns/views/ExpenseBooking'
 
-export const ExpenseBooking = createDomainPattern({"name": "ExpenseBooking", "group": "app-expense", "title": "Scheduled action · Advance reports", "preset": "plan"})
+export type { ExpenseBookingProps } from './patterns/views/ExpenseBooking'
+
+/** Scheduled action / Advance reports. */
+export const ExpenseBooking = createPattern(ExpenseBookingView)

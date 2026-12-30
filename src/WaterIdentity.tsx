@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterIdentityView } from './patterns/views/WaterIdentity'
 
-export const WaterIdentity = createDomainPattern({"name": "WaterIdentity", "group": "app-water", "title": "Item details · Water supply", "preset": "identity"})
+export type { WaterIdentityProps } from './patterns/views/WaterIdentity'
+
+/** Item details / Water supply. */
+export const WaterIdentity = createPattern(WaterIdentityView)

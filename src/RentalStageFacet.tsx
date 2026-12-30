@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalStageFacetView } from './patterns/views/RentalStageFacet'
 
-export const RentalStageFacet = createDomainPattern({"name": "RentalStageFacet", "group": "app-rental", "title": "Stage filter · Rental of equipment", "preset": "facet"})
+export type { RentalStageFacetProps } from './patterns/views/RentalStageFacet'
+
+/** Stage filter / Rental of equipment. */
+export const RentalStageFacet = createPattern(RentalStageFacetView)

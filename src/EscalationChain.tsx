@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { EscalationChainView } from './patterns/views/EscalationChain'
 
-export const EscalationChain = createPattern({"name": "EscalationChain", "group": "monitoring", "title": "Escalation", "preset": "path"})
+export type { EscalationChainProps } from './patterns/views/EscalationChain'
+
+/** Escalation. */
+export const EscalationChain = createPattern(EscalationChainView)

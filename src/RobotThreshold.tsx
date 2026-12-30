@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotThresholdView } from './patterns/views/RobotThreshold'
 
-export const RobotThreshold = createDomainPattern({"name": "RobotThreshold", "group": "app-robot", "title": "Threshold check · Robotics", "preset": "limit"})
+export type { RobotThresholdProps } from './patterns/views/RobotThreshold'
+
+/** Threshold check / Robotics. */
+export const RobotThreshold = createPattern(RobotThresholdView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleTriStateCheckboxView } from './patterns/views/LocaleTriStateCheckbox'
 
-export const LocaleTriStateCheckbox = createDomainPattern({"name": "LocaleTriStateCheckbox", "group": "app-locale", "title": "Review · Translations", "preset": "special1"})
+export type { LocaleTriStateCheckboxProps } from './patterns/views/LocaleTriStateCheckbox'
+
+/** Review / Translations. */
+export const LocaleTriStateCheckbox = createPattern(LocaleTriStateCheckboxView)

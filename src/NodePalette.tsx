@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NodePaletteView } from './patterns/views/NodePalette'
 
-export const NodePalette = createPattern({"name": "NodePalette", "group": "advanced", "title": "Palette of knots", "preset": "tiles"})
+export type { NodePaletteProps } from './patterns/views/NodePalette'
+
+/** Palette of knots. */
+export const NodePalette = createPattern(NodePaletteView)

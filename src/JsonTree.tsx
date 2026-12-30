@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { JsonTreeView } from './patterns/views/JsonTree'
 
-export const JsonTree = createPattern({"name": "JsonTree", "group": "advanced", "title": "Inspector JSON", "preset": "hierarchy"})
+export type { JsonTreeProps } from './patterns/views/JsonTree'
+
+/** Inspector JSON. */
+export const JsonTree = createPattern(JsonTreeView)

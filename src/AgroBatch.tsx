@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroBatchView } from './patterns/views/AgroBatch'
 
-export const AgroBatch = createDomainPattern({"name": "AgroBatch", "group": "app-agro", "title": "Batch operation · Greenhouses", "preset": "bulk"})
+export type { AgroBatchProps } from './patterns/views/AgroBatch'
+
+/** Batch operation / Greenhouses. */
+export const AgroBatch = createPattern(AgroBatchView)

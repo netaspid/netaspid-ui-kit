@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetStatusActionView } from './patterns/views/FleetStatusAction'
 
-export const FleetStatusAction = createDomainPattern({"name": "FleetStatusAction", "group": "app-fleet", "title": "Status action · Fleet management", "preset": "action"})
+export type { FleetStatusActionProps } from './patterns/views/FleetStatusAction'
+
+/** Status action / Fleet management. */
+export const FleetStatusAction = createPattern(FleetStatusActionView)

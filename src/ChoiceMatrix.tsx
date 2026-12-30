@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ChoiceMatrixView } from './patterns/views/ChoiceMatrix'
 
-export const ChoiceMatrix = createPattern({"name": "ChoiceMatrix", "group": "forms", "title": "Cell coordinates", "preset": "matrix"})
+export type { ChoiceMatrixProps } from './patterns/views/ChoiceMatrix'
+
+/** Cell coordinates. */
+export const ChoiceMatrix = createPattern(ChoiceMatrixView)

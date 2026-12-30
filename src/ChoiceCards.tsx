@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ChoiceCardsView } from './patterns/views/ChoiceCards'
 
-export const ChoiceCards = createPattern({"name": "ChoiceCards", "group": "forms", "title": "Choice cards", "preset": "choice"})
+export type { ChoiceCardsProps } from './patterns/views/ChoiceCards'
+
+/** Choice cards. */
+export const ChoiceCards = createPattern(ChoiceCardsView)

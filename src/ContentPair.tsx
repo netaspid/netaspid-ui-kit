@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContentPairView } from './patterns/views/ContentPair'
 
-export const ContentPair = createDomainPattern({"name": "ContentPair", "group": "app-content", "title": "Record comparison · Editorial", "preset": "compare"})
+export type { ContentPairProps } from './patterns/views/ContentPair'
+
+/** Record comparison / Editorial. */
+export const ContentPair = createPattern(ContentPairView)

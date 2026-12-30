@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CallToActionView } from './patterns/views/CallToAction'
 
-export const CallToAction = createPattern({"name": "CallToAction", "group": "landing", "title": "Call to action"})
+export type { CallToActionProps } from './patterns/views/CallToAction'
+
+/** Call to action. */
+export const CallToAction = createPattern(CallToActionView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FinanceOverviewView } from './patterns/views/FinanceOverview'
 
-export const FinanceOverview = createPattern({"name": "FinanceOverview", "group": "templates", "title": "Financial review", "preset": "sheet"})
+export type { FinanceOverviewProps } from './patterns/views/FinanceOverview'
+
+/** Financial review. */
+export const FinanceOverview = createPattern(FinanceOverviewView)

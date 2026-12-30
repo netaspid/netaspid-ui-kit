@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierDragHandleView } from './patterns/views/CourierDragHandle'
 
-export const CourierDragHandle = createDomainPattern({"name": "CourierDragHandle", "group": "app-courier", "title": "Stops · Courier delivery", "preset": "special4"})
+export type { CourierDragHandleProps } from './patterns/views/CourierDragHandle'
+
+/** Stops / Courier delivery. */
+export const CourierDragHandle = createPattern(CourierDragHandleView)

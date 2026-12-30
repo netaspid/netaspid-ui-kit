@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortMetricView } from './patterns/views/PortMetric'
 
-export const PortMetric = createDomainPattern({"name": "PortMetric", "group": "app-port", "title": "Period indicator · Maritime logistics", "preset": "metric"})
+export type { PortMetricProps } from './patterns/views/PortMetric'
+
+/** Period indicator / Maritime logistics. */
+export const PortMetric = createPattern(PortMetricView)

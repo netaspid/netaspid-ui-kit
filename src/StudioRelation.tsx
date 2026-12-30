@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioRelationView } from './patterns/views/StudioRelation'
 
-export const StudioRelation = createDomainPattern({"name": "StudioRelation", "group": "app-studio", "title": "Related item · Photo studios", "preset": "relation"})
+export type { StudioRelationProps } from './patterns/views/StudioRelation'
+
+/** Related item / Photo studios. */
+export const StudioRelation = createPattern(StudioRelationView)

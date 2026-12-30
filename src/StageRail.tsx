@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { StageRailView } from './patterns/views/StageRail'
 
-export const StageRail = createPattern({"name": "StageRail", "group": "crm", "title": "Stages of transaction"})
+export type { StageRailProps } from './patterns/views/StageRail'
+
+/** Stages of transaction. */
+export const StageRail = createPattern(StageRailView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AirLatencyProbeView } from './patterns/views/AirLatencyProbe'
 
-export const AirLatencyProbe = createDomainPattern({"name": "AirLatencyProbe", "group": "app-air", "title": "Measurement · Air quality", "preset": "special2"})
+export type { AirLatencyProbeProps } from './patterns/views/AirLatencyProbe'
+
+/** Measurement / Air quality. */
+export const AirLatencyProbe = createPattern(AirLatencyProbeView)

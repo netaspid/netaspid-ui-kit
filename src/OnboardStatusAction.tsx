@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardStatusActionView } from './patterns/views/OnboardStatusAction'
 
-export const OnboardStatusAction = createDomainPattern({"name": "OnboardStatusAction", "group": "app-onboard", "title": "Status action · Staff adaptation", "preset": "action"})
+export type { OnboardStatusActionProps } from './patterns/views/OnboardStatusAction'
+
+/** Status action / Staff adaptation. */
+export const OnboardStatusAction = createPattern(OnboardStatusActionView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ParkingShareView } from './patterns/views/ParkingShare'
 
-export const ParkingShare = createDomainPattern({"name": "ParkingShare", "group": "app-parking", "title": "Metric breakdown · Parking", "preset": "split"})
+export type { ParkingShareProps } from './patterns/views/ParkingShare'
+
+/** Metric breakdown / Parking. */
+export const ParkingShare = createPattern(ParkingShareView)

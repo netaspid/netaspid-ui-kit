@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DesktopIconView } from './patterns/views/DesktopIcon'
 
-export const DesktopIcon = createPattern({"name": "DesktopIcon", "group": "os", "title": "Desktop badge", "preset": "tile"})
+export type { DesktopIconProps } from './patterns/views/DesktopIcon'
+
+/** Desktop badge. */
+export const DesktopIcon = createPattern(DesktopIconView)

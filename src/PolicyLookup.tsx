@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyLookupView } from './patterns/views/PolicyLookup'
 
-export const PolicyLookup = createDomainPattern({"name": "PolicyLookup", "group": "app-policy", "title": "Item lookup · Insurance", "preset": "finder"})
+export type { PolicyLookupProps } from './patterns/views/PolicyLookup'
+
+/** Item lookup / Insurance. */
+export const PolicyLookup = createPattern(PolicyLookupView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetSceneView } from './patterns/views/FleetScene'
 
-export const FleetScene = createDomainPattern({"name": "FleetScene", "group": "scenarios", "title": "Release of transport"})
+export type { FleetSceneProps } from './patterns/views/FleetScene'
+
+/** Release of transport. */
+export const FleetScene = createPattern(FleetSceneView)

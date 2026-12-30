@@ -1,8 +1,6 @@
 # AlertConsole
 
-**Monitoring centre** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
-
-## Usage
+Monitoring centre. `onChange` reports `id`, `filter`, `minute`, `until`, `acked`.
 
 ```tsx
 import { AlertConsole } from 'netaspid-ui-kit'
@@ -14,17 +12,3 @@ export const example = (
   />
 )
 ```
-
-## Props
-
-Props and event handlers are optional unless marked as required.
-
-`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
-
-## Output and events
-
-`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
-
-The initial scenario state includes `id: number`, `filter: number`, `minute: number`, `until: array`, `acked: array`.
-
-`onAction?(command: string)` receives the command identifier on activation. Examples include `filter:0`, `tick`, `alarm:0`.

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveValueFieldView } from './patterns/views/MoveValueField'
 
-export const MoveValueField = createDomainPattern({"name": "MoveValueField", "group": "app-move", "title": "Baseline deviation · Relocations", "preset": "unit"})
+export type { MoveValueFieldProps } from './patterns/views/MoveValueField'
+
+/** Baseline deviation / Relocations. */
+export const MoveValueField = createPattern(MoveValueFieldView)

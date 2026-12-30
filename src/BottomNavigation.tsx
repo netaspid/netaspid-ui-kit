@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BottomNavigationView } from './patterns/views/BottomNavigation'
 
-export const BottomNavigation = createPattern({"name": "BottomNavigation", "group": "navigation", "title": "Lower navigation", "preset": "dock"})
+export type { BottomNavigationProps } from './patterns/views/BottomNavigation'
+
+/** Lower navigation. */
+export const BottomNavigation = createPattern(BottomNavigationView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroStageFacetView } from './patterns/views/AgroStageFacet'
 
-export const AgroStageFacet = createDomainPattern({"name": "AgroStageFacet", "group": "app-agro", "title": "Stage filter · Greenhouses", "preset": "facet"})
+export type { AgroStageFacetProps } from './patterns/views/AgroStageFacet'
+
+/** Stage filter / Greenhouses. */
+export const AgroStageFacet = createPattern(AgroStageFacetView)

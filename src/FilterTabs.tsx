@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FilterTabsView } from './patterns/views/FilterTabs'
 
-export const FilterTabs = createPattern({"name": "FilterTabs", "group": "navigation", "title": "Section filters", "preset": "seg"})
+export type { FilterTabsProps } from './patterns/views/FilterTabs'
+
+/** Section filters. */
+export const FilterTabs = createPattern(FilterTabsView)

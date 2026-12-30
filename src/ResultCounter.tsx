@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ResultCounterView } from './patterns/views/ResultCounter'
 
-export const ResultCounter = createPattern({"name": "ResultCounter", "group": "landing", "title": "Dynamic number", "preset": "scan"})
+export type { ResultCounterProps } from './patterns/views/ResultCounter'
+
+/** Dynamic number. */
+export const ResultCounter = createPattern(ResultCounterView)

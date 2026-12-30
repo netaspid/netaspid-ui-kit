@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyValueFieldView } from './patterns/views/PolicyValueField'
 
-export const PolicyValueField = createDomainPattern({"name": "PolicyValueField", "group": "app-policy", "title": "Baseline deviation · Insurance", "preset": "unit"})
+export type { PolicyValueFieldProps } from './patterns/views/PolicyValueField'
+
+/** Baseline deviation / Insurance. */
+export const PolicyValueField = createPattern(PolicyValueFieldView)

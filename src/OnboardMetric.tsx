@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardMetricView } from './patterns/views/OnboardMetric'
 
-export const OnboardMetric = createDomainPattern({"name": "OnboardMetric", "group": "app-onboard", "title": "Period indicator · Staff adaptation", "preset": "metric"})
+export type { OnboardMetricProps } from './patterns/views/OnboardMetric'
+
+/** Period indicator / Staff adaptation. */
+export const OnboardMetric = createPattern(OnboardMetricView)

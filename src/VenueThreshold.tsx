@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueThresholdView } from './patterns/views/VenueThreshold'
 
-export const VenueThreshold = createDomainPattern({"name": "VenueThreshold", "group": "app-venue", "title": "Threshold check · Tickets and events", "preset": "limit"})
+export type { VenueThresholdProps } from './patterns/views/VenueThreshold'
+
+/** Threshold check / Tickets and events. */
+export const VenueThreshold = createPattern(VenueThresholdView)

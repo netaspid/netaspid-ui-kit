@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FleetDragHandleView } from './patterns/views/FleetDragHandle'
 
-export const FleetDragHandle = createDomainPattern({"name": "FleetDragHandle", "group": "app-fleet", "title": "Stops · Fleet management", "preset": "special4"})
+export type { FleetDragHandleProps } from './patterns/views/FleetDragHandle'
+
+/** Stops / Fleet management. */
+export const FleetDragHandle = createPattern(FleetDragHandleView)

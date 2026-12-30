@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CopyButtonView } from './patterns/views/CopyButton'
 
-export const CopyButton = createPattern({"name": "CopyButton", "group": "basic", "title": "Copying the value", "preset": "copy"})
+export type { CopyButtonProps } from './patterns/views/CopyButton'
+
+/** Copying the value. */
+export const CopyButton = createPattern(CopyButtonView)

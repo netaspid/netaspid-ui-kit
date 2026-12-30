@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TopicChipsView } from './patterns/views/TopicChips'
 
-export const TopicChips = createPattern({"name": "TopicChips", "group": "web", "title": "Topics of publications", "preset": "multi"})
+export type { TopicChipsProps } from './patterns/views/TopicChips'
+
+/** Topics of publications. */
+export const TopicChips = createPattern(TopicChipsView)

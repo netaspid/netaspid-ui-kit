@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridRankView } from './patterns/views/GridRank'
 
-export const GridRank = createDomainPattern({"name": "GridRank", "group": "app-grid", "title": "Ranking · The power grid", "preset": "rank"})
+export type { GridRankProps } from './patterns/views/GridRank'
+
+/** Ranking / The power grid. */
+export const GridRank = createPattern(GridRankView)

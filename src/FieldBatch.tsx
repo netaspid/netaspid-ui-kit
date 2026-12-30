@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FieldBatchView } from './patterns/views/FieldBatch'
 
-export const FieldBatch = createDomainPattern({"name": "FieldBatch", "group": "app-field", "title": "Batch operation · On-site service", "preset": "bulk"})
+export type { FieldBatchProps } from './patterns/views/FieldBatch'
+
+/** Batch operation / On-site service. */
+export const FieldBatch = createPattern(FieldBatchView)

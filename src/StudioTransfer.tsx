@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioTransferView } from './patterns/views/StudioTransfer'
 
-export const StudioTransfer = createDomainPattern({"name": "StudioTransfer", "group": "app-studio", "title": "Ownership transfer · Photo studios", "preset": "handoff"})
+export type { StudioTransferProps } from './patterns/views/StudioTransfer'
+
+/** Ownership transfer / Photo studios. */
+export const StudioTransfer = createPattern(StudioTransferView)

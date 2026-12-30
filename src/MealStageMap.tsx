@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealStageMapView } from './patterns/views/MealStageMap'
 
-export const MealStageMap = createDomainPattern({"name": "MealStageMap", "group": "app-meal", "title": "Transition matrix · Delivery of food", "preset": "matrix"})
+export type { MealStageMapProps } from './patterns/views/MealStageMap'
+
+/** Transition matrix / Delivery of food. */
+export const MealStageMap = createPattern(MealStageMapView)

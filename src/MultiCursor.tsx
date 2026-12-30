@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MultiCursorView } from './patterns/views/MultiCursor'
 
-export const MultiCursor = createPattern({"name": "MultiCursor", "group": "advanced", "title": "Participants in the session", "preset": "team"})
+export type { MultiCursorProps } from './patterns/views/MultiCursor'
+
+/** Participants in the session. */
+export const MultiCursor = createPattern(MultiCursorView)

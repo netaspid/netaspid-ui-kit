@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LatencyProbeView } from './patterns/views/LatencyProbe'
 
-export const LatencyProbe = createPattern({"name": "LatencyProbe", "group": "infrastructure", "title": "Delayed sample", "preset": "scan"})
+export type { LatencyProbeProps } from './patterns/views/LatencyProbe'
+
+/** Delayed sample. */
+export const LatencyProbe = createPattern(LatencyProbeView)

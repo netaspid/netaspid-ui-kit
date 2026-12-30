@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StudioPairView } from './patterns/views/StudioPair'
 
-export const StudioPair = createDomainPattern({"name": "StudioPair", "group": "app-studio", "title": "Record comparison · Photo studios", "preset": "compare"})
+export type { StudioPairProps } from './patterns/views/StudioPair'
+
+/** Record comparison / Photo studios. */
+export const StudioPair = createPattern(StudioPairView)

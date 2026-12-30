@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UndoRedoView } from './patterns/views/UndoRedo'
 
-export const UndoRedo = createPattern({"name": "UndoRedo", "group": "advanced", "title": "History of change"})
+export type { UndoRedoProps } from './patterns/views/UndoRedo'
+
+/** History of change. */
+export const UndoRedo = createPattern(UndoRedoView)

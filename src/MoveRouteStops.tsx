@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveRouteStopsView } from './patterns/views/MoveRouteStops'
 
-export const MoveRouteStops = createDomainPattern({"name": "MoveRouteStops", "group": "app-move", "title": "Pathway · Relocations", "preset": "special1"})
+export type { MoveRouteStopsProps } from './patterns/views/MoveRouteStops'
+
+/** Pathway / Relocations. */
+export const MoveRouteStops = createPattern(MoveRouteStopsView)

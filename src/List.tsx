@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ListView } from './patterns/views/List'
 
-export const List = createPattern({"name": "List", "group": "data", "title": "Grouping list"})
+export type { ListProps } from './patterns/views/List'
+
+/** Grouping list. */
+export const List = createPattern(ListView)

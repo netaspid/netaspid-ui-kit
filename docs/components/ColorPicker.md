@@ -1,10 +1,6 @@
 # ColorPicker
 
-Supply a label and a color in `#RRGGBB` format using `value` or `defaultValue`. The default is `#145BFA`. The native color input displays the uppercase code. Read the selected color from `event.target.value` in the change handler.
-
-[Props and types](../../src/ColorPicker.tsx)
-
-## Usage
+A color input with a hexadecimal readout. The default is `#145BFA`. Read `event.target.value` on change.
 
 ```tsx
 import { ColorPicker } from 'netaspid-ui-kit'

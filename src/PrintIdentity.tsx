@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintIdentityView } from './patterns/views/PrintIdentity'
 
-export const PrintIdentity = createDomainPattern({"name": "PrintIdentity", "group": "app-print", "title": "Item details · Printing", "preset": "identity"})
+export type { PrintIdentityProps } from './patterns/views/PrintIdentity'
+
+/** Item details / Printing. */
+export const PrintIdentity = createPattern(PrintIdentityView)

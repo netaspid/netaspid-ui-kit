@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ColorSwatchView } from './patterns/views/ColorSwatch'
 
-export const ColorSwatch = createPattern({"name": "ColorSwatch", "group": "basic", "title": "Color pattern", "preset": "colors"})
+export type { ColorSwatchProps } from './patterns/views/ColorSwatch'
+
+/** Color pattern. */
+export const ColorSwatch = createPattern(ColorSwatchView)

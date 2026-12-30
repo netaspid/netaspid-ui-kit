@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaSceneView } from './patterns/views/MediaScene'
 
-export const MediaScene = createDomainPattern({"name": "MediaScene", "group": "scenarios", "title": "Showing plan"})
+export type { MediaSceneProps } from './patterns/views/MediaScene'
+
+/** Showing plan. */
+export const MediaScene = createPattern(MediaSceneView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { OrderTrackerView } from './patterns/views/OrderTracker'
 
-export const OrderTracker = createPattern({"name": "OrderTracker", "group": "shop", "title": "Order path"})
+export type { OrderTrackerProps } from './patterns/views/OrderTracker'
+
+/** Order path. */
+export const OrderTracker = createPattern(OrderTrackerView)

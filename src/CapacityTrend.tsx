@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CapacityTrendView } from './patterns/views/CapacityTrend'
 
-export const CapacityTrend = createPattern({"name": "CapacityTrend", "group": "monitoring", "title": "Resource projection", "preset": "sheet"})
+export type { CapacityTrendProps } from './patterns/views/CapacityTrend'
+
+/** Resource projection. */
+export const CapacityTrend = createPattern(CapacityTrendView)

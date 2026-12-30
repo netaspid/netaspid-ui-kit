@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevOwnerView } from './patterns/views/DevOwner'
 
-export const DevOwner = createDomainPattern({"name": "DevOwner", "group": "app-dev", "title": "Assignee selection · Development of software", "preset": "assign"})
+export type { DevOwnerProps } from './patterns/views/DevOwner'
+
+/** Assignee selection / Development of software. */
+export const DevOwner = createPattern(DevOwnerView)

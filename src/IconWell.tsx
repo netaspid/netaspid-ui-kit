@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { IconWellView } from './patterns/views/IconWell'
 
-export const IconWell = createPattern({"name": "IconWell", "group": "basic", "title": "Sign container", "preset": "tiles"})
+export type { IconWellProps } from './patterns/views/IconWell'
+
+/** Sign container. */
+export const IconWell = createPattern(IconWellView)

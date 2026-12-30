@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillIdentityView } from './patterns/views/FulfillIdentity'
 
-export const FulfillIdentity = createDomainPattern({"name": "FulfillIdentity", "group": "app-fulfill", "title": "Item details · Warehouse and equipment", "preset": "identity"})
+export type { FulfillIdentityProps } from './patterns/views/FulfillIdentity'
+
+/** Item details / Warehouse and equipment. */
+export const FulfillIdentity = createPattern(FulfillIdentityView)

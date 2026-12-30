@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ErrorSummaryView } from './patterns/views/ErrorSummary'
 
-export const ErrorSummary = createPattern({"name": "ErrorSummary", "group": "feedback", "title": "Summary of errors", "preset": "errors"})
+export type { ErrorSummaryProps } from './patterns/views/ErrorSummary'
+
+/** Summary of errors. */
+export const ErrorSummary = createPattern(ErrorSummaryView)

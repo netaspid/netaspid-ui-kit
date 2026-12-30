@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PortStageFacetView } from './patterns/views/PortStageFacet'
 
-export const PortStageFacet = createDomainPattern({"name": "PortStageFacet", "group": "app-port", "title": "Stage filter · Maritime logistics", "preset": "facet"})
+export type { PortStageFacetProps } from './patterns/views/PortStageFacet'
+
+/** Stage filter / Maritime logistics. */
+export const PortStageFacet = createPattern(PortStageFacetView)

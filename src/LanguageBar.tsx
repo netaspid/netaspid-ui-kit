@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { LanguageBarView } from './patterns/views/LanguageBar'
 
-export const LanguageBar = createPattern({"name": "LanguageBar", "group": "os", "title": "Keyboard language", "preset": "seg"})
+export type { LanguageBarProps } from './patterns/views/LanguageBar'
+
+/** Keyboard language. */
+export const LanguageBar = createPattern(LanguageBarView)

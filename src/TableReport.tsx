@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableReportView } from './patterns/views/TableReport'
 
-export const TableReport = createDomainPattern({"name": "TableReport", "group": "app-table", "title": "Field export · Restaurant", "preset": "report"})
+export type { TableReportProps } from './patterns/views/TableReport'
+
+/** Export report / Restaurant. */
+export const TableReport = createPattern(TableReportView)

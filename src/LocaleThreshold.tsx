@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleThresholdView } from './patterns/views/LocaleThreshold'
 
-export const LocaleThreshold = createDomainPattern({"name": "LocaleThreshold", "group": "app-locale", "title": "Threshold check · Translations", "preset": "limit"})
+export type { LocaleThresholdProps } from './patterns/views/LocaleThreshold'
+
+/** Threshold check / Translations. */
+export const LocaleThreshold = createPattern(LocaleThresholdView)

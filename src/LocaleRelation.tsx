@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LocaleRelationView } from './patterns/views/LocaleRelation'
 
-export const LocaleRelation = createDomainPattern({"name": "LocaleRelation", "group": "app-locale", "title": "Related item · Translations", "preset": "relation"})
+export type { LocaleRelationProps } from './patterns/views/LocaleRelation'
+
+/** Related item / Translations. */
+export const LocaleRelation = createPattern(LocaleRelationView)

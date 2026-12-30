@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { NetworkLinkView } from './patterns/views/NetworkLink'
 
-export const NetworkLink = createPattern({"name": "NetworkLink", "group": "infrastructure", "title": "Connection"})
+export type { NetworkLinkProps } from './patterns/views/NetworkLink'
+
+/** Connection. */
+export const NetworkLink = createPattern(NetworkLinkView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableJournalView } from './patterns/views/TableJournal'
 
-export const TableJournal = createDomainPattern({"name": "TableJournal", "group": "app-table", "title": "Route history · Restaurant", "preset": "log"})
+export type { TableJournalProps } from './patterns/views/TableJournal'
+
+/** Route history / Restaurant. */
+export const TableJournal = createPattern(TableJournalView)

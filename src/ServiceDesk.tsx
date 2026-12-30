@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ServiceDeskView } from './patterns/views/ServiceDesk'
 
-export const ServiceDesk = createPattern({"name": "ServiceDesk", "group": "templates", "title": "Service centre", "preset": "sheet"})
+export type { ServiceDeskProps } from './patterns/views/ServiceDesk'
+
+/** Service centre. */
+export const ServiceDesk = createPattern(ServiceDeskView)

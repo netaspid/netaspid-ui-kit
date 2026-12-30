@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitReportView } from './patterns/views/RecruitReport'
 
-export const RecruitReport = createDomainPattern({"name": "RecruitReport", "group": "app-recruit", "title": "Field export · Staff selection", "preset": "report"})
+export type { RecruitReportProps } from './patterns/views/RecruitReport'
+
+/** Export report / Staff selection. */
+export const RecruitReport = createPattern(RecruitReportView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PolicyShareView } from './patterns/views/PolicyShare'
 
-export const PolicyShare = createDomainPattern({"name": "PolicyShare", "group": "app-policy", "title": "Metric breakdown · Insurance", "preset": "split"})
+export type { PolicyShareProps } from './patterns/views/PolicyShare'
+
+/** Metric breakdown / Insurance. */
+export const PolicyShare = createPattern(PolicyShareView)

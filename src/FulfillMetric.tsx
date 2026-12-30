@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { FulfillMetricView } from './patterns/views/FulfillMetric'
 
-export const FulfillMetric = createDomainPattern({"name": "FulfillMetric", "group": "app-fulfill", "title": "Period indicator · Warehouse and equipment", "preset": "metric"})
+export type { FulfillMetricProps } from './patterns/views/FulfillMetric'
+
+/** Period indicator / Warehouse and equipment. */
+export const FulfillMetric = createPattern(FulfillMetricView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PrefixInputView } from './patterns/views/PrefixInput'
 
-export const PrefixInput = createPattern({"name": "PrefixInput", "group": "forms", "title": "Static prefix", "preset": "prefix"})
+export type { PrefixInputProps } from './patterns/views/PrefixInput'
+
+/** Static prefix. */
+export const PrefixInput = createPattern(PrefixInputView)

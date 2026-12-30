@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridThresholdsView } from './patterns/views/GridThresholds'
 
-export const GridThresholds = createDomainPattern({"name": "GridThresholds", "group": "app-grid", "title": "Signal threshold · The power grid", "preset": "special1"})
+export type { GridThresholdsProps } from './patterns/views/GridThresholds'
+
+/** Signal threshold / The power grid. */
+export const GridThresholds = createPattern(GridThresholdsView)

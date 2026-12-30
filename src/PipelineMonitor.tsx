@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PipelineMonitorView } from './patterns/views/PipelineMonitor'
 
-export const PipelineMonitor = createPattern({"name": "PipelineMonitor", "group": "scenarios", "title": "Graph of implementation"})
+export type { PipelineMonitorProps } from './patterns/views/PipelineMonitor'
+
+/** Graph of implementation. */
+export const PipelineMonitor = createPattern(PipelineMonitorView)

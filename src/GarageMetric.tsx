@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageMetricView } from './patterns/views/GarageMetric'
 
-export const GarageMetric = createDomainPattern({"name": "GarageMetric", "group": "app-garage", "title": "Period indicator · Autoservice", "preset": "metric"})
+export type { GarageMetricProps } from './patterns/views/GarageMetric'
+
+/** Period indicator / Autoservice. */
+export const GarageMetric = createPattern(GarageMetricView)

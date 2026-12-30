@@ -34,7 +34,7 @@
       "name": "Logical disk LUN"
     },
     "volume": {
-      "name": "Tom’s data"
+      "name": "Data volume"
     },
     "snapshot": {
       "name": "Tom’s picture"
@@ -64,7 +64,7 @@
       "name": "Alternation of stripes"
     },
     "thin": {
-      "name": "Fine excretion"
+      "name": "Thin provisioning"
     },
     "backup": {
       "name": "Backup copy"
@@ -166,7 +166,7 @@
       "name": "Copy"
     },
     "check": {
-      "name": "Check it out"
+      "name": "Apply"
     },
     "close": {
       "name": "Close"
@@ -208,7 +208,7 @@
       "name": "Update synchronization"
     },
     "redo": {
-      "name": "Repeat"
+      "name": "Retry"
     },
     "undo": {
       "name": "Cancel"
@@ -472,7 +472,7 @@
       "name": "Waiting"
     },
     "offline": {
-      "name": "No, no"
+      "name": "Offline"
     },
     "ban": {
       "name": "Forbidden"
@@ -865,1444 +865,1444 @@
       "name": "Acceptance control"
     },
     "server-add": {
-      "name": "Computing node · create"
+      "name": "Computing node | create"
     },
     "server-remove": {
-      "name": "Computing node · exclude"
+      "name": "Computing node | exclude"
     },
     "server-pass": {
-      "name": "Computing node · tested"
+      "name": "Computing node | tested"
     },
     "server-block": {
-      "name": "Computing node · unreachable"
+      "name": "Computing node | unreachable"
     },
     "server-go": {
-      "name": "Computing node · open up"
+      "name": "Computing node | open up"
     },
     "server-wait": {
-      "name": "Computing node · pause"
+      "name": "Computing node | pause"
     },
     "server-warn": {
-      "name": "Computing node · attention"
+      "name": "Computing node | attention"
     },
     "server-change": {
-      "name": "Computing node · edit"
+      "name": "Computing node | edit"
     },
     "cluster-add": {
-      "name": "Cluster · create"
+      "name": "Cluster | create"
     },
     "cluster-remove": {
-      "name": "Cluster · exclude"
+      "name": "Cluster | exclude"
     },
     "cluster-pass": {
-      "name": "Cluster · tested"
+      "name": "Cluster | tested"
     },
     "cluster-block": {
-      "name": "Cluster · unreachable"
+      "name": "Cluster | unreachable"
     },
     "cluster-go": {
-      "name": "Cluster · open up"
+      "name": "Cluster | open up"
     },
     "cluster-wait": {
-      "name": "Cluster · pause"
+      "name": "Cluster | pause"
     },
     "cluster-warn": {
-      "name": "Cluster · attention"
+      "name": "Cluster | attention"
     },
     "cluster-change": {
-      "name": "Cluster · edit"
+      "name": "Cluster | edit"
     },
     "port-add": {
-      "name": "Port Ethernet RJ45 · create"
+      "name": "Port Ethernet RJ45 | create"
     },
     "port-remove": {
-      "name": "Port Ethernet RJ45 · exclude"
+      "name": "Port Ethernet RJ45 | exclude"
     },
     "port-pass": {
-      "name": "Port Ethernet RJ45 · tested"
+      "name": "Port Ethernet RJ45 | tested"
     },
     "port-block": {
-      "name": "Port Ethernet RJ45 · unreachable"
+      "name": "Port Ethernet RJ45 | unreachable"
     },
     "port-go": {
-      "name": "Port Ethernet RJ45 · open up"
+      "name": "Port Ethernet RJ45 | open up"
     },
     "port-wait": {
-      "name": "Port Ethernet RJ45 · pause"
+      "name": "Port Ethernet RJ45 | pause"
     },
     "port-warn": {
-      "name": "Port Ethernet RJ45 · attention"
+      "name": "Port Ethernet RJ45 | attention"
     },
     "port-change": {
-      "name": "Port Ethernet RJ45 · edit"
+      "name": "Port Ethernet RJ45 | edit"
     },
     "pool-add": {
-      "name": "Storage pool · create"
+      "name": "Storage pool | create"
     },
     "pool-remove": {
-      "name": "Storage pool · exclude"
+      "name": "Storage pool | exclude"
     },
     "pool-pass": {
-      "name": "Storage pool · tested"
+      "name": "Storage pool | tested"
     },
     "pool-block": {
-      "name": "Storage pool · unreachable"
+      "name": "Storage pool | unreachable"
     },
     "pool-go": {
-      "name": "Storage pool · open up"
+      "name": "Storage pool | open up"
     },
     "pool-wait": {
-      "name": "Storage pool · pause"
+      "name": "Storage pool | pause"
     },
     "pool-warn": {
-      "name": "Storage pool · attention"
+      "name": "Storage pool | attention"
     },
     "pool-change": {
-      "name": "Storage pool · edit"
+      "name": "Storage pool | edit"
     },
     "volume-add": {
-      "name": "Tom’s data · create"
+      "name": "Data volume | create"
     },
     "volume-remove": {
-      "name": "Tom’s data · exclude"
+      "name": "Data volume | exclude"
     },
     "volume-pass": {
-      "name": "Tom’s data · tested"
+      "name": "Data volume | tested"
     },
     "volume-block": {
-      "name": "Tom’s data · unreachable"
+      "name": "Data volume | unreachable"
     },
     "volume-go": {
-      "name": "Tom’s data · open up"
+      "name": "Data volume | open up"
     },
     "volume-wait": {
-      "name": "Tom’s data · pause"
+      "name": "Data volume | pause"
     },
     "volume-warn": {
-      "name": "Tom’s data · attention"
+      "name": "Data volume | attention"
     },
     "volume-change": {
-      "name": "Tom’s data · edit"
+      "name": "Data volume | edit"
     },
     "snapshot-add": {
-      "name": "Tom’s picture · create"
+      "name": "Tom’s picture | create"
     },
     "snapshot-remove": {
-      "name": "Tom’s picture · exclude"
+      "name": "Tom’s picture | exclude"
     },
     "snapshot-pass": {
-      "name": "Tom’s picture · tested"
+      "name": "Tom’s picture | tested"
     },
     "snapshot-block": {
-      "name": "Tom’s picture · unreachable"
+      "name": "Tom’s picture | unreachable"
     },
     "snapshot-go": {
-      "name": "Tom’s picture · open up"
+      "name": "Tom’s picture | open up"
     },
     "snapshot-wait": {
-      "name": "Tom’s picture · pause"
+      "name": "Tom’s picture | pause"
     },
     "snapshot-warn": {
-      "name": "Tom’s picture · attention"
+      "name": "Tom’s picture | attention"
     },
     "snapshot-change": {
-      "name": "Tom’s picture · edit"
+      "name": "Tom’s picture | edit"
     },
     "controller-add": {
-      "name": "Controller of the CDS · create"
+      "name": "Controller of the CDS | create"
     },
     "controller-remove": {
-      "name": "Controller of the CDS · exclude"
+      "name": "Controller of the CDS | exclude"
     },
     "controller-pass": {
-      "name": "Controller of the CDS · tested"
+      "name": "Controller of the CDS | tested"
     },
     "controller-block": {
-      "name": "Controller of the CDS · unreachable"
+      "name": "Controller of the CDS | unreachable"
     },
     "controller-go": {
-      "name": "Controller of the CDS · open up"
+      "name": "Controller of the CDS | open up"
     },
     "controller-wait": {
-      "name": "Controller of the CDS · pause"
+      "name": "Controller of the CDS | pause"
     },
     "controller-warn": {
-      "name": "Controller of the CDS · attention"
+      "name": "Controller of the CDS | attention"
     },
     "controller-change": {
-      "name": "Controller of the CDS · edit"
+      "name": "Controller of the CDS | edit"
     },
     "backup-add": {
-      "name": "Backup copy · create"
+      "name": "Backup copy | create"
     },
     "backup-remove": {
-      "name": "Backup copy · exclude"
+      "name": "Backup copy | exclude"
     },
     "backup-pass": {
-      "name": "Backup copy · tested"
+      "name": "Backup copy | tested"
     },
     "backup-block": {
-      "name": "Backup copy · unreachable"
+      "name": "Backup copy | unreachable"
     },
     "backup-go": {
-      "name": "Backup copy · open up"
+      "name": "Backup copy | open up"
     },
     "backup-wait": {
-      "name": "Backup copy · pause"
+      "name": "Backup copy | pause"
     },
     "backup-warn": {
-      "name": "Backup copy · attention"
+      "name": "Backup copy | attention"
     },
     "backup-change": {
-      "name": "Backup copy · edit"
+      "name": "Backup copy | edit"
     },
     "rack-add": {
-      "name": "Server rack · create"
+      "name": "Server rack | create"
     },
     "rack-remove": {
-      "name": "Server rack · exclude"
+      "name": "Server rack | exclude"
     },
     "rack-pass": {
-      "name": "Server rack · tested"
+      "name": "Server rack | tested"
     },
     "rack-block": {
-      "name": "Server rack · unreachable"
+      "name": "Server rack | unreachable"
     },
     "rack-go": {
-      "name": "Server rack · open up"
+      "name": "Server rack | open up"
     },
     "rack-wait": {
-      "name": "Server rack · pause"
+      "name": "Server rack | pause"
     },
     "rack-warn": {
-      "name": "Server rack · attention"
+      "name": "Server rack | attention"
     },
     "rack-change": {
-      "name": "Server rack · edit"
+      "name": "Server rack | edit"
     },
     "network-add": {
-      "name": "Network · create"
+      "name": "Network | create"
     },
     "network-remove": {
-      "name": "Network · exclude"
+      "name": "Network | exclude"
     },
     "network-pass": {
-      "name": "Network · tested"
+      "name": "Network | tested"
     },
     "network-block": {
-      "name": "Network · unreachable"
+      "name": "Network | unreachable"
     },
     "network-go": {
-      "name": "Network · open up"
+      "name": "Network | open up"
     },
     "network-wait": {
-      "name": "Network · pause"
+      "name": "Network | pause"
     },
     "network-warn": {
-      "name": "Network · attention"
+      "name": "Network | attention"
     },
     "network-change": {
-      "name": "Network · edit"
+      "name": "Network | edit"
     },
     "storage-add": {
-      "name": "Database · create"
+      "name": "Database | create"
     },
     "storage-remove": {
-      "name": "Database · exclude"
+      "name": "Database | exclude"
     },
     "storage-pass": {
-      "name": "Database · tested"
+      "name": "Database | tested"
     },
     "storage-block": {
-      "name": "Database · unreachable"
+      "name": "Database | unreachable"
     },
     "storage-go": {
-      "name": "Database · open up"
+      "name": "Database | open up"
     },
     "storage-wait": {
-      "name": "Database · pause"
+      "name": "Database | pause"
     },
     "storage-warn": {
-      "name": "Database · attention"
+      "name": "Database | attention"
     },
     "storage-change": {
-      "name": "Database · edit"
+      "name": "Database | edit"
     },
     "cable-add": {
-      "name": "Cable · create"
+      "name": "Cable | create"
     },
     "cable-remove": {
-      "name": "Cable · exclude"
+      "name": "Cable | exclude"
     },
     "cable-pass": {
-      "name": "Cable · tested"
+      "name": "Cable | tested"
     },
     "cable-block": {
-      "name": "Cable · unreachable"
+      "name": "Cable | unreachable"
     },
     "cable-go": {
-      "name": "Cable · open up"
+      "name": "Cable | open up"
     },
     "cable-wait": {
-      "name": "Cable · pause"
+      "name": "Cable | pause"
     },
     "cable-warn": {
-      "name": "Cable · attention"
+      "name": "Cable | attention"
     },
     "cable-change": {
-      "name": "Cable · edit"
+      "name": "Cable | edit"
     },
     "ups-add": {
-      "name": "UPS battery · create"
+      "name": "UPS battery | create"
     },
     "ups-remove": {
-      "name": "UPS battery · exclude"
+      "name": "UPS battery | exclude"
     },
     "ups-pass": {
-      "name": "UPS battery · tested"
+      "name": "UPS battery | tested"
     },
     "ups-block": {
-      "name": "UPS battery · unreachable"
+      "name": "UPS battery | unreachable"
     },
     "ups-go": {
-      "name": "UPS battery · open up"
+      "name": "UPS battery | open up"
     },
     "ups-wait": {
-      "name": "UPS battery · pause"
+      "name": "UPS battery | pause"
     },
     "ups-warn": {
-      "name": "UPS battery · attention"
+      "name": "UPS battery | attention"
     },
     "ups-change": {
-      "name": "UPS battery · edit"
+      "name": "UPS battery | edit"
     },
     "firewall-add": {
-      "name": "Firewall · create"
+      "name": "Firewall | create"
     },
     "firewall-remove": {
-      "name": "Firewall · exclude"
+      "name": "Firewall | exclude"
     },
     "firewall-pass": {
-      "name": "Firewall · tested"
+      "name": "Firewall | tested"
     },
     "firewall-block": {
-      "name": "Firewall · unreachable"
+      "name": "Firewall | unreachable"
     },
     "firewall-go": {
-      "name": "Firewall · open up"
+      "name": "Firewall | open up"
     },
     "firewall-wait": {
-      "name": "Firewall · pause"
+      "name": "Firewall | pause"
     },
     "firewall-warn": {
-      "name": "Firewall · attention"
+      "name": "Firewall | attention"
     },
     "firewall-change": {
-      "name": "Firewall · edit"
+      "name": "Firewall | edit"
     },
     "virtual-add": {
-      "name": "Virtual machine VM · create"
+      "name": "Virtual machine VM | create"
     },
     "virtual-remove": {
-      "name": "Virtual machine VM · exclude"
+      "name": "Virtual machine VM | exclude"
     },
     "virtual-pass": {
-      "name": "Virtual machine VM · tested"
+      "name": "Virtual machine VM | tested"
     },
     "virtual-block": {
-      "name": "Virtual machine VM · unreachable"
+      "name": "Virtual machine VM | unreachable"
     },
     "virtual-go": {
-      "name": "Virtual machine VM · open up"
+      "name": "Virtual machine VM | open up"
     },
     "virtual-wait": {
-      "name": "Virtual machine VM · pause"
+      "name": "Virtual machine VM | pause"
     },
     "virtual-warn": {
-      "name": "Virtual machine VM · attention"
+      "name": "Virtual machine VM | attention"
     },
     "virtual-change": {
-      "name": "Virtual machine VM · edit"
+      "name": "Virtual machine VM | edit"
     },
     "drive-add": {
-      "name": "The rack server · create"
+      "name": "The rack server | create"
     },
     "drive-remove": {
-      "name": "The rack server · exclude"
+      "name": "The rack server | exclude"
     },
     "drive-pass": {
-      "name": "The rack server · tested"
+      "name": "The rack server | tested"
     },
     "drive-block": {
-      "name": "The rack server · unreachable"
+      "name": "The rack server | unreachable"
     },
     "drive-go": {
-      "name": "The rack server · open up"
+      "name": "The rack server | open up"
     },
     "drive-wait": {
-      "name": "The rack server · pause"
+      "name": "The rack server | pause"
     },
     "drive-warn": {
-      "name": "The rack server · attention"
+      "name": "The rack server | attention"
     },
     "drive-change": {
-      "name": "The rack server · edit"
+      "name": "The rack server | edit"
     },
     "box-stack-add": {
-      "name": "Packaging pallets · create"
+      "name": "Packaging pallets | create"
     },
     "box-stack-remove": {
-      "name": "Packaging pallets · exclude"
+      "name": "Packaging pallets | exclude"
     },
     "box-stack-pass": {
-      "name": "Packaging pallets · tested"
+      "name": "Packaging pallets | tested"
     },
     "box-stack-block": {
-      "name": "Packaging pallets · unreachable"
+      "name": "Packaging pallets | unreachable"
     },
     "box-stack-go": {
-      "name": "Packaging pallets · open up"
+      "name": "Packaging pallets | open up"
     },
     "box-stack-wait": {
-      "name": "Packaging pallets · pause"
+      "name": "Packaging pallets | pause"
     },
     "box-stack-warn": {
-      "name": "Packaging pallets · attention"
+      "name": "Packaging pallets | attention"
     },
     "box-stack-change": {
-      "name": "Packaging pallets · edit"
+      "name": "Packaging pallets | edit"
     },
     "parcel-add": {
-      "name": "Packaging parcel · create"
+      "name": "Packaging parcel | create"
     },
     "parcel-remove": {
-      "name": "Packaging parcel · exclude"
+      "name": "Packaging parcel | exclude"
     },
     "parcel-pass": {
-      "name": "Packaging parcel · tested"
+      "name": "Packaging parcel | tested"
     },
     "parcel-block": {
-      "name": "Packaging parcel · unreachable"
+      "name": "Packaging parcel | unreachable"
     },
     "parcel-go": {
-      "name": "Packaging parcel · open up"
+      "name": "Packaging parcel | open up"
     },
     "parcel-wait": {
-      "name": "Packaging parcel · pause"
+      "name": "Packaging parcel | pause"
     },
     "parcel-warn": {
-      "name": "Packaging parcel · attention"
+      "name": "Packaging parcel | attention"
     },
     "parcel-change": {
-      "name": "Packaging parcel · edit"
+      "name": "Packaging parcel | edit"
     },
     "ticket-add": {
-      "name": "Ticket application · create"
+      "name": "Ticket application | create"
     },
     "ticket-remove": {
-      "name": "Ticket application · exclude"
+      "name": "Ticket application | exclude"
     },
     "ticket-pass": {
-      "name": "Ticket application · tested"
+      "name": "Ticket application | tested"
     },
     "ticket-block": {
-      "name": "Ticket application · unreachable"
+      "name": "Ticket application | unreachable"
     },
     "ticket-go": {
-      "name": "Ticket application · open up"
+      "name": "Ticket application | open up"
     },
     "ticket-wait": {
-      "name": "Ticket application · pause"
+      "name": "Ticket application | pause"
     },
     "ticket-warn": {
-      "name": "Ticket application · attention"
+      "name": "Ticket application | attention"
     },
     "ticket-change": {
-      "name": "Ticket application · edit"
+      "name": "Ticket application | edit"
     },
     "cart-add": {
-      "name": "Shopping basket · create"
+      "name": "Shopping basket | create"
     },
     "cart-remove": {
-      "name": "Shopping basket · exclude"
+      "name": "Shopping basket | exclude"
     },
     "cart-pass": {
-      "name": "Shopping basket · tested"
+      "name": "Shopping basket | tested"
     },
     "cart-block": {
-      "name": "Shopping basket · unreachable"
+      "name": "Shopping basket | unreachable"
     },
     "cart-go": {
-      "name": "Shopping basket · open up"
+      "name": "Shopping basket | open up"
     },
     "cart-wait": {
-      "name": "Shopping basket · pause"
+      "name": "Shopping basket | pause"
     },
     "cart-warn": {
-      "name": "Shopping basket · attention"
+      "name": "Shopping basket | attention"
     },
     "cart-change": {
-      "name": "Shopping basket · edit"
+      "name": "Shopping basket | edit"
     },
     "bag-add": {
-      "name": "Purchase package · create"
+      "name": "Purchase package | create"
     },
     "bag-remove": {
-      "name": "Purchase package · exclude"
+      "name": "Purchase package | exclude"
     },
     "bag-pass": {
-      "name": "Purchase package · tested"
+      "name": "Purchase package | tested"
     },
     "bag-block": {
-      "name": "Purchase package · unreachable"
+      "name": "Purchase package | unreachable"
     },
     "bag-go": {
-      "name": "Purchase package · open up"
+      "name": "Purchase package | open up"
     },
     "bag-wait": {
-      "name": "Purchase package · pause"
+      "name": "Purchase package | pause"
     },
     "bag-warn": {
-      "name": "Purchase package · attention"
+      "name": "Purchase package | attention"
     },
     "bag-change": {
-      "name": "Purchase package · edit"
+      "name": "Purchase package | edit"
     },
     "user-add": {
-      "name": "User profile · create"
+      "name": "User profile | create"
     },
     "user-remove": {
-      "name": "User profile · exclude"
+      "name": "User profile | exclude"
     },
     "user-pass": {
-      "name": "User profile · tested"
+      "name": "User profile | tested"
     },
     "user-block": {
-      "name": "User profile · unreachable"
+      "name": "User profile | unreachable"
     },
     "user-go": {
-      "name": "User profile · open up"
+      "name": "User profile | open up"
     },
     "user-wait": {
-      "name": "User profile · pause"
+      "name": "User profile | pause"
     },
     "user-warn": {
-      "name": "User profile · attention"
+      "name": "User profile | attention"
     },
     "user-change": {
-      "name": "User profile · edit"
+      "name": "User profile | edit"
     },
     "users-add": {
-      "name": "Users of the group · create"
+      "name": "Users of the group | create"
     },
     "users-remove": {
-      "name": "Users of the group · exclude"
+      "name": "Users of the group | exclude"
     },
     "users-pass": {
-      "name": "Users of the group · tested"
+      "name": "Users of the group | tested"
     },
     "users-block": {
-      "name": "Users of the group · unreachable"
+      "name": "Users of the group | unreachable"
     },
     "users-go": {
-      "name": "Users of the group · open up"
+      "name": "Users of the group | open up"
     },
     "users-wait": {
-      "name": "Users of the group · pause"
+      "name": "Users of the group | pause"
     },
     "users-warn": {
-      "name": "Users of the group · attention"
+      "name": "Users of the group | attention"
     },
     "users-change": {
-      "name": "Users of the group · edit"
+      "name": "Users of the group | edit"
     },
     "approval-add": {
-      "name": "Harmonization · create"
+      "name": "Harmonization | create"
     },
     "approval-remove": {
-      "name": "Harmonization · exclude"
+      "name": "Harmonization | exclude"
     },
     "approval-pass": {
-      "name": "Harmonization · tested"
+      "name": "Harmonization | tested"
     },
     "approval-block": {
-      "name": "Harmonization · unreachable"
+      "name": "Harmonization | unreachable"
     },
     "approval-go": {
-      "name": "Harmonization · open up"
+      "name": "Harmonization | open up"
     },
     "approval-wait": {
-      "name": "Harmonization · pause"
+      "name": "Harmonization | pause"
     },
     "approval-warn": {
-      "name": "Harmonization · attention"
+      "name": "Harmonization | attention"
     },
     "approval-change": {
-      "name": "Harmonization · edit"
+      "name": "Harmonization | edit"
     },
     "article-add": {
-      "name": "Article publication · create"
+      "name": "Article publication | create"
     },
     "article-remove": {
-      "name": "Article publication · exclude"
+      "name": "Article publication | exclude"
     },
     "article-pass": {
-      "name": "Article publication · tested"
+      "name": "Article publication | tested"
     },
     "article-block": {
-      "name": "Article publication · unreachable"
+      "name": "Article publication | unreachable"
     },
     "article-go": {
-      "name": "Article publication · open up"
+      "name": "Article publication | open up"
     },
     "article-wait": {
-      "name": "Article publication · pause"
+      "name": "Article publication | pause"
     },
     "article-warn": {
-      "name": "Article publication · attention"
+      "name": "Article publication | attention"
     },
     "article-change": {
-      "name": "Article publication · edit"
+      "name": "Article publication | edit"
     },
     "file-add-add": {
-      "name": "New file · create"
+      "name": "New file | create"
     },
     "file-add-remove": {
-      "name": "New file · exclude"
+      "name": "New file | exclude"
     },
     "file-add-pass": {
-      "name": "New file · tested"
+      "name": "New file | tested"
     },
     "file-add-block": {
-      "name": "New file · unreachable"
+      "name": "New file | unreachable"
     },
     "file-add-go": {
-      "name": "New file · open up"
+      "name": "New file | open up"
     },
     "file-add-wait": {
-      "name": "New file · pause"
+      "name": "New file | pause"
     },
     "file-add-warn": {
-      "name": "New file · attention"
+      "name": "New file | attention"
     },
     "file-add-change": {
-      "name": "New file · edit"
+      "name": "New file | edit"
     },
     "folder-add": {
-      "name": "Folder · create"
+      "name": "Folder | create"
     },
     "folder-remove": {
-      "name": "Folder · exclude"
+      "name": "Folder | exclude"
     },
     "folder-pass": {
-      "name": "Folder · tested"
+      "name": "Folder | tested"
     },
     "folder-block": {
-      "name": "Folder · unreachable"
+      "name": "Folder | unreachable"
     },
     "folder-go": {
-      "name": "Folder · open up"
+      "name": "Folder | open up"
     },
     "folder-wait": {
-      "name": "Folder · pause"
+      "name": "Folder | pause"
     },
     "folder-warn": {
-      "name": "Folder · attention"
+      "name": "Folder | attention"
     },
     "folder-change": {
-      "name": "Folder · edit"
+      "name": "Folder | edit"
     },
     "calendar-add": {
-      "name": "Calendar date · create"
+      "name": "Calendar date | create"
     },
     "calendar-remove": {
-      "name": "Calendar date · exclude"
+      "name": "Calendar date | exclude"
     },
     "calendar-pass": {
-      "name": "Calendar date · tested"
+      "name": "Calendar date | tested"
     },
     "calendar-block": {
-      "name": "Calendar date · unreachable"
+      "name": "Calendar date | unreachable"
     },
     "calendar-go": {
-      "name": "Calendar date · open up"
+      "name": "Calendar date | open up"
     },
     "calendar-wait": {
-      "name": "Calendar date · pause"
+      "name": "Calendar date | pause"
     },
     "calendar-warn": {
-      "name": "Calendar date · attention"
+      "name": "Calendar date | attention"
     },
     "calendar-change": {
-      "name": "Calendar date · edit"
+      "name": "Calendar date | edit"
     },
     "building-add": {
-      "name": "Office building · create"
+      "name": "Office building | create"
     },
     "building-remove": {
-      "name": "Office building · exclude"
+      "name": "Office building | exclude"
     },
     "building-pass": {
-      "name": "Office building · tested"
+      "name": "Office building | tested"
     },
     "building-block": {
-      "name": "Office building · unreachable"
+      "name": "Office building | unreachable"
     },
     "building-go": {
-      "name": "Office building · open up"
+      "name": "Office building | open up"
     },
     "building-wait": {
-      "name": "Office building · pause"
+      "name": "Office building | pause"
     },
     "building-warn": {
-      "name": "Office building · attention"
+      "name": "Office building | attention"
     },
     "building-change": {
-      "name": "Office building · edit"
+      "name": "Office building | edit"
     },
     "image-add": {
-      "name": "Gallery image · create"
+      "name": "Gallery image | create"
     },
     "image-remove": {
-      "name": "Gallery image · exclude"
+      "name": "Gallery image | exclude"
     },
     "image-pass": {
-      "name": "Gallery image · tested"
+      "name": "Gallery image | tested"
     },
     "image-block": {
-      "name": "Gallery image · unreachable"
+      "name": "Gallery image | unreachable"
     },
     "image-go": {
-      "name": "Gallery image · open up"
+      "name": "Gallery image | open up"
     },
     "image-wait": {
-      "name": "Gallery image · pause"
+      "name": "Gallery image | pause"
     },
     "image-warn": {
-      "name": "Gallery image · attention"
+      "name": "Gallery image | attention"
     },
     "image-change": {
-      "name": "Gallery image · edit"
+      "name": "Gallery image | edit"
     },
     "clinic-add": {
-      "name": "Clinical Medical Center · create"
+      "name": "Clinical Medical Center | create"
     },
     "clinic-remove": {
-      "name": "Clinical Medical Center · exclude"
+      "name": "Clinical Medical Center | exclude"
     },
     "clinic-pass": {
-      "name": "Clinical Medical Center · tested"
+      "name": "Clinical Medical Center | tested"
     },
     "clinic-block": {
-      "name": "Clinical Medical Center · unreachable"
+      "name": "Clinical Medical Center | unreachable"
     },
     "clinic-go": {
-      "name": "Clinical Medical Center · open up"
+      "name": "Clinical Medical Center | open up"
     },
     "clinic-wait": {
-      "name": "Clinical Medical Center · pause"
+      "name": "Clinical Medical Center | pause"
     },
     "clinic-warn": {
-      "name": "Clinical Medical Center · attention"
+      "name": "Clinical Medical Center | attention"
     },
     "clinic-change": {
-      "name": "Clinical Medical Center · edit"
+      "name": "Clinical Medical Center | edit"
     },
     "book-add": {
-      "name": "Handbook · create"
+      "name": "Handbook | create"
     },
     "book-remove": {
-      "name": "Handbook · exclude"
+      "name": "Handbook | exclude"
     },
     "book-pass": {
-      "name": "Handbook · tested"
+      "name": "Handbook | tested"
     },
     "book-block": {
-      "name": "Handbook · unreachable"
+      "name": "Handbook | unreachable"
     },
     "book-go": {
-      "name": "Handbook · open up"
+      "name": "Handbook | open up"
     },
     "book-wait": {
-      "name": "Handbook · pause"
+      "name": "Handbook | pause"
     },
     "book-warn": {
-      "name": "Handbook · attention"
+      "name": "Handbook | attention"
     },
     "book-change": {
-      "name": "Handbook · edit"
+      "name": "Handbook | edit"
     },
     "cloud-add": {
-      "name": "The cloud · create"
+      "name": "The cloud | create"
     },
     "cloud-remove": {
-      "name": "The cloud · exclude"
+      "name": "The cloud | exclude"
     },
     "cloud-pass": {
-      "name": "The cloud · tested"
+      "name": "The cloud | tested"
     },
     "cloud-block": {
-      "name": "The cloud · unreachable"
+      "name": "The cloud | unreachable"
     },
     "cloud-go": {
-      "name": "The cloud · open up"
+      "name": "The cloud | open up"
     },
     "cloud-wait": {
-      "name": "The cloud · pause"
+      "name": "The cloud | pause"
     },
     "cloud-warn": {
-      "name": "The cloud · attention"
+      "name": "The cloud | attention"
     },
     "cloud-change": {
-      "name": "The cloud · edit"
+      "name": "The cloud | edit"
     },
     "card-add": {
-      "name": "Bank card · create"
+      "name": "Bank card | create"
     },
     "card-remove": {
-      "name": "Bank card · exclude"
+      "name": "Bank card | exclude"
     },
     "card-pass": {
-      "name": "Bank card · tested"
+      "name": "Bank card | tested"
     },
     "card-block": {
-      "name": "Bank card · unreachable"
+      "name": "Bank card | unreachable"
     },
     "card-go": {
-      "name": "Bank card · open up"
+      "name": "Bank card | open up"
     },
     "card-wait": {
-      "name": "Bank card · pause"
+      "name": "Bank card | pause"
     },
     "card-warn": {
-      "name": "Bank card · attention"
+      "name": "Bank card | attention"
     },
     "card-change": {
-      "name": "Bank card · edit"
+      "name": "Bank card | edit"
     },
     "wallet-add": {
-      "name": "Purse · create"
+      "name": "Purse | create"
     },
     "wallet-remove": {
-      "name": "Purse · exclude"
+      "name": "Purse | exclude"
     },
     "wallet-pass": {
-      "name": "Purse · tested"
+      "name": "Purse | tested"
     },
     "wallet-block": {
-      "name": "Purse · unreachable"
+      "name": "Purse | unreachable"
     },
     "wallet-go": {
-      "name": "Purse · open up"
+      "name": "Purse | open up"
     },
     "wallet-wait": {
-      "name": "Purse · pause"
+      "name": "Purse | pause"
     },
     "wallet-warn": {
-      "name": "Purse · attention"
+      "name": "Purse | attention"
     },
     "wallet-change": {
-      "name": "Purse · edit"
+      "name": "Purse | edit"
     },
     "education-add": {
-      "name": "Course of education · create"
+      "name": "Course of education | create"
     },
     "education-remove": {
-      "name": "Course of education · exclude"
+      "name": "Course of education | exclude"
     },
     "education-pass": {
-      "name": "Course of education · tested"
+      "name": "Course of education | tested"
     },
     "education-block": {
-      "name": "Course of education · unreachable"
+      "name": "Course of education | unreachable"
     },
     "education-go": {
-      "name": "Course of education · open up"
+      "name": "Course of education | open up"
     },
     "education-wait": {
-      "name": "Course of education · pause"
+      "name": "Course of education | pause"
     },
     "education-warn": {
-      "name": "Course of education · attention"
+      "name": "Course of education | attention"
     },
     "education-change": {
-      "name": "Course of education · edit"
+      "name": "Course of education | edit"
     },
     "event-add": {
-      "name": "Meeting event · create"
+      "name": "Meeting event | create"
     },
     "event-remove": {
-      "name": "Meeting event · exclude"
+      "name": "Meeting event | exclude"
     },
     "event-pass": {
-      "name": "Meeting event · tested"
+      "name": "Meeting event | tested"
     },
     "event-block": {
-      "name": "Meeting event · unreachable"
+      "name": "Meeting event | unreachable"
     },
     "event-go": {
-      "name": "Meeting event · open up"
+      "name": "Meeting event | open up"
     },
     "event-wait": {
-      "name": "Meeting event · pause"
+      "name": "Meeting event | pause"
     },
     "event-warn": {
-      "name": "Meeting event · attention"
+      "name": "Meeting event | attention"
     },
     "event-change": {
-      "name": "Meeting event · edit"
+      "name": "Meeting event | edit"
     },
     "truck-add": {
-      "name": "Delivery truck · create"
+      "name": "Delivery truck | create"
     },
     "truck-remove": {
-      "name": "Delivery truck · exclude"
+      "name": "Delivery truck | exclude"
     },
     "truck-pass": {
-      "name": "Delivery truck · tested"
+      "name": "Delivery truck | tested"
     },
     "truck-block": {
-      "name": "Delivery truck · unreachable"
+      "name": "Delivery truck | unreachable"
     },
     "truck-go": {
-      "name": "Delivery truck · open up"
+      "name": "Delivery truck | open up"
     },
     "truck-wait": {
-      "name": "Delivery truck · pause"
+      "name": "Delivery truck | pause"
     },
     "truck-warn": {
-      "name": "Delivery truck · attention"
+      "name": "Delivery truck | attention"
     },
     "truck-change": {
-      "name": "Delivery truck · edit"
+      "name": "Delivery truck | edit"
     },
     "factory-add": {
-      "name": "Manufacturing shop · create"
+      "name": "Manufacturing shop | create"
     },
     "factory-remove": {
-      "name": "Manufacturing shop · exclude"
+      "name": "Manufacturing shop | exclude"
     },
     "factory-pass": {
-      "name": "Manufacturing shop · tested"
+      "name": "Manufacturing shop | tested"
     },
     "factory-block": {
-      "name": "Manufacturing shop · unreachable"
+      "name": "Manufacturing shop | unreachable"
     },
     "factory-go": {
-      "name": "Manufacturing shop · open up"
+      "name": "Manufacturing shop | open up"
     },
     "factory-wait": {
-      "name": "Manufacturing shop · pause"
+      "name": "Manufacturing shop | pause"
     },
     "factory-warn": {
-      "name": "Manufacturing shop · attention"
+      "name": "Manufacturing shop | attention"
     },
     "factory-change": {
-      "name": "Manufacturing shop · edit"
+      "name": "Manufacturing shop | edit"
     },
     "board-add": {
-      "name": "Taskboard · create"
+      "name": "Taskboard | create"
     },
     "board-remove": {
-      "name": "Taskboard · exclude"
+      "name": "Taskboard | exclude"
     },
     "board-pass": {
-      "name": "Taskboard · tested"
+      "name": "Taskboard | tested"
     },
     "board-block": {
-      "name": "Taskboard · unreachable"
+      "name": "Taskboard | unreachable"
     },
     "board-go": {
-      "name": "Taskboard · open up"
+      "name": "Taskboard | open up"
     },
     "board-wait": {
-      "name": "Taskboard · pause"
+      "name": "Taskboard | pause"
     },
     "board-warn": {
-      "name": "Taskboard · attention"
+      "name": "Taskboard | attention"
     },
     "board-change": {
-      "name": "Taskboard · edit"
+      "name": "Taskboard | edit"
     },
     "room-add": {
-      "name": "Plan of the room · create"
+      "name": "Plan of the room | create"
     },
     "room-remove": {
-      "name": "Plan of the room · exclude"
+      "name": "Plan of the room | exclude"
     },
     "room-pass": {
-      "name": "Plan of the room · tested"
+      "name": "Plan of the room | tested"
     },
     "room-block": {
-      "name": "Plan of the room · unreachable"
+      "name": "Plan of the room | unreachable"
     },
     "room-go": {
-      "name": "Plan of the room · open up"
+      "name": "Plan of the room | open up"
     },
     "room-wait": {
-      "name": "Plan of the room · pause"
+      "name": "Plan of the room | pause"
     },
     "room-warn": {
-      "name": "Plan of the room · attention"
+      "name": "Plan of the room | attention"
     },
     "room-change": {
-      "name": "Plan of the room · edit"
+      "name": "Plan of the room | edit"
     },
     "lamp-add": {
-      "name": "Light lamp · create"
+      "name": "Light lamp | create"
     },
     "lamp-remove": {
-      "name": "Light lamp · exclude"
+      "name": "Light lamp | exclude"
     },
     "lamp-pass": {
-      "name": "Light lamp · tested"
+      "name": "Light lamp | tested"
     },
     "lamp-block": {
-      "name": "Light lamp · unreachable"
+      "name": "Light lamp | unreachable"
     },
     "lamp-go": {
-      "name": "Light lamp · open up"
+      "name": "Light lamp | open up"
     },
     "lamp-wait": {
-      "name": "Light lamp · pause"
+      "name": "Light lamp | pause"
     },
     "lamp-warn": {
-      "name": "Light lamp · attention"
+      "name": "Light lamp | attention"
     },
     "lamp-change": {
-      "name": "Light lamp · edit"
+      "name": "Light lamp | edit"
     },
     "heater-add": {
-      "name": "Heating radiator · create"
+      "name": "Heating radiator | create"
     },
     "heater-remove": {
-      "name": "Heating radiator · exclude"
+      "name": "Heating radiator | exclude"
     },
     "heater-pass": {
-      "name": "Heating radiator · tested"
+      "name": "Heating radiator | tested"
     },
     "heater-block": {
-      "name": "Heating radiator · unreachable"
+      "name": "Heating radiator | unreachable"
     },
     "heater-go": {
-      "name": "Heating radiator · open up"
+      "name": "Heating radiator | open up"
     },
     "heater-wait": {
-      "name": "Heating radiator · pause"
+      "name": "Heating radiator | pause"
     },
     "heater-warn": {
-      "name": "Heating radiator · attention"
+      "name": "Heating radiator | attention"
     },
     "heater-change": {
-      "name": "Heating radiator · edit"
+      "name": "Heating radiator | edit"
     },
     "meter-add": {
-      "name": "Counter · create"
+      "name": "Counter | create"
     },
     "meter-remove": {
-      "name": "Counter · exclude"
+      "name": "Counter | exclude"
     },
     "meter-pass": {
-      "name": "Counter · tested"
+      "name": "Counter | tested"
     },
     "meter-block": {
-      "name": "Counter · unreachable"
+      "name": "Counter | unreachable"
     },
     "meter-go": {
-      "name": "Counter · open up"
+      "name": "Counter | open up"
     },
     "meter-wait": {
-      "name": "Counter · pause"
+      "name": "Counter | pause"
     },
     "meter-warn": {
-      "name": "Counter · attention"
+      "name": "Counter | attention"
     },
     "meter-change": {
-      "name": "Counter · edit"
+      "name": "Counter | edit"
     },
     "thermostat-add": {
-      "name": "Thermostat · create"
+      "name": "Thermostat | create"
     },
     "thermostat-remove": {
-      "name": "Thermostat · exclude"
+      "name": "Thermostat | exclude"
     },
     "thermostat-pass": {
-      "name": "Thermostat · tested"
+      "name": "Thermostat | tested"
     },
     "thermostat-block": {
-      "name": "Thermostat · unreachable"
+      "name": "Thermostat | unreachable"
     },
     "thermostat-go": {
-      "name": "Thermostat · open up"
+      "name": "Thermostat | open up"
     },
     "thermostat-wait": {
-      "name": "Thermostat · pause"
+      "name": "Thermostat | pause"
     },
     "thermostat-warn": {
-      "name": "Thermostat · attention"
+      "name": "Thermostat | attention"
     },
     "thermostat-change": {
-      "name": "Thermostat · edit"
+      "name": "Thermostat | edit"
     },
     "battery-add": {
-      "name": "Battery charge · create"
+      "name": "Battery charge | create"
     },
     "battery-remove": {
-      "name": "Battery charge · exclude"
+      "name": "Battery charge | exclude"
     },
     "battery-pass": {
-      "name": "Battery charge · tested"
+      "name": "Battery charge | tested"
     },
     "battery-block": {
-      "name": "Battery charge · unreachable"
+      "name": "Battery charge | unreachable"
     },
     "battery-go": {
-      "name": "Battery charge · open up"
+      "name": "Battery charge | open up"
     },
     "battery-wait": {
-      "name": "Battery charge · pause"
+      "name": "Battery charge | pause"
     },
     "battery-warn": {
-      "name": "Battery charge · attention"
+      "name": "Battery charge | attention"
     },
     "battery-change": {
-      "name": "Battery charge · edit"
+      "name": "Battery charge | edit"
     },
     "branch-add": {
-      "name": "Change branch · create"
+      "name": "Change branch | create"
     },
     "branch-remove": {
-      "name": "Change branch · exclude"
+      "name": "Change branch | exclude"
     },
     "branch-pass": {
-      "name": "Change branch · tested"
+      "name": "Change branch | tested"
     },
     "branch-block": {
-      "name": "Change branch · unreachable"
+      "name": "Change branch | unreachable"
     },
     "branch-go": {
-      "name": "Change branch · open up"
+      "name": "Change branch | open up"
     },
     "branch-wait": {
-      "name": "Change branch · pause"
+      "name": "Change branch | pause"
     },
     "branch-warn": {
-      "name": "Change branch · attention"
+      "name": "Change branch | attention"
     },
     "branch-change": {
-      "name": "Change branch · edit"
+      "name": "Change branch | edit"
     },
     "flow-add": {
-      "name": "Process stages · create"
+      "name": "Process stages | create"
     },
     "flow-remove": {
-      "name": "Process stages · exclude"
+      "name": "Process stages | exclude"
     },
     "flow-pass": {
-      "name": "Process stages · tested"
+      "name": "Process stages | tested"
     },
     "flow-block": {
-      "name": "Process stages · unreachable"
+      "name": "Process stages | unreachable"
     },
     "flow-go": {
-      "name": "Process stages · open up"
+      "name": "Process stages | open up"
     },
     "flow-wait": {
-      "name": "Process stages · pause"
+      "name": "Process stages | pause"
     },
     "flow-warn": {
-      "name": "Process stages · attention"
+      "name": "Process stages | attention"
     },
     "flow-change": {
-      "name": "Process stages · edit"
+      "name": "Process stages | edit"
     },
     "broadcast-add": {
-      "name": "Lighthouse telemetry · create"
+      "name": "Lighthouse telemetry | create"
     },
     "broadcast-remove": {
-      "name": "Lighthouse telemetry · exclude"
+      "name": "Lighthouse telemetry | exclude"
     },
     "broadcast-pass": {
-      "name": "Lighthouse telemetry · tested"
+      "name": "Lighthouse telemetry | tested"
     },
     "broadcast-block": {
-      "name": "Lighthouse telemetry · unreachable"
+      "name": "Lighthouse telemetry | unreachable"
     },
     "broadcast-go": {
-      "name": "Lighthouse telemetry · open up"
+      "name": "Lighthouse telemetry | open up"
     },
     "broadcast-wait": {
-      "name": "Lighthouse telemetry · pause"
+      "name": "Lighthouse telemetry | pause"
     },
     "broadcast-warn": {
-      "name": "Lighthouse telemetry · attention"
+      "name": "Lighthouse telemetry | attention"
     },
     "broadcast-change": {
-      "name": "Lighthouse telemetry · edit"
+      "name": "Lighthouse telemetry | edit"
     },
     "robot-add": {
-      "name": "Manipulator robot · create"
+      "name": "Manipulator robot | create"
     },
     "robot-remove": {
-      "name": "Manipulator robot · exclude"
+      "name": "Manipulator robot | exclude"
     },
     "robot-pass": {
-      "name": "Manipulator robot · tested"
+      "name": "Manipulator robot | tested"
     },
     "robot-block": {
-      "name": "Manipulator robot · unreachable"
+      "name": "Manipulator robot | unreachable"
     },
     "robot-go": {
-      "name": "Manipulator robot · open up"
+      "name": "Manipulator robot | open up"
     },
     "robot-wait": {
-      "name": "Manipulator robot · pause"
+      "name": "Manipulator robot | pause"
     },
     "robot-warn": {
-      "name": "Manipulator robot · attention"
+      "name": "Manipulator robot | attention"
     },
     "robot-change": {
-      "name": "Manipulator robot · edit"
+      "name": "Manipulator robot | edit"
     },
     "maintenance-add": {
-      "name": "Maintenance of repair · create"
+      "name": "Maintenance of repair | create"
     },
     "maintenance-remove": {
-      "name": "Maintenance of repair · exclude"
+      "name": "Maintenance of repair | exclude"
     },
     "maintenance-pass": {
-      "name": "Maintenance of repair · tested"
+      "name": "Maintenance of repair | tested"
     },
     "maintenance-block": {
-      "name": "Maintenance of repair · unreachable"
+      "name": "Maintenance of repair | unreachable"
     },
     "maintenance-go": {
-      "name": "Maintenance of repair · open up"
+      "name": "Maintenance of repair | open up"
     },
     "maintenance-wait": {
-      "name": "Maintenance of repair · pause"
+      "name": "Maintenance of repair | pause"
     },
     "maintenance-warn": {
-      "name": "Maintenance of repair · attention"
+      "name": "Maintenance of repair | attention"
     },
     "maintenance-change": {
-      "name": "Maintenance of repair · edit"
+      "name": "Maintenance of repair | edit"
     },
     "sign-add": {
-      "name": "Signed · create"
+      "name": "Signed | create"
     },
     "sign-remove": {
-      "name": "Signed · exclude"
+      "name": "Signed | exclude"
     },
     "sign-pass": {
-      "name": "Signed · tested"
+      "name": "Signed | tested"
     },
     "sign-block": {
-      "name": "Signed · unreachable"
+      "name": "Signed | unreachable"
     },
     "sign-go": {
-      "name": "Signed · open up"
+      "name": "Signed | open up"
     },
     "sign-wait": {
-      "name": "Signed · pause"
+      "name": "Signed | pause"
     },
     "sign-warn": {
-      "name": "Signed · attention"
+      "name": "Signed | attention"
     },
     "sign-change": {
-      "name": "Signed · edit"
+      "name": "Signed | edit"
     },
     "badge-id-add": {
-      "name": "Staff member’s pass · create"
+      "name": "Staff member’s pass | create"
     },
     "badge-id-remove": {
-      "name": "Staff member’s pass · exclude"
+      "name": "Staff member’s pass | exclude"
     },
     "badge-id-pass": {
-      "name": "Staff member’s pass · tested"
+      "name": "Staff member’s pass | tested"
     },
     "badge-id-block": {
-      "name": "Staff member’s pass · unreachable"
+      "name": "Staff member’s pass | unreachable"
     },
     "badge-id-go": {
-      "name": "Staff member’s pass · open up"
+      "name": "Staff member’s pass | open up"
     },
     "badge-id-wait": {
-      "name": "Staff member’s pass · pause"
+      "name": "Staff member’s pass | pause"
     },
     "badge-id-warn": {
-      "name": "Staff member’s pass · attention"
+      "name": "Staff member’s pass | attention"
     },
     "badge-id-change": {
-      "name": "Staff member’s pass · edit"
+      "name": "Staff member’s pass | edit"
     },
     "key-add": {
-      "name": "Access key · create"
+      "name": "Access key | create"
     },
     "key-remove": {
-      "name": "Access key · exclude"
+      "name": "Access key | exclude"
     },
     "key-pass": {
-      "name": "Access key · tested"
+      "name": "Access key | tested"
     },
     "key-block": {
-      "name": "Access key · unreachable"
+      "name": "Access key | unreachable"
     },
     "key-go": {
-      "name": "Access key · open up"
+      "name": "Access key | open up"
     },
     "key-wait": {
-      "name": "Access key · pause"
+      "name": "Access key | pause"
     },
     "key-warn": {
-      "name": "Access key · attention"
+      "name": "Access key | attention"
     },
     "key-change": {
-      "name": "Access key · edit"
+      "name": "Access key | edit"
     },
     "globe-add": {
-      "name": "Internet · create"
+      "name": "Internet | create"
     },
     "globe-remove": {
-      "name": "Internet · exclude"
+      "name": "Internet | exclude"
     },
     "globe-pass": {
-      "name": "Internet · tested"
+      "name": "Internet | tested"
     },
     "globe-block": {
-      "name": "Internet · unreachable"
+      "name": "Internet | unreachable"
     },
     "globe-go": {
-      "name": "Internet · open up"
+      "name": "Internet | open up"
     },
     "globe-wait": {
-      "name": "Internet · pause"
+      "name": "Internet | pause"
     },
     "globe-warn": {
-      "name": "Internet · attention"
+      "name": "Internet | attention"
     },
     "globe-change": {
-      "name": "Internet · edit"
+      "name": "Internet | edit"
     },
     "warehouse-add": {
-      "name": "Warehouse and logistics · create"
+      "name": "Warehouse and logistics | create"
     },
     "warehouse-remove": {
-      "name": "Warehouse and logistics · exclude"
+      "name": "Warehouse and logistics | exclude"
     },
     "warehouse-pass": {
-      "name": "Warehouse and logistics · tested"
+      "name": "Warehouse and logistics | tested"
     },
     "warehouse-block": {
-      "name": "Warehouse and logistics · unreachable"
+      "name": "Warehouse and logistics | unreachable"
     },
     "warehouse-go": {
-      "name": "Warehouse and logistics · open up"
+      "name": "Warehouse and logistics | open up"
     },
     "warehouse-wait": {
-      "name": "Warehouse and logistics · pause"
+      "name": "Warehouse and logistics | pause"
     },
     "warehouse-warn": {
-      "name": "Warehouse and logistics · attention"
+      "name": "Warehouse and logistics | attention"
     },
     "warehouse-change": {
-      "name": "Warehouse and logistics · edit"
+      "name": "Warehouse and logistics | edit"
     },
     "layers-add": {
-      "name": "Composition of layers · create"
+      "name": "Composition of layers | create"
     },
     "layers-remove": {
-      "name": "Composition of layers · exclude"
+      "name": "Composition of layers | exclude"
     },
     "layers-pass": {
-      "name": "Composition of layers · tested"
+      "name": "Composition of layers | tested"
     },
     "layers-block": {
-      "name": "Composition of layers · unreachable"
+      "name": "Composition of layers | unreachable"
     },
     "layers-go": {
-      "name": "Composition of layers · open up"
+      "name": "Composition of layers | open up"
     },
     "layers-wait": {
-      "name": "Composition of layers · pause"
+      "name": "Composition of layers | pause"
     },
     "layers-warn": {
-      "name": "Composition of layers · attention"
+      "name": "Composition of layers | attention"
     },
     "layers-change": {
-      "name": "Composition of layers · edit"
+      "name": "Composition of layers | edit"
     },
     "phone-add": {
-      "name": "Telephone · create"
+      "name": "Telephone | create"
     },
     "phone-remove": {
-      "name": "Telephone · exclude"
+      "name": "Telephone | exclude"
     },
     "phone-pass": {
-      "name": "Telephone · tested"
+      "name": "Telephone | tested"
     },
     "phone-block": {
-      "name": "Telephone · unreachable"
+      "name": "Telephone | unreachable"
     },
     "phone-go": {
-      "name": "Telephone · open up"
+      "name": "Telephone | open up"
     },
     "phone-wait": {
-      "name": "Telephone · pause"
+      "name": "Telephone | pause"
     },
     "phone-warn": {
-      "name": "Telephone · attention"
+      "name": "Telephone | attention"
     },
     "phone-change": {
-      "name": "Telephone · edit"
+      "name": "Telephone | edit"
     },
     "monitor-add": {
-      "name": "Monitor · create"
+      "name": "Monitor | create"
     },
     "monitor-remove": {
-      "name": "Monitor · exclude"
+      "name": "Monitor | exclude"
     },
     "monitor-pass": {
-      "name": "Monitor · tested"
+      "name": "Monitor | tested"
     },
     "monitor-block": {
-      "name": "Monitor · unreachable"
+      "name": "Monitor | unreachable"
     },
     "monitor-go": {
-      "name": "Monitor · open up"
+      "name": "Monitor | open up"
     },
     "monitor-wait": {
-      "name": "Monitor · pause"
+      "name": "Monitor | pause"
     },
     "monitor-warn": {
-      "name": "Monitor · attention"
+      "name": "Monitor | attention"
     },
     "monitor-change": {
-      "name": "Monitor · edit"
+      "name": "Monitor | edit"
     },
     "browser-add": {
-      "name": "Browser · create"
+      "name": "Browser | create"
     },
     "browser-remove": {
-      "name": "Browser · exclude"
+      "name": "Browser | exclude"
     },
     "browser-pass": {
-      "name": "Browser · tested"
+      "name": "Browser | tested"
     },
     "browser-block": {
-      "name": "Browser · unreachable"
+      "name": "Browser | unreachable"
     },
     "browser-go": {
-      "name": "Browser · open up"
+      "name": "Browser | open up"
     },
     "browser-wait": {
-      "name": "Browser · pause"
+      "name": "Browser | pause"
     },
     "browser-warn": {
-      "name": "Browser · attention"
+      "name": "Browser | attention"
     },
     "browser-change": {
-      "name": "Browser · edit"
+      "name": "Browser | edit"
     }
   }
 }

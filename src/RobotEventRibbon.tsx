@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotEventRibbonView } from './patterns/views/RobotEventRibbon'
 
-export const RobotEventRibbon = createDomainPattern({"name": "RobotEventRibbon", "group": "app-robot", "title": "History · Robotics", "preset": "special3"})
+export type { RobotEventRibbonProps } from './patterns/views/RobotEventRibbon'
+
+/** History / Robotics. */
+export const RobotEventRibbon = createPattern(RobotEventRibbonView)

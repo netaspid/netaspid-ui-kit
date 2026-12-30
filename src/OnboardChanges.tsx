@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { OnboardChangesView } from './patterns/views/OnboardChanges'
 
-export const OnboardChanges = createDomainPattern({"name": "OnboardChanges", "group": "app-onboard", "title": "Change preview · Staff adaptation", "preset": "audit"})
+export type { OnboardChangesProps } from './patterns/views/OnboardChanges'
+
+/** Change preview / Staff adaptation. */
+export const OnboardChanges = createPattern(OnboardChangesView)

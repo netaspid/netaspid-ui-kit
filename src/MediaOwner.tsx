@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MediaOwnerView } from './patterns/views/MediaOwner'
 
-export const MediaOwner = createDomainPattern({"name": "MediaOwner", "group": "app-media", "title": "Assignee selection · Media planning", "preset": "assign"})
+export type { MediaOwnerProps } from './patterns/views/MediaOwner'
+
+/** Assignee selection / Media planning. */
+export const MediaOwner = createPattern(MediaOwnerView)

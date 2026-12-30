@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { LicenseChecklistView } from './patterns/views/LicenseChecklist'
 
-export const LicenseChecklist = createDomainPattern({"name": "LicenseChecklist", "group": "app-license", "title": "Completeness check · Subscriptions and licences", "preset": "quality"})
+export type { LicenseChecklistProps } from './patterns/views/LicenseChecklist'
+
+/** Completeness check / Subscriptions and licences. */
+export const LicenseChecklist = createPattern(LicenseChecklistView)

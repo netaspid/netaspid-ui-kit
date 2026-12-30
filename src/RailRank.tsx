@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailRankView } from './patterns/views/RailRank'
 
-export const RailRank = createDomainPattern({"name": "RailRank", "group": "app-rail", "title": "Ranking · The railway", "preset": "rank"})
+export type { RailRankProps } from './patterns/views/RailRank'
+
+/** Ranking / The railway. */
+export const RailRank = createPattern(RailRankView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterToggleGroupView } from './patterns/views/WaterToggleGroup'
 
-export const WaterToggleGroup = createDomainPattern({"name": "WaterToggleGroup", "group": "app-water", "title": "Channels · Water supply", "preset": "special4"})
+export type { WaterToggleGroupProps } from './patterns/views/WaterToggleGroup'
+
+/** Channels / Water supply. */
+export const WaterToggleGroup = createPattern(WaterToggleGroupView)

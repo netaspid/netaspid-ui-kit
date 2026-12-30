@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ReturnsSignalView } from './patterns/views/ReturnsSignal'
 
-export const ReturnsSignal = createDomainPattern({"name": "ReturnsSignal", "group": "app-returns", "title": "Analytics dashboard · Reverse logistics", "preset": "trend"})
+export type { ReturnsSignalProps } from './patterns/views/ReturnsSignal'
+
+/** Analytics dashboard / Reverse logistics. */
+export const ReturnsSignal = createPattern(ReturnsSignalView)

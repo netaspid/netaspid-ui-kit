@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { MacroRecorderView } from './patterns/views/MacroRecorder'
 
-export const MacroRecorder = createPattern({"name": "MacroRecorder", "group": "advanced", "title": "Recording of macro-team", "preset": "steps"})
+export type { MacroRecorderProps } from './patterns/views/MacroRecorder'
+
+/** Recording of macro-team. */
+export const MacroRecorder = createPattern(MacroRecorderView)

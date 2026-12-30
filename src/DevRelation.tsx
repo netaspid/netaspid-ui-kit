@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevRelationView } from './patterns/views/DevRelation'
 
-export const DevRelation = createDomainPattern({"name": "DevRelation", "group": "app-dev", "title": "Related item · Development of software", "preset": "relation"})
+export type { DevRelationProps } from './patterns/views/DevRelation'
+
+/** Related item / Development of software. */
+export const DevRelation = createPattern(DevRelationView)

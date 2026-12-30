@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroLatencyProbeView } from './patterns/views/AgroLatencyProbe'
 
-export const AgroLatencyProbe = createDomainPattern({"name": "AgroLatencyProbe", "group": "app-agro", "title": "Measurement · Greenhouses", "preset": "special2"})
+export type { AgroLatencyProbeProps } from './patterns/views/AgroLatencyProbe'
+
+/** Measurement / Greenhouses. */
+export const AgroLatencyProbe = createPattern(AgroLatencyProbeView)

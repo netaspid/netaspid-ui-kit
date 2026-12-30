@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudChoiceCardsView } from './patterns/views/CloudChoiceCards'
 
-export const CloudChoiceCards = createDomainPattern({"name": "CloudChoiceCards", "group": "app-cloud", "title": "Regime · Cloud resources", "preset": "special5"})
+export type { CloudChoiceCardsProps } from './patterns/views/CloudChoiceCards'
+
+/** Regime / Cloud resources. */
+export const CloudChoiceCards = createPattern(CloudChoiceCardsView)

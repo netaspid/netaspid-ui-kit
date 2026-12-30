@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableSignalView } from './patterns/views/TableSignal'
 
-export const TableSignal = createDomainPattern({"name": "TableSignal", "group": "app-table", "title": "Analytics dashboard · Restaurant", "preset": "trend"})
+export type { TableSignalProps } from './patterns/views/TableSignal'
+
+/** Analytics dashboard / Restaurant. */
+export const TableSignal = createPattern(TableSignalView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseTransferView } from './patterns/views/CourseTransfer'
 
-export const CourseTransfer = createDomainPattern({"name": "CourseTransfer", "group": "app-course", "title": "Ownership transfer · Online learning", "preset": "handoff"})
+export type { CourseTransferProps } from './patterns/views/CourseTransfer'
+
+/** Ownership transfer / Online learning. */
+export const CourseTransfer = createPattern(CourseTransferView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MealRankView } from './patterns/views/MealRank'
 
-export const MealRank = createDomainPattern({"name": "MealRank", "group": "app-meal", "title": "Ranking · Delivery of food", "preset": "rank"})
+export type { MealRankProps } from './patterns/views/MealRank'
+
+/** Ranking / Delivery of food. */
+export const MealRank = createPattern(MealRankView)

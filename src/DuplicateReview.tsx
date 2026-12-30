@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DuplicateReviewView } from './patterns/views/DuplicateReview'
 
-export const DuplicateReview = createPattern({"name": "DuplicateReview", "group": "crm", "title": "Reconciling takes"})
+export type { DuplicateReviewProps } from './patterns/views/DuplicateReview'
+
+/** Reconciling takes. */
+export const DuplicateReview = createPattern(DuplicateReviewView)

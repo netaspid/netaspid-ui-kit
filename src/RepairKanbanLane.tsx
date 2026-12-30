@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RepairKanbanLaneView } from './patterns/views/RepairKanbanLane'
 
-export const RepairKanbanLane = createDomainPattern({"name": "RepairKanbanLane", "group": "app-repair", "title": "Queue · Repair of machinery", "preset": "special1"})
+export type { RepairKanbanLaneProps } from './patterns/views/RepairKanbanLane'
+
+/** Queue / Repair of machinery. */
+export const RepairKanbanLane = createPattern(RepairKanbanLaneView)

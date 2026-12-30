@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudSignalView } from './patterns/views/CloudSignal'
 
-export const CloudSignal = createDomainPattern({"name": "CloudSignal", "group": "app-cloud", "title": "Analytics dashboard · Cloud resources", "preset": "trend"})
+export type { CloudSignalProps } from './patterns/views/CloudSignal'
+
+/** Analytics dashboard / Cloud resources. */
+export const CloudSignal = createPattern(CloudSignalView)

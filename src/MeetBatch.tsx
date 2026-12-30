@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetBatchView } from './patterns/views/MeetBatch'
 
-export const MeetBatch = createDomainPattern({"name": "MeetBatch", "group": "app-meet", "title": "Batch operation · Negotiating", "preset": "bulk"})
+export type { MeetBatchProps } from './patterns/views/MeetBatch'
+
+/** Batch operation / Negotiating. */
+export const MeetBatch = createPattern(MeetBatchView)

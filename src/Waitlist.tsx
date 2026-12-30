@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { WaitlistView } from './patterns/views/Waitlist'
 
-export const Waitlist = createPattern({"name": "Waitlist", "group": "patterns", "title": "Waiting list", "preset": "queue"})
+export type { WaitlistProps } from './patterns/views/Waitlist'
+
+/** Waiting list. */
+export const Waitlist = createPattern(WaitlistView)

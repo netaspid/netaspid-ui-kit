@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildThresholdView } from './patterns/views/BuildThreshold'
 
-export const BuildThreshold = createDomainPattern({"name": "BuildThreshold", "group": "app-build", "title": "Threshold check · Assembling systems", "preset": "limit"})
+export type { BuildThresholdProps } from './patterns/views/BuildThreshold'
+
+/** Threshold check / Assembling systems. */
+export const BuildThreshold = createPattern(BuildThresholdView)

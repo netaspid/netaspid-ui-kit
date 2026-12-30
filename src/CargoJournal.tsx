@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoJournalView } from './patterns/views/CargoJournal'
 
-export const CargoJournal = createDomainPattern({"name": "CargoJournal", "group": "app-cargo", "title": "Route history · Transportation", "preset": "log"})
+export type { CargoJournalProps } from './patterns/views/CargoJournal'
+
+/** Route history / Transportation. */
+export const CargoJournal = createPattern(CargoJournalView)

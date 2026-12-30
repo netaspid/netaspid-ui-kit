@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { PresenceDotView } from './patterns/views/PresenceDot'
 
-export const PresenceDot = createPattern({"name": "PresenceDot", "group": "basic", "title": "Presence", "preset": "presence"})
+export type { PresenceDotProps } from './patterns/views/PresenceDot'
+
+/** Presence. */
+export const PresenceDot = createPattern(PresenceDotView)

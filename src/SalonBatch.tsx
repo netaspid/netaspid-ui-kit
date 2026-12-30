@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SalonBatchView } from './patterns/views/SalonBatch'
 
-export const SalonBatch = createDomainPattern({"name": "SalonBatch", "group": "app-salon", "title": "Batch operation · Salons and services", "preset": "bulk"})
+export type { SalonBatchProps } from './patterns/views/SalonBatch'
+
+/** Batch operation / Salons and services. */
+export const SalonBatch = createPattern(SalonBatchView)

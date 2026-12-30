@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MuseumBatchView } from './patterns/views/MuseumBatch'
 
-export const MuseumBatch = createDomainPattern({"name": "MuseumBatch", "group": "app-museum", "title": "Batch operation · Museum funds", "preset": "bulk"})
+export type { MuseumBatchProps } from './patterns/views/MuseumBatch'
+
+/** Batch operation / Museum funds. */
+export const MuseumBatch = createPattern(MuseumBatchView)

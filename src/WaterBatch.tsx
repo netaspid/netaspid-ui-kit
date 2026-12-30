@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterBatchView } from './patterns/views/WaterBatch'
 
-export const WaterBatch = createDomainPattern({"name": "WaterBatch", "group": "app-water", "title": "Batch operation · Water supply", "preset": "bulk"})
+export type { WaterBatchProps } from './patterns/views/WaterBatch'
+
+/** Batch operation / Water supply. */
+export const WaterBatch = createPattern(WaterBatchView)

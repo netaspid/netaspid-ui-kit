@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableOwnerView } from './patterns/views/TableOwner'
 
-export const TableOwner = createDomainPattern({"name": "TableOwner", "group": "app-table", "title": "Assignee selection · Restaurant", "preset": "assign"})
+export type { TableOwnerProps } from './patterns/views/TableOwner'
+
+/** Assignee selection / Restaurant. */
+export const TableOwner = createPattern(TableOwnerView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AccountCapacitySegmentsView } from './patterns/views/AccountCapacitySegments'
 
-export const AccountCapacitySegments = createDomainPattern({"name": "AccountCapacitySegments", "group": "app-account", "title": "Structure · Banking", "preset": "special3"})
+export type { AccountCapacitySegmentsProps } from './patterns/views/AccountCapacitySegments'
+
+/** Capacity breakdown / Banking. */
+export const AccountCapacitySegments = createPattern(AccountCapacitySegmentsView)

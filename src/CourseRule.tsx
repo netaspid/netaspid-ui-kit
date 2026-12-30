@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseRuleView } from './patterns/views/CourseRule'
 
-export const CourseRule = createDomainPattern({"name": "CourseRule", "group": "app-course", "title": "Selection rule · Online learning", "preset": "filter"})
+export type { CourseRuleProps } from './patterns/views/CourseRule'
+
+/** Selection rule / Online learning. */
+export const CourseRule = createPattern(CourseRuleView)

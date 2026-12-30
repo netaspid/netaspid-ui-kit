@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { TimeRangeView } from './patterns/views/TimeRange'
 
-export const TimeRange = createPattern({"name": "TimeRange", "group": "advanced", "title": "Time interval"})
+export type { TimeRangeProps } from './patterns/views/TimeRange'
+
+/** Time interval. */
+export const TimeRange = createPattern(TimeRangeView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueSceneView } from './patterns/views/VenueScene'
 
-export const VenueScene = createDomainPattern({"name": "VenueScene", "group": "scenarios", "title": "Selection of session"})
+export type { VenueSceneProps } from './patterns/views/VenueScene'
+
+/** Selection of session. */
+export const VenueScene = createPattern(VenueSceneView)

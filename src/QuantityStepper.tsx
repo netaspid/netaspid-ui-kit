@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { QuantityStepperView } from './patterns/views/QuantityStepper'
 
-export const QuantityStepper = createPattern({"name": "QuantityStepper", "group": "forms", "title": "Step-by-step input", "preset": "qty"})
+export type { QuantityStepperProps } from './patterns/views/QuantityStepper'
+
+/** Step-by-step input. */
+export const QuantityStepper = createPattern(QuantityStepperView)

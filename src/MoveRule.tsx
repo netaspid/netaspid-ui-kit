@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveRuleView } from './patterns/views/MoveRule'
 
-export const MoveRule = createDomainPattern({"name": "MoveRule", "group": "app-move", "title": "Selection rule · Relocations", "preset": "filter"})
+export type { MoveRuleProps } from './patterns/views/MoveRule'
+
+/** Selection rule / Relocations. */
+export const MoveRule = createPattern(MoveRuleView)

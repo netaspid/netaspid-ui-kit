@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalMetricView } from './patterns/views/MunicipalMetric'
 
-export const MunicipalMetric = createDomainPattern({"name": "MunicipalMetric", "group": "app-municipal", "title": "Period indicator · Urban services", "preset": "metric"})
+export type { MunicipalMetricProps } from './patterns/views/MunicipalMetric'
+
+/** Period indicator / Urban services. */
+export const MunicipalMetric = createPattern(MunicipalMetricView)

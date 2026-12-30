@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CaseShowcaseView } from './patterns/views/CaseShowcase'
 
-export const CaseShowcase = createPattern({"name": "CaseShowcase", "group": "landing", "title": "Case cover", "preset": "cover"})
+export type { CaseShowcaseProps } from './patterns/views/CaseShowcase'
+
+/** Case cover. */
+export const CaseShowcase = createPattern(CaseShowcaseView)

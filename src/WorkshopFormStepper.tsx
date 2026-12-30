@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopFormStepperView } from './patterns/views/WorkshopFormStepper'
 
-export const WorkshopFormStepper = createDomainPattern({"name": "WorkshopFormStepper", "group": "app-workshop", "title": "Stages · Production", "preset": "special5"})
+export type { WorkshopFormStepperProps } from './patterns/views/WorkshopFormStepper'
+
+/** Stages / Production. */
+export const WorkshopFormStepper = createPattern(WorkshopFormStepperView)

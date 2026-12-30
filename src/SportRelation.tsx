@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SportRelationView } from './patterns/views/SportRelation'
 
-export const SportRelation = createDomainPattern({"name": "SportRelation", "group": "app-sport", "title": "Related item · Sports clubs", "preset": "relation"})
+export type { SportRelationProps } from './patterns/views/SportRelation'
+
+/** Related item / Sports clubs. */
+export const SportRelation = createPattern(SportRelationView)

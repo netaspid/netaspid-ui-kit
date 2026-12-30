@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AddToBasketView } from './patterns/views/AddToBasket'
 
-export const AddToBasket = createPattern({"name": "AddToBasket", "group": "shop", "title": "Addition to the basket", "preset": "qty"})
+export type { AddToBasketProps } from './patterns/views/AddToBasket'
+
+/** Addition to the basket. */
+export const AddToBasket = createPattern(AddToBasketView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveSelectionTotalView } from './patterns/views/MoveSelectionTotal'
 
-export const MoveSelectionTotal = createDomainPattern({"name": "MoveSelectionTotal", "group": "app-move", "title": "Selection total · Relocations", "preset": "sum"})
+export type { MoveSelectionTotalProps } from './patterns/views/MoveSelectionTotal'
+
+/** Selection total / Relocations. */
+export const MoveSelectionTotal = createPattern(MoveSelectionTotalView)

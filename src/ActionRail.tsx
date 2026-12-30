@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ActionRailView } from './patterns/views/ActionRail'
 
-export const ActionRail = createPattern({"name": "ActionRail", "group": "basic", "title": "Vertical panel", "preset": "rail"})
+export type { ActionRailProps } from './patterns/views/ActionRail'
+
+/** Vertical panel. */
+export const ActionRail = createPattern(ActionRailView)

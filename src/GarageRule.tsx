@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GarageRuleView } from './patterns/views/GarageRule'
 
-export const GarageRule = createDomainPattern({"name": "GarageRule", "group": "app-garage", "title": "Selection rule · Autoservice", "preset": "filter"})
+export type { GarageRuleProps } from './patterns/views/GarageRule'
+
+/** Selection rule / Autoservice. */
+export const GarageRule = createPattern(GarageRuleView)

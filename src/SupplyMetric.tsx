@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SupplyMetricView } from './patterns/views/SupplyMetric'
 
-export const SupplyMetric = createDomainPattern({"name": "SupplyMetric", "group": "app-supply", "title": "Period indicator · Procurement", "preset": "metric"})
+export type { SupplyMetricProps } from './patterns/views/SupplyMetric'
+
+/** Period indicator / Procurement. */
+export const SupplyMetric = createPattern(SupplyMetricView)

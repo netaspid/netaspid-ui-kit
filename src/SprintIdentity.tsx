@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SprintIdentityView } from './patterns/views/SprintIdentity'
 
-export const SprintIdentity = createDomainPattern({"name": "SprintIdentity", "group": "app-sprint", "title": "Item details · Team resources", "preset": "identity"})
+export type { SprintIdentityProps } from './patterns/views/SprintIdentity'
+
+/** Item details / Team resources. */
+export const SprintIdentity = createPattern(SprintIdentityView)

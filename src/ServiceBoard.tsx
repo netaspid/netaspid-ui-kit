@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ServiceBoardView } from './patterns/views/ServiceBoard'
 
-export const ServiceBoard = createPattern({"name": "ServiceBoard", "group": "scenarios", "title": "Address board"})
+export type { ServiceBoardProps } from './patterns/views/ServiceBoard'
+
+/** Address board. */
+export const ServiceBoard = createPattern(ServiceBoardView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MeetQuantityStepperView } from './patterns/views/MeetQuantityStepper'
 
-export const MeetQuantityStepper = createDomainPattern({"name": "MeetQuantityStepper", "group": "app-meet", "title": "Places · Negotiating", "preset": "special5"})
+export type { MeetQuantityStepperProps } from './patterns/views/MeetQuantityStepper'
+
+/** Places / Negotiating. */
+export const MeetQuantityStepper = createPattern(MeetQuantityStepperView)

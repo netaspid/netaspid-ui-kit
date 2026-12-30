@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { ContractRichTextToolbarView } from './patterns/views/ContractRichTextToolbar'
 
-export const ContractRichTextToolbar = createDomainPattern({"name": "ContractRichTextToolbar", "group": "app-contract", "title": "Note · Contracts", "preset": "special4"})
+export type { ContractRichTextToolbarProps } from './patterns/views/ContractRichTextToolbar'
+
+/** Note / Contracts. */
+export const ContractRichTextToolbar = createPattern(ContractRichTextToolbarView)

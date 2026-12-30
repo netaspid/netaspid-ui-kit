@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RatingInputView } from './patterns/views/RatingInput'
 
-export const RatingInput = createPattern({"name": "RatingInput", "group": "forms", "title": "Estimation by stars", "preset": "rate"})
+export type { RatingInputProps } from './patterns/views/RatingInput'
+
+/** Estimation by stars. */
+export const RatingInput = createPattern(RatingInputView)

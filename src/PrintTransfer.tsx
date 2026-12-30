@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintTransferView } from './patterns/views/PrintTransfer'
 
-export const PrintTransfer = createDomainPattern({"name": "PrintTransfer", "group": "app-print", "title": "Ownership transfer · Printing", "preset": "handoff"})
+export type { PrintTransferProps } from './patterns/views/PrintTransfer'
+
+/** Ownership transfer / Printing. */
+export const PrintTransfer = createPattern(PrintTransferView)

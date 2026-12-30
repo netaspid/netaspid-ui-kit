@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { BuildValueFieldView } from './patterns/views/BuildValueField'
 
-export const BuildValueField = createDomainPattern({"name": "BuildValueField", "group": "app-build", "title": "Baseline deviation · Assembling systems", "preset": "unit"})
+export type { BuildValueFieldProps } from './patterns/views/BuildValueField'
+
+/** Baseline deviation / Assembling systems. */
+export const BuildValueField = createPattern(BuildValueFieldView)

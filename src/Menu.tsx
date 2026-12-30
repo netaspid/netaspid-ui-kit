@@ -3,19 +3,29 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { IconButton, type IconButtonProps } from './IconButton'
 import { Icon, type IconName } from './Icon'
 
+/** One command in a menu. */
 export interface MenuItem {
+  /** Command identifier returned to the caller. */
   value: string
+  /** Label for the control. */
   label: string
+  /** Icon displayed with the label. */
   icon?: IconName
+  /** Disable user interaction. */
   disabled?: boolean
 }
 
+/** Props for Menu. */
 export interface MenuProps {
+  /** Menu items in display order. */
   items: readonly MenuItem[]
+  /** Called with the activated item value. */
   onSelect: (value: string) => void
+  /** Overrides for the menu trigger button. */
   trigger?: Partial<IconButtonProps>
 }
 
+/** Open a list of commands from an icon button. */
 export function Menu({ items, onSelect, trigger }: MenuProps) {
   const { translate: t } = useLocale()
   const id = useId()

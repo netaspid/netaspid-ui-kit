@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RentalRuleView } from './patterns/views/RentalRule'
 
-export const RentalRule = createDomainPattern({"name": "RentalRule", "group": "app-rental", "title": "Selection rule · Rental of equipment", "preset": "filter"})
+export type { RentalRuleProps } from './patterns/views/RentalRule'
+
+/** Selection rule / Rental of equipment. */
+export const RentalRule = createPattern(RentalRuleView)

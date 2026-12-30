@@ -1,8 +1,6 @@
 # FloorPlan
 
-**Plan of premises** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
-
-## Usage
+Plan of premises. `onAction` reports the activated command.
 
 ```tsx
 import { FloorPlan } from 'netaspid-ui-kit'
@@ -10,19 +8,6 @@ import { FloorPlan } from 'netaspid-ui-kit'
 export const example = (
   <FloorPlan
     onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
   />
 )
 ```
-
-## Props
-
-Use the optional handlers to respond to interactions.
-
-## Output and events
-
-`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
-
-This component stores its state in the DOM. By default, `onChange` returns an empty object even when the displayed value changes.
-
-`onAction?(command: string)` receives the command identifier on activation. Examples include `0`, `1`, `2`.

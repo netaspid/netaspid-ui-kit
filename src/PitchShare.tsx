@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchShareView } from './patterns/views/PitchShare'
 
-export const PitchShare = createDomainPattern({"name": "PitchShare", "group": "app-pitch", "title": "Metric breakdown · Advertising agency", "preset": "split"})
+export type { PitchShareProps } from './patterns/views/PitchShare'
+
+/** Metric breakdown / Advertising agency. */
+export const PitchShare = createPattern(PitchShareView)

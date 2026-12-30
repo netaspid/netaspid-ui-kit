@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PrintStageFacetView } from './patterns/views/PrintStageFacet'
 
-export const PrintStageFacet = createDomainPattern({"name": "PrintStageFacet", "group": "app-print", "title": "Stage filter · Printing", "preset": "facet"})
+export type { PrintStageFacetProps } from './patterns/views/PrintStageFacet'
+
+/** Stage filter / Printing. */
+export const PrintStageFacet = createPattern(PrintStageFacetView)

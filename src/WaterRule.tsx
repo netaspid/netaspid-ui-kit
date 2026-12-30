@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WaterRuleView } from './patterns/views/WaterRule'
 
-export const WaterRule = createDomainPattern({"name": "WaterRule", "group": "app-water", "title": "Selection rule · Water supply", "preset": "filter"})
+export type { WaterRuleProps } from './patterns/views/WaterRule'
+
+/** Selection rule / Water supply. */
+export const WaterRule = createPattern(WaterRuleView)

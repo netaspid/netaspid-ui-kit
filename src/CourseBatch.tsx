@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseBatchView } from './patterns/views/CourseBatch'
 
-export const CourseBatch = createDomainPattern({"name": "CourseBatch", "group": "app-course", "title": "Batch operation · Online learning", "preset": "bulk"})
+export type { CourseBatchProps } from './patterns/views/CourseBatch'
+
+/** Batch operation / Online learning. */
+export const CourseBatch = createPattern(CourseBatchView)

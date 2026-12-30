@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseJournalView } from './patterns/views/CourseJournal'
 
-export const CourseJournal = createDomainPattern({"name": "CourseJournal", "group": "app-course", "title": "Route history · Online learning", "preset": "log"})
+export type { CourseJournalProps } from './patterns/views/CourseJournal'
+
+/** Route history / Online learning. */
+export const CourseJournal = createPattern(CourseJournalView)

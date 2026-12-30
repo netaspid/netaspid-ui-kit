@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableSceneView } from './patterns/views/TableScene'
 
-export const TableScene = createDomainPattern({"name": "TableScene", "group": "scenarios", "title": "Seating of guests"})
+export type { TableSceneProps } from './patterns/views/TableScene'
+
+/** Seating of guests. */
+export const TableScene = createPattern(TableSceneView)

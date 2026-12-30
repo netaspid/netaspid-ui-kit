@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { AudioChapterView } from './patterns/views/AudioChapter'
 
-export const AudioChapter = createPattern({"name": "AudioChapter", "group": "web", "title": "Record chapters", "preset": "history"})
+export type { AudioChapterProps } from './patterns/views/AudioChapter'
+
+/** Record chapters. */
+export const AudioChapter = createPattern(AudioChapterView)

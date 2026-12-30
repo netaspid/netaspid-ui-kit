@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AuthorShareView } from './patterns/views/AuthorShare'
 
-export const AuthorShare = createDomainPattern({"name": "AuthorShare", "group": "app-author", "title": "Metric breakdown · Publisher", "preset": "split"})
+export type { AuthorShareProps } from './patterns/views/AuthorShare'
+
+/** Metric breakdown / Publisher. */
+export const AuthorShare = createPattern(AuthorShareView)

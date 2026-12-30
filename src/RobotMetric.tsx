@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotMetricView } from './patterns/views/RobotMetric'
 
-export const RobotMetric = createDomainPattern({"name": "RobotMetric", "group": "app-robot", "title": "Period indicator · Robotics", "preset": "metric"})
+export type { RobotMetricProps } from './patterns/views/RobotMetric'
+
+/** Period indicator / Robotics. */
+export const RobotMetric = createPattern(RobotMetricView)

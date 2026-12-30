@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { UnitMarkView } from './patterns/views/UnitMark'
 
-export const UnitMark = createPattern({"name": "UnitMark", "group": "basic", "title": "Suffixed number", "preset": "unit"})
+export type { UnitMarkProps } from './patterns/views/UnitMark'
+
+/** Suffixed number. */
+export const UnitMark = createPattern(UnitMarkView)

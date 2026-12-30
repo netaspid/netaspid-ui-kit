@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { HotelRuleView } from './patterns/views/HotelRule'
 
-export const HotelRule = createDomainPattern({"name": "HotelRule", "group": "app-hotel", "title": "Selection rule · Hotels", "preset": "filter"})
+export type { HotelRuleProps } from './patterns/views/HotelRule'
+
+/** Selection rule / Hotels. */
+export const HotelRule = createPattern(HotelRuleView)

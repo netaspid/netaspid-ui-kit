@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { SolarReportView } from './patterns/views/SolarReport'
 
-export const SolarReport = createDomainPattern({"name": "SolarReport", "group": "app-solar", "title": "Field export · Solar power", "preset": "report"})
+export type { SolarReportProps } from './patterns/views/SolarReport'
+
+/** Export report / Solar power. */
+export const SolarReport = createPattern(SolarReportView)

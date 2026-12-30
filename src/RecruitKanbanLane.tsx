@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RecruitKanbanLaneView } from './patterns/views/RecruitKanbanLane'
 
-export const RecruitKanbanLane = createDomainPattern({"name": "RecruitKanbanLane", "group": "app-recruit", "title": "Queue · Staff selection", "preset": "special1"})
+export type { RecruitKanbanLaneProps } from './patterns/views/RecruitKanbanLane'
+
+/** Queue / Staff selection. */
+export const RecruitKanbanLane = createPattern(RecruitKanbanLaneView)

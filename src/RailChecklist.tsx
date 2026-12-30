@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RailChecklistView } from './patterns/views/RailChecklist'
 
-export const RailChecklist = createDomainPattern({"name": "RailChecklist", "group": "app-rail", "title": "Completeness check · The railway", "preset": "quality"})
+export type { RailChecklistProps } from './patterns/views/RailChecklist'
+
+/** Completeness check / The railway. */
+export const RailChecklist = createPattern(RailChecklistView)

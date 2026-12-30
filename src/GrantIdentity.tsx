@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GrantIdentityView } from './patterns/views/GrantIdentity'
 
-export const GrantIdentity = createDomainPattern({"name": "GrantIdentity", "group": "app-grant", "title": "Item details · Grants", "preset": "identity"})
+export type { GrantIdentityProps } from './patterns/views/GrantIdentity'
+
+/** Item details / Grants. */
+export const GrantIdentity = createPattern(GrantIdentityView)

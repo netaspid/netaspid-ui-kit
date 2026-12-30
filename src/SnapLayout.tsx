@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SnapLayoutView } from './patterns/views/SnapLayout'
 
-export const SnapLayout = createPattern({"name": "SnapLayout", "group": "os", "title": "Window binding"})
+export type { SnapLayoutProps } from './patterns/views/SnapLayout'
+
+/** Window binding. */
+export const SnapLayout = createPattern(SnapLayoutView)

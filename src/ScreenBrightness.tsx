@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ScreenBrightnessView } from './patterns/views/ScreenBrightness'
 
-export const ScreenBrightness = createPattern({"name": "ScreenBrightness", "group": "os", "title": "Screen brightness", "preset": "range"})
+export type { ScreenBrightnessProps } from './patterns/views/ScreenBrightness'
+
+/** Screen brightness. */
+export const ScreenBrightness = createPattern(ScreenBrightnessView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { StreamValueFieldView } from './patterns/views/StreamValueField'
 
-export const StreamValueField = createDomainPattern({"name": "StreamValueField", "group": "app-stream", "title": "Baseline deviation · Streaming", "preset": "unit"})
+export type { StreamValueFieldProps } from './patterns/views/StreamValueField'
+
+/** Baseline deviation / Streaming. */
+export const StreamValueField = createPattern(StreamValueFieldView)

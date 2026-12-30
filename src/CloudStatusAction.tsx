@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudStatusActionView } from './patterns/views/CloudStatusAction'
 
-export const CloudStatusAction = createDomainPattern({"name": "CloudStatusAction", "group": "app-cloud", "title": "Status action · Cloud resources", "preset": "action"})
+export type { CloudStatusActionProps } from './patterns/views/CloudStatusAction'
+
+/** Status action / Cloud resources. */
+export const CloudStatusAction = createPattern(CloudStatusActionView)

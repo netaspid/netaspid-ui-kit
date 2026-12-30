@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CompanyProfileView } from './patterns/views/CompanyProfile'
 
-export const CompanyProfile = createPattern({"name": "CompanyProfile", "group": "crm", "title": "Company profile"})
+export type { CompanyProfileProps } from './patterns/views/CompanyProfile'
+
+/** Company profile. */
+export const CompanyProfile = createPattern(CompanyProfileView)

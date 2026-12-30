@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { RobotReportView } from './patterns/views/RobotReport'
 
-export const RobotReport = createDomainPattern({"name": "RobotReport", "group": "app-robot", "title": "Field export · Robotics", "preset": "report"})
+export type { RobotReportProps } from './patterns/views/RobotReport'
+
+/** Export report / Robotics. */
+export const RobotReport = createPattern(RobotReportView)

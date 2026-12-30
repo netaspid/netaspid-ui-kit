@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { GridEventRibbonView } from './patterns/views/GridEventRibbon'
 
-export const GridEventRibbon = createDomainPattern({"name": "GridEventRibbon", "group": "app-grid", "title": "History · The power grid", "preset": "special3"})
+export type { GridEventRibbonProps } from './patterns/views/GridEventRibbon'
+
+/** History / The power grid. */
+export const GridEventRibbon = createPattern(GridEventRibbonView)

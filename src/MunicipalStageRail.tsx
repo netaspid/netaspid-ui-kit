@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalStageRailView } from './patterns/views/MunicipalStageRail'
 
-export const MunicipalStageRail = createDomainPattern({"name": "MunicipalStageRail", "group": "app-municipal", "title": "Transition · Urban services", "preset": "special0"})
+export type { MunicipalStageRailProps } from './patterns/views/MunicipalStageRail'
+
+/** Transition / Urban services. */
+export const MunicipalStageRail = createPattern(MunicipalStageRailView)

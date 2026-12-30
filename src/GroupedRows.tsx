@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { GroupedRowsView } from './patterns/views/GroupedRows'
 
-export const GroupedRows = createPattern({"name": "GroupedRows", "group": "data", "title": "Table sections"})
+export type { GroupedRowsProps } from './patterns/views/GroupedRows'
+
+/** Table sections. */
+export const GroupedRows = createPattern(GroupedRowsView)

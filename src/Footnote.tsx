@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { FootnoteView } from './patterns/views/Footnote'
 
-export const Footnote = createPattern({"name": "Footnote", "group": "web", "title": "Footnote", "preset": "stepHint"})
+export type { FootnoteProps } from './patterns/views/Footnote'
+
+/** Footnote. */
+export const Footnote = createPattern(FootnoteView)

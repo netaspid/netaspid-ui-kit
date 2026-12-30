@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SearchTokensView } from './patterns/views/SearchTokens'
 
-export const SearchTokens = createPattern({"name": "SearchTokens", "group": "forms", "title": "Token request", "preset": "tokens"})
+export type { SearchTokensProps } from './patterns/views/SearchTokens'
+
+/** Token request. */
+export const SearchTokens = createPattern(SearchTokensView)

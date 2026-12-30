@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TableTimeSlotsView } from './patterns/views/TableTimeSlots'
 
-export const TableTimeSlots = createDomainPattern({"name": "TableTimeSlots", "group": "app-table", "title": "Slots · Restaurant", "preset": "special0"})
+export type { TableTimeSlotsProps } from './patterns/views/TableTimeSlots'
+
+/** Slots / Restaurant. */
+export const TableTimeSlots = createPattern(TableTimeSlotsView)

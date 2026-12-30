@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { PitchStatusActionView } from './patterns/views/PitchStatusAction'
 
-export const PitchStatusAction = createDomainPattern({"name": "PitchStatusAction", "group": "app-pitch", "title": "Status action · Advertising agency", "preset": "action"})
+export type { PitchStatusActionProps } from './patterns/views/PitchStatusAction'
+
+/** Status action / Advertising agency. */
+export const PitchStatusAction = createPattern(PitchStatusActionView)

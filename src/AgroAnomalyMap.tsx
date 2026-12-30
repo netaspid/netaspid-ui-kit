@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroAnomalyMapView } from './patterns/views/AgroAnomalyMap'
 
-export const AgroAnomalyMap = createDomainPattern({"name": "AgroAnomalyMap", "group": "app-agro", "title": "Map of events · Greenhouses", "preset": "special0"})
+export type { AgroAnomalyMapProps } from './patterns/views/AgroAnomalyMap'
+
+/** Map of events / Greenhouses. */
+export const AgroAnomalyMap = createPattern(AgroAnomalyMapView)

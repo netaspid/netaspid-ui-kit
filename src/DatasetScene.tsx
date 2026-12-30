@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DatasetSceneView } from './patterns/views/DatasetScene'
 
-export const DatasetScene = createDomainPattern({"name": "DatasetScene", "group": "scenarios", "title": "Monitoring of markings"})
+export type { DatasetSceneProps } from './patterns/views/DatasetScene'
+
+/** Monitoring of markings. */
+export const DatasetScene = createPattern(DatasetSceneView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CodeEditorView } from './patterns/views/CodeEditor'
 
-export const CodeEditor = createPattern({"name": "CodeEditor", "group": "advanced", "title": "Markup editor", "preset": "markdown"})
+export type { CodeEditorProps } from './patterns/views/CodeEditor'
+
+/** Markup editor. */
+export const CodeEditor = createPattern(CodeEditorView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProductCatalogView } from './patterns/views/ProductCatalog'
 
-export const ProductCatalog = createPattern({"name": "ProductCatalog", "group": "templates", "title": "Shop catalogue", "preset": "gallery"})
+export type { ProductCatalogProps } from './patterns/views/ProductCatalog'
+
+/** Shop catalogue. */
+export const ProductCatalog = createPattern(ProductCatalogView)

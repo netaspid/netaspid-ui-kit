@@ -1,4 +1,4 @@
-// Names from the icon catalog, kept in the public TypeScript declarations.
+// Names from the icon catalog, kept in the public TypeScenario declarations.
 export type IconName =
   | 'enclosure' | 'drive' | 'disk' | 'storage' | 'hdd' | 'ssd'
   | 'nvme' | 'controller' | 'raid' | 'pool' | 'lun' | 'volume'

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CargoValueFieldView } from './patterns/views/CargoValueField'
 
-export const CargoValueField = createDomainPattern({"name": "CargoValueField", "group": "app-cargo", "title": "Baseline deviation · Transportation", "preset": "unit"})
+export type { CargoValueFieldProps } from './patterns/views/CargoValueField'
+
+/** Baseline deviation / Transportation. */
+export const CargoValueField = createPattern(CargoValueFieldView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { WorkshopBatchView } from './patterns/views/WorkshopBatch'
 
-export const WorkshopBatch = createDomainPattern({"name": "WorkshopBatch", "group": "app-workshop", "title": "Batch operation · Production", "preset": "bulk"})
+export type { WorkshopBatchProps } from './patterns/views/WorkshopBatch'
+
+/** Batch operation / Production. */
+export const WorkshopBatch = createPattern(WorkshopBatchView)

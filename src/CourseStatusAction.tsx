@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourseStatusActionView } from './patterns/views/CourseStatusAction'
 
-export const CourseStatusAction = createDomainPattern({"name": "CourseStatusAction", "group": "app-course", "title": "Status action · Online learning", "preset": "action"})
+export type { CourseStatusActionProps } from './patterns/views/CourseStatusAction'
+
+/** Status action / Online learning. */
+export const CourseStatusAction = createPattern(CourseStatusActionView)

@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { CircularProgressView } from './patterns/views/CircularProgress'
 
-export const CircularProgress = createPattern({"name": "CircularProgress", "group": "charts", "title": "Concentric objectives", "preset": "concentric"})
+export type { CircularProgressProps } from './patterns/views/CircularProgress'
+
+/** Concentric objectives. */
+export const CircularProgress = createPattern(CircularProgressView)

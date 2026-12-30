@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudPairView } from './patterns/views/CloudPair'
 
-export const CloudPair = createDomainPattern({"name": "CloudPair", "group": "app-cloud", "title": "Record comparison · Cloud resources", "preset": "compare"})
+export type { CloudPairProps } from './patterns/views/CloudPair'
+
+/** Record comparison / Cloud resources. */
+export const CloudPair = createPattern(CloudPairView)

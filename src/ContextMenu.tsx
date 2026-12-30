@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ContextMenuView } from './patterns/views/ContextMenu'
 
-export const ContextMenu = createPattern({"name": "ContextMenu", "group": "navigation", "title": "Contextual menu"})
+export type { ContextMenuProps } from './patterns/views/ContextMenu'
+
+/** Contextual menu. */
+export const ContextMenu = createPattern(ContextMenuView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CloudChecklistView } from './patterns/views/CloudChecklist'
 
-export const CloudChecklist = createDomainPattern({"name": "CloudChecklist", "group": "app-cloud", "title": "Completeness check · Cloud resources", "preset": "quality"})
+export type { CloudChecklistProps } from './patterns/views/CloudChecklist'
+
+/** Completeness check / Cloud resources. */
+export const CloudChecklist = createPattern(CloudChecklistView)

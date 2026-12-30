@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { SiteSearchView } from './patterns/views/SiteSearch'
 
-export const SiteSearch = createPattern({"name": "SiteSearch", "group": "web", "title": "Searching the site"})
+export type { SiteSearchProps } from './patterns/views/SiteSearch'
+
+/** Site search. */
+export const SiteSearch = createPattern(SiteSearchView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalStageFacetView } from './patterns/views/MunicipalStageFacet'
 
-export const MunicipalStageFacet = createDomainPattern({"name": "MunicipalStageFacet", "group": "app-municipal", "title": "Stage filter · Urban services", "preset": "facet"})
+export type { MunicipalStageFacetProps } from './patterns/views/MunicipalStageFacet'
+
+/** Stage filter / Urban services. */
+export const MunicipalStageFacet = createPattern(MunicipalStageFacetView)

@@ -1,12 +1,17 @@
 import { Button, type ButtonProps } from './Button'
 import { Menu, type MenuProps } from './Menu'
 
+/** Props for SplitButton. */
 export interface SplitButtonProps extends Omit<ButtonProps, 'onSelect'> {
+  /** Menu items in display order. */
   items: MenuProps['items']
+  /** Called with the activated item value. */
   onSelect: MenuProps['onSelect']
+  /** Accessible name for the menu button. */
   menuLabel: string
 }
 
+/** Pair a primary action with a command menu. */
 export function SplitButton({
   items, onSelect, menuLabel, variant = 'primary', size, disabled, loading, ...props
 }: SplitButtonProps) {

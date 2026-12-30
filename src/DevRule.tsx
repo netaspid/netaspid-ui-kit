@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { DevRuleView } from './patterns/views/DevRule'
 
-export const DevRule = createDomainPattern({"name": "DevRule", "group": "app-dev", "title": "Selection rule · Development of software", "preset": "filter"})
+export type { DevRuleProps } from './patterns/views/DevRule'
+
+/** Selection rule / Development of software. */
+export const DevRule = createPattern(DevRuleView)

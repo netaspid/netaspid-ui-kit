@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { BarGaugeView } from './patterns/views/BarGauge'
 
-export const BarGauge = createPattern({"name": "BarGauge", "group": "charts", "title": "Linear scales"})
+export type { BarGaugeProps } from './patterns/views/BarGauge'
+
+/** Linear scales. */
+export const BarGauge = createPattern(BarGaugeView)

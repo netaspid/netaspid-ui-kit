@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MoveSignalView } from './patterns/views/MoveSignal'
 
-export const MoveSignal = createDomainPattern({"name": "MoveSignal", "group": "app-move", "title": "Analytics dashboard · Relocations", "preset": "trend"})
+export type { MoveSignalProps } from './patterns/views/MoveSignal'
+
+/** Analytics dashboard / Relocations. */
+export const MoveSignal = createPattern(MoveSignalView)

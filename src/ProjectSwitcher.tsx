@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ProjectSwitcherView } from './patterns/views/ProjectSwitcher'
 
-export const ProjectSwitcher = createPattern({"name": "ProjectSwitcher", "group": "navigation", "title": "Project switcher", "preset": "select"})
+export type { ProjectSwitcherProps } from './patterns/views/ProjectSwitcher'
+
+/** Project switcher. */
+export const ProjectSwitcher = createPattern(ProjectSwitcherView)

@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { TowerValueFieldView } from './patterns/views/TowerValueField'
 
-export const TowerValueField = createDomainPattern({"name": "TowerValueField", "group": "app-tower", "title": "Baseline deviation · Telecom", "preset": "unit"})
+export type { TowerValueFieldProps } from './patterns/views/TowerValueField'
+
+/** Baseline deviation / Telecom. */
+export const TowerValueField = createPattern(TowerValueFieldView)

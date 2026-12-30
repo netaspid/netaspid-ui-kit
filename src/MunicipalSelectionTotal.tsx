@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { MunicipalSelectionTotalView } from './patterns/views/MunicipalSelectionTotal'
 
-export const MunicipalSelectionTotal = createDomainPattern({"name": "MunicipalSelectionTotal", "group": "app-municipal", "title": "Selection total · Urban services", "preset": "sum"})
+export type { MunicipalSelectionTotalProps } from './patterns/views/MunicipalSelectionTotal'
+
+/** Selection total / Urban services. */
+export const MunicipalSelectionTotal = createPattern(MunicipalSelectionTotalView)

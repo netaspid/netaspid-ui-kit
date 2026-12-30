@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { RoomSwitcherView } from './patterns/views/RoomSwitcher'
 
-export const RoomSwitcher = createPattern({"name": "RoomSwitcher", "group": "home", "title": "Choosing a room", "preset": "gallery"})
+export type { RoomSwitcherProps } from './patterns/views/RoomSwitcher'
+
+/** Choosing a room. */
+export const RoomSwitcher = createPattern(RoomSwitcherView)

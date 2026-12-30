@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ParetoChartView } from './patterns/views/ParetoChart'
 
-export const ParetoChart = createPattern({"name": "ParetoChart", "group": "charts", "title": "Accumulative share", "preset": "pareto"})
+export type { ParetoChartProps } from './patterns/views/ParetoChart'
+
+/** Accumulative share. */
+export const ParetoChart = createPattern(ParetoChartView)

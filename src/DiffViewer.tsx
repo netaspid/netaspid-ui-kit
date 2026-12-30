@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { DiffViewerView } from './patterns/views/DiffViewer'
 
-export const DiffViewer = createPattern({"name": "DiffViewer", "group": "advanced", "title": "Version comparison", "preset": "diff"})
+export type { DiffViewerProps } from './patterns/views/DiffViewer'
+
+/** Version comparison. */
+export const DiffViewer = createPattern(DiffViewerView)

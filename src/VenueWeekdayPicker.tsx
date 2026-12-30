@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { VenueWeekdayPickerView } from './patterns/views/VenueWeekdayPicker'
 
-export const VenueWeekdayPicker = createDomainPattern({"name": "VenueWeekdayPicker", "group": "app-venue", "title": "Repeat · Tickets and events", "preset": "special2"})
+export type { VenueWeekdayPickerProps } from './patterns/views/VenueWeekdayPicker'
+
+/** Recurrence / Tickets and events. */
+export const VenueWeekdayPicker = createPattern(VenueWeekdayPickerView)

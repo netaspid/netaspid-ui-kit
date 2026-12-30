@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { AgroRelationView } from './patterns/views/AgroRelation'
 
-export const AgroRelation = createDomainPattern({"name": "AgroRelation", "group": "app-agro", "title": "Related item · Greenhouses", "preset": "relation"})
+export type { AgroRelationProps } from './patterns/views/AgroRelation'
+
+/** Related item / Greenhouses. */
+export const AgroRelation = createPattern(AgroRelationView)

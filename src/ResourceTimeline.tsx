@@ -1,3 +1,7 @@
 import { createPattern } from './patterns/Pattern'
+import { ResourceTimelineView } from './patterns/views/ResourceTimeline'
 
-export const ResourceTimeline = createPattern({"name": "ResourceTimeline", "group": "patterns", "title": "Reservations", "preset": "history"})
+export type { ResourceTimelineProps } from './patterns/views/ResourceTimeline'
+
+/** Reservations. */
+export const ResourceTimeline = createPattern(ResourceTimelineView)

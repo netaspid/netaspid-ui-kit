@@ -1,10 +1,6 @@
 # Checkbox
 
-Provide a label and standard input attributes. Use `checked` for controlled state or `defaultChecked` for an initial value. Read the new boolean from `event.target.checked` in the input change handler.
-
-[Props and types](../../src/Checkbox.tsx)
-
-## Usage
+A labeled checkbox. Use `checked` or `defaultChecked`. Read `event.target.checked` on change.
 
 ```tsx
 import { Checkbox } from 'netaspid-ui-kit'

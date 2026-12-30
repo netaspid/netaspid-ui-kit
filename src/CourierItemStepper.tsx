@@ -1,3 +1,7 @@
-import { createDomainPattern } from './patterns/Pattern'
+import { createPattern } from './patterns/Pattern'
+import { CourierItemStepperView } from './patterns/views/CourierItemStepper'
 
-export const CourierItemStepper = createDomainPattern({"name": "CourierItemStepper", "group": "app-courier", "title": "Number of seats · Courier delivery", "preset": "special5"})
+export type { CourierItemStepperProps } from './patterns/views/CourierItemStepper'
+
+/** Number of seats / Courier delivery. */
+export const CourierItemStepper = createPattern(CourierItemStepperView)
