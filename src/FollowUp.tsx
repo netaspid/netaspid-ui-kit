@@ -1,0 +1,3 @@
+import { createPattern } from './patterns/Pattern'
+
+export const FollowUp = createPattern({"name": "FollowUp", "group": "crm", "title": "Время контакта", "preset": "picker"})
