@@ -80,3 +80,4 @@ export type { DomainProfile, DomainPatternProps, GridRecord, PatternProps } from
 export { TopBar } from './TopBar'
 export { Sidebar } from './Sidebar'
 export { AppShell } from './AppShell'
+export { Tabs } from './Tabs'
