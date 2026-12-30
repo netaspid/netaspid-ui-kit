@@ -1,0 +1,50 @@
+import { useId, useState } from 'react'
+import { Field, type FieldProps } from './Field'
+import { IconButton } from './IconButton'
+
+export interface NumberInputProps extends Omit<FieldProps, 'children'> {
+  min?: number
+  max?: number
+  step?: number
+  value?: number
+  defaultValue?: number
+  disabled?: boolean
+  onChange?: (value: number) => void
+}
+
+export function NumberInput({ label, hint, error, id, min = 0, max = Infinity, step = 1,
+  value, defaultValue = min, disabled, onChange }: NumberInputProps) {
+  const generated = useId()
+  const inputId = id ?? generated
+  const [current, setCurrent] = useState(defaultValue)
+  const [draft, setDraft] = useState<string>()
+  const number = value ?? current
+
+  function update(next: number) {
+    setDraft(undefined)
+    const result = Math.max(min, Math.min(max, next))
+    if (result === number) return
+    if (value === undefined) setCurrent(result)
+    onChange?.(result)
+  }
+
+  return (
+    <Field label={label} hint={hint} error={error} id={inputId}>
+      <div className="ns-number">
+        <IconButton icon="minus" aria-label="Уменьшить" disabled={disabled || number <= min}
+          onClick={() => update(number - step)} />
+        <input className="ns-input" id={inputId} type="number" value={draft ?? number} min={min}
+          max={Number.isFinite(max) ? max : undefined} step={step} disabled={disabled}
+          aria-invalid={Boolean(error)} aria-describedby={hint || error ? inputId + '-hint' : undefined}
+          onChange={event => {
+            const next = event.target.valueAsNumber
+            if (Number.isFinite(next) && next >= min && next <= max) update(next)
+            else setDraft(event.target.value)
+          }}
+          onBlur={() => update(draft ? Number(draft) : number)} />
+        <IconButton icon="plus" aria-label="Увеличить" disabled={disabled || number >= max}
+          onClick={() => update(number + step)} />
+      </div>
+    </Field>
+  )
+}
