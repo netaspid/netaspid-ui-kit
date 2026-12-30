@@ -1,0 +1,3 @@
+import { createPattern } from './patterns/Pattern'
+
+export const UptimeTarget = createPattern({"name": "UptimeTarget", "group": "monitoring", "title": "Цель доступности", "preset": "range"})
