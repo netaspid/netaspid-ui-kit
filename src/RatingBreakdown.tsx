@@ -1,0 +1,3 @@
+import { createPattern } from './patterns/Pattern'
+
+export const RatingBreakdown = createPattern({"name": "RatingBreakdown", "group": "shop", "title": "Рейтинг и отзывы"})
