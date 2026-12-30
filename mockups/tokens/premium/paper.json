@@ -1,0 +1,356 @@
+{
+  "version": "0.3.0",
+  "shared": {
+    "version": "0.3.0",
+    "units": {
+      "length": "px",
+      "tracking": "em",
+      "time": "ms",
+      "color": "sRGB"
+    },
+    "space": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      80,
+      96
+    ],
+    "border": {
+      "hairline": 1,
+      "strong": 2,
+      "focus": 2,
+      "focusOffset": 2
+    },
+    "sizes": {
+      "2XS": {
+        "height": 20,
+        "paddingInline": 6,
+        "icon": 12,
+        "gap": 4,
+        "fontSize": 12,
+        "lineHeight": 16
+      },
+      "XS": {
+        "height": 24,
+        "paddingInline": 8,
+        "icon": 14,
+        "gap": 4,
+        "fontSize": 12,
+        "lineHeight": 16
+      },
+      "S": {
+        "height": 32,
+        "paddingInline": 12,
+        "icon": 16,
+        "gap": 6,
+        "fontSize": 14,
+        "lineHeight": 20
+      },
+      "M": {
+        "height": 40,
+        "paddingInline": 16,
+        "icon": 18,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      },
+      "L": {
+        "height": 48,
+        "paddingInline": 20,
+        "icon": 20,
+        "gap": 8,
+        "fontSize": 16,
+        "lineHeight": 24
+      },
+      "XL": {
+        "height": 56,
+        "paddingInline": 24,
+        "icon": 24,
+        "gap": 12,
+        "fontSize": 18,
+        "lineHeight": 24
+      },
+      "2XL": {
+        "height": 64,
+        "paddingInline": 28,
+        "icon": 24,
+        "gap": 12,
+        "fontSize": 20,
+        "lineHeight": 28
+      }
+    },
+    "hitArea": {
+      "coarseMin": 44,
+      "coarseGap": 8
+    },
+    "density": {
+      "compact": {
+        "default": "S",
+        "dataRow": 32,
+        "inset": 12,
+        "gap": 8
+      },
+      "regular": {
+        "default": "M",
+        "dataRow": 40,
+        "inset": 16,
+        "gap": 12
+      },
+      "relaxed": {
+        "default": "L",
+        "dataRow": 48,
+        "inset": 20,
+        "gap": 16
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "phone",
+        "minWidth": 0,
+        "cols": 4,
+        "gutter": 12,
+        "margin": 16
+      },
+      {
+        "name": "tablet",
+        "minWidth": 600,
+        "cols": 8,
+        "gutter": 16,
+        "margin": 20
+      },
+      {
+        "name": "laptop",
+        "minWidth": 1024,
+        "cols": 12,
+        "gutter": 20,
+        "margin": 24
+      },
+      {
+        "name": "desktop",
+        "minWidth": 1440,
+        "cols": 12,
+        "gutter": 24,
+        "margin": 32
+      },
+      {
+        "name": "wide",
+        "minWidth": 1920,
+        "cols": 16,
+        "gutter": 24,
+        "margin": 40
+      },
+      {
+        "name": "wall",
+        "minWidth": 2560,
+        "cols": 24,
+        "gutter": 32,
+        "margin": 48
+      }
+    ],
+    "motion": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "reduceDuration": 0
+    },
+    "icon": {
+      "grid": 24,
+      "stroke": 1.7,
+      "strokeSmall": 1.8,
+      "cap": "round",
+      "join": "round"
+    }
+  },
+  "style": "premium",
+  "theme": "paper",
+  "dark": false,
+  "feedback": {
+    "blur": 24,
+    "glowOpacity": 0.38,
+    "peakRadius": 22,
+    "duration": 400,
+    "mode": "release",
+    "pressedScale": 0.975,
+    "opacity": 1,
+    "trackPointer": false
+  },
+  "palette": {
+    "accent": {
+      "50": "#F3F3FF",
+      "100": "#EAE9FF",
+      "200": "#D7D4FF",
+      "300": "#B8B3FF",
+      "400": "#9690F8",
+      "500": "#726CF0",
+      "600": "#5449CE",
+      "700": "#4036AD",
+      "800": "#302A83",
+      "900": "#231F5A",
+      "950": "#13112F"
+    },
+    "neutral": {
+      "50": "#F3F1F1",
+      "100": "#ECEAED",
+      "200": "#E1E0E5",
+      "300": "#CAC9D4",
+      "400": "#9C9AA9",
+      "500": "#72707F",
+      "600": "#565562",
+      "700": "#44424D",
+      "800": "#302E3B",
+      "900": "#2F2522",
+      "950": "#18151C"
+    }
+  },
+  "color": {
+    "canvas": "#F5F1E9",
+    "surface": "#FFFCF6",
+    "raised": "#FFFEF9",
+    "overlay": "#FFFFFF",
+    "inset": "#F0EADF",
+    "text": "#2F2522",
+    "muted": "#6F6864",
+    "disabled": "#A6A09B",
+    "border": "#E2DED8",
+    "outline": "#8B8480",
+    "accent": "#5449CE",
+    "on-accent": "#FFFFFF",
+    "hover": "#4940B3",
+    "pressed": "#40379D",
+    "tint": "#F0ECF2",
+    "link": "#5449CE",
+    "focus": "#5449CE",
+    "selection": "#E5E1F0",
+    "success": "#087753",
+    "success-tint": "#EAF1E8",
+    "warning": "#995100",
+    "warning-tint": "#F6EDE1",
+    "danger": "#C03042",
+    "danger-tint": "#FAEBE7",
+    "info": "#175DC4",
+    "info-tint": "#EBEEF2"
+  },
+  "typography": {
+    "display": {
+      "label": "Витрина",
+      "family": "Montserrat",
+      "weight": 700,
+      "size": 56,
+      "lineHeight": 64,
+      "tracking": -0.046,
+      "numeric": "normal"
+    },
+    "h1": {
+      "label": "Заголовок 1",
+      "family": "Montserrat",
+      "weight": 700,
+      "size": 36,
+      "lineHeight": 44,
+      "tracking": -0.038,
+      "numeric": "normal"
+    },
+    "h2": {
+      "label": "Заголовок 2",
+      "family": "Montserrat",
+      "weight": 700,
+      "size": 28,
+      "lineHeight": 36,
+      "tracking": -0.031,
+      "numeric": "normal"
+    },
+    "h3": {
+      "label": "Заголовок 3",
+      "family": "Montserrat",
+      "weight": 700,
+      "size": 20,
+      "lineHeight": 28,
+      "tracking": -0.022,
+      "numeric": "normal"
+    },
+    "lead": {
+      "label": "Вводный текст",
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "size": 18,
+      "lineHeight": 28,
+      "tracking": 0,
+      "numeric": "normal"
+    },
+    "body": {
+      "label": "Основной текст",
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "size": 16,
+      "lineHeight": 24,
+      "tracking": 0,
+      "numeric": "normal"
+    },
+    "label": {
+      "label": "Подпись поля",
+      "family": "IBM Plex Sans",
+      "weight": 700,
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": 0,
+      "numeric": "normal"
+    },
+    "data": {
+      "label": "Данные",
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": 0,
+      "numeric": "tabular-nums"
+    },
+    "caption": {
+      "label": "Метаданные",
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 16,
+      "tracking": 0.01,
+      "numeric": "normal"
+    }
+  },
+  "shadow": {
+    "none": "none",
+    "sm": "0 2px 5px -1px rgba(72, 43, 15, 0.115), 0 1px 2px rgba(72, 43, 15, 0.062)",
+    "md": "0 5px 13px -3px rgba(72, 43, 15, 0.184), 0 2px 4px rgba(72, 43, 15, 0.062)",
+    "lg": "0 13px 27px -6px rgba(72, 43, 15, 0.241), 0 3px 6px rgba(72, 43, 15, 0.062)"
+  },
+  "radius": {
+    "sm": 4,
+    "md": 6,
+    "lg": 8
+  },
+  "smoothing": {
+    "sm": 0.6,
+    "md": 0.85,
+    "lg": 1
+  },
+  "motion": {
+    "fast": 150,
+    "normal": 260,
+    "slow": 400,
+    "effect": "glow",
+    "standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "reduceDuration": 0
+  },
+  "icon": {
+    "grid": 24,
+    "stroke": 1.55,
+    "strokeSmall": 1.8,
+    "cap": "round",
+    "join": "round"
+  }
+}

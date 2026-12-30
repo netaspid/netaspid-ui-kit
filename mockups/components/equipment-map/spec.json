@@ -1,0 +1,628 @@
+{
+  "id": "equipment-map",
+  "name": "EquipmentMap",
+  "version": "0.3.0",
+  "title": "Карта оборудования",
+  "group": "scenarios",
+  "preview": "index.html#enterprise/light/item-EquipmentMap",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Смените представление, проверьте пути и включите идентификацию",
+  "parts": [
+    "Лицевая панель",
+    "таблица",
+    "термограмма",
+    "пути",
+    "датчики",
+    "идентификатор отсека"
+  ],
+  "parameters": {
+    "example": "Полка S-24 · отсек 08",
+    "fields": {
+      "shelfId": "string",
+      "slots": "Slot[]",
+      "view": "View",
+      "selectedSlot": "number",
+      "led": "Set",
+      "paths": "Path[]"
+    }
+  },
+  "states": {
+    "sample": "Полка S-24 · отсек 08",
+    "boundary": "Потеря одного пути оставляет диск доступным. Для пустого слота оба маршрута неприменимы",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Смените представление, проверьте пути и включите идентификацию"
+  },
+  "interaction": [
+    "Смените представление, проверьте пути и включите идентификацию",
+    "Выбор хранится отдельно от статуса. Для 08 восстановите B, затем снова отключите. Для 17 недоступен диск, 21 не опрошен, 23 и 24 пусты. Маркер поиска независим от состояния."
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-EquipmentMap · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.border",
+    "radius.md"
+  ],
+  "keyboardAndA11y": [
+    "Стрелки перемещают выбор по рядам. В таблице клавиша Enter выбирает номер. Фильтр объясняет, почему выбранный объект скрыт."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "edgeCases": "Потеря одного пути оставляет диск доступным. Для пустого слота оба маршрута неприменимы",
+  "acceptance": [
+    "Полка S-24 · отсек 08",
+    "Смените представление, проверьте пути и включите идентификацию",
+    "Потеря одного пути оставляет диск доступным. Для пустого слота оба маршрута неприменимы",
+    "Выбор хранится отдельно от статуса. Для 08 восстановите B, затем снова отключите. Для 17 недоступен диск, 21 не опрошен, 23 и 24 пусты. Маркер поиска независим от состояния."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Полка S-24 · отсек 08",
+    "search": "EquipmentMap",
+    "markup": "components/equipment-map/sample.html",
+    "cssClasses": [
+      "apart",
+      "bad",
+      "chassisL",
+      "good",
+      "h0",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "ico",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labTabs",
+      "neutral",
+      "plain",
+      "ruleL",
+      "slotL",
+      "statCell",
+      "statList",
+      "uBtn",
+      "uLine",
+      "uchip",
+      "warn",
+      "wideL"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/equipment-map/fixture.json",
+    "dependencies": [
+      "components/enclosure/spec.json",
+      "components/path-matrix/spec.json",
+      "components/sensor-bank/spec.json",
+      "components/status/spec.json",
+      "components/data-grid/spec.json",
+      "components/drive/spec.json",
+      "components/multipath/spec.json"
+    ],
+    "handoff": "components/equipment-map/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "enclosure",
+  "uses": [
+    "Enclosure",
+    "PathMatrix",
+    "SensorBank",
+    "Status",
+    "DataGrid",
+    "Drive",
+    "Multipath"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Лицевая панель",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "таблица",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "термограмма",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "пути",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 5,
+      "label": "датчики",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 6,
+      "label": "идентификатор отсека",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Лицевая панель": [
+      "color.surface",
+      "color.border",
+      "radius.md"
+    ],
+    "таблица": [
+      "color.text",
+      "typography.body"
+    ],
+    "термограмма": [
+      "color.text",
+      "typography.body"
+    ],
+    "пути": [
+      "color.text",
+      "typography.body"
+    ],
+    "датчики": [
+      "color.text",
+      "typography.body"
+    ],
+    "идентификатор отсека": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "view"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "filter"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "slot"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "led"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "path"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Смените представление, проверьте пути и включите идентификацию",
+      "guard": "Потеря одного пути оставляет диск доступным. Для пустого слота оба маршрута неприменимы"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    },
+    {
+      "start": "slot=8, B=lost",
+      "event": "path",
+      "result": "B=active, slot=8"
+    },
+    {
+      "start": "slot=8",
+      "event": "led",
+      "result": "highlighted, health unchanged"
+    },
+    {
+      "start": "layout=front",
+      "event": "view:2",
+      "result": "thermal, same selectedSlot"
+    },
+    {
+      "start": "empty | unknown",
+      "event": "led | path",
+      "result": "disabled"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-EquipmentMap",
+      "markup": "components/equipment-map/sample.html",
+      "density": "regular",
+      "title": "Полка S-24 · отсек 08"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "view:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:3"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "filter:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "filter:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "filter:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 01 · Исправен",
+        "data-lab": "slot:0",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 02 · Исправен",
+        "data-lab": "slot:1",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 03 · Исправен",
+        "data-lab": "slot:2",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 04 · Исправен",
+        "data-lab": "slot:3",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 05 · Исправен",
+        "data-lab": "slot:4",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 06 · Исправен",
+        "data-lab": "slot:5",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 07 · Исправен",
+        "data-lab": "slot:6",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 08 · Потерян путь",
+        "data-lab": "slot:7",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 09 · Исправен",
+        "data-lab": "slot:8",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 10 · Исправен",
+        "data-lab": "slot:9",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 11 · Исправен",
+        "data-lab": "slot:10",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 12 · Исправен",
+        "data-lab": "slot:11",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 13 · Исправен",
+        "data-lab": "slot:12",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 14 · Исправен",
+        "data-lab": "slot:13",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 15 · Исправен",
+        "data-lab": "slot:14",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 16 · Исправен",
+        "data-lab": "slot:15",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 17 · Отказ",
+        "data-lab": "slot:16",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 18 · Исправен",
+        "data-lab": "slot:17",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 19 · Исправен",
+        "data-lab": "slot:18",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 20 · Исправен",
+        "data-lab": "slot:19",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 21 · Нет данных",
+        "data-lab": "slot:20",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 22 · Исправен",
+        "data-lab": "slot:21",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 23 · Пусто",
+        "data-lab": "slot:22",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Слот 24 · Пусто",
+        "data-lab": "slot:23",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "led"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "path"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Полка S-24 · отсек 08",
+      "action": "Смените представление, проверьте пути и включите идентификацию",
+      "check": "Потеря одного пути оставляет диск доступным. Для пустого слота оба маршрута неприменимы"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Лицевая панель, таблица, термограмма, пути, датчики, идентификатор отсека"
+    }
+  ]
+}

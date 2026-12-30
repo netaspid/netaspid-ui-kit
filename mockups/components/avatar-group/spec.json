@@ -1,0 +1,178 @@
+{
+  "id": "avatar-group",
+  "name": "AvatarGroup",
+  "title": "Стопка аватаров",
+  "preview": "index.html#enterprise/light/item-AvatarGroup",
+  "scope": "product",
+  "status": "proposed",
+  "group": "basic",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Проверьте отображение и доступные действия · В проекте",
+  "parts": [
+    "Основа",
+    "Icon",
+    "Button",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Icon",
+    "Button"
+  ],
+  "appearsIn": [
+    "TeamDashboard",
+    "RecruitAvatarGroup",
+    "OnboardAvatarGroup",
+    "EstateAvatarGroup",
+    "SupportAvatarGroup",
+    "WorkshopAvatarGroup",
+    "RepairAvatarGroup",
+    "PrintAvatarGroup",
+    "ContentAvatarGroup",
+    "DevAvatarGroup",
+    "MunicipalAvatarGroup"
+  ],
+  "parameters": {
+    "example": "В проекте · Анна Белова · Илья Миронов · Лев Орлов · Мира Ли",
+    "preset": "team",
+    "label": "В проекте",
+    "options": [
+      "Анна Белова",
+      "Илья Миронов",
+      "Лев Орлов",
+      "Мира Ли"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Проверьте отображение и доступные действия · В проекте",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Проверьте отображение и доступные действия · В проекте",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/avatar-group/sample.html",
+    "handoff": "components/avatar-group/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Icon": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "team"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "team",
+    "В проекте",
+    [
+      "Анна Белова",
+      "Илья Миронов",
+      "Лев Орлов",
+      "Мира Ли"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "default → focused → pressed → result",
+      "guard": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "В проекте · Анна Белова · Илья Миронов · Лев Орлов · Мира Ли",
+      "action": "Проверьте отображение и доступные действия · В проекте",
+      "expect": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "budget-percent-input",
+  "name": "BudgetPercentInput",
+  "title": "Доля · Планирование бюджета",
+  "preview": "index.html#enterprise/light/item-BudgetPercentInput",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-budget",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Доля» · Планирование бюджета",
+  "parts": [
+    "Основа",
+    "Select",
+    "PercentInput",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "PercentInput"
+  ],
+  "appearsIn": [
+    "BudgetScene"
+  ],
+  "parameters": {
+    "example": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+    "preset": "special1",
+    "label": "Расход",
+    "options": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Доля» · Планирование бюджета",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Доля» · Планирование бюджета",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/budget-percent-input/sample.html",
+    "handoff": "components/budget-percent-input/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "PercentInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special1"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special1",
+    "Расход",
+    [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  ],
+  "domain": {
+    "code": "Budget",
+    "type": "quota",
+    "name": "Планирование бюджета",
+    "ic": "wallet",
+    "names": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ],
+    "stages": [
+      "План",
+      "Резерв",
+      "Выделено"
+    ],
+    "measure": "Расход",
+    "unit": "тыс. ₽",
+    "base": 360,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "BudgetScene",
+  "compositionFamily": "quota/special1"
+}

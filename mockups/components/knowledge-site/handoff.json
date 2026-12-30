@@ -1,0 +1,278 @@
+{
+  "name": "KnowledgeSite",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Три материала · журнал Север",
+    "search": "KnowledgeSite",
+    "markup": "components/knowledge-site/sample.html",
+    "cssClasses": [
+      "apart",
+      "brandD",
+      "figD",
+      "formD",
+      "goodsGrid",
+      "ico",
+      "labBox",
+      "labRow",
+      "labTabs",
+      "plain",
+      "ruleL",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/knowledge-site/fixture.json",
+    "dependencies": [
+      "components/site-header/spec.json",
+      "components/site-search/spec.json",
+      "components/article-card/spec.json",
+      "components/page-contents/spec.json",
+      "components/reading-progress/spec.json",
+      "components/site-footer/spec.json",
+      "components/empty-state/spec.json"
+    ],
+    "handoff": "components/knowledge-site/handoff.json"
+  },
+  "example": "Три материала · журнал Север",
+  "uses": [
+    "SiteHeader",
+    "SiteSearch",
+    "ArticleCard",
+    "PageContents",
+    "ReadingProgress",
+    "SiteFooter",
+    "EmptyState"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Навигация",
+    "поиск",
+    "публикации",
+    "закладки",
+    "чтение"
+  ],
+  "classes": [
+    "apart",
+    "brandD",
+    "figD",
+    "formD",
+    "goodsGrid",
+    "ico",
+    "labBox",
+    "labRow",
+    "labTabs",
+    "plain",
+    "ruleL",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 7,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "filter:0"
+      },
+      "text": "Журнал"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "filter:1"
+      },
+      "text": "Закладки · 0"
+    },
+    {
+      "element": "form",
+      "attributes": {
+        "id": "siteFormD"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "search",
+        "aria-label": "Поиск публикаций",
+        "value": "",
+        "placeholder": "Поиск по журналу"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {},
+      "text": "Найти"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "clearD"
+      },
+      "text": "Очистить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "read:0"
+      },
+      "text": "Читать"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "read:1"
+      },
+      "text": "Читать"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "read:2"
+      },
+      "text": "Читать"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "filter:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "filter:1"
+    },
+    {
+      "trigger": "submit",
+      "control": 2,
+      "command": "form"
+    },
+    {
+      "trigger": "input/change",
+      "control": 3,
+      "command": "search"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "button"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "clearD"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "read:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "read:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "read:2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Навигация",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "поиск",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "публикации",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "закладки",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "чтение",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Найдите статью и сохраните её в подборку",
+    "При отсутствии результатов легко вернуться ко всем статьям",
+    "При отсутствии результатов легко вернуться ко всем статьям"
+  ],
+  "focus": [
+    "Enter выполняет поиск, закладки меняются кнопкой с явным состоянием."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

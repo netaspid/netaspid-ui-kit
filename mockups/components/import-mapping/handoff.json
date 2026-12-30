@@ -1,0 +1,194 @@
+{
+  "name": "ImportMapping",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/import-mapping/sample.html",
+    "handoff": "components/import-mapping/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "example": "Проекты · Поставки · Договоры · Курсы",
+  "uses": [
+    "Select",
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "Button",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "label3",
+    "large",
+    "rec3",
+    "scene",
+    "solid3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 7,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "mapping:0",
+        "data-opts3": "[\"Название\",\"Ответственный\",\"Сумма\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Поле title · Название",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Название"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "mapping:1",
+        "data-opts3": "[\"Название\",\"Ответственный\",\"Сумма\"]",
+        "data-notes3": "[]",
+        "data-sel3": "1",
+        "aria-label": "Поле owner · Ответственный",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Ответственный"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "mapping:2",
+        "data-opts3": "[\"Название\",\"Ответственный\",\"Сумма\"]",
+        "data-notes3": "[]",
+        "data-sel3": "2",
+        "aria-label": "Поле total · Сумма",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Сумма"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "accept"
+      },
+      "text": "Принять схему"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "mapping:0"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 1,
+      "command": "mapping:1"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 2,
+      "command": "mapping:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "accept"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Button",
+      "order": 3,
+      "source": "components/button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "records",
+  "transition": "loaded → filtered / sorted / selected → inspected → updated",
+  "checks": [
+    "Сопоставьте столбцы импорта со схемой",
+    "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных.",
+    "Одно поле нельзя назначить дважды"
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

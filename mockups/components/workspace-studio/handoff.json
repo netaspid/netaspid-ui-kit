@@ -1,0 +1,381 @@
+{
+  "name": "WorkspaceStudio",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Рабочие места оператора и редактора",
+    "search": "WorkspaceStudio",
+    "markup": "components/workspace-studio/sample.html",
+    "cssClasses": [
+      "apart",
+      "ico",
+      "inputFile",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labTabs",
+      "plain",
+      "previewL",
+      "profL",
+      "switch",
+      "uBtn",
+      "uLine",
+      "uMeter",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/workspace-studio/fixture.json",
+    "dependencies": [
+      "components/theme-editor/spec.json",
+      "components/preferences-io/spec.json",
+      "components/workspace-switcher/spec.json",
+      "components/shortcut-editor/spec.json",
+      "components/switch/spec.json"
+    ],
+    "handoff": "components/workspace-studio/handoff.json"
+  },
+  "example": "Рабочие места оператора и редактора",
+  "uses": [
+    "ThemeEditor",
+    "PreferencesIO",
+    "WorkspaceSwitcher",
+    "ShortcutEditor",
+    "Switch"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Профиль",
+    "стиль",
+    "акцент",
+    "шрифт",
+    "плотность",
+    "политика",
+    "перенос настроек"
+  ],
+  "classes": [
+    "apart",
+    "ico",
+    "inputFile",
+    "labBox",
+    "labRow",
+    "labSplit",
+    "labTabs",
+    "plain",
+    "previewL",
+    "profL",
+    "switch",
+    "uBtn",
+    "uLine",
+    "uMeter",
+    "uToggle"
+  ],
+  "cssInline": [
+    "--plex"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "id:0"
+      },
+      "text": "Оператор"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "id:1"
+      },
+      "text": "Редактор"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "exportp"
+      },
+      "text": "JSON"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "file",
+        "id": "profFile",
+        "accept": ".json"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "savep"
+      },
+      "text": "Сохранить"
+    },
+    {
+      "element": "select",
+      "attributes": {
+        "data-prof": "style"
+      },
+      "text": "Enterprise Minimal Material Soft UI Premium"
+    },
+    {
+      "element": "select",
+      "attributes": {
+        "data-prof": "theme"
+      },
+      "text": "Светлая Графит OLED Бумага"
+    },
+    {
+      "element": "select",
+      "attributes": {
+        "data-prof": "size"
+      },
+      "text": "12 px 14 px 16 px 18 px 20 px"
+    },
+    {
+      "element": "select",
+      "attributes": {
+        "data-prof": "radius"
+      },
+      "text": "0 px 4 px 8 px 12 px 18 px 24 px"
+    },
+    {
+      "element": "select",
+      "attributes": {
+        "data-prof": "height"
+      },
+      "text": "20 px 24 px 32 px 40 px 48 px 56 px 64 px"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "color",
+        "value": "#3975fc",
+        "data-prof": "accent"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "data-prof": "accent",
+        "value": "#3975fc",
+        "maxlength": "7"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "value": "Ctrl + K",
+        "data-shortcut": true,
+        "id": "profKeys",
+        "readonly": true
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "checkbox",
+        "data-prof": "locked",
+        "role": "switch"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "checkbox",
+        "checked": true,
+        "data-prof": "detail",
+        "role": "switch"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "id:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "id:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "exportp"
+    },
+    {
+      "trigger": "input/change",
+      "control": 3,
+      "command": "file"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "savep"
+    },
+    {
+      "trigger": "input/change",
+      "control": 5,
+      "command": "style"
+    },
+    {
+      "trigger": "input/change",
+      "control": 6,
+      "command": "theme"
+    },
+    {
+      "trigger": "input/change",
+      "control": 7,
+      "command": "size"
+    },
+    {
+      "trigger": "input/change",
+      "control": 8,
+      "command": "radius"
+    },
+    {
+      "trigger": "input/change",
+      "control": 9,
+      "command": "height"
+    },
+    {
+      "trigger": "input/change",
+      "control": 10,
+      "command": "accent"
+    },
+    {
+      "trigger": "input/change",
+      "control": 11,
+      "command": "accent"
+    },
+    {
+      "trigger": "input/change",
+      "control": 12,
+      "command": "True"
+    },
+    {
+      "trigger": "input/change",
+      "control": 13,
+      "command": "locked"
+    },
+    {
+      "trigger": "input/change",
+      "control": 14,
+      "command": "detail"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Профиль",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "стиль",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "акцент",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "шрифт",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "плотность",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "политика",
+      "order": 6,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "перенос настроек",
+      "order": 7,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Настройте образец, сохраните профиль и проверьте перенос JSON",
+    "Некорректный импорт не должен менять последний рабочий профиль",
+    "Некорректный импорт не должен менять последний рабочий профиль"
+  ],
+  "focus": [
+    "В образце выбор цвета дублирует текст HEX. Для поля ускорителя доступна запись комбинации клавиш."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

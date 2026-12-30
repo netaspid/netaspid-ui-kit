@@ -1,0 +1,121 @@
+{
+  "name": "SlotMatrix",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "A1–C6 · хранение",
+    "search": "SlotMatrix",
+    "markup": "components/slot-matrix/sample.html",
+    "cssClasses": [
+      "large",
+      "miniCells",
+      "patternL",
+      "scene",
+      "stage",
+      "uLegend",
+      "vacant"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/slot-matrix/handoff.json"
+  },
+  "example": "A1–C6 · хранение",
+  "uses": [
+    "Icon",
+    "Status"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Координата",
+    "заполнение",
+    "легенда"
+  ],
+  "classes": [
+    "large",
+    "miniCells",
+    "patternL",
+    "scene",
+    "stage",
+    "uLegend",
+    "vacant"
+  ],
+  "cssInline": [
+    "--line",
+    "--lineA"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Координата",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "заполнение",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "легенда",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сопоставить физический адрес и наличие",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Пустые позиции сохраняют исходную нумерацию"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "name": "MonitoringWall",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Ключевые метрики",
+    "search": "MonitoringWall",
+    "markup": "components/monitoring-wall/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "good",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "uchip",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "case 'MonitoringWall'",
+    "handoff": "components/monitoring-wall/handoff.json"
+  },
+  "example": "Ключевые метрики",
+  "uses": [
+    "Stat",
+    "Gauge"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Узлы",
+    "графики",
+    "легенда"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "good",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLine",
+    "uLink",
+    "uchip",
+    "wDot"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.muted",
+    "typography.h3",
+    "shared.breakpoints",
+    "color.accent",
+    "shared.sizes",
+    "typography.caption"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "unzoom",
+        "hidden": true
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "MonitoringWall · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "MonitoringWall"
+      }
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "MonitoringWall · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "MonitoringWall"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "MonitoringWall"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "MonitoringWall"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Узлы",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "графики",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "легенда",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Сравните две метрики с общим курсором",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Единицы показаны для обеих метрик"
+  ],
+  "focus": [
+    "Подписи, порядок обхода и индикатор фокуса наследуются от вложенных элементов."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "agro-scene",
+  "name": "AgroScene",
+  "title": "Контроль влажности",
+  "preview": "index.html#enterprise/light/item-AgroScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "AgroAnomalyMap",
+    "AgroThresholds",
+    "AgroLatencyProbe",
+    "AgroEventRibbon",
+    "AgroToggleGroup",
+    "AgroTopology",
+    "AgroIdentity",
+    "AgroJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "AgroAnomalyMap",
+    "AgroThresholds",
+    "AgroLatencyProbe",
+    "AgroEventRibbon",
+    "AgroToggleGroup",
+    "AgroTopology",
+    "AgroIdentity",
+    "AgroJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Теплицы · Блок 1 · Сектор А · Секция 3 · Влажность · 52 % · Принять",
+    "preset": "watch",
+    "label": "Теплицы",
+    "options": [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+    "Порог равен текущему значению. Повторное подтверждение недоступно"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Порог равен текущему значению. Повторное подтверждение недоступно",
+  "acceptance": [
+    "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Порог равен текущему значению. Повторное подтверждение недоступно"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/agro-scene/sample.html",
+    "initialState": "components/agro-scene/fixture.json",
+    "handoff": "components/agro-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "AgroAnomalyMap": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroThresholds": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroLatencyProbe": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroEventRibbon": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroTopology": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "AgroJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "watch"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Agro",
+    "type": "watch",
+    "name": "Теплицы",
+    "ic": "humidity",
+    "names": [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ],
+    "stages": [
+      "Норма",
+      "Внимание",
+      "Проверено"
+    ],
+    "measure": "Влажность",
+    "unit": "%",
+    "base": 52,
+    "verb": "Принять"
+  },
+  "icon": "humidity",
+  "stateTransitions": [
+    {
+      "path": "normal → above limit → acknowledged → undo",
+      "guard": "При равенстве порогу действие недоступно. Учитывать смену измерения и единицы."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Теплицы · Блок 1 · Сектор А · Секция 3 · Влажность · 52 % · Принять",
+      "action": "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+      "expect": "При равенстве порогу действие недоступно. Учитывать смену измерения и единицы."
+    }
+  ]
+}

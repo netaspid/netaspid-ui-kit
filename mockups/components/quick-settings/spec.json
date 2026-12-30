@@ -1,0 +1,251 @@
+{
+  "id": "quick-settings",
+  "name": "QuickSettings",
+  "version": "0.3.0",
+  "title": "Быстрые настройки",
+  "group": "os",
+  "preview": "index.html#enterprise/light/item-QuickSettings",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Переключить беспроводную связь",
+  "parts": [
+    "Модули",
+    "ползунок",
+    "профиль"
+  ],
+  "parameters": {
+    "example": "Связь и яркость",
+    "fields": {
+      "network": "boolean",
+      "brightness": "number"
+    }
+  },
+  "states": {
+    "sample": "Связь и яркость",
+    "boundary": "Изменение яркости не меняет состояние сети",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Переключить беспроводную связь"
+  },
+  "interaction": [
+    "Переключить беспроводную связь",
+    "Изменение яркости не меняет состояние сети"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-QuickSettings · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Изменение яркости не меняет состояние сети",
+  "acceptance": [
+    "На первом экране видно «Быстрые настройки». Пример — Связь и яркость",
+    "Переключить беспроводную связь",
+    "Изменение яркости не меняет состояние сети"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Связь и яркость",
+    "search": "QuickSettings",
+    "markup": "components/quick-settings/sample.html",
+    "cssClasses": [
+      "domainD",
+      "large",
+      "patternL",
+      "scaleD",
+      "scene",
+      "stage",
+      "switch",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/quick-settings/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "DesktopShell"
+  ],
+  "icon": "sliders",
+  "relatedScenario": "DesktopShell",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Модули",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "ползунок",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "профиль",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Модули": [
+      "color.text",
+      "typography.body"
+    ],
+    "ползунок": [
+      "color.text",
+      "typography.body"
+    ],
+    "профиль": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "change",
+      "control": "input",
+      "value": "range"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-suffix]",
+      "key": "%"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Переключить беспроводную связь",
+      "guard": "Изменение яркости не меняет состояние сети"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-QuickSettings",
+      "markup": "components/quick-settings/sample.html",
+      "density": "regular",
+      "title": "Связь и яркость"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "checkbox",
+        "checked": true,
+        "role": "switch"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "70",
+        "data-suffix": "%"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Связь и яркость",
+      "action": "Переключить беспроводную связь",
+      "check": "Изменение яркости не меняет состояние сети"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Модули, ползунок, профиль"
+    }
+  ]
+}

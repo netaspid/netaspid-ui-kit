@@ -1,0 +1,200 @@
+{
+  "name": "BuildPair",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/build-pair/sample.html",
+    "handoff": "components/build-pair/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Сборочные системы · Тесты · Линтер · Сборка · Время · 192 с · Отметить",
+  "uses": [
+    "Select",
+    "Sparkline",
+    "NumericDelta"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "Sparkline",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "big3",
+    "both3",
+    "field3",
+    "ico",
+    "kind-compare",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mini3",
+    "mut3",
+    "rich3",
+    "scene",
+    "sig3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Тесты\",\"Линтер\",\"Сборка\"]",
+        "data-notes3": "[\"BUI–407 · Штатно\",\"BUI–408 · Сигнал\",\"BUI–409 · Проверено\"]",
+        "data-sel3": "0",
+        "aria-label": "Сборочные системы · Тесты",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Тесты BUI–407 · Штатно"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "k",
+        "data-opts3": "[\"Тесты\",\"Линтер\",\"Сборка\"]",
+        "data-notes3": "[]",
+        "data-sel3": "1",
+        "aria-label": "Сравнить · Линтер",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Линтер"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 1,
+      "command": "k"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "order": 3,
+      "source": "components/sparkline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "NumericDelta",
+      "order": 4,
+      "source": "components/numeric-delta/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Поменяйте вторую запись и проверьте разность · Сборочные системы",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Build",
+    "type": "watch",
+    "name": "Сборочные системы",
+    "ic": "terminal",
+    "names": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Время",
+    "unit": "с",
+    "base": 192,
+    "verb": "Отметить"
+  }
+}

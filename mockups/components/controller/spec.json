@@ -1,0 +1,198 @@
+{
+  "id": "controller",
+  "name": "Controller",
+  "version": "0.3.0",
+  "title": "Контроллер",
+  "group": "infrastructure",
+  "preview": "index.html#enterprise/light/item-Controller",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сравните нагрузку двух узлов",
+  "parts": [
+    "Узел",
+    "роль",
+    "нагрузка"
+  ],
+  "parameters": {
+    "example": "A и B"
+  },
+  "states": {
+    "sample": "A и B",
+    "boundary": "Роль отображается отдельно"
+  },
+  "interaction": [
+    "Сравните нагрузку двух узлов",
+    "Роль отображается отдельно"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Controller · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Роль отображается отдельно",
+  "acceptance": [
+    "При открытии карточки «Контроллер» воспроизводится пример «A и B».",
+    "Роль отображается отдельно",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "A и B",
+    "search": "Controller",
+    "markup": "components/controller/sample.html",
+    "cssClasses": [
+      "ctrlPair",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "uMeter"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Controller'",
+    "handoff": "components/controller/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Узел",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "роль",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "нагрузка",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Узел": [
+      "color.text",
+      "typography.body"
+    ],
+    "роль": [
+      "color.text",
+      "typography.body"
+    ],
+    "нагрузка": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сравните нагрузку двух узлов",
+      "guard": "Роль отображается отдельно"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Controller",
+      "markup": "components/controller/sample.html",
+      "density": "regular",
+      "title": "A и B"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "A и B",
+      "action": "Сравните нагрузку двух узлов",
+      "check": "Роль отображается отдельно"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Узел, роль, нагрузка"
+    }
+  ]
+}

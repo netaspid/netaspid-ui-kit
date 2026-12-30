@@ -1,0 +1,173 @@
+{
+  "id": "budget-share",
+  "name": "BudgetShare",
+  "title": "Структура показателя · Планирование бюджета",
+  "preview": "index.html#enterprise/light/item-BudgetShare",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-budget",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите сегмент и изучите его долю · Планирование бюджета",
+  "parts": [
+    "Основа",
+    "CapacitySegments",
+    "ToggleGroup",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "CapacitySegments",
+    "ToggleGroup"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+    "preset": "split",
+    "label": "Расход",
+    "options": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите сегмент и изучите его долю · Планирование бюджета",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите сегмент и изучите его долю · Планирование бюджета",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/budget-share/sample.html",
+    "handoff": "components/budget-share/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "split"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "split",
+    "Расход",
+    [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  ],
+  "domain": {
+    "code": "Budget",
+    "type": "quota",
+    "name": "Планирование бюджета",
+    "ic": "wallet",
+    "names": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ],
+    "stages": [
+      "План",
+      "Резерв",
+      "Выделено"
+    ],
+    "measure": "Расход",
+    "unit": "тыс. ₽",
+    "base": 360,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "BudgetScene",
+  "compositionFamily": "split"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "Status",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "В сети, Внимание, Ошибка",
+    "search": "Status",
+    "markup": "components/status/sample.html",
+    "cssClasses": [
+      "bad",
+      "center",
+      "good",
+      "large",
+      "scene",
+      "stage",
+      "uRow",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Status'",
+    "handoff": "components/status/handoff.json"
+  },
+  "example": "В сети, Внимание, Ошибка",
+  "uses": [
+    "Icon"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Маркер",
+    "слово",
+    "фон"
+  ],
+  "classes": [
+    "bad",
+    "center",
+    "good",
+    "large",
+    "scene",
+    "stage",
+    "uRow",
+    "uchip",
+    "warn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "color.border"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Маркер",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "слово",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "фон",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.surface",
+        "color.border",
+        "radius.md"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сравните состояния по тексту и цвету",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Статус читается без различения цветов"
+  ],
+  "focus": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

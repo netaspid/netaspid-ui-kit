@@ -1,0 +1,199 @@
+{
+  "name": "AnalyticsDashboard",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Аналитика системы",
+    "search": "AnalyticsDashboard",
+    "markup": "components/analytics-dashboard/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLegend",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "case 'AnalyticsDashboard'",
+    "handoff": "components/analytics-dashboard/handoff.json"
+  },
+  "example": "Аналитика системы",
+  "uses": [
+    "TimeSeries",
+    "Stat"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Итог",
+    "график",
+    "динамика"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLegend",
+    "uLine",
+    "uLink",
+    "wDot"
+  ],
+  "cssInline": [
+    "--lineA",
+    "--lineB"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.muted",
+    "typography.h3",
+    "shared.breakpoints",
+    "color.accent",
+    "shared.sizes"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "series",
+        "data-series": "a",
+        "aria-pressed": "true"
+      },
+      "text": "Чтение"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "series",
+        "data-series": "b",
+        "aria-pressed": "true"
+      },
+      "text": "Запись"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "hidden": true,
+        "data-act": "unzoom"
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "AnalyticsDashboard · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "AnalyticsDashboard"
+      },
+      "text": "13:00 13:30 14:00"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "series"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "series"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "AnalyticsDashboard"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Итог",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "график",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "динамика",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Выделите интервал на графике",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Сброс возвращает исходный период"
+  ],
+  "focus": [
+    "Подписи, порядок обхода и индикатор фокуса наследуются от вложенных элементов."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

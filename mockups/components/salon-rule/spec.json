@@ -1,0 +1,185 @@
+{
+  "id": "salon-rule",
+  "name": "SalonRule",
+  "title": "Условие выборки · Салоны и услуги",
+  "preview": "index.html#enterprise/light/item-SalonRule",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-salon",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Настройте численное условие и изучите результат · Салоны и услуги",
+  "parts": [
+    "Основа",
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Салоны и услуги · Стрижка · Укладка · Уход · Сеанс · 60 мин · Записать",
+    "preset": "filter",
+    "label": "Сеанс",
+    "options": [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Настройте численное условие и изучите результат · Салоны и услуги",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Настройте численное условие и изучите результат · Салоны и услуги",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/salon-rule/sample.html",
+    "handoff": "components/salon-rule/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FilterCondition": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "OperatorSelect": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "filter"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "filter",
+    "Сеанс",
+    [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ]
+  ],
+  "domain": {
+    "code": "Salon",
+    "type": "slots",
+    "name": "Салоны и услуги",
+    "ic": "user",
+    "names": [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ],
+    "stages": [
+      "Новая",
+      "Уточнение",
+      "Записано"
+    ],
+    "measure": "Сеанс",
+    "unit": "мин",
+    "base": 60,
+    "verb": "Записать"
+  },
+  "relatedScenario": "SalonScene",
+  "compositionFamily": "filter"
+}

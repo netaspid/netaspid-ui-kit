@@ -1,0 +1,340 @@
+{
+  "name": "OnboardScene",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/onboard-scene/sample.html",
+    "initialState": "components/onboard-scene/fixture.json",
+    "handoff": "components/onboard-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "example": "Адаптация сотрудников · Отдел ИТ · Продажи · Операции · Участники · 14 чел. · Продолжить",
+  "uses": [
+    "OnboardStageRail",
+    "OnboardKanbanLane",
+    "OnboardResourceTimeline",
+    "OnboardPriorityPicker",
+    "OnboardAvatarGroup",
+    "OnboardFormStepper",
+    "OnboardIdentity",
+    "OnboardJournal",
+    "UndoRedo"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "OnboardStageRail",
+    "OnboardKanbanLane",
+    "OnboardResourceTimeline",
+    "OnboardPriorityPicker",
+    "OnboardAvatarGroup",
+    "OnboardFormStepper",
+    "OnboardIdentity",
+    "OnboardJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "classes": [
+    "apart",
+    "both3",
+    "btnobj3",
+    "flowboard3",
+    "frame3",
+    "ico",
+    "labBox",
+    "labRow",
+    "lane3",
+    "mut3",
+    "pill3",
+    "plain",
+    "sig3",
+    "statCell",
+    "statList",
+    "suite3",
+    "uBtn",
+    "vgroup3",
+    "work3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 11,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "obj:0"
+      },
+      "text": "Отдел ИТ Доступ"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:1"
+      },
+      "text": "Продажи Введение"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:2"
+      },
+      "text": "Операции Готово"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "obj:0"
+      },
+      "text": "Отдел ИТ Анна Белова"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:1"
+      },
+      "text": "Продажи Илья Миронов"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:2"
+      },
+      "text": "Операции Лев Орлов"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "perform"
+      },
+      "text": "Продолжить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "revert3",
+        "disabled": true
+      },
+      "text": "Отменить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "obj:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "obj:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "obj:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "obj:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "obj:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "obj:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "perform"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "revert3"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "OnboardStageRail",
+      "order": 2,
+      "source": "components/onboard-stage-rail/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardKanbanLane",
+      "order": 3,
+      "source": "components/onboard-kanban-lane/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardResourceTimeline",
+      "order": 4,
+      "source": "components/onboard-resource-timeline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardPriorityPicker",
+      "order": 5,
+      "source": "components/onboard-priority-picker/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardAvatarGroup",
+      "order": 6,
+      "source": "components/onboard-avatar-group/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardFormStepper",
+      "order": 7,
+      "source": "components/onboard-form-stepper/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardIdentity",
+      "order": 8,
+      "source": "components/onboard-identity/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OnboardJournal",
+      "order": 9,
+      "source": "components/onboard-journal/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "UndoRedo",
+      "order": 10,
+      "source": "components/undo-redo/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "История и отмена",
+      "order": 11,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "flow",
+  "transition": "planned → active → done → undo",
+  "checks": [
+    "Выберите объект, выполните действие «Продолжить» и проверьте запись в истории",
+    "Изменить этап выбранного объекта. Для последнего этапа отключить переход дальше.",
+    "Перенос затрагивает только выбранную запись"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

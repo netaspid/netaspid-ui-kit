@@ -1,0 +1,130 @@
+{
+  "name": "JumpList",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/jump-list/sample.html",
+    "handoff": "components/jump-list/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "example": "Объекты · Календарь · Расписание · Места",
+  "uses": [
+    "Select"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "field3",
+    "ico",
+    "kind-search",
+    "kit3",
+    "label3",
+    "large",
+    "mut3",
+    "scene",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Календарь\",\"Расписание\",\"Места\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Объекты · Календарь",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Календарь"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Откройте список, найдите вариант и подтвердите выбор · Объекты",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

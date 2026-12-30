@@ -1,0 +1,346 @@
+{
+  "id": "document-review",
+  "name": "DocumentReview",
+  "version": "0.3.0",
+  "title": "Редактура и согласование",
+  "group": "scenarios",
+  "preview": "index.html#enterprise/light/item-DocumentReview",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Выберите фрагмент и закройте замечания до согласования",
+  "parts": [
+    "Документ",
+    "якорь",
+    "обсуждение",
+    "решения",
+    "итог"
+  ],
+  "parameters": {
+    "example": "Регламент доставки · редакция 3",
+    "fields": {
+      "sections": "Section[]",
+      "threads": "Thread[]",
+      "revision": "number",
+      "approved": "boolean"
+    }
+  },
+  "states": {
+    "sample": "Регламент доставки · редакция 3",
+    "boundary": "Пока остались замечания, согласовать редакцию нельзя",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Выберите фрагмент и закройте замечания до согласования"
+  },
+  "interaction": [
+    "Выберите фрагмент и закройте замечания до согласования",
+    "Новый комментарий открывает обсуждение заново. После согласования кнопка фиксирует результат и запрещает последующее редактирование текущей версии."
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-DocumentReview · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "Выбор фрагмента доступен с клавиатуры. Счётчики относятся ко всему документу."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "edgeCases": "Пока остались замечания, согласовать редакцию нельзя",
+  "acceptance": [
+    "Регламент доставки · редакция 3",
+    "Выберите фрагмент и закройте замечания до согласования",
+    "Пока остались замечания, согласовать редакцию нельзя",
+    "Новый комментарий открывает обсуждение заново. После согласования кнопка фиксирует результат и запрещает последующее редактирование текущей версии."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Регламент доставки · редакция 3",
+    "search": "DocumentReview",
+    "markup": "components/document-review/sample.html",
+    "cssClasses": [
+      "apart",
+      "docL",
+      "ico",
+      "labBox",
+      "labQuote",
+      "labRow",
+      "labSplit",
+      "neutral",
+      "plain",
+      "uBtn",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/document-review/fixture.json",
+    "dependencies": [
+      "components/review-thread/spec.json",
+      "components/approval-card/spec.json",
+      "components/text-area/spec.json",
+      "components/badge/spec.json"
+    ],
+    "handoff": "components/document-review/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "article",
+  "uses": [
+    "ReviewThread",
+    "ApprovalCard",
+    "TextArea",
+    "Badge"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Документ",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "якорь",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "обсуждение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "решения",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 5,
+      "label": "итог",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Документ": [
+      "color.text",
+      "typography.body"
+    ],
+    "якорь": [
+      "color.text",
+      "typography.body"
+    ],
+    "обсуждение": [
+      "color.text",
+      "typography.body"
+    ],
+    "решения": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ],
+    "итог": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "approveL"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "section"
+    },
+    {
+      "event": "change",
+      "control": "textarea",
+      "value": "text"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "resolve"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "post"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Выберите фрагмент и закройте замечания до согласования",
+      "guard": "Пока остались замечания, согласовать редакцию нельзя"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-DocumentReview",
+      "markup": "components/document-review/sample.html",
+      "density": "regular",
+      "title": "Регламент доставки · редакция 3"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "approveL",
+        "disabled": true
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "section:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "section:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "section:2"
+      }
+    },
+    {
+      "tag": "textarea",
+      "attrs": {
+        "id": "noteL",
+        "rows": "3",
+        "maxlength": "400",
+        "placeholder": "Ответить на замечание",
+        "aria-label": "Комментарий"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "resolve"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "post"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Регламент доставки · редакция 3",
+      "action": "Выберите фрагмент и закройте замечания до согласования",
+      "check": "Пока остались замечания, согласовать редакцию нельзя"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Документ, якорь, обсуждение, решения, итог"
+    }
+  ]
+}

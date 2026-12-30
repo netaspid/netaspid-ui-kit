@@ -1,0 +1,173 @@
+{
+  "id": "sport-stage-map",
+  "name": "SportStageMap",
+  "title": "Матрица переходов · Спортивные клубы",
+  "preview": "index.html#enterprise/light/item-SportStageMap",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-sport",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте объект и этап в ячейке · Спортивные клубы",
+  "parts": [
+    "Основа",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Спортивные клубы · Корт 1 · Корт 2 · Манеж · Тренировка · 45 мин · Записаться",
+    "preset": "matrix",
+    "label": "Тренировка",
+    "options": [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Сопоставьте объект и этап в ячейке · Спортивные клубы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Сопоставьте объект и этап в ячейке · Спортивные клубы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sport-stage-map/sample.html",
+    "handoff": "components/sport-stage-map/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "matrix"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "matrix",
+    "Тренировка",
+    [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ]
+  ],
+  "domain": {
+    "code": "Sport",
+    "type": "slots",
+    "name": "Спортивные клубы",
+    "ic": "activity",
+    "names": [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ],
+    "stages": [
+      "Свободно",
+      "Подбор",
+      "Бронь"
+    ],
+    "measure": "Тренировка",
+    "unit": "мин",
+    "base": 45,
+    "verb": "Записаться"
+  },
+  "relatedScenario": "SportScene",
+  "compositionFamily": "matrix"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "clinic-pair",
+  "name": "ClinicPair",
+  "title": "Сравнение двух записей · Запись в клинику",
+  "preview": "index.html#enterprise/light/item-ClinicPair",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-clinic",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Поменяйте вторую запись и проверьте разность · Запись в клинику",
+  "parts": [
+    "Основа",
+    "Select",
+    "Sparkline",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Sparkline",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Запись в клинику · Приём · Диагностика · Консультация · Длительность · 30 мин · Записать",
+    "preset": "compare",
+    "label": "Длительность",
+    "options": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Поменяйте вторую запись и проверьте разность · Запись в клинику",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Поменяйте вторую запись и проверьте разность · Запись в клинику",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/clinic-pair/sample.html",
+    "handoff": "components/clinic-pair/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "compare"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "compare",
+    "Длительность",
+    [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  ],
+  "domain": {
+    "code": "Clinic",
+    "type": "slots",
+    "name": "Запись в клинику",
+    "ic": "clinic",
+    "names": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ],
+    "stages": [
+      "Заявка",
+      "Подтверждено",
+      "Назначено"
+    ],
+    "measure": "Длительность",
+    "unit": "мин",
+    "base": 30,
+    "verb": "Записать"
+  },
+  "relatedScenario": "ClinicScene",
+  "compositionFamily": "compare"
+}

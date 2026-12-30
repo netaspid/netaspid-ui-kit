@@ -1,0 +1,192 @@
+{
+  "name": "RobotSelectionTotal",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/robot-selection-total/sample.html",
+    "handoff": "components/robot-selection-total/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Робототехника · Захват · Конвейер · Привод · Цикл · 34 с · Принять",
+  "uses": [
+    "Checkbox",
+    "CapacitySegments"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "CapacitySegments",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bands3",
+    "both3",
+    "bt3",
+    "ck3",
+    "ico",
+    "kind-sum",
+    "kit3",
+    "lane3",
+    "large",
+    "meter3",
+    "pill3",
+    "scene",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:0",
+        "role": "checkbox",
+        "aria-label": "Захват",
+        "aria-checked": "true"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:1",
+        "role": "checkbox",
+        "aria-label": "Конвейер",
+        "aria-checked": "false"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:2",
+        "role": "checkbox",
+        "aria-label": "Привод",
+        "aria-checked": "false"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "set:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "set:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "set:2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "order": 2,
+      "source": "components/checkbox/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "CapacitySegments",
+      "order": 3,
+      "source": "components/capacity-segments/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "multiple",
+  "transition": "empty → partial → full → partial → empty",
+  "checks": [
+    "Измените выбор и проверьте сумму · Робототехника",
+    "Для выбора по идентификаторам исключить дубли. При последнем снятии предоставить пустой список и возможность нового выбора.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Robot",
+    "type": "watch",
+    "name": "Робототехника",
+    "ic": "robot",
+    "names": [
+      "Захват",
+      "Конвейер",
+      "Привод"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Цикл",
+    "unit": "с",
+    "base": 34,
+    "verb": "Принять"
+  }
+}

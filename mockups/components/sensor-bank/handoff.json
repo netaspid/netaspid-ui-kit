@@ -1,0 +1,132 @@
+{
+  "name": "SensorBank",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "БП, охлаждение, температура",
+    "search": "SensorBank",
+    "markup": "components/sensor-bank/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "statCell",
+      "statList"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/sensor-bank/handoff.json"
+  },
+  "example": "БП, охлаждение, температура",
+  "uses": [
+    "Status",
+    "Icon"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Пиктограмма",
+    "имя",
+    "показание",
+    "статус"
+  ],
+  "classes": [
+    "ico",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "statCell",
+    "statList"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "shared.sizes",
+    "typography.label"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Пиктограмма",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "имя",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "показание",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "статус",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Найти оборудование с отклонением",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Устаревший датчик помечается временем последнего чтения"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

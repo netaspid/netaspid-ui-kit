@@ -1,0 +1,238 @@
+{
+  "id": "fleet-scene",
+  "name": "FleetScene",
+  "title": "Выпуск транспорта",
+  "preview": "index.html#enterprise/light/item-FleetScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Провести» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "FleetRouteTrace",
+    "FleetRouteStops",
+    "FleetSlotMatrix",
+    "FleetPriorityPicker",
+    "FleetDragHandle",
+    "FleetItemStepper",
+    "FleetIdentity",
+    "FleetJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "FleetRouteTrace",
+    "FleetRouteStops",
+    "FleetSlotMatrix",
+    "FleetPriorityPicker",
+    "FleetDragHandle",
+    "FleetItemStepper",
+    "FleetIdentity",
+    "FleetJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Управление парком · Фургон 1 · Авто 54 · Тягач 8 · Пробег · 185 км · Провести",
+    "preset": "delivery",
+    "label": "Управление парком",
+    "options": [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Провести» и проверьте запись в истории",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Последний этап блокирует дальнейшее продвижение",
+  "acceptance": [
+    "Выберите объект, выполните действие «Провести» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fleet-scene/sample.html",
+    "initialState": "components/fleet-scene/fixture.json",
+    "handoff": "components/fleet-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FleetRouteTrace": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetRouteStops": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetSlotMatrix": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetPriorityPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetDragHandle": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetItemStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FleetJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "delivery"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Fleet",
+    "type": "delivery",
+    "name": "Управление парком",
+    "ic": "route",
+    "names": [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ],
+    "stages": [
+      "Гараж",
+      "На линии",
+      "Возврат"
+    ],
+    "measure": "Пробег",
+    "unit": "км",
+    "base": 185,
+    "verb": "Провести"
+  },
+  "icon": "route",
+  "stateTransitions": [
+    {
+      "path": "origin → transit → destination → undo",
+      "guard": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Управление парком · Фургон 1 · Авто 54 · Тягач 8 · Пробег · 185 км · Провести",
+      "action": "Выберите объект, выполните действие «Провести» и проверьте запись в истории",
+      "expect": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "id": "spark-bars",
+  "name": "SparkBars",
+  "title": "Микростолбцы",
+  "preview": "index.html#enterprise/light/item-SparkBars",
+  "scope": "product",
+  "status": "proposed",
+  "group": "charts",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Измените период и сравните форму графика «Запросы»",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Legend",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Legend"
+  ],
+  "appearsIn": [
+    "ClinicSignal",
+    "ClinicProjection",
+    "MeetSignal",
+    "MeetProjection",
+    "HotelSignal",
+    "HotelProjection",
+    "GarageSignal",
+    "GarageProjection",
+    "SalonSignal",
+    "SalonProjection",
+    "TableSignal",
+    "TableProjection",
+    "StudioSignal",
+    "StudioProjection",
+    "CourseSignal",
+    "CourseProjection",
+    "SportSignal",
+    "SportProjection",
+    "VenueSignal",
+    "VenueProjection",
+    "CourierSignal",
+    "CourierProjection",
+    "CargoSignal",
+    "CargoProjection",
+    "RailSignal",
+    "RailProjection",
+    "FleetSignal",
+    "FleetProjection",
+    "MealSignal",
+    "MealProjection",
+    "FulfillSignal",
+    "FulfillProjection",
+    "ReturnsSignal",
+    "ReturnsProjection",
+    "FieldSignal",
+    "FieldProjection",
+    "MoveSignal",
+    "MoveProjection",
+    "PortSignal",
+    "PortProjection",
+    "RecruitSignal",
+    "RecruitProjection",
+    "OnboardSignal",
+    "OnboardProjection",
+    "EstateSignal",
+    "EstateProjection",
+    "SupportSignal",
+    "SupportProjection",
+    "WorkshopSignal",
+    "WorkshopProjection",
+    "RepairSignal",
+    "RepairProjection",
+    "PrintSignal",
+    "PrintProjection",
+    "ContentSignal",
+    "ContentProjection",
+    "DevSignal",
+    "DevProjection",
+    "MunicipalSignal",
+    "MunicipalProjection",
+    "PolicySignal",
+    "PolicyProjection",
+    "ContractSignal",
+    "ContractProjection",
+    "ExpenseSignal",
+    "ExpenseProjection",
+    "GrantSignal",
+    "GrantProjection",
+    "PitchSignal",
+    "PitchProjection",
+    "LocaleSignal",
+    "LocaleProjection",
+    "AuthorSignal",
+    "AuthorProjection",
+    "MuseumSignal",
+    "MuseumProjection",
+    "DatasetSignal",
+    "DatasetProjection",
+    "DesignSignal",
+    "DesignProjection",
+    "BudgetSignal",
+    "BudgetProjection",
+    "AccountSignal",
+    "AccountProjection",
+    "MediaSignal",
+    "MediaProjection",
+    "CloudSignal",
+    "CloudProjection",
+    "LicenseSignal",
+    "LicenseProjection",
+    "SupplySignal",
+    "SupplyProjection",
+    "LibrarySignal",
+    "LibraryProjection",
+    "RentalSignal",
+    "RentalProjection",
+    "FundSignal",
+    "FundProjection",
+    "SprintSignal",
+    "SprintProjection",
+    "AirSignal",
+    "AirProjection",
+    "GridSignal",
+    "GridProjection",
+    "AgroSignal",
+    "AgroProjection",
+    "WaterSignal",
+    "WaterProjection",
+    "StreamSignal",
+    "StreamProjection",
+    "BuildSignal",
+    "BuildProjection",
+    "TowerSignal",
+    "TowerProjection",
+    "ParkingSignal",
+    "ParkingProjection",
+    "SolarSignal",
+    "SolarProjection",
+    "RobotSignal",
+    "RobotProjection"
+  ],
+  "parameters": {
+    "example": "Запросы",
+    "preset": "spark",
+    "label": "Запросы",
+    "options": []
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените период и сравните форму графика «Запросы»",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените период и сравните форму графика «Запросы»",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/spark-bars/sample.html",
+    "handoff": "components/spark-bars/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "graph3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Legend": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "spark"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "spark",
+    "Запросы",
+    []
+  ],
+  "stateTransitions": [
+    {
+      "path": "period → data → rendered",
+      "guard": "Прототип передаёт форму и период. Перед подключением источника определить единицы, пропуски и таблицу значений."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Запросы",
+      "action": "Измените период и сравните форму графика «Запросы»",
+      "expect": "Прототип передаёт форму и период. Перед подключением источника определить единицы, пропуски и таблицу значений."
+    }
+  ]
+}

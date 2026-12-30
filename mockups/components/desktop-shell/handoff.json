@@ -1,0 +1,393 @@
+{
+  "name": "DesktopShell",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Два стола · три приложения",
+    "search": "DesktopShell",
+    "markup": "components/desktop-shell/sample.html",
+    "cssClasses": [
+      "apart",
+      "appD",
+      "appsD",
+      "center",
+      "deskD",
+      "ghost",
+      "ico",
+      "labRow",
+      "labTabs",
+      "plain",
+      "tiny",
+      "uBtn",
+      "uLine",
+      "wallD"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/desktop-shell/fixture.json",
+    "dependencies": [
+      "components/window-frame/spec.json",
+      "components/taskbar/spec.json",
+      "components/app-launcher/spec.json",
+      "components/system-tray/spec.json",
+      "components/quick-settings/spec.json",
+      "components/file-browser/spec.json",
+      "components/process-list/spec.json",
+      "components/notification-center/spec.json",
+      "components/snap-layout/spec.json",
+      "components/desktop-switcher/spec.json"
+    ],
+    "handoff": "components/desktop-shell/handoff.json"
+  },
+  "example": "Два стола · три приложения",
+  "uses": [
+    "WindowFrame",
+    "Taskbar",
+    "AppLauncher",
+    "SystemTray",
+    "QuickSettings",
+    "FileBrowser",
+    "ProcessList",
+    "NotificationCenter",
+    "SnapLayout",
+    "DesktopSwitcher"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Столы",
+    "окна",
+    "панель задач",
+    "меню",
+    "быстрые настройки"
+  ],
+  "classes": [
+    "apart",
+    "appD",
+    "appsD",
+    "center",
+    "deskD",
+    "ghost",
+    "ico",
+    "labRow",
+    "labTabs",
+    "plain",
+    "tiny",
+    "uBtn",
+    "uLine",
+    "wallD"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.border",
+    "radius.md"
+  ],
+  "svgCount": 12,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "desk:0"
+      },
+      "text": "Работа"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "desk:1"
+      },
+      "text": "Личное"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "snap:0"
+      },
+      "text": "Слева"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "snap:1"
+      },
+      "text": "По центру"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "snap:2"
+      },
+      "text": "Справа"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "min",
+        "aria-label": "Свернуть"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "max",
+        "aria-label": "Изменить размер"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "close",
+        "aria-label": "Закрыть окно"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "file:0"
+      },
+      "text": "Проекты"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "file:1"
+      },
+      "text": "Архивы"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "file:2"
+      },
+      "text": "Загрузки"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "menu"
+      },
+      "text": "Пуск"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "open:0",
+        "aria-label": "Файлы"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "open:1",
+        "aria-label": "Нагрузка"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "open:2",
+        "aria-label": "События"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "tray",
+        "aria-label": "Быстрые настройки"
+      },
+      "text": "12:45"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "desk:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "desk:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "snap:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "snap:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "snap:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "min"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "max"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "close"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "file:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "file:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "file:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "menu"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 12,
+      "command": "open:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 13,
+      "command": "open:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 14,
+      "command": "open:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 15,
+      "command": "tray"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Столы",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "окна",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "панель задач",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.surface",
+        "color.border",
+        "radius.md"
+      ]
+    },
+    {
+      "name": "меню",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "быстрые настройки",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Откройте приложение, измените размер окна и переключите рабочий стол",
+    "Свёрнутое окно можно восстановить с панели задач",
+    "Свёрнутое окно можно восстановить с панели задач"
+  ],
+  "focus": [
+    "Кнопки заголовка имеют подписи. Enter выбирает окно, Escape закрывает меню."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

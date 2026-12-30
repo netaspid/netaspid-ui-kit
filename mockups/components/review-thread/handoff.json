@@ -1,0 +1,126 @@
+{
+  "name": "ReviewThread",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Раздел 2 · срок доставки",
+    "search": "ReviewThread",
+    "markup": "components/review-thread/sample.html",
+    "cssClasses": [
+      "labQuote",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/review-thread/handoff.json"
+  },
+  "example": "Раздел 2 · срок доставки",
+  "uses": [
+    "Avatar"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Цитата",
+    "сообщение",
+    "автор",
+    "признак решения"
+  ],
+  "classes": [
+    "labQuote",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Цитата",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "сообщение",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "автор",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "признак решения",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Проверить замечание к фрагменту документа",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Удалённый фрагмент сохраняется цитатой в истории"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

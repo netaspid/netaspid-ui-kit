@@ -1,0 +1,163 @@
+{
+  "name": "Annotations",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Снимок в середине окна",
+    "search": "Annotations",
+    "markup": "components/annotations/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Annotations)",
+    "handoff": "components/annotations/handoff.json"
+  },
+  "example": "Снимок в середине окна",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Линия события",
+    "подпись",
+    "ряд"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "plotNote",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLine",
+    "uLink",
+    "wDot"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "typography.caption"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "hidden": true,
+        "data-act": "unzoom"
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Annotations · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Annotations"
+      },
+      "text": "Снимок 13:00 13:30 14:00"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "Annotations"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Линия события",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "подпись",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    },
+    {
+      "name": "ряд",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Сопоставьте событие с кривой",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Метка привязана к времени"
+  ],
+  "focus": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

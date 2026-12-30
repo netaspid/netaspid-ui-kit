@@ -1,0 +1,181 @@
+{
+  "name": "Thresholds",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Порог IOPS",
+    "search": "Thresholds",
+    "markup": "components/thresholds/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Thresholds)",
+    "handoff": "components/thresholds/handoff.json"
+  },
+  "example": "Порог IOPS",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "График",
+    "линия порога",
+    "значение"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "plotNote",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLine",
+    "uLink",
+    "wDot"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "color.accent",
+    "shared.sizes"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "hidden": true,
+        "data-act": "unzoom"
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Thresholds · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Thresholds"
+      },
+      "text": "72k 13:00 13:30 14:00"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "aria-label": "Порог",
+        "type": "range",
+        "min": "10",
+        "max": "90",
+        "value": "72",
+        "data-ctrl": "threshold"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "Thresholds"
+    },
+    {
+      "trigger": "input/change",
+      "control": 2,
+      "command": "threshold"
+    }
+  ],
+  "slots": [
+    {
+      "name": "График",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "линия порога",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "значение",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    }
+  ],
+  "model": "range",
+  "transition": "idle → preview → committed",
+  "checks": [
+    "Настройте высоту порога",
+    "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы.",
+    "Порог остаётся в пределах шкалы"
+  ],
+  "focus": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "name": "UndoRedo",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Количество панелей",
+    "search": "UndoRedo",
+    "markup": "components/undo-redo/sample.html",
+    "cssClasses": [
+      "ghost",
+      "ico",
+      "large",
+      "plain",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'UndoRedo'",
+    "handoff": "components/undo-redo/handoff.json"
+  },
+  "example": "Количество панелей",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Состояние",
+    "отмена",
+    "повтор"
+  ],
+  "classes": [
+    "ghost",
+    "ico",
+    "large",
+    "plain",
+    "scene",
+    "stage",
+    "tiny",
+    "uBtn",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md",
+    "color.success",
+    "color.warning",
+    "color.danger",
+    "typography.label"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "historyBack",
+        "aria-label": "Отменить",
+        "title": "Отменить",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "historyForward",
+        "aria-label": "Повторить",
+        "title": "Повторить",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "historyAdd"
+      },
+      "text": "Добавить панель"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "historyBack"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "historyForward"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "historyAdd"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Состояние",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    },
+    {
+      "name": "отмена",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "повтор",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Добавьте панель и отмените изменение",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Пустая история отключает кнопку"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

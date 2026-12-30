@@ -1,0 +1,173 @@
+{
+  "id": "stream-rank",
+  "name": "StreamRank",
+  "title": "Ранжирование · Стриминг",
+  "preview": "index.html#enterprise/light/item-StreamRank",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-stream",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Поменяйте направление сортировки · Стриминг",
+  "parts": [
+    "Основа",
+    "Progress",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Progress",
+    "IconButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Стриминг · Эфир · Вебинар · Лекция · Зрители · 2170 чел. · Принять",
+    "preset": "rank",
+    "label": "Зрители",
+    "options": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Поменяйте направление сортировки · Стриминг",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Поменяйте направление сортировки · Стриминг",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/stream-rank/sample.html",
+    "handoff": "components/stream-rank/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "rank"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "rank",
+    "Зрители",
+    [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  ],
+  "domain": {
+    "code": "Stream",
+    "type": "watch",
+    "name": "Стриминг",
+    "ic": "broadcast",
+    "names": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ],
+    "stages": [
+      "Эфир",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Зрители",
+    "unit": "чел.",
+    "base": 2170,
+    "verb": "Принять"
+  },
+  "relatedScenario": "StreamScene",
+  "compositionFamily": "rank"
+}

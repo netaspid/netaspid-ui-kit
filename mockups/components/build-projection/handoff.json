@@ -1,0 +1,214 @@
+{
+  "name": "BuildProjection",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/build-projection/sample.html",
+    "handoff": "components/build-projection/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Сборочные системы · Тесты · Линтер · Сборка · Время · 192 с · Отметить",
+  "uses": [
+    "Select",
+    "StepperButton",
+    "SparkBars"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "StepperButton",
+    "SparkBars",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "big3",
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-forecast",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "leadmark3",
+    "mini3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "sq3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 5,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Тесты\",\"Линтер\",\"Сборка\"]",
+        "data-notes3": "[\"BUI–407 · Штатно\",\"BUI–408 · Сигнал\",\"BUI–409 · Проверено\"]",
+        "data-sel3": "0",
+        "aria-label": "Сборочные системы · Тесты",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Тесты BUI–407 · Штатно"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "dec",
+        "aria-label": "Меньше",
+        "title": "Меньше",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "inc",
+        "aria-label": "Больше",
+        "title": "Больше"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "dec"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "inc"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "StepperButton",
+      "order": 3,
+      "source": "components/stepper-button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "SparkBars",
+      "order": 4,
+      "source": "components/spark-bars/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите число периодов и сравните итог · Сборочные системы",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Build",
+    "type": "watch",
+    "name": "Сборочные системы",
+    "ic": "terminal",
+    "names": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Время",
+    "unit": "с",
+    "base": 192,
+    "verb": "Отметить"
+  }
+}

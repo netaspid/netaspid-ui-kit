@@ -1,0 +1,139 @@
+{
+  "name": "CounterButton",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/counter-button/sample.html",
+    "handoff": "components/counter-button/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "example": "В подборку · bookmark",
+  "uses": [
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "ico",
+    "kind-qty",
+    "kit3",
+    "lane3",
+    "large",
+    "scene",
+    "sig3",
+    "sq3",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "dec",
+        "aria-label": "Уменьшить",
+        "title": "Уменьшить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "inc",
+        "aria-label": "Увеличить",
+        "title": "Увеличить"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "dec"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "inc"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "order": 2,
+      "source": "components/icon-button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Измените значение и проверьте крайние положения · В подборку",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "slo-budget",
+  "name": "SloBudget",
+  "version": "0.3.0",
+  "title": "Бюджет ошибок",
+  "group": "monitoring",
+  "preview": "index.html#enterprise/light/item-SloBudget",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Оценить оставшийся бюджет",
+  "parts": [
+    "Цель",
+    "остаток",
+    "окно"
+  ],
+  "parameters": {
+    "example": "SLO 99,9 % · 30 дней",
+    "fields": {
+      "target": "number",
+      "remaining": "number",
+      "window": "string | object"
+    }
+  },
+  "states": {
+    "sample": "SLO 99,9 % · 30 дней",
+    "boundary": "Отрицательный остаток виден текстом",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Оценить оставшийся бюджет"
+  },
+  "interaction": [
+    "Оценить оставшийся бюджет",
+    "Отрицательный остаток виден текстом"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-SloBudget · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.border",
+    "radius.md"
+  ],
+  "keyboardAndA11y": [
+    "Порядок чтения следует составу. У полей есть метки, у значков подпись. Графики требуют текстового эквивалента."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Отрицательный остаток виден текстом",
+  "acceptance": [
+    "На первом экране видно «Бюджет ошибок». Пример — SLO 99,9 % · 30 дней",
+    "Оценить оставшийся бюджет",
+    "Отрицательный остаток виден текстом"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "SLO 99,9 % · 30 дней",
+    "search": "SloBudget",
+    "markup": "components/slo-budget/sample.html",
+    "cssClasses": [
+      "domainD",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/slo-budget/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AlertConsole"
+  ],
+  "icon": "timer",
+  "relatedScenario": "AlertConsole",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Цель",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "остаток",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "окно",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Цель": [
+      "color.text",
+      "typography.body"
+    ],
+    "остаток": [
+      "color.text",
+      "typography.body"
+    ],
+    "окно": [
+      "color.surface",
+      "color.border",
+      "radius.md"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Оценить оставшийся бюджет",
+      "guard": "Отрицательный остаток виден текстом"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-SloBudget",
+      "markup": "components/slo-budget/sample.html",
+      "density": "regular",
+      "title": "SLO 99,9 % · 30 дней"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "SLO 99,9 % · 30 дней",
+      "action": "Оценить оставшийся бюджет",
+      "check": "Отрицательный остаток виден текстом"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Цель, остаток, окно"
+    }
+  ]
+}

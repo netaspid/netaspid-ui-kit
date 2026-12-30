@@ -1,0 +1,157 @@
+{
+  "id": "inline-edit",
+  "name": "InlineEdit",
+  "title": "Редактирование ячеек",
+  "preview": "index.html#enterprise/light/item-InlineEdit",
+  "scope": "product",
+  "status": "proposed",
+  "group": "data",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Измените бюджет прямо в строке. Enter сохраняет, Escape отменяет",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "IconButton"
+  ],
+  "appearsIn": [
+    "DataGrid"
+  ],
+  "parameters": {
+    "example": "Проекты · Поставки · Договоры · Курсы",
+    "preset": "InlineEdit",
+    "label": "Проекты",
+    "options": [
+      "Поставки",
+      "Договоры",
+      "Курсы"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените бюджет прямо в строке. Enter сохраняет, Escape отменяет",
+    "Отрицательное и пустое значение не сохраняются"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Отрицательное и пустое значение не сохраняются",
+  "acceptance": [
+    "Измените бюджет прямо в строке. Enter сохраняет, Escape отменяет",
+    "Сверить результат с sample.html при сбросе",
+    "Отрицательное и пустое значение не сохраняются"
+  ],
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/inline-edit/sample.html",
+    "handoff": "components/inline-edit/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "InlineEdit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "stateTransitions": [
+    {
+      "path": "loaded → filtered / sorted / selected → inspected → updated",
+      "guard": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Проекты · Поставки · Договоры · Курсы",
+      "action": "Измените бюджет прямо в строке. Enter сохраняет, Escape отменяет",
+      "expect": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ]
+}

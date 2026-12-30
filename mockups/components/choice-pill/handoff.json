@@ -1,0 +1,156 @@
+{
+  "name": "ChoicePill",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/choice-pill/sample.html",
+    "handoff": "components/choice-pill/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "example": "Доступность · В сети · Занят · Отошёл",
+  "uses": [
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Button",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "ico",
+    "kind-choice",
+    "kit3",
+    "lane3",
+    "large",
+    "mut3",
+    "option3",
+    "pill3",
+    "scene",
+    "sig3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "Вс В сети"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "З Занят"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "О Отошёл"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Button",
+      "order": 2,
+      "source": "components/button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Выберите вариант и проверьте активный маркер · Доступность",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

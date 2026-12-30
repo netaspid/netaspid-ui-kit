@@ -1,0 +1,179 @@
+{
+  "id": "meet-resource-timeline",
+  "name": "MeetResourceTimeline",
+  "title": "Линия времени · Переговорные",
+  "preview": "index.html#enterprise/light/item-MeetResourceTimeline",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-meet",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Линия времени» · Переговорные",
+  "parts": [
+    "Основа",
+    "Select",
+    "ResourceTimeline",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "ResourceTimeline"
+  ],
+  "appearsIn": [
+    "MeetScene"
+  ],
+  "parameters": {
+    "example": "Переговорные · Сфера · Зал 2 · Кабинет 7 · Вместимость · 8 чел. · Забронировать",
+    "preset": "special3",
+    "label": "Вместимость",
+    "options": [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Линия времени» · Переговорные",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Линия времени» · Переговорные",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/meet-resource-timeline/sample.html",
+    "handoff": "components/meet-resource-timeline/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ResourceTimeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special3"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special3",
+    "Вместимость",
+    [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ]
+  ],
+  "domain": {
+    "code": "Meet",
+    "type": "slots",
+    "name": "Переговорные",
+    "ic": "users",
+    "names": [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ],
+    "stages": [
+      "Свободно",
+      "В резерве",
+      "Забронировано"
+    ],
+    "measure": "Вместимость",
+    "unit": "чел.",
+    "base": 8,
+    "verb": "Забронировать"
+  },
+  "relatedScenario": "MeetScene",
+  "compositionFamily": "slots/special3"
+}

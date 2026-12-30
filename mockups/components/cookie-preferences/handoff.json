@@ -1,0 +1,148 @@
+{
+  "name": "CookiePreferences",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Только необходимые",
+    "search": "CookiePreferences",
+    "markup": "components/cookie-preferences/sample.html",
+    "cssClasses": [
+      "domainD",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "switch",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/cookie-preferences/handoff.json"
+  },
+  "example": "Только необходимые",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Обязательные",
+    "аналитика",
+    "выбор"
+  ],
+  "classes": [
+    "domainD",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "switch",
+    "uToggle"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "type": "checkbox",
+        "checked": true,
+        "disabled": true,
+        "role": "switch"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "checkbox",
+        "role": "switch"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "checkbox"
+    },
+    {
+      "trigger": "input/change",
+      "control": 1,
+      "command": "checkbox"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Обязательные",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "аналитика",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "выбор",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Настроить необязательные категории",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Необязательные цели выключены до выбора"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

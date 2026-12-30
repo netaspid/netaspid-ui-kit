@@ -1,0 +1,213 @@
+{
+  "id": "popover",
+  "name": "Popover",
+  "version": "0.3.0",
+  "title": "Всплывающий блок",
+  "group": "feedback",
+  "preview": "index.html#enterprise/light/item-Popover",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Раскройте сведения по якорю",
+  "parts": [
+    "Триггер",
+    "сведения"
+  ],
+  "parameters": {
+    "example": "Контроллер А"
+  },
+  "states": {
+    "sample": "Контроллер А",
+    "boundary": "Повторное нажатие скрывает сведения",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Раскройте сведения по якорю"
+  },
+  "interaction": [
+    "Раскройте сведения по якорю",
+    "Повторное нажатие скрывает сведения"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Явно показывать результат действия. Не выводить ошибку только цветом.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Popover · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.info",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "shadow.lg"
+  ],
+  "keyboardAndA11y": [
+    "Статус объявляется без переноса фокуса. Модальное окно изолирует клавиатуру и закрывается по Escape."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Повторное нажатие скрывает сведения",
+  "acceptance": [
+    "При открытии карточки «Всплывающий блок» воспроизводится пример «Контроллер А».",
+    "Повторное нажатие скрывает сведения",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Контроллер А",
+    "search": "Popover",
+    "markup": "components/popover/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "tree",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Popover'",
+    "handoff": "components/popover/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Триггер",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "сведения",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Триггер": [
+      "color.text",
+      "typography.body"
+    ],
+    "сведения": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "toggle",
+      "value": "open"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Раскройте сведения по якорю",
+      "guard": "Повторное нажатие скрывает сведения"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Popover",
+      "markup": "components/popover/sample.html",
+      "density": "regular",
+      "title": "Контроллер А"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "summary",
+      "attrs": {}
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Контроллер А",
+      "action": "Раскройте сведения по якорю",
+      "check": "Повторное нажатие скрывает сведения"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Триггер, сведения"
+    }
+  ],
+  "uses": [
+    "Button"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "field-scene",
+  "name": "FieldScene",
+  "title": "Маршрут бригады",
+  "preview": "index.html#enterprise/light/item-FieldScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Направить» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "FieldRouteTrace",
+    "FieldRouteStops",
+    "FieldSlotMatrix",
+    "FieldPriorityPicker",
+    "FieldDragHandle",
+    "FieldItemStepper",
+    "FieldIdentity",
+    "FieldJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "FieldRouteTrace",
+    "FieldRouteStops",
+    "FieldSlotMatrix",
+    "FieldPriorityPicker",
+    "FieldDragHandle",
+    "FieldItemStepper",
+    "FieldIdentity",
+    "FieldJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Выездной сервис · Осмотр · Монтаж · Сверка · Расстояние · 26 км · Направить",
+    "preset": "delivery",
+    "label": "Выездной сервис",
+    "options": [
+      "Осмотр",
+      "Монтаж",
+      "Сверка"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Направить» и проверьте запись в истории",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Последний этап блокирует дальнейшее продвижение",
+  "acceptance": [
+    "Выберите объект, выполните действие «Направить» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/field-scene/sample.html",
+    "initialState": "components/field-scene/fixture.json",
+    "handoff": "components/field-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FieldRouteTrace": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldRouteStops": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldSlotMatrix": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldPriorityPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldDragHandle": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldItemStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "FieldJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "delivery"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Field",
+    "type": "delivery",
+    "name": "Выездной сервис",
+    "ic": "map",
+    "names": [
+      "Осмотр",
+      "Монтаж",
+      "Сверка"
+    ],
+    "stages": [
+      "Офис",
+      "Выезд",
+      "Объект"
+    ],
+    "measure": "Расстояние",
+    "unit": "км",
+    "base": 26,
+    "verb": "Направить"
+  },
+  "icon": "map",
+  "stateTransitions": [
+    {
+      "path": "origin → transit → destination → undo",
+      "guard": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Выездной сервис · Осмотр · Монтаж · Сверка · Расстояние · 26 км · Направить",
+      "action": "Выберите объект, выполните действие «Направить» и проверьте запись в истории",
+      "expect": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ]
+}

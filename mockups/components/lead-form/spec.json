@@ -1,0 +1,259 @@
+{
+  "id": "lead-form",
+  "name": "LeadForm",
+  "version": "0.3.0",
+  "title": "Форма заявки",
+  "group": "landing",
+  "preview": "index.html#enterprise/light/item-LeadForm",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Проверить формат адреса",
+  "parts": [
+    "Почта",
+    "действие",
+    "обратная связь"
+  ],
+  "parameters": {
+    "example": "Запрос демонстрации",
+    "fields": {
+      "email": "string | object",
+      "status": "string | object",
+      "errors": "string | object"
+    }
+  },
+  "states": {
+    "sample": "Запрос демонстрации",
+    "boundary": "Повторная отправка не создаёт дубль заявки",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Проверить формат адреса"
+  },
+  "interaction": [
+    "Проверить формат адреса",
+    "Повторная отправка не создаёт дубль заявки"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-LeadForm · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Повторная отправка не создаёт дубль заявки",
+  "acceptance": [
+    "На первом экране видно «Форма заявки». Пример — Запрос демонстрации",
+    "Проверить формат адреса",
+    "Повторная отправка не создаёт дубль заявки"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Запрос демонстрации",
+    "search": "LeadForm",
+    "markup": "components/lead-form/sample.html",
+    "cssClasses": [
+      "domainD",
+      "formD",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/lead-form/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "LaunchPage"
+  ],
+  "icon": "mail",
+  "relatedScenario": "LaunchPage",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Почта",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "действие",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "обратная связь",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Почта": [
+      "color.text",
+      "typography.body"
+    ],
+    "действие": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "обратная связь": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "submit",
+      "selector": "[data-formd]",
+      "key": "mail"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "email"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Проверить формат адреса",
+      "guard": "Повторная отправка не создаёт дубль заявки"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-LeadForm",
+      "markup": "components/lead-form/sample.html",
+      "density": "regular",
+      "title": "Запрос демонстрации"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "form",
+      "attrs": {
+        "data-formd": "mail"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "aria-label": "Почта",
+        "type": "email",
+        "placeholder": "demo@example.org",
+        "required": true
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {}
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Запрос демонстрации",
+      "action": "Проверить формат адреса",
+      "check": "Повторная отправка не создаёт дубль заявки"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Почта, действие, обратная связь"
+    }
+  ]
+}

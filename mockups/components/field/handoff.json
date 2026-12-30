@@ -1,0 +1,124 @@
+{
+  "name": "Field",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Имя контроллера",
+    "search": "Field",
+    "markup": "components/field/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Field'",
+    "handoff": "components/field/handoff.json"
+  },
+  "example": "Имя контроллера",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Подпись",
+    "элемент",
+    "пояснение"
+  ],
+  "classes": [
+    "formLbl",
+    "large",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "value": "ctrl-01",
+        "maxlength": "24",
+        "aria-describedby": "ctrlHint"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "input"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Подпись",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    },
+    {
+      "name": "элемент",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "пояснение",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Свяжите пояснение с редактируемым полем",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Пояснение доступно при непустом значении"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "token-inspector",
+  "version": "0.3.0",
+  "title": "Просмотр и экспорт токенов",
+  "scope": "viewer",
+  "status": "proposed",
+  "intent": "Инструмент передачи параметров из каталога, не обязательная часть интерфейса продукта.",
+  "preview": "index.html#enterprise/light/overview",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "Кнопка открытия",
+    "Модальный диалог",
+    "Заголовок и вариант",
+    "Токены / JSON / CSS",
+    "Поиск",
+    "Список пар",
+    "Копирование и выгрузка"
+  ],
+  "parameters": {
+    "formats": [
+      "vars",
+      "json",
+      "css"
+    ],
+    "filename": "{style}-{theme}.{json|css}",
+    "widthMax": 560,
+    "source": "Самодостаточная пара с shared и набором CSS-переменных",
+    "default": "vars"
+  },
+  "states": {
+    "open": "Фокус в поле поиска",
+    "filtered": "Совпадение имени или значения без учёта регистра",
+    "empty": "Текст об отсутствии совпадений",
+    "copied": "Состояние с объявлением",
+    "closed": "Фокус на вызвавшем элементе"
+  },
+  "interaction": [
+    "Строка копирует значение. Вкладка формата даёт полный файл.",
+    "Закрытие кнопкой, по подложке или Escape.",
+    "Фильтр не ограничивает экспорт."
+  ],
+  "keyboardAndA11y": [
+    "dialog.showModal() и aria-labelledby. Возврат фокуса после выхода.",
+    "Вкладки на нативных кнопках. Сообщение о копировании через role=status."
+  ],
+  "responsive": [
+    "До ширины 560 px диалог занимает экран. Длинные токены переносятся."
+  ],
+  "tokens": [
+    "color.surface",
+    "color.text",
+    "color.muted",
+    "color.link",
+    "color.border",
+    "color.tint"
+  ],
+  "acceptance": [
+    "Поиск radius возвращает 3 роли радиусов и параметр peak-radius.",
+    "JSON и CSS соответствуют binding и source.variables.",
+    "Файл скачивается без запросов к CDN."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

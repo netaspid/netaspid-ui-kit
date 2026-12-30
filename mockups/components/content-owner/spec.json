@@ -1,0 +1,177 @@
+{
+  "id": "content-owner",
+  "name": "ContentOwner",
+  "title": "Назначение исполнителя · Редакция",
+  "preview": "index.html#enterprise/light/item-ContentOwner",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-content",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите объект и ответственного · Редакция",
+  "parts": [
+    "Основа",
+    "Select",
+    "PersonPicker",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "PersonPicker"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Редакция · Интервью · Заметка · Лонгрид · Объём · 820 слов · Передать",
+    "preset": "assign",
+    "label": "Объём",
+    "options": [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите объект и ответственного · Редакция",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите объект и ответственного · Редакция",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/content-owner/sample.html",
+    "handoff": "components/content-owner/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "PersonPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "assign"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "assign",
+    "Объём",
+    [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ]
+  ],
+  "domain": {
+    "code": "Content",
+    "type": "flow",
+    "name": "Редакция",
+    "ic": "book",
+    "names": [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ],
+    "stages": [
+      "Черновик",
+      "Редактура",
+      "Готово"
+    ],
+    "measure": "Объём",
+    "unit": "слов",
+    "base": 820,
+    "verb": "Передать"
+  },
+  "relatedScenario": "ContentScene",
+  "compositionFamily": "assign"
+}

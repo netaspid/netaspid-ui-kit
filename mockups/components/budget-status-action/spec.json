@@ -1,0 +1,185 @@
+{
+  "id": "budget-status-action",
+  "name": "BudgetStatusAction",
+  "title": "Действие со статусом · Планирование бюджета",
+  "preview": "index.html#enterprise/light/item-BudgetStatusAction",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-budget",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Примените действие и верните статус · Планирование бюджета",
+  "parts": [
+    "Основа",
+    "Select",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+    "preset": "action",
+    "label": "Расход",
+    "options": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Примените действие и верните статус · Планирование бюджета",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Примените действие и верните статус · Планирование бюджета",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/budget-status-action/sample.html",
+    "handoff": "components/budget-status-action/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "action"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "action",
+    "Расход",
+    [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  ],
+  "domain": {
+    "code": "Budget",
+    "type": "quota",
+    "name": "Планирование бюджета",
+    "ic": "wallet",
+    "names": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ],
+    "stages": [
+      "План",
+      "Резерв",
+      "Выделено"
+    ],
+    "measure": "Расход",
+    "unit": "тыс. ₽",
+    "base": 360,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "BudgetScene",
+  "compositionFamily": "action"
+}

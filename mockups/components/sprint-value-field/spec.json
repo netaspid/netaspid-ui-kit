@@ -1,0 +1,173 @@
+{
+  "id": "sprint-value-field",
+  "name": "SprintValueField",
+  "title": "Отклонение от базы · Ресурсы команды",
+  "preview": "index.html#enterprise/light/item-SprintValueField",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-sprint",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Задайте значение и сравните с исходным · Ресурсы команды",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Ресурсы команды · Сервис · Портал · Терминал · Резерв · 72 ч · Выделить",
+    "preset": "unit",
+    "label": "Резерв",
+    "options": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Задайте значение и сравните с исходным · Ресурсы команды",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Задайте значение и сравните с исходным · Ресурсы команды",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sprint-value-field/sample.html",
+    "handoff": "components/sprint-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "unit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "unit",
+    "Резерв",
+    [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ]
+  ],
+  "domain": {
+    "code": "Sprint",
+    "type": "quota",
+    "name": "Ресурсы команды",
+    "ic": "board",
+    "names": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ],
+    "stages": [
+      "План",
+      "Оценка",
+      "Взято"
+    ],
+    "measure": "Резерв",
+    "unit": "ч",
+    "base": 72,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "SprintScene",
+  "compositionFamily": "unit"
+}

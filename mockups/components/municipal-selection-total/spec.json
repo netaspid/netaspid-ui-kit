@@ -1,0 +1,173 @@
+{
+  "id": "municipal-selection-total",
+  "name": "MunicipalSelectionTotal",
+  "title": "Итог выборки · Городские сервисы",
+  "preview": "index.html#enterprise/light/item-MunicipalSelectionTotal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-municipal",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Измените выбор и проверьте сумму · Городские сервисы",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "CapacitySegments",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "CapacitySegments"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Городские сервисы · Освещение · Парк · Тротуар · Заявители · 34 чел. · Перевести",
+    "preset": "sum",
+    "label": "Заявители",
+    "options": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените выбор и проверьте сумму · Городские сервисы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените выбор и проверьте сумму · Городские сервисы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/municipal-selection-total/sample.html",
+    "handoff": "components/municipal-selection-total/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "sum"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "sum",
+    "Заявители",
+    [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ]
+  ],
+  "domain": {
+    "code": "Municipal",
+    "type": "flow",
+    "name": "Городские сервисы",
+    "ic": "pin-map",
+    "names": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ],
+    "stages": [
+      "Заявка",
+      "Работа",
+      "Приёмка"
+    ],
+    "measure": "Заявители",
+    "unit": "чел.",
+    "base": 34,
+    "verb": "Перевести"
+  },
+  "relatedScenario": "MunicipalScene",
+  "compositionFamily": "sum"
+}

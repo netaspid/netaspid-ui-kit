@@ -1,0 +1,115 @@
+{
+  "name": "Controller",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "A и B",
+    "search": "Controller",
+    "markup": "components/controller/sample.html",
+    "cssClasses": [
+      "ctrlPair",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "uMeter"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Controller'",
+    "handoff": "components/controller/handoff.json"
+  },
+  "example": "A и B",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Узел",
+    "роль",
+    "нагрузка"
+  ],
+  "classes": [
+    "ctrlPair",
+    "ico",
+    "large",
+    "scene",
+    "stage",
+    "uMeter"
+  ],
+  "cssInline": [
+    "--lineA",
+    "--lineB"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Узел",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "роль",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "нагрузка",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сравните нагрузку двух узлов",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Роль отображается отдельно"
+  ],
+  "focus": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

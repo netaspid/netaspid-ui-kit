@@ -1,0 +1,136 @@
+{
+  "name": "CallToAction",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Попробовать 14 дней",
+    "search": "CallToAction",
+    "markup": "components/call-to-action/sample.html",
+    "cssClasses": [
+      "domainD",
+      "ico",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/call-to-action/handoff.json"
+  },
+  "example": "Попробовать 14 дней",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Предложение",
+    "пояснение",
+    "кнопка"
+  ],
+  "classes": [
+    "domainD",
+    "ico",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.muted",
+    "typography.caption",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-LaunchPage"
+      },
+      "text": "Попробовать"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "navigation",
+      "control": 0,
+      "command": "#enterprise/light/item-LaunchPage"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Предложение",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "пояснение",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    },
+    {
+      "name": "кнопка",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Открыть форму заявки",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "В недоступном тарифе объясняется ограничение"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

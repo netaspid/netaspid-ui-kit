@@ -1,0 +1,156 @@
+{
+  "id": "scroll-spy",
+  "name": "ScrollSpy",
+  "title": "Отслеживание раздела",
+  "preview": "index.html#enterprise/light/item-ScrollSpy",
+  "scope": "product",
+  "status": "proposed",
+  "group": "navigation",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Выберите вариант и проверьте активный маркер · Содержание",
+  "parts": [
+    "Основа",
+    "Button",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Button"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Содержание · Начало · Примеры · Итоги",
+    "preset": "nav",
+    "label": "Содержание",
+    "options": [
+      "Начало",
+      "Примеры",
+      "Итоги"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите вариант и проверьте активный маркер · Содержание",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите вариант и проверьте активный маркер · Содержание",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/scroll-spy/sample.html",
+    "handoff": "components/scroll-spy/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "nav"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "nav",
+    "Содержание",
+    [
+      "Начало",
+      "Примеры",
+      "Итоги"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "default → focused → pressed → result",
+      "guard": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Содержание · Начало · Примеры · Итоги",
+      "action": "Выберите вариант и проверьте активный маркер · Содержание",
+      "expect": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ]
+}

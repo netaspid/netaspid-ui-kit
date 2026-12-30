@@ -1,0 +1,198 @@
+{
+  "id": "product-catalog",
+  "name": "ProductCatalog",
+  "title": "Каталог магазина",
+  "preview": "index.html#enterprise/light/item-ProductCatalog",
+  "scope": "product",
+  "status": "proposed",
+  "group": "templates",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Откройте весь экран и проверьте его блоки · Предметы интерьера",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Status",
+    "Состояние и результат",
+    "CatalogSort",
+    "ColorVariant",
+    "AddToBasket"
+  ],
+  "uses": [
+    "IconButton",
+    "Status",
+    "CatalogSort",
+    "ColorVariant",
+    "AddToBasket"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Коллекция 04 · Предметы интерьера",
+    "preset": "gallery",
+    "label": "Дизайн дома",
+    "options": [
+      "lamp",
+      "sofa",
+      "bed"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект на схеме и сопоставьте подпись · Дизайн дома",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите объект на схеме и сопоставьте подпись · Дизайн дома",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/product-catalog/sample.html",
+    "handoff": "components/product-catalog/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CatalogSort": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "ColorVariant": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "AddToBasket": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "gallery"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "gallery",
+    "Дизайн дома",
+    [
+      "lamp",
+      "sofa",
+      "bed"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Коллекция 04 · Предметы интерьера",
+      "action": "Откройте весь экран и проверьте его блоки · Предметы интерьера",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "screen": {
+    "head": "Предметы интерьера",
+    "icon": "shop",
+    "slots": [
+      "CatalogSort",
+      "ColorVariant",
+      "AddToBasket"
+    ],
+    "sub": "Коллекция 04"
+  }
+}

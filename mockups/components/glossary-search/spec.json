@@ -1,0 +1,162 @@
+{
+  "id": "glossary-search",
+  "name": "GlossarySearch",
+  "title": "Словарь терминов",
+  "preview": "index.html#enterprise/light/item-GlossarySearch",
+  "scope": "product",
+  "status": "proposed",
+  "group": "web",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Откройте список, найдите вариант и подтвердите выбор · Понятия",
+  "parts": [
+    "Основа",
+    "Select",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Понятия · Трек · Ритм · Контраст · Модуль",
+    "preset": "search",
+    "label": "Понятия",
+    "options": [
+      "Трек",
+      "Ритм",
+      "Контраст",
+      "Модуль"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Откройте список, найдите вариант и подтвердите выбор · Понятия",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Откройте список, найдите вариант и подтвердите выбор · Понятия",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/glossary-search/sample.html",
+    "handoff": "components/glossary-search/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "search"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "search",
+    "Понятия",
+    [
+      "Трек",
+      "Ритм",
+      "Контраст",
+      "Модуль"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Понятия · Трек · Ритм · Контраст · Модуль",
+      "action": "Откройте список, найдите вариант и подтвердите выбор · Понятия",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ]
+}

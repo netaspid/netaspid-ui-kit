@@ -1,0 +1,157 @@
+{
+  "name": "ItemStepper",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "3 из 8 шт.",
+    "search": "ItemStepper",
+    "markup": "components/item-stepper/sample.html",
+    "cssClasses": [
+      "ico",
+      "labRow",
+      "large",
+      "patternL",
+      "plain",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/item-stepper/handoff.json"
+  },
+  "example": "3 из 8 шт.",
+  "uses": [
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Уменьшить",
+    "количество",
+    "увеличить",
+    "лимит"
+  ],
+  "classes": [
+    "ico",
+    "labRow",
+    "large",
+    "patternL",
+    "plain",
+    "scene",
+    "stage",
+    "tiny",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "step:-1",
+        "aria-label": "Уменьшить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "step:1",
+        "aria-label": "Увеличить"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "step:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "step:1"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Уменьшить",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "количество",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "увеличить",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "лимит",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Проверить количество относительно остатка",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "При достижении границы кнопка отключается"
+  ],
+  "focus": [
+    "Клавиши Tab и Space. Произносить изменённое количество и единицу."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "surface-stack",
+  "version": "0.3.0",
+  "title": "Иерархия поверхностей",
+  "scope": "viewer",
+  "status": "proposed",
+  "intent": "Карта сочетаний уровней фона, границ и теней.",
+  "preview": "index.html#enterprise/light/surface",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "Фон приложения",
+    "Основной слой",
+    "Приподнятый слой",
+    "Верхний слой",
+    "Отдельная утопленная область"
+  ],
+  "parameters": {
+    "stack": [
+      "canvas",
+      "surface",
+      "raised",
+      "overlay"
+    ],
+    "inset": "inset",
+    "shadowOrder": [
+      "none",
+      "sm",
+      "md",
+      "lg"
+    ],
+    "border": 1,
+    "insetDesktop": 20,
+    "insetMobile": 13
+  },
+  "states": {
+    "rest": "Цвет, тень и разделитель берутся из текущего режима.",
+    "hover": "Только кнопка значения меняет цвет.",
+    "dark": "Роль outline отделяет важные контуры."
+  },
+  "interaction": [
+    "Нажатие на код копирует вычисленный цвет поверхности."
+  ],
+  "keyboardAndA11y": [
+    "Имена уровней остаются видимы даже при совпадающем фоне. Для копирования доступны Tab, Enter и пробел."
+  ],
+  "responsive": [
+    "На телефоне уменьшается вложенный отступ. Коды остаются целыми."
+  ],
+  "tokens": [
+    "color.canvas",
+    "color.surface",
+    "color.raised",
+    "color.overlay",
+    "color.inset",
+    "color.border",
+    "shadow",
+    "radius.lg"
+  ],
+  "acceptance": [
+    "Порядок вложения совпадает с массивом stack.",
+    "В OLED фон нулевой, возвышения различимы.",
+    "Даже при равных белых фонах иерархия видна по рамке и тени."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

@@ -1,0 +1,251 @@
+{
+  "id": "annotations",
+  "name": "Annotations",
+  "version": "0.3.0",
+  "title": "Аннотации",
+  "group": "charts",
+  "preview": "index.html#enterprise/light/item-Annotations",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сопоставьте событие с кривой",
+  "parts": [
+    "Линия события",
+    "подпись",
+    "ряд"
+  ],
+  "parameters": {
+    "example": "Снимок в середине окна"
+  },
+  "states": {
+    "sample": "Снимок в середине окна",
+    "boundary": "Метка привязана к времени",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Сопоставьте событие с кривой"
+  },
+  "interaction": [
+    "Сопоставьте событие с кривой",
+    "Метка привязана к времени"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сравниваемые значения используют согласованные единицы и единую область масштаба.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Annotations · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Метка привязана к времени",
+  "acceptance": [
+    "При открытии карточки «Аннотации» воспроизводится пример «Снимок в середине окна».",
+    "Метка привязана к времени",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Снимок в середине окна",
+    "search": "Annotations",
+    "markup": "components/annotations/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Annotations)",
+    "handoff": "components/annotations/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Линия события",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "подпись",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "ряд",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Линия события": [
+      "color.text",
+      "typography.body"
+    ],
+    "подпись": [
+      "color.muted",
+      "typography.caption"
+    ],
+    "ряд": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "unzoom"
+    },
+    {
+      "event": "pointer/keyboard",
+      "selector": "[data-plot]",
+      "key": "Annotations"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Сопоставьте событие с кривой",
+      "guard": "Метка привязана к времени"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Annotations",
+      "markup": "components/annotations/sample.html",
+      "density": "regular",
+      "title": "Снимок в середине окна"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "hidden": true,
+        "data-act": "unzoom"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Annotations · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Annotations"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Снимок в середине окна",
+      "action": "Сопоставьте событие с кривой",
+      "check": "Метка привязана к времени"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Линия события, подпись, ряд"
+    }
+  ]
+}

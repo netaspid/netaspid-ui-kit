@@ -1,0 +1,185 @@
+{
+  "id": "stream-transfer",
+  "name": "StreamTransfer",
+  "title": "Передача ответственности · Стриминг",
+  "preview": "index.html#enterprise/light/item-StreamTransfer",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-stream",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Передайте объект следующему сотруднику · Стриминг",
+  "parts": [
+    "Основа",
+    "Select",
+    "Avatar",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Avatar",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Стриминг · Эфир · Вебинар · Лекция · Зрители · 2170 чел. · Принять",
+    "preset": "handoff",
+    "label": "Зрители",
+    "options": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Передайте объект следующему сотруднику · Стриминг",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Передайте объект следующему сотруднику · Стриминг",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/stream-transfer/sample.html",
+    "handoff": "components/stream-transfer/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Avatar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "handoff"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "handoff",
+    "Зрители",
+    [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  ],
+  "domain": {
+    "code": "Stream",
+    "type": "watch",
+    "name": "Стриминг",
+    "ic": "broadcast",
+    "names": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ],
+    "stages": [
+      "Эфир",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Зрители",
+    "unit": "чел.",
+    "base": 2170,
+    "verb": "Принять"
+  },
+  "relatedScenario": "StreamScene",
+  "compositionFamily": "handoff"
+}

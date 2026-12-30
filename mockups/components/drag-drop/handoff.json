@@ -1,0 +1,203 @@
+{
+  "name": "DragDrop",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Очередь панелей",
+    "search": "DragDrop",
+    "markup": "components/drag-drop/sample.html",
+    "cssClasses": [
+      "ghost",
+      "ico",
+      "large",
+      "listOrg",
+      "movable",
+      "scene",
+      "stage",
+      "tileOrganizer",
+      "tiny",
+      "uBtn",
+      "uLine",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'DragDrop'",
+    "handoff": "components/drag-drop/handoff.json"
+  },
+  "example": "Очередь панелей",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Маркеры",
+    "строки",
+    "позиция"
+  ],
+  "classes": [
+    "ghost",
+    "ico",
+    "large",
+    "listOrg",
+    "movable",
+    "scene",
+    "stage",
+    "tileOrganizer",
+    "tiny",
+    "uBtn",
+    "uLine",
+    "uRow"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "div",
+      "attributes": {
+        "draggable": "true"
+      },
+      "text": "Метрики"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "draggable": "true"
+      },
+      "text": "События"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "draggable": "true"
+      },
+      "text": "Журнал"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "drag/drop",
+      "control": 0,
+      "command": "div"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "movefirst"
+    },
+    {
+      "trigger": "drag/drop",
+      "control": 2,
+      "command": "div"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "movefirst"
+    },
+    {
+      "trigger": "drag/drop",
+      "control": 4,
+      "command": "div"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "movefirst"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Маркеры",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "строки",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "позиция",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Измените порядок перетаскиванием",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Есть кнопочная альтернатива"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

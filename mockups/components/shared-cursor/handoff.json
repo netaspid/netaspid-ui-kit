@@ -1,0 +1,165 @@
+{
+  "name": "SharedCursor",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Чтение и запись",
+    "search": "SharedCursor",
+    "markup": "components/shared-cursor/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "case 'SharedCursor'",
+    "handoff": "components/shared-cursor/handoff.json"
+  },
+  "example": "Чтение и запись",
+  "uses": [
+    "TimeSeries"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Два ряда",
+    "синхронные маркеры"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLine",
+    "uLink",
+    "wDot"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "unzoom",
+        "hidden": true
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "SharedCursor · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "SharedCursor"
+      }
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "SharedCursor · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "SharedCursor"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "SharedCursor"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "SharedCursor"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Два ряда",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "синхронные маркеры",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Наведите на один из графиков",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Оба курсора показывают один момент"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

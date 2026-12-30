@@ -1,0 +1,485 @@
+{
+  "id": "smart-home",
+  "name": "SmartHome",
+  "version": "0.3.0",
+  "title": "Комнаты и сцены",
+  "group": "scenarios",
+  "preview": "index.html#enterprise/light/item-SmartHome",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Настройте комнату, сохраните свою сцену и примените её после изменений",
+  "parts": [
+    "План",
+    "три зоны",
+    "устройства",
+    "сценарии",
+    "показания"
+  ],
+  "parameters": {
+    "example": "Три комнаты · общий режим",
+    "fields": {
+      "rooms": "Room[]",
+      "scene": "Snapshot",
+      "selected": "number",
+      "online": "boolean"
+    }
+  },
+  "states": {
+    "sample": "Три комнаты · общий режим",
+    "boundary": "При потере связи устройства не принимают новые настройки до восстановления",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Настройте комнату, сохраните свою сцену и примените её после изменений"
+  },
+  "interaction": [
+    "Настройте комнату, сохраните свою сцену и примените её после изменений",
+    "У каждой комнаты свой свет, шторы и целевая температура. Сцена запоминает все комнаты. Отключённый узел пропускается при запуске с сообщением о частичном результате."
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-SmartHome · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "При выборе комнаты доступно имя. Для ползунков используются стрелки и числовой результат."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "edgeCases": "При потере связи устройства не принимают новые настройки до восстановления",
+  "acceptance": [
+    "Три комнаты · общий режим",
+    "Настройте комнату, сохраните свою сцену и примените её после изменений",
+    "При потере связи устройства не принимают новые настройки до восстановления",
+    "У каждой комнаты свой свет, шторы и целевая температура. Сцена запоминает все комнаты. Отключённый узел пропускается при запуске с сообщением о частичном результате."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Три комнаты · общий режим",
+    "search": "SmartHome",
+    "markup": "components/smart-home/sample.html",
+    "cssClasses": [
+      "apart",
+      "big",
+      "dialD",
+      "floorD",
+      "ghost",
+      "good",
+      "ico",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labTabs",
+      "plain",
+      "ruleL",
+      "scaleD",
+      "statCell",
+      "statList",
+      "uBtn",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/smart-home/fixture.json",
+    "dependencies": [
+      "components/room-card/spec.json",
+      "components/floor-plan/spec.json",
+      "components/thermostat/spec.json",
+      "components/light-control/spec.json",
+      "components/blind-control/spec.json",
+      "components/outlet-tile/spec.json",
+      "components/climate-sensor/spec.json",
+      "components/scene-preset/spec.json",
+      "components/energy-meter/spec.json"
+    ],
+    "handoff": "components/smart-home/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "scene",
+  "uses": [
+    "RoomCard",
+    "FloorPlan",
+    "Thermostat",
+    "LightControl",
+    "BlindControl",
+    "OutletTile",
+    "ClimateSensor",
+    "ScenePreset",
+    "EnergyMeter"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "План",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "три зоны",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "устройства",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "сценарии",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 5,
+      "label": "показания",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "План": [
+      "color.text",
+      "typography.body"
+    ],
+    "три зоны": [
+      "color.text",
+      "typography.body"
+    ],
+    "устройства": [
+      "color.text",
+      "typography.body"
+    ],
+    "сценарии": [
+      "color.text",
+      "typography.data"
+    ],
+    "показания": [
+      "color.text",
+      "typography.data"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "evening"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "away"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "saveScene"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "loadScene"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "room"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-suffix]",
+      "key": " °C"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-home]",
+      "key": "target"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "range"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "light"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-suffix]",
+      "key": "%"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-home]",
+      "key": "level"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-home]",
+      "key": "blinds"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "outlet"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "online"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Настройте комнату, сохраните свою сцену и примените её после изменений",
+      "guard": "При потере связи устройства не принимают новые настройки до восстановления"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-SmartHome",
+      "markup": "components/smart-home/sample.html",
+      "density": "regular",
+      "title": "Три комнаты · общий режим"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "evening"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "away"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "saveScene"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "loadScene",
+        "disabled": true
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "room:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "room:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:2"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "range",
+        "min": "16",
+        "max": "28",
+        "value": "23",
+        "data-suffix": " °C",
+        "data-home": "target"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "light",
+        "aria-pressed": "true",
+        "aria-label": "<div class=",
+        "labrow\"": true
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "range",
+        "min": "1",
+        "max": "100",
+        "value": "64",
+        "data-suffix": "%",
+        "data-home": "level"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "50",
+        "data-suffix": "%",
+        "data-home": "blinds"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "outlet",
+        "aria-pressed": "false",
+        "aria-label": "<div class=",
+        "labrow\"": true
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "online"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Три комнаты · общий режим",
+      "action": "Настройте комнату, сохраните свою сцену и примените её после изменений",
+      "check": "При потере связи устройства не принимают новые настройки до восстановления"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — План, три зоны, устройства, сценарии, показания"
+    }
+  ]
+}

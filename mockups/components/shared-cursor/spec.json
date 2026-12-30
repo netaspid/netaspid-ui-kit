@@ -1,0 +1,252 @@
+{
+  "id": "shared-cursor",
+  "name": "SharedCursor",
+  "version": "0.3.0",
+  "title": "Общий курсор",
+  "group": "advanced",
+  "preview": "index.html#enterprise/light/item-SharedCursor",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Наведите на один из графиков",
+  "parts": [
+    "Два ряда",
+    "синхронные маркеры"
+  ],
+  "parameters": {
+    "example": "Чтение и запись"
+  },
+  "states": {
+    "sample": "Чтение и запись",
+    "boundary": "Оба курсора показывают один момент",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Наведите на один из графиков"
+  },
+  "interaction": [
+    "Наведите на один из графиков",
+    "Оба курсора показывают один момент"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "В макете используются локальные состояния вкладки. Изменения не затрагивают оборудование.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-SharedCursor · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "keyboardAndA11y": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Оба курсора показывают один момент",
+  "acceptance": [
+    "При открытии карточки «Общий курсор» воспроизводится пример «Чтение и запись».",
+    "Оба курсора показывают один момент",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Чтение и запись",
+    "search": "SharedCursor",
+    "markup": "components/shared-cursor/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "case 'SharedCursor'",
+    "handoff": "components/shared-cursor/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "DashboardStudio"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Два ряда",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "синхронные маркеры",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Два ряда": [
+      "color.text",
+      "typography.body"
+    ],
+    "синхронные маркеры": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "unzoom"
+    },
+    {
+      "event": "pointer/keyboard",
+      "selector": "[data-plot]",
+      "key": "SharedCursor"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Наведите на один из графиков",
+      "guard": "Оба курсора показывают один момент"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-SharedCursor",
+      "markup": "components/shared-cursor/sample.html",
+      "density": "regular",
+      "title": "Чтение и запись"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "unzoom",
+        "hidden": true
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "SharedCursor · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "SharedCursor"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "SharedCursor · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "SharedCursor"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Чтение и запись",
+      "action": "Наведите на один из графиков",
+      "check": "Оба курсора показывают один момент"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Два ряда, синхронные маркеры"
+    }
+  ],
+  "uses": [
+    "TimeSeries"
+  ]
+}

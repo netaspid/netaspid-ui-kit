@@ -1,0 +1,185 @@
+{
+  "id": "garage-status-action",
+  "name": "GarageStatusAction",
+  "title": "Действие со статусом · Автосервис",
+  "preview": "index.html#enterprise/light/item-GarageStatusAction",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-garage",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Примените действие и верните статус · Автосервис",
+  "parts": [
+    "Основа",
+    "Select",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Автосервис · Бокс А · Бокс Б · Подъёмник · Нормо-часы · 3 ч · Назначить",
+    "preset": "action",
+    "label": "Нормо-часы",
+    "options": [
+      "Бокс А",
+      "Бокс Б",
+      "Подъёмник"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Примените действие и верните статус · Автосервис",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Примените действие и верните статус · Автосервис",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/garage-status-action/sample.html",
+    "handoff": "components/garage-status-action/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "action"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "action",
+    "Нормо-часы",
+    [
+      "Бокс А",
+      "Бокс Б",
+      "Подъёмник"
+    ]
+  ],
+  "domain": {
+    "code": "Garage",
+    "type": "slots",
+    "name": "Автосервис",
+    "ic": "maintenance",
+    "names": [
+      "Бокс А",
+      "Бокс Б",
+      "Подъёмник"
+    ],
+    "stages": [
+      "Доступно",
+      "Ожидание",
+      "Занято"
+    ],
+    "measure": "Нормо-часы",
+    "unit": "ч",
+    "base": 3,
+    "verb": "Назначить"
+  },
+  "relatedScenario": "GarageScene",
+  "compositionFamily": "action"
+}

@@ -1,0 +1,172 @@
+{
+  "name": "CellHistory",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/cell-history/sample.html",
+    "handoff": "components/cell-history/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "example": "Проекты · Поставки · Договоры · Курсы",
+  "uses": [
+    "IconButton",
+    "Status"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Status",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "label3",
+    "large",
+    "mut3",
+    "pill3",
+    "rec3",
+    "scene",
+    "scroll3",
+    "stage",
+    "tableBox",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "id",
+        "data-opts3": "[\"Обновление сайта\",\"Мобильный кабинет\",\"Новая айдентика\",\"Витрина магазина\",\"Сервис доставки\",\"Аналитика продаж\",\"Платформа обучения\",\"Личный кабинет\",\"Портал команды\",\"Программа лояльности\",\"Точки выдачи\",\"Дизайн-система\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Запись · Обновление сайта",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Обновление сайта"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "version:167400"
+      },
+      "text": "Вернуть v1"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "version:186000"
+      },
+      "text": "Вернуть v2"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "id"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "version:167400"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "version:186000"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "order": 2,
+      "source": "components/icon-button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Status",
+      "order": 3,
+      "source": "components/status/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "records",
+  "transition": "loaded → filtered / sorted / selected → inspected → updated",
+  "checks": [
+    "Выберите версию и восстановите сумму",
+    "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных.",
+    "Восстановление записывается отдельным изменением"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

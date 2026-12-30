@@ -1,0 +1,325 @@
+{
+  "name": "Storefront",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "6 позиций · монтаж",
+    "search": "Storefront",
+    "markup": "components/storefront/sample.html",
+    "cssClasses": [
+      "apart",
+      "goodsGrid",
+      "goodsL",
+      "ico",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labStack",
+      "labTabs",
+      "plain",
+      "ruleL",
+      "tiny",
+      "uBtn",
+      "uLine",
+      "wideL"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/storefront/fixture.json",
+    "dependencies": [
+      "components/product-price/spec.json",
+      "components/item-stepper/spec.json",
+      "components/multi-facet/spec.json",
+      "components/badge/spec.json",
+      "components/empty-state/spec.json"
+    ],
+    "handoff": "components/storefront/handoff.json"
+  },
+  "example": "6 позиций · монтаж",
+  "uses": [
+    "ProductPrice",
+    "ItemStepper",
+    "MultiFacet",
+    "Badge",
+    "EmptyState"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Товарная сетка",
+    "фильтры",
+    "корзина",
+    "изменение количества",
+    "итог"
+  ],
+  "classes": [
+    "apart",
+    "goodsGrid",
+    "goodsL",
+    "ico",
+    "labBox",
+    "labRow",
+    "labSplit",
+    "labStack",
+    "labTabs",
+    "plain",
+    "ruleL",
+    "tiny",
+    "uBtn",
+    "uLine",
+    "wideL"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 16,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "type:0"
+      },
+      "text": "Всё · 6"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "type:1"
+      },
+      "text": "Сеть · 3"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "type:2"
+      },
+      "text": "Хранение · 3"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:0",
+        "aria-label": "Добавить Кабель DAC"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:1",
+        "aria-label": "Добавить Модуль SFP"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:2",
+        "aria-label": "Добавить Накопитель"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:3",
+        "disabled": true,
+        "aria-label": "Добавить Кассета 2U"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:4",
+        "aria-label": "Добавить Патч-корд"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:5",
+        "aria-label": "Добавить Шасси"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "subtract:0",
+        "aria-label": "Убрать Кабель DAC"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "add:0",
+        "aria-label": "Ещё Кабель DAC"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "download"
+      },
+      "text": "Скачать состав"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "type:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "type:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "type:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "add:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "add:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "add:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "add:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "add:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "add:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "subtract:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "add:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "download"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Товарная сетка",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "фильтры",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "корзина",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "изменение количества",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "итог",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Отфильтруйте товары и соберите комплект по доступным остаткам",
+    "Смена категории сохраняет корзину. Недоступные позиции нельзя заказать",
+    "Смена категории сохраняет корзину. Недоступные позиции нельзя заказать"
+  ],
+  "focus": [
+    "У кнопок количества есть имя позиции. Для выбора категории доступны кнопки с отметкой."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "museum-person-picker",
+  "name": "MuseumPersonPicker",
+  "title": "Эксперт · Музейные фонды",
+  "preview": "index.html#enterprise/light/item-MuseumPersonPicker",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-museum",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Эксперт» · Музейные фонды",
+  "parts": [
+    "Основа",
+    "Select",
+    "PersonPicker",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "PersonPicker"
+  ],
+  "appearsIn": [
+    "MuseumScene"
+  ],
+  "parameters": {
+    "example": "Музейные фонды · Эскиз · Скульптура · Фотография · Предметы · 26 ед. · Принять",
+    "preset": "special5",
+    "label": "Предметы",
+    "options": [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Эксперт» · Музейные фонды",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Эксперт» · Музейные фонды",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/museum-person-picker/sample.html",
+    "handoff": "components/museum-person-picker/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "PersonPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special5"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special5",
+    "Предметы",
+    [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ]
+  ],
+  "domain": {
+    "code": "Museum",
+    "type": "review",
+    "name": "Музейные фонды",
+    "ic": "building",
+    "names": [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ],
+    "stages": [
+      "Приём",
+      "Описание",
+      "В фонде"
+    ],
+    "measure": "Предметы",
+    "unit": "ед.",
+    "base": 26,
+    "verb": "Принять"
+  },
+  "relatedScenario": "MuseumScene",
+  "compositionFamily": "review/special5"
+}

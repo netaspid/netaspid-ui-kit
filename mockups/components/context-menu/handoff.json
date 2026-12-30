@@ -1,0 +1,140 @@
+{
+  "name": "ContextMenu",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Том 01",
+    "search": "ContextMenu",
+    "markup": "components/context-menu/sample.html",
+    "cssClasses": [
+      "ghost",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'ContextMenu'",
+    "handoff": "components/context-menu/handoff.json"
+  },
+  "example": "Том 01",
+  "uses": [
+    "Menu"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Объект",
+    "меню",
+    "команды"
+  ],
+  "classes": [
+    "ghost",
+    "ico",
+    "large",
+    "scene",
+    "stage",
+    "tiny",
+    "uBtn",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "more",
+        "aria-label": "Открыть меню",
+        "title": "Открыть меню"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "more"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Объект",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "меню",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "команды",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Нажмите правую кнопку мыши или откройте меню кнопкой",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Есть эквивалент без правой кнопки"
+  ],
+  "focus": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

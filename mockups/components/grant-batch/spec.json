@@ -1,0 +1,181 @@
+{
+  "id": "grant-batch",
+  "name": "GrantBatch",
+  "title": "Групповая операция · Гранты",
+  "preview": "index.html#enterprise/light/item-GrantBatch",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-grant",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите несколько записей и примените действие · Гранты",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "Button",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "Button",
+    "Status"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Гранты · Город · Культура · Наука · Оценка · 72 балл. · Подтвердить",
+    "preset": "bulk",
+    "label": "Оценка",
+    "options": [
+      "Город",
+      "Культура",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите несколько записей и примените действие · Гранты",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите несколько записей и примените действие · Гранты",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grant-batch/sample.html",
+    "handoff": "components/grant-batch/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "bulk"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "bulk",
+    "Оценка",
+    [
+      "Город",
+      "Культура",
+      "Наука"
+    ]
+  ],
+  "domain": {
+    "code": "Grant",
+    "type": "review",
+    "name": "Гранты",
+    "ic": "approval",
+    "names": [
+      "Город",
+      "Культура",
+      "Наука"
+    ],
+    "stages": [
+      "Анкета",
+      "Эксперт",
+      "Итог"
+    ],
+    "measure": "Оценка",
+    "unit": "балл.",
+    "base": 72,
+    "verb": "Подтвердить"
+  },
+  "relatedScenario": "GrantScene",
+  "compositionFamily": "bulk"
+}

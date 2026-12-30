@@ -1,0 +1,222 @@
+{
+  "id": "operator-select",
+  "name": "OperatorSelect",
+  "title": "Оператор сравнения",
+  "preview": "index.html#enterprise/light/item-OperatorSelect",
+  "scope": "product",
+  "status": "proposed",
+  "group": "forms",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Откройте список, найдите вариант и подтвердите выбор · Условие",
+  "parts": [
+    "Основа",
+    "Select",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select"
+  ],
+  "appearsIn": [
+    "FilterCondition",
+    "ClinicRule",
+    "MeetRule",
+    "HotelRule",
+    "GarageRule",
+    "SalonRule",
+    "TableRule",
+    "StudioRule",
+    "CourseRule",
+    "SportRule",
+    "VenueRule",
+    "CourierRule",
+    "CargoRule",
+    "RailRule",
+    "FleetRule",
+    "MealRule",
+    "FulfillRule",
+    "ReturnsRule",
+    "FieldRule",
+    "MoveRule",
+    "PortRule",
+    "RecruitRule",
+    "OnboardRule",
+    "EstateRule",
+    "SupportRule",
+    "WorkshopRule",
+    "RepairRule",
+    "PrintRule",
+    "ContentRule",
+    "DevRule",
+    "MunicipalRule",
+    "PolicyRule",
+    "ContractRule",
+    "ExpenseRule",
+    "GrantRule",
+    "PitchRule",
+    "LocaleRule",
+    "AuthorRule",
+    "MuseumRule",
+    "DatasetRule",
+    "DesignRule",
+    "BudgetRule",
+    "AccountRule",
+    "MediaRule",
+    "CloudRule",
+    "LicenseRule",
+    "SupplyRule",
+    "LibraryRule",
+    "RentalRule",
+    "FundRule",
+    "SprintRule",
+    "AirRule",
+    "GridRule",
+    "AgroRule",
+    "WaterRule",
+    "StreamRule",
+    "BuildRule",
+    "TowerRule",
+    "ParkingRule",
+    "SolarRule",
+    "RobotRule"
+  ],
+  "parameters": {
+    "example": "Условие · Не меньше · Не больше · Равно",
+    "preset": "select",
+    "label": "Условие",
+    "options": [
+      "Не меньше",
+      "Не больше",
+      "Равно"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Откройте список, найдите вариант и подтвердите выбор · Условие",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Откройте список, найдите вариант и подтвердите выбор · Условие",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/operator-select/sample.html",
+    "handoff": "components/operator-select/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "select"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "select",
+    "Условие",
+    [
+      "Не меньше",
+      "Не больше",
+      "Равно"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Условие · Не меньше · Не больше · Равно",
+      "action": "Откройте список, найдите вариант и подтвердите выбор · Условие",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ]
+}

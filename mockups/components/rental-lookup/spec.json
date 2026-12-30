@@ -1,0 +1,177 @@
+{
+  "id": "rental-lookup",
+  "name": "RentalLookup",
+  "title": "Поиск объекта · Прокат оборудования",
+  "preview": "index.html#enterprise/light/item-RentalLookup",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-rental",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Найдите запись по коду и сопоставьте значение · Прокат оборудования",
+  "parts": [
+    "Основа",
+    "Select",
+    "IconLabel",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "IconLabel"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Прокат оборудования · Камера · Штатив · Свет · Комплекты · 24 шт. · Выдать",
+    "preset": "finder",
+    "label": "Комплекты",
+    "options": [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Найдите запись по коду и сопоставьте значение · Прокат оборудования",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Найдите запись по коду и сопоставьте значение · Прокат оборудования",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/rental-lookup/sample.html",
+    "handoff": "components/rental-lookup/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconLabel": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "finder"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "finder",
+    "Комплекты",
+    [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ]
+  ],
+  "domain": {
+    "code": "Rental",
+    "type": "quota",
+    "name": "Прокат оборудования",
+    "ic": "virtual",
+    "names": [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ],
+    "stages": [
+      "План",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Комплекты",
+    "unit": "шт.",
+    "base": 24,
+    "verb": "Выдать"
+  },
+  "relatedScenario": "RentalScene",
+  "compositionFamily": "finder"
+}

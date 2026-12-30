@@ -1,0 +1,238 @@
+{
+  "id": "sprint-scene",
+  "name": "SprintScene",
+  "title": "Баланс загрузки",
+  "preview": "index.html#enterprise/light/item-SprintScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "SprintQuantityStepper",
+    "SprintPercentInput",
+    "SprintRangeSlider",
+    "SprintCapacitySegments",
+    "SprintFanSpeed",
+    "SprintChoiceCards",
+    "SprintIdentity",
+    "SprintJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "SprintQuantityStepper",
+    "SprintPercentInput",
+    "SprintRangeSlider",
+    "SprintCapacitySegments",
+    "SprintFanSpeed",
+    "SprintChoiceCards",
+    "SprintIdentity",
+    "SprintJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Ресурсы команды · Сервис · Портал · Терминал · Резерв · 72 ч · Выделить",
+    "preset": "quota",
+    "label": "Ресурсы команды",
+    "options": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Проверить нулевой остаток и превышение доступного объёма",
+  "acceptance": [
+    "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sprint-scene/sample.html",
+    "initialState": "components/sprint-scene/fixture.json",
+    "handoff": "components/sprint-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SprintQuantityStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintPercentInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintRangeSlider": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintCapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintFanSpeed": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintChoiceCards": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SprintJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quota"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Sprint",
+    "type": "quota",
+    "name": "Ресурсы команды",
+    "ic": "board",
+    "names": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ],
+    "stages": [
+      "План",
+      "Оценка",
+      "Взято"
+    ],
+    "measure": "Резерв",
+    "unit": "ч",
+    "base": 72,
+    "verb": "Выделить"
+  },
+  "icon": "board",
+  "stateTransitions": [
+    {
+      "path": "free → requested → reserved → undo",
+      "guard": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Ресурсы команды · Сервис · Портал · Терминал · Резерв · 72 ч · Выделить",
+      "action": "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+      "expect": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ]
+}

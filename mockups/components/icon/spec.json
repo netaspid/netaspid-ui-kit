@@ -1,0 +1,341 @@
+{
+  "id": "icon",
+  "name": "Icon",
+  "version": "0.3.0",
+  "title": "Пиктограмма",
+  "group": "basic",
+  "preview": "index.html#enterprise/light/item-Icon",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Откройте каталог иконок",
+  "parts": [
+    "SVG",
+    "видовая область",
+    "контур"
+  ],
+  "parameters": {
+    "example": "СХД, сеть, мониторинг"
+  },
+  "states": {
+    "sample": "СХД, сеть, мониторинг",
+    "boundary": "Смысловая иконка требует подписи",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Откройте каталог иконок"
+  },
+  "interaction": [
+    "Откройте каталог иконок",
+    "Смысловая иконка требует подписи"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Контур, размер и цвет определяются вариантом и состоянием.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Icon · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "color.border"
+  ],
+  "keyboardAndA11y": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Смысловая иконка требует подписи",
+  "acceptance": [
+    "При открытии карточки «Пиктограмма» воспроизводится пример «СХД, сеть, мониторинг».",
+    "Смысловая иконка требует подписи",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "СХД, сеть, мониторинг",
+    "search": "Icon",
+    "markup": "components/icon/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "symbolEx"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Icon'",
+    "handoff": "components/icon/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "IconButton",
+    "Chip",
+    "Tag",
+    "Badge",
+    "Avatar",
+    "Status",
+    "Tooltip",
+    "Input",
+    "Search",
+    "Checkbox",
+    "Radio",
+    "Switch",
+    "Slider",
+    "FileUpload",
+    "Menu",
+    "Stepper",
+    "Alert",
+    "ErrorState",
+    "MetricToken",
+    "SensorBank",
+    "SlotMatrix",
+    "TextButton",
+    "FloatingAction",
+    "ToggleButton",
+    "ActionTile",
+    "CopyButton",
+    "Toolbar",
+    "ActionRail",
+    "AvatarGroup",
+    "PresenceDot",
+    "BadgeCounter",
+    "NotificationDot",
+    "IconStack",
+    "RatioBox",
+    "TruncateText",
+    "VisuallyHidden",
+    "SeparatorLabel",
+    "FocusRing",
+    "SurfaceLayer",
+    "IconLabel",
+    "FileDropzone",
+    "SignaturePad",
+    "RichTextToolbar",
+    "MarkdownPreview",
+    "RepeaterField",
+    "NavigationRail",
+    "BottomNavigation",
+    "LoadMore",
+    "QuickLinks",
+    "SkipLink",
+    "Snackbar",
+    "InlineAlert",
+    "Callout",
+    "StatusBanner",
+    "SkeletonTable",
+    "SkeletonCard",
+    "AccessDenied",
+    "ErrorSummary",
+    "Coachmark",
+    "CacheTiers",
+    "QuorumPanel",
+    "ContainerStack",
+    "NodePalette",
+    "DiffViewer",
+    "CodeEditor",
+    "PanelDock",
+    "MultiCursor",
+    "LogTail",
+    "WelcomePage",
+    "ExpenseSplit",
+    "LedgerDiff",
+    "CalendarAgenda",
+    "AssetThumbnail",
+    "ReadReceipt",
+    "WorkspaceDock",
+    "DesktopIcon",
+    "WindowControls",
+    "DiskUsage",
+    "ClipboardHistory",
+    "UpdatePrompt",
+    "AccountTeam",
+    "LeadSource",
+    "ContactMerge",
+    "IncidentBridge",
+    "TraceSpan",
+    "BrandLockup",
+    "ArticleCover",
+    "PullQuote",
+    "Footnote",
+    "VideoPoster",
+    "CodeSnippet",
+    "SocialLinks",
+    "HeroSplit",
+    "LogoCloud",
+    "CaseShowcase",
+    "StickyCta",
+    "TrustMarkers",
+    "DoorSensor",
+    "WaterUsage",
+    "ProductZoom",
+    "ProductCompare",
+    "LinkPreview",
+    "CountBubble",
+    "SymbolCluster",
+    "InlineCode",
+    "AspectCrop",
+    "AlignmentGroup",
+    "ShadowSample",
+    "IconWell",
+    "NumericDelta",
+    "FieldLabel",
+    "NameFields"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "SVG",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "видовая область",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "контур",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "SVG": [
+      "color.text",
+      "typography.body"
+    ],
+    "видовая область": [
+      "color.surface",
+      "color.border",
+      "radius.md"
+    ],
+    "контур": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "navigate",
+      "target": "#enterprise/light/icons"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Откройте каталог иконок",
+      "guard": "Смысловая иконка требует подписи"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Icon",
+      "markup": "components/icon/sample.html",
+      "density": "regular",
+      "title": "СХД, сеть, мониторинг"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "#enterprise/light/icons"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "СХД, сеть, мониторинг",
+      "action": "Откройте каталог иконок",
+      "check": "Смысловая иконка требует подписи"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — SVG, видовая область, контур"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "name": "Area",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Пропускная способность, МБ/с",
+    "search": "Area",
+    "markup": "components/area/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Area)",
+    "handoff": "components/area/handoff.json"
+  },
+  "example": "Пропускная способность, МБ/с",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Кривая",
+    "градиент",
+    "оси"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "plotNote",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLine",
+    "uLink",
+    "wDot"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "hidden": true,
+        "data-act": "unzoom"
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Area · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Area"
+      },
+      "text": "13:00 13:30 14:00"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "Area"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Кривая",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "градиент",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "оси",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Наведите на точку, выделите интервал",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Заливка начинается с нуля"
+  ],
+  "focus": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

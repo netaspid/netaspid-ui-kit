@@ -1,0 +1,133 @@
+{
+  "name": "TreeNavigation",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Кластер, Полка, Диски",
+    "search": "TreeNavigation",
+    "markup": "components/tree-navigation/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "tree"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'TreeNavigation'",
+    "handoff": "components/tree-navigation/handoff.json"
+  },
+  "example": "Кластер, Полка, Диски",
+  "uses": [
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Ветка",
+    "дочерние элементы",
+    "маркер"
+  ],
+  "classes": [
+    "ico",
+    "large",
+    "scene",
+    "stage",
+    "tree"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "summary",
+      "attributes": {},
+      "text": "Кластер"
+    },
+    {
+      "element": "summary",
+      "attributes": {},
+      "text": "Полка 01"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "summary"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "summary"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Ветка",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "дочерние элементы",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "маркер",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Разверните вложенные узлы",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Сворачивание сохраняет внутренние ветки"
+  ],
+  "focus": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

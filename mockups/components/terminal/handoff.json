@@ -1,0 +1,125 @@
+{
+  "name": "Terminal",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "help, status, clear",
+    "search": "Terminal",
+    "markup": "components/terminal/sample.html",
+    "cssClasses": [
+      "cmdBox",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Terminal'",
+    "handoff": "components/terminal/handoff.json"
+  },
+  "example": "help, status, clear",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "История",
+    "ввод",
+    "подсказка"
+  ],
+  "classes": [
+    "cmdBox",
+    "large",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "spellcheck": "false",
+        "aria-label": "Локальная команда",
+        "data-terminal": true,
+        "autocomplete": "off"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "True"
+    }
+  ],
+  "slots": [
+    {
+      "name": "История",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "ввод",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "подсказка",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Введите демонстрационную команду",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Нет доступа к оболочке и системе"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

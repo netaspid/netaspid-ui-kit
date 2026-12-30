@@ -1,0 +1,173 @@
+{
+  "id": "fleet-stage-facet",
+  "name": "FleetStageFacet",
+  "title": "Отбор по этапу · Управление парком",
+  "preview": "index.html#enterprise/light/item-FleetStageFacet",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-fleet",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте этап и объект · Управление парком",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Status"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Управление парком · Фургон 1 · Авто 54 · Тягач 8 · Пробег · 185 км · Провести",
+    "preset": "facet",
+    "label": "Пробег",
+    "options": [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Сопоставьте этап и объект · Управление парком",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Сопоставьте этап и объект · Управление парком",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fleet-stage-facet/sample.html",
+    "handoff": "components/fleet-stage-facet/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "facet"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "facet",
+    "Пробег",
+    [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ]
+  ],
+  "domain": {
+    "code": "Fleet",
+    "type": "delivery",
+    "name": "Управление парком",
+    "ic": "route",
+    "names": [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ],
+    "stages": [
+      "Гараж",
+      "На линии",
+      "Возврат"
+    ],
+    "measure": "Пробег",
+    "unit": "км",
+    "base": 185,
+    "verb": "Провести"
+  },
+  "relatedScenario": "FleetScene",
+  "compositionFamily": "facet"
+}

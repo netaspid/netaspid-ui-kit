@@ -1,0 +1,206 @@
+{
+  "id": "storage-pool",
+  "name": "StoragePool",
+  "version": "0.3.0",
+  "title": "Пул хранения",
+  "group": "infrastructure",
+  "preview": "index.html#enterprise/light/item-StoragePool",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сравните занятое и доступное место",
+  "parts": [
+    "Имя",
+    "занятое место",
+    "шкала"
+  ],
+  "parameters": {
+    "example": "NVMe-01 66 из 96 ТБ"
+  },
+  "states": {
+    "sample": "NVMe-01 66 из 96 ТБ",
+    "boundary": "Числовые значения видны рядом со шкалой"
+  },
+  "interaction": [
+    "Сравните занятое и доступное место",
+    "Числовые значения видны рядом со шкалой"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-StoragePool · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Числовые значения видны рядом со шкалой",
+  "acceptance": [
+    "При открытии карточки «Пул хранения» воспроизводится пример «NVMe-01 66 из 96 ТБ».",
+    "Числовые значения видны рядом со шкалой",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "NVMe-01 66 из 96 ТБ",
+    "search": "StoragePool",
+    "markup": "components/storage-pool/sample.html",
+    "cssClasses": [
+      "good",
+      "large",
+      "metricNum",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter",
+      "uStack",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'StoragePool'",
+    "handoff": "components/storage-pool/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "StorageConsole"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Имя",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "занятое место",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "шкала",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Имя": [
+      "color.text",
+      "typography.body"
+    ],
+    "занятое место": [
+      "color.text",
+      "typography.body"
+    ],
+    "шкала": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сравните занятое и доступное место",
+      "guard": "Числовые значения видны рядом со шкалой"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-StoragePool",
+      "markup": "components/storage-pool/sample.html",
+      "density": "regular",
+      "title": "NVMe-01 66 из 96 ТБ"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "NVMe-01 66 из 96 ТБ",
+      "action": "Сравните занятое и доступное место",
+      "check": "Числовые значения видны рядом со шкалой"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Имя, занятое место, шкала"
+    }
+  ],
+  "uses": [
+    "CapacitySegments"
+  ]
+}

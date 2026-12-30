@@ -1,0 +1,185 @@
+{
+  "id": "cargo-transfer",
+  "name": "CargoTransfer",
+  "title": "Передача ответственности · Грузоперевозки",
+  "preview": "index.html#enterprise/light/item-CargoTransfer",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-cargo",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Передайте объект следующему сотруднику · Грузоперевозки",
+  "parts": [
+    "Основа",
+    "Select",
+    "Avatar",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Avatar",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Грузоперевозки · Контейнер А · Тара 55 · Паллета 8 · Вес · 680 кг · Отправить",
+    "preset": "handoff",
+    "label": "Вес",
+    "options": [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Передайте объект следующему сотруднику · Грузоперевозки",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Передайте объект следующему сотруднику · Грузоперевозки",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/cargo-transfer/sample.html",
+    "handoff": "components/cargo-transfer/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Avatar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "handoff"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "handoff",
+    "Вес",
+    [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ]
+  ],
+  "domain": {
+    "code": "Cargo",
+    "type": "delivery",
+    "name": "Грузоперевозки",
+    "ic": "parcel",
+    "names": [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ],
+    "stages": [
+      "Погрузка",
+      "Транзит",
+      "Выгрузка"
+    ],
+    "measure": "Вес",
+    "unit": "кг",
+    "base": 680,
+    "verb": "Отправить"
+  },
+  "relatedScenario": "CargoScene",
+  "compositionFamily": "handoff"
+}

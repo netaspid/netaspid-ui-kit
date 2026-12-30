@@ -1,0 +1,238 @@
+{
+  "id": "grant-scene",
+  "name": "GrantScene",
+  "title": "Рецензирование заявки",
+  "preview": "index.html#enterprise/light/item-GrantScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Подтвердить» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "GrantDiffViewer",
+    "GrantTriStateCheckbox",
+    "GrantMentions",
+    "GrantConfirmButton",
+    "GrantRichTextToolbar",
+    "GrantPersonPicker",
+    "GrantIdentity",
+    "GrantJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "GrantDiffViewer",
+    "GrantTriStateCheckbox",
+    "GrantMentions",
+    "GrantConfirmButton",
+    "GrantRichTextToolbar",
+    "GrantPersonPicker",
+    "GrantIdentity",
+    "GrantJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Гранты · Город · Культура · Наука · Оценка · 72 балл. · Подтвердить",
+    "preset": "review",
+    "label": "Гранты",
+    "options": [
+      "Город",
+      "Культура",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Подтвердить» и проверьте запись в истории",
+    "Пока остались замечания, согласование недоступно"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Пока остались замечания, согласование недоступно",
+  "acceptance": [
+    "Выберите объект, выполните действие «Подтвердить» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Пока остались замечания, согласование недоступно"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grant-scene/sample.html",
+    "initialState": "components/grant-scene/fixture.json",
+    "handoff": "components/grant-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "GrantDiffViewer": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantTriStateCheckbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantMentions": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantConfirmButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantRichTextToolbar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantPersonPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "GrantJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "review"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Grant",
+    "type": "review",
+    "name": "Гранты",
+    "ic": "approval",
+    "names": [
+      "Город",
+      "Культура",
+      "Наука"
+    ],
+    "stages": [
+      "Анкета",
+      "Эксперт",
+      "Итог"
+    ],
+    "measure": "Оценка",
+    "unit": "балл.",
+    "base": 72,
+    "verb": "Подтвердить"
+  },
+  "icon": "approval",
+  "stateTransitions": [
+    {
+      "path": "incomplete → checked → approved → undo",
+      "guard": "Проверять все три пункта у текущей записи. Не принимать изменения второй раз."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Гранты · Город · Культура · Наука · Оценка · 72 балл. · Подтвердить",
+      "action": "Выберите объект, выполните действие «Подтвердить» и проверьте запись в истории",
+      "expect": "Проверять все три пункта у текущей записи. Не принимать изменения второй раз."
+    }
+  ]
+}

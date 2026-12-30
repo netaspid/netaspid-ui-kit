@@ -1,0 +1,118 @@
+{
+  "name": "Link",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Открыть палитру",
+    "search": "Link",
+    "markup": "components/link/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "uLink"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Link'",
+    "handoff": "components/link/handoff.json"
+  },
+  "example": "Открыть палитру",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Текст",
+    "значок назначения"
+  ],
+  "classes": [
+    "ico",
+    "large",
+    "scene",
+    "stage",
+    "uLink"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/palette"
+      },
+      "text": "Открыть палитру"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "navigation",
+      "control": 0,
+      "command": "#enterprise/light/palette"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Текст",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "значок назначения",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Перейдите к палитре текущей темы",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Возврат через историю браузера"
+  ],
+  "focus": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "name": "SportPair",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sport-pair/sample.html",
+    "handoff": "components/sport-pair/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Спортивные клубы · Корт 1 · Корт 2 · Манеж · Тренировка · 45 мин · Записаться",
+  "uses": [
+    "Select",
+    "Sparkline",
+    "NumericDelta"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "Sparkline",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "big3",
+    "both3",
+    "field3",
+    "ico",
+    "kind-compare",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mini3",
+    "mut3",
+    "rich3",
+    "scene",
+    "sig3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Корт 1\",\"Корт 2\",\"Манеж\"]",
+        "data-notes3": "[\"SPO–407 · Свободно\",\"SPO–408 · Подбор\",\"SPO–409 · Бронь\"]",
+        "data-sel3": "0",
+        "aria-label": "Спортивные клубы · Корт 1",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Корт 1 SPO–407 · Свободно"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "k",
+        "data-opts3": "[\"Корт 1\",\"Корт 2\",\"Манеж\"]",
+        "data-notes3": "[]",
+        "data-sel3": "1",
+        "aria-label": "Сравнить · Корт 2",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Корт 2"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 1,
+      "command": "k"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "order": 3,
+      "source": "components/sparkline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "NumericDelta",
+      "order": 4,
+      "source": "components/numeric-delta/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Поменяйте вторую запись и проверьте разность · Спортивные клубы",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Sport",
+    "type": "slots",
+    "name": "Спортивные клубы",
+    "ic": "activity",
+    "names": [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ],
+    "stages": [
+      "Свободно",
+      "Подбор",
+      "Бронь"
+    ],
+    "measure": "Тренировка",
+    "unit": "мин",
+    "base": 45,
+    "verb": "Записаться"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "donut",
+  "name": "Donut",
+  "version": "0.3.0",
+  "title": "Кольцевая диаграмма",
+  "group": "charts",
+  "preview": "index.html#enterprise/light/item-Donut",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сравните занятое место, резерв и остаток",
+  "parts": [
+    "Сектора",
+    "итог",
+    "легенда"
+  ],
+  "parameters": {
+    "example": "Ёмкость 96 ТБ",
+    "unit": "ТБ",
+    "values": [
+      66,
+      18,
+      12
+    ]
+  },
+  "states": {
+    "sample": "Ёмкость 96 ТБ",
+    "boundary": "Сумма категорий равна 96 ТБ"
+  },
+  "interaction": [
+    "Сравните занятое место, резерв и остаток",
+    "Сумма категорий равна 96 ТБ"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сравниваемые значения используют согласованные единицы и единую область масштаба.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Donut · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Сумма категорий равна 96 ТБ",
+  "acceptance": [
+    "При открытии карточки «Кольцевая диаграмма» воспроизводится пример «Ёмкость 96 ТБ».",
+    "Сумма категорий равна 96 ТБ",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Ёмкость 96 ТБ",
+    "search": "Donut",
+    "markup": "components/donut/sample.html",
+    "cssClasses": [
+      "large",
+      "rLegend",
+      "ringBox",
+      "scene",
+      "stage",
+      "uGraph"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Donut)",
+    "handoff": "components/donut/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Сектора",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "итог",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "легенда",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Сектора": [
+      "color.text",
+      "typography.body"
+    ],
+    "итог": [
+      "color.text",
+      "typography.body"
+    ],
+    "легенда": [
+      "color.muted",
+      "typography.caption"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "values": [
+      66,
+      18,
+      12
+    ],
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сравните занятое место, резерв и остаток",
+      "guard": "Сумма категорий равна 96 ТБ"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Donut",
+      "markup": "components/donut/sample.html",
+      "density": "regular",
+      "title": "Ёмкость 96 ТБ"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "Ёмкость 96 ТБ",
+      "action": "Сравните занятое место, резерв и остаток",
+      "check": "Сумма категорий равна 96 ТБ"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Сектора, итог, легенда"
+    }
+  ]
+}

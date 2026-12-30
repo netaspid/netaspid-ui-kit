@@ -1,0 +1,215 @@
+{
+  "id": "drive",
+  "name": "Drive",
+  "version": "0.3.0",
+  "title": "Диск",
+  "group": "infrastructure",
+  "preview": "index.html#enterprise/light/item-Drive",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сопоставьте параметры одного диска",
+  "parts": [
+    "Слот",
+    "тип",
+    "объём",
+    "статус"
+  ],
+  "parameters": {
+    "example": "NVMe 03"
+  },
+  "states": {
+    "sample": "NVMe 03",
+    "boundary": "Состояние обозначено текстом"
+  },
+  "interaction": [
+    "Сопоставьте параметры одного диска",
+    "Состояние обозначено текстом"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Drive · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Состояние обозначено текстом",
+  "acceptance": [
+    "При открытии карточки «Диск» воспроизводится пример «NVMe 03».",
+    "Состояние обозначено текстом",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "NVMe 03",
+    "search": "Drive",
+    "markup": "components/drive/sample.html",
+    "cssClasses": [
+      "fine",
+      "hardware",
+      "hardwareIcon",
+      "ico",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Drive'",
+    "handoff": "components/drive/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "EquipmentMap"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Слот",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "тип",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "объём",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "статус",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Слот": [
+      "color.text",
+      "typography.body"
+    ],
+    "тип": [
+      "color.text",
+      "typography.body"
+    ],
+    "объём": [
+      "color.text",
+      "typography.data"
+    ],
+    "статус": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сопоставьте параметры одного диска",
+      "guard": "Состояние обозначено текстом"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Drive",
+      "markup": "components/drive/sample.html",
+      "density": "regular",
+      "title": "NVMe 03"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "NVMe 03",
+      "action": "Сопоставьте параметры одного диска",
+      "check": "Состояние обозначено текстом"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Слот, тип, объём, статус"
+    }
+  ]
+}

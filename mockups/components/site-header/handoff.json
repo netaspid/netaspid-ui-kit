@@ -1,0 +1,136 @@
+{
+  "name": "SiteHeader",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Журнал Север",
+    "search": "SiteHeader",
+    "markup": "components/site-header/sample.html",
+    "cssClasses": [
+      "apart",
+      "brandD",
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/site-header/handoff.json"
+  },
+  "example": "Журнал Север",
+  "uses": [
+    "Link",
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Бренд",
+    "разделы",
+    "вход"
+  ],
+  "classes": [
+    "apart",
+    "brandD",
+    "domainD",
+    "ico",
+    "labRow",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-KnowledgeSite"
+      },
+      "text": "Журнал"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "navigation",
+      "control": 0,
+      "command": "#enterprise/light/item-KnowledgeSite"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Бренд",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "разделы",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "вход",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Перейти к разделу сайта",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "На малом экране разделы доступны в меню"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

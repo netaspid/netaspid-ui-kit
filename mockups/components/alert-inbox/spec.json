@@ -1,0 +1,270 @@
+{
+  "id": "alert-inbox",
+  "name": "AlertInbox",
+  "version": "0.3.0",
+  "title": "Очередь сигналов",
+  "group": "monitoring",
+  "preview": "index.html#enterprise/light/item-AlertInbox",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Найти первичный сигнал",
+  "parts": [
+    "Критичность",
+    "ресурс",
+    "состояние"
+  ],
+  "parameters": {
+    "example": "Три активных события",
+    "fields": {
+      "alerts": "Array",
+      "severity": "string | object",
+      "groupBy": "string | object"
+    }
+  },
+  "states": {
+    "sample": "Три активных события",
+    "boundary": "Повторные сигналы связываются по ключу",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Найти первичный сигнал"
+  },
+  "interaction": [
+    "Найти первичный сигнал",
+    "Повторные сигналы связываются по ключу"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-AlertInbox · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Повторные сигналы связываются по ключу",
+  "acceptance": [
+    "На первом экране видно «Очередь сигналов». Пример — Три активных события",
+    "Найти первичный сигнал",
+    "Повторные сигналы связываются по ключу"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Три активных события",
+    "search": "AlertInbox",
+    "markup": "components/alert-inbox/sample.html",
+    "cssClasses": [
+      "apart",
+      "bad",
+      "domainD",
+      "labRow",
+      "large",
+      "localD",
+      "neutral",
+      "patternL",
+      "scene",
+      "stage",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/alert-inbox/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AlertConsole"
+  ],
+  "icon": "alert",
+  "relatedScenario": "AlertConsole",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Критичность",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "ресурс",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "состояние",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Критичность": [
+      "color.text",
+      "typography.body"
+    ],
+    "ресурс": [
+      "color.text",
+      "typography.body"
+    ],
+    "состояние": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "0"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "1"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "2"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Найти первичный сигнал",
+      "guard": "Повторные сигналы связываются по ключу"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-AlertInbox",
+      "markup": "components/alert-inbox/sample.html",
+      "density": "regular",
+      "title": "Три активных события"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "0",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "2",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Три активных события",
+      "action": "Найти первичный сигнал",
+      "check": "Повторные сигналы связываются по ключу"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Критичность, ресурс, состояние"
+    }
+  ]
+}

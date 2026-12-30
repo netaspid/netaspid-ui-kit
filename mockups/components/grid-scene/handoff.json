@@ -1,0 +1,326 @@
+{
+  "name": "GridScene",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grid-scene/sample.html",
+    "initialState": "components/grid-scene/fixture.json",
+    "handoff": "components/grid-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "example": "Электросеть · Секция А · Линия 8 · Блок 4 · Нагрузка · 146 кВт · Отметить",
+  "uses": [
+    "GridAnomalyMap",
+    "GridThresholds",
+    "GridLatencyProbe",
+    "GridEventRibbon",
+    "GridToggleGroup",
+    "GridTopology",
+    "GridIdentity",
+    "GridJournal",
+    "UndoRedo"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "GridAnomalyMap",
+    "GridThresholds",
+    "GridLatencyProbe",
+    "GridEventRibbon",
+    "GridToggleGroup",
+    "GridTopology",
+    "GridIdentity",
+    "GridJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "classes": [
+    "apart",
+    "both3",
+    "btnobj3",
+    "graphBox3",
+    "ico",
+    "labBox",
+    "labRow",
+    "lane3",
+    "mut3",
+    "pill3",
+    "plain",
+    "sig3",
+    "statCell",
+    "statList",
+    "suite3",
+    "tiny",
+    "uBtn",
+    "uGraph",
+    "vgroup3",
+    "work3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 11,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "obj:0"
+      },
+      "text": "Секция А Штатно"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:1"
+      },
+      "text": "Линия 8 Сигнал"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:2"
+      },
+      "text": "Блок 4 Проверено"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "cut:-1",
+        "aria-label": "Уменьшить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "cut:1",
+        "aria-label": "Увеличить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "perform",
+        "disabled": true
+      },
+      "text": "Отметить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "revert3",
+        "disabled": true
+      },
+      "text": "Отменить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "obj:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "obj:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "obj:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "cut:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "cut:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "perform"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "revert3"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "GridAnomalyMap",
+      "order": 2,
+      "source": "components/grid-anomaly-map/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridThresholds",
+      "order": 3,
+      "source": "components/grid-thresholds/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridLatencyProbe",
+      "order": 4,
+      "source": "components/grid-latency-probe/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridEventRibbon",
+      "order": 5,
+      "source": "components/grid-event-ribbon/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridToggleGroup",
+      "order": 6,
+      "source": "components/grid-toggle-group/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridTopology",
+      "order": 7,
+      "source": "components/grid-topology/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridIdentity",
+      "order": 8,
+      "source": "components/grid-identity/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "GridJournal",
+      "order": 9,
+      "source": "components/grid-journal/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "UndoRedo",
+      "order": 10,
+      "source": "components/undo-redo/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "История и отмена",
+      "order": 11,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "watch",
+  "transition": "normal → above limit → acknowledged → undo",
+  "checks": [
+    "Выберите объект, выполните действие «Отметить» и проверьте запись в истории",
+    "При равенстве порогу действие недоступно. Учитывать смену измерения и единицы.",
+    "Порог равен текущему значению. Повторное подтверждение недоступно"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

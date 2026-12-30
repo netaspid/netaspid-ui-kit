@@ -1,0 +1,174 @@
+{
+  "name": "FileBrowser",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Проекты и архивы",
+    "search": "FileBrowser",
+    "markup": "components/file-browser/sample.html",
+    "cssClasses": [
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/file-browser/handoff.json"
+  },
+  "example": "Проекты и архивы",
+  "uses": [
+    "IconButton",
+    "Breadcrumbs"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Путь",
+    "папки",
+    "файлы",
+    "размер"
+  ],
+  "classes": [
+    "domainD",
+    "ico",
+    "labRow",
+    "large",
+    "localD",
+    "patternL",
+    "scene",
+    "stage",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "0",
+        "aria-pressed": "true"
+      },
+      "text": "Отчёт"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false"
+      },
+      "text": "Сборка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "2",
+        "aria-pressed": "false"
+      },
+      "text": "Архив"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Путь",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "папки",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "файлы",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "размер",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Выбрать файл в каталоге",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Возврат на уровень выше сохраняет путь"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

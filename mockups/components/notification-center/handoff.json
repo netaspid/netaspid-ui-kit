@@ -1,0 +1,142 @@
+{
+  "name": "NotificationCenter",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Обновления системы",
+    "search": "NotificationCenter",
+    "markup": "components/notification-center/sample.html",
+    "cssClasses": [
+      "apart",
+      "domainD",
+      "good",
+      "ico",
+      "labRow",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/notification-center/handoff.json"
+  },
+  "example": "Обновления системы",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Группа",
+    "время",
+    "состояние чтения"
+  ],
+  "classes": [
+    "apart",
+    "domainD",
+    "good",
+    "ico",
+    "labRow",
+    "large",
+    "localD",
+    "patternL",
+    "scene",
+    "stage",
+    "uLine",
+    "uchip"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false"
+      },
+      "text": "Прочитать"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "1"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Группа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "время",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "состояние чтения",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Отметить уведомления прочитанными",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "При нулевом счётчике остаётся история"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

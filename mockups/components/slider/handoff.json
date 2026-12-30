@@ -1,0 +1,128 @@
+{
+  "name": "Slider",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Порог заполнения 75 %",
+    "search": "Slider",
+    "markup": "components/slider/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uLine",
+      "uStack"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Slider'",
+    "handoff": "components/slider/handoff.json"
+  },
+  "example": "Порог заполнения 75 %",
+  "uses": [
+    "Icon"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Дорожка",
+    "бегунок",
+    "значение"
+  ],
+  "classes": [
+    "large",
+    "scene",
+    "stage",
+    "uLine",
+    "uStack"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "typography.data"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "data-ctrl": "percent",
+        "type": "range",
+        "value": "75",
+        "aria-label": "Порог заполнения"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "percent"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Дорожка",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "бегунок",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "значение",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    }
+  ],
+  "model": "range",
+  "transition": "idle → preview → committed",
+  "checks": [
+    "Измените порог и проверьте число",
+    "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы.",
+    "Границы от 0 до 100"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "studio-calendar-grid",
+  "name": "StudioCalendarGrid",
+  "title": "Календарь · Фотостудии",
+  "preview": "index.html#enterprise/light/item-StudioCalendarGrid",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-studio",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Календарь» · Фотостудии",
+  "parts": [
+    "Основа",
+    "Select",
+    "CalendarGrid",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "CalendarGrid"
+  ],
+  "appearsIn": [
+    "StudioScene"
+  ],
+  "parameters": {
+    "example": "Фотостудии · Циклорама · Лофт · Павильон · Аренда · 2500 ₽ · Забронировать",
+    "preset": "special1",
+    "label": "Аренда",
+    "options": [
+      "Циклорама",
+      "Лофт",
+      "Павильон"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Календарь» · Фотостудии",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Календарь» · Фотостудии",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/studio-calendar-grid/sample.html",
+    "handoff": "components/studio-calendar-grid/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CalendarGrid": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special1"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special1",
+    "Аренда",
+    [
+      "Циклорама",
+      "Лофт",
+      "Павильон"
+    ]
+  ],
+  "domain": {
+    "code": "Studio",
+    "type": "slots",
+    "name": "Фотостудии",
+    "ic": "image",
+    "names": [
+      "Циклорама",
+      "Лофт",
+      "Павильон"
+    ],
+    "stages": [
+      "Открыто",
+      "Заявка",
+      "Бронь"
+    ],
+    "measure": "Аренда",
+    "unit": "₽",
+    "base": 2500,
+    "verb": "Забронировать"
+  },
+  "relatedScenario": "StudioScene",
+  "compositionFamily": "slots/special1"
+}

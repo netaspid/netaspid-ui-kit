@@ -1,0 +1,173 @@
+{
+  "id": "salon-value-field",
+  "name": "SalonValueField",
+  "title": "Отклонение от базы · Салоны и услуги",
+  "preview": "index.html#enterprise/light/item-SalonValueField",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-salon",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Задайте значение и сравните с исходным · Салоны и услуги",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Салоны и услуги · Стрижка · Укладка · Уход · Сеанс · 60 мин · Записать",
+    "preset": "unit",
+    "label": "Сеанс",
+    "options": [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Задайте значение и сравните с исходным · Салоны и услуги",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Задайте значение и сравните с исходным · Салоны и услуги",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/salon-value-field/sample.html",
+    "handoff": "components/salon-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "unit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "unit",
+    "Сеанс",
+    [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ]
+  ],
+  "domain": {
+    "code": "Salon",
+    "type": "slots",
+    "name": "Салоны и услуги",
+    "ic": "user",
+    "names": [
+      "Стрижка",
+      "Укладка",
+      "Уход"
+    ],
+    "stages": [
+      "Новая",
+      "Уточнение",
+      "Записано"
+    ],
+    "measure": "Сеанс",
+    "unit": "мин",
+    "base": 60,
+    "verb": "Записать"
+  },
+  "relatedScenario": "SalonScene",
+  "compositionFamily": "unit"
+}

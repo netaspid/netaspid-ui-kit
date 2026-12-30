@@ -1,0 +1,175 @@
+{
+  "id": "budget-journal",
+  "name": "BudgetJournal",
+  "title": "Журнал маршрута · Планирование бюджета",
+  "preview": "index.html#enterprise/light/item-BudgetJournal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-budget",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Изучите историю выбранного объекта · Планирование бюджета",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Timeline",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Timeline"
+  ],
+  "appearsIn": [
+    "BudgetScene"
+  ],
+  "parameters": {
+    "example": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+    "preset": "log",
+    "label": "Расход",
+    "options": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Изучите историю выбранного объекта · Планирование бюджета",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Изучите историю выбранного объекта · Планирование бюджета",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/budget-journal/sample.html",
+    "handoff": "components/budget-journal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Timeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "log"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "log",
+    "Расход",
+    [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  ],
+  "domain": {
+    "code": "Budget",
+    "type": "quota",
+    "name": "Планирование бюджета",
+    "ic": "wallet",
+    "names": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ],
+    "stages": [
+      "План",
+      "Резерв",
+      "Выделено"
+    ],
+    "measure": "Расход",
+    "unit": "тыс. ₽",
+    "base": 360,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "BudgetScene",
+  "compositionFamily": "log"
+}

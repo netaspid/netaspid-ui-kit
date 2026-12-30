@@ -1,0 +1,238 @@
+{
+  "id": "meal-scene",
+  "name": "MealScene",
+  "title": "Заказ из кухни",
+  "preview": "index.html#enterprise/light/item-MealScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "MealRouteTrace",
+    "MealRouteStops",
+    "MealSlotMatrix",
+    "MealPriorityPicker",
+    "MealDragHandle",
+    "MealItemStepper",
+    "MealIdentity",
+    "MealJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "MealRouteTrace",
+    "MealRouteStops",
+    "MealSlotMatrix",
+    "MealPriorityPicker",
+    "MealDragHandle",
+    "MealItemStepper",
+    "MealIdentity",
+    "MealJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Доставка еды · Кофе · Ланч · Набор №4 · Ожидание · 24 мин · Передать",
+    "preset": "delivery",
+    "label": "Доставка еды",
+    "options": [
+      "Кофе",
+      "Ланч",
+      "Набор №4"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Последний этап блокирует дальнейшее продвижение",
+  "acceptance": [
+    "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/meal-scene/sample.html",
+    "initialState": "components/meal-scene/fixture.json",
+    "handoff": "components/meal-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "MealRouteTrace": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealRouteStops": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealSlotMatrix": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealPriorityPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealDragHandle": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealItemStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MealJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "delivery"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Meal",
+    "type": "delivery",
+    "name": "Доставка еды",
+    "ic": "kitchen",
+    "names": [
+      "Кофе",
+      "Ланч",
+      "Набор №4"
+    ],
+    "stages": [
+      "Кухня",
+      "Курьер",
+      "Выдано"
+    ],
+    "measure": "Ожидание",
+    "unit": "мин",
+    "base": 24,
+    "verb": "Передать"
+  },
+  "icon": "kitchen",
+  "stateTransitions": [
+    {
+      "path": "origin → transit → destination → undo",
+      "guard": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Доставка еды · Кофе · Ланч · Набор №4 · Ожидание · 24 мин · Передать",
+      "action": "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+      "expect": "Отразить пройденный путь и остановить переход на конечной точке."
+    }
+  ]
+}

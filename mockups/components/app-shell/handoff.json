@@ -1,0 +1,147 @@
+{
+  "name": "AppShell",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Хранилище, Сеть",
+    "search": "AppShell",
+    "markup": "components/app-shell/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "miniShell",
+      "scene",
+      "stage",
+      "uSeg"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'AppShell'",
+    "handoff": "components/app-shell/handoff.json"
+  },
+  "example": "Хранилище, Сеть",
+  "uses": [
+    "TopBar",
+    "Sidebar"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Верхняя панель",
+    "меню",
+    "рабочая область"
+  ],
+  "classes": [
+    "ico",
+    "large",
+    "miniShell",
+    "scene",
+    "stage",
+    "uSeg"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border",
+    "radius.md"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "shell",
+        "data-index": "0",
+        "aria-pressed": "true"
+      },
+      "text": "Хранилище"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "shell",
+        "data-index": "1",
+        "aria-pressed": "false"
+      },
+      "text": "Сеть"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "shell"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "shell"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Верхняя панель",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.surface",
+        "color.border",
+        "radius.md"
+      ]
+    },
+    {
+      "name": "меню",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "рабочая область",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.surface",
+        "color.border",
+        "radius.md"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Переключите рабочий раздел",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Меняется только содержимое области"
+  ],
+  "focus": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

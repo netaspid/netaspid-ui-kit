@@ -1,0 +1,185 @@
+{
+  "id": "library-changes",
+  "name": "LibraryChanges",
+  "title": "Предпросмотр изменения · Библиотека",
+  "preview": "index.html#enterprise/light/item-LibraryChanges",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-library",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Отклоните правку и проверьте новое значение · Библиотека",
+  "parts": [
+    "Основа",
+    "Select",
+    "ChangeSet",
+    "UndoRedo",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "ChangeSet",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Библиотека · Проза · История · Наука · Тираж · 45 экз. · Выдать",
+    "preset": "audit",
+    "label": "Тираж",
+    "options": [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Отклоните правку и проверьте новое значение · Библиотека",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Отклоните правку и проверьте новое значение · Библиотека",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/library-changes/sample.html",
+    "handoff": "components/library-changes/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ChangeSet": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "audit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "audit",
+    "Тираж",
+    [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  ],
+  "domain": {
+    "code": "Library",
+    "type": "quota",
+    "name": "Библиотека",
+    "ic": "book",
+    "names": [
+      "Проза",
+      "История",
+      "Наука"
+    ],
+    "stages": [
+      "В фонде",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Тираж",
+    "unit": "экз.",
+    "base": 45,
+    "verb": "Выдать"
+  },
+  "relatedScenario": "LibraryScene",
+  "compositionFamily": "audit"
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Replication",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "DC-1 и DC-2",
+    "search": "Replication",
+    "markup": "components/replication/sample.html",
+    "cssClasses": [
+      "connection",
+      "ico",
+      "large",
+      "nodeBox",
+      "plain",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Replication'",
+    "handoff": "components/replication/handoff.json"
+  },
+  "example": "DC-1 и DC-2",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Источник",
+    "приёмник",
+    "задержка"
+  ],
+  "classes": [
+    "connection",
+    "ico",
+    "large",
+    "nodeBox",
+    "plain",
+    "scene",
+    "stage",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "pauseReplica"
+      },
+      "text": "Пауза"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "pauseReplica"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Источник",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "приёмник",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "задержка",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Остановите или продолжите имитацию",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Пауза отделена от ошибки"
+  ],
+  "focus": [
+    "У объекта есть имя, номер и состояние. Выбор доступен клавиатурой, опасный статус сопровождается текстом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

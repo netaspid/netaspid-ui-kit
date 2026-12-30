@@ -1,0 +1,185 @@
+{
+  "id": "print-metric",
+  "name": "PrintMetric",
+  "title": "Индикатор за период · Типография",
+  "preview": "index.html#enterprise/light/item-PrintMetric",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-print",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сравните динамику по периодам · Типография",
+  "parts": [
+    "Основа",
+    "Select",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Sparkline",
+    "SegmentedControl"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Типография · Афиши · Буклеты · Открытки · Тираж · 700 шт. · Перевести",
+    "preset": "metric",
+    "label": "Тираж",
+    "options": [
+      "Афиши",
+      "Буклеты",
+      "Открытки"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Сравните динамику по периодам · Типография",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Сравните динамику по периодам · Типография",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/print-metric/sample.html",
+    "handoff": "components/print-metric/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "metric"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "metric",
+    "Тираж",
+    [
+      "Афиши",
+      "Буклеты",
+      "Открытки"
+    ]
+  ],
+  "domain": {
+    "code": "Print",
+    "type": "flow",
+    "name": "Типография",
+    "ic": "article",
+    "names": [
+      "Афиши",
+      "Буклеты",
+      "Открытки"
+    ],
+    "stages": [
+      "Макет",
+      "Печать",
+      "Выдача"
+    ],
+    "measure": "Тираж",
+    "unit": "шт.",
+    "base": 700,
+    "verb": "Перевести"
+  },
+  "relatedScenario": "PrintScene",
+  "compositionFamily": "metric"
+}

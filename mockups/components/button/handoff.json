@@ -1,0 +1,166 @@
+{
+  "name": "Button",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Создать том, Сохранить, Отмена",
+    "search": "Button",
+    "markup": "components/button/sample.html",
+    "cssClasses": [
+      "center",
+      "ico",
+      "large",
+      "plain",
+      "scene",
+      "stage",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Button'",
+    "handoff": "components/button/handoff.json"
+  },
+  "example": "Создать том, Сохранить, Отмена",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Контейнер",
+    "значок",
+    "текст",
+    "индикатор"
+  ],
+  "classes": [
+    "center",
+    "ico",
+    "large",
+    "plain",
+    "scene",
+    "stage",
+    "uBtn",
+    "uRow"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "color.border",
+    "color.success",
+    "color.warning",
+    "color.danger",
+    "typography.label"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "create"
+      },
+      "text": "Создать том"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "cancel"
+      },
+      "text": "Отмена"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "create"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "cancel"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Контейнер",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.surface",
+        "color.border",
+        "radius.md"
+      ]
+    },
+    {
+      "name": "значок",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "текст",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "индикатор",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Покажите ожидание и завершение после нажатия",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Во время ожидания повторный запуск заблокирован"
+  ],
+  "focus": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

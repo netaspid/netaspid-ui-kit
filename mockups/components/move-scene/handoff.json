@@ -1,0 +1,297 @@
+{
+  "name": "MoveScene",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/move-scene/sample.html",
+    "initialState": "components/move-scene/fixture.json",
+    "handoff": "components/move-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "example": "Переезды · Квартира · Студия · Офис · Объём · 24 м³ · Завершить этап",
+  "uses": [
+    "MoveRouteTrace",
+    "MoveRouteStops",
+    "MoveSlotMatrix",
+    "MovePriorityPicker",
+    "MoveDragHandle",
+    "MoveItemStepper",
+    "MoveIdentity",
+    "MoveJournal",
+    "UndoRedo"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "MoveRouteTrace",
+    "MoveRouteStops",
+    "MoveSlotMatrix",
+    "MovePriorityPicker",
+    "MoveDragHandle",
+    "MoveItemStepper",
+    "MoveIdentity",
+    "MoveJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "classes": [
+    "apart",
+    "both3",
+    "btnobj3",
+    "ico",
+    "labBox",
+    "labRow",
+    "lane3",
+    "mut3",
+    "pill3",
+    "plain",
+    "sig3",
+    "statCell",
+    "statList",
+    "suite3",
+    "uBtn",
+    "uGraph",
+    "vgroup3",
+    "work3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 9,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "obj:0"
+      },
+      "text": "Квартира Упаковка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:1"
+      },
+      "text": "Студия Перевозка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:2"
+      },
+      "text": "Офис Приёмка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "perform"
+      },
+      "text": "Завершить этап"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "revert3",
+        "disabled": true
+      },
+      "text": "Отменить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "obj:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "obj:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "obj:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "perform"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "revert3"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "MoveRouteTrace",
+      "order": 2,
+      "source": "components/move-route-trace/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveRouteStops",
+      "order": 3,
+      "source": "components/move-route-stops/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveSlotMatrix",
+      "order": 4,
+      "source": "components/move-slot-matrix/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MovePriorityPicker",
+      "order": 5,
+      "source": "components/move-priority-picker/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveDragHandle",
+      "order": 6,
+      "source": "components/move-drag-handle/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveItemStepper",
+      "order": 7,
+      "source": "components/move-item-stepper/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveIdentity",
+      "order": 8,
+      "source": "components/move-identity/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "MoveJournal",
+      "order": 9,
+      "source": "components/move-journal/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "UndoRedo",
+      "order": 10,
+      "source": "components/undo-redo/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "История и отмена",
+      "order": 11,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "delivery",
+  "transition": "origin → transit → destination → undo",
+  "checks": [
+    "Выберите объект, выполните действие «Завершить этап» и проверьте запись в истории",
+    "Отразить пройденный путь и остановить переход на конечной точке.",
+    "Последний этап блокирует дальнейшее продвижение"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

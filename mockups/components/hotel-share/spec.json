@@ -1,0 +1,173 @@
+{
+  "id": "hotel-share",
+  "name": "HotelShare",
+  "title": "Структура показателя · Гостиницы",
+  "preview": "index.html#enterprise/light/item-HotelShare",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-hotel",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите сегмент и изучите его долю · Гостиницы",
+  "parts": [
+    "Основа",
+    "CapacitySegments",
+    "ToggleGroup",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "CapacitySegments",
+    "ToggleGroup"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Гостиницы · Номер 12 · Сьют 3 · Студия 8 · Тариф · 5400 ₽ · Назначить заезд",
+    "preset": "split",
+    "label": "Тариф",
+    "options": [
+      "Номер 12",
+      "Сьют 3",
+      "Студия 8"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите сегмент и изучите его долю · Гостиницы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите сегмент и изучите его долю · Гостиницы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/hotel-share/sample.html",
+    "handoff": "components/hotel-share/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "split"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "split",
+    "Тариф",
+    [
+      "Номер 12",
+      "Сьют 3",
+      "Студия 8"
+    ]
+  ],
+  "domain": {
+    "code": "Hotel",
+    "type": "slots",
+    "name": "Гостиницы",
+    "ic": "bed",
+    "names": [
+      "Номер 12",
+      "Сьют 3",
+      "Студия 8"
+    ],
+    "stages": [
+      "Готовится",
+      "Проверено",
+      "Заселение"
+    ],
+    "measure": "Тариф",
+    "unit": "₽",
+    "base": 5400,
+    "verb": "Назначить заезд"
+  },
+  "relatedScenario": "HotelScene",
+  "compositionFamily": "split"
+}

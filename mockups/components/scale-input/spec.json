@@ -1,0 +1,162 @@
+{
+  "id": "scale-input",
+  "name": "ScaleInput",
+  "title": "Ввод по шкале",
+  "preview": "index.html#enterprise/light/item-ScaleInput",
+  "scope": "product",
+  "status": "proposed",
+  "group": "forms",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Измените величину и проверьте подпись · Коэффициент",
+  "parts": [
+    "Основа",
+    "Input",
+    "Progress",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Input",
+    "Progress"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Коэффициент · 20 · %",
+    "preset": "range",
+    "label": "Коэффициент",
+    "options": [
+      "20",
+      "%"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените величину и проверьте подпись · Коэффициент",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените величину и проверьте подпись · Коэффициент",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/scale-input/sample.html",
+    "handoff": "components/scale-input/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Input": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "range"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "range",
+    "Коэффициент",
+    [
+      "20",
+      "%"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → preview → committed",
+      "guard": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Коэффициент · 20 · %",
+      "action": "Измените величину и проверьте подпись · Коэффициент",
+      "expect": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ]
+}

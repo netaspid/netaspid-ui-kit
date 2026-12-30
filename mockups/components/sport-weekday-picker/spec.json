@@ -1,0 +1,179 @@
+{
+  "id": "sport-weekday-picker",
+  "name": "SportWeekdayPicker",
+  "title": "Повтор · Спортивные клубы",
+  "preview": "index.html#enterprise/light/item-SportWeekdayPicker",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-sport",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Повтор» · Спортивные клубы",
+  "parts": [
+    "Основа",
+    "Select",
+    "WeekdayPicker",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "WeekdayPicker"
+  ],
+  "appearsIn": [
+    "SportScene"
+  ],
+  "parameters": {
+    "example": "Спортивные клубы · Корт 1 · Корт 2 · Манеж · Тренировка · 45 мин · Записаться",
+    "preset": "special2",
+    "label": "Тренировка",
+    "options": [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Повтор» · Спортивные клубы",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Повтор» · Спортивные клубы",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sport-weekday-picker/sample.html",
+    "handoff": "components/sport-weekday-picker/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WeekdayPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special2"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special2",
+    "Тренировка",
+    [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ]
+  ],
+  "domain": {
+    "code": "Sport",
+    "type": "slots",
+    "name": "Спортивные клубы",
+    "ic": "activity",
+    "names": [
+      "Корт 1",
+      "Корт 2",
+      "Манеж"
+    ],
+    "stages": [
+      "Свободно",
+      "Подбор",
+      "Бронь"
+    ],
+    "measure": "Тренировка",
+    "unit": "мин",
+    "base": 45,
+    "verb": "Записаться"
+  },
+  "relatedScenario": "SportScene",
+  "compositionFamily": "slots/special2"
+}

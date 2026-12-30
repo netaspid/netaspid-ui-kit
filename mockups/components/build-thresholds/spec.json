@@ -1,0 +1,179 @@
+{
+  "id": "build-thresholds",
+  "name": "BuildThresholds",
+  "title": "Порог сигнала · Сборочные системы",
+  "preview": "index.html#enterprise/light/item-BuildThresholds",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-build",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Порог сигнала» · Сборочные системы",
+  "parts": [
+    "Основа",
+    "Select",
+    "Thresholds",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Thresholds"
+  ],
+  "appearsIn": [
+    "BuildScene"
+  ],
+  "parameters": {
+    "example": "Сборочные системы · Тесты · Линтер · Сборка · Время · 192 с · Отметить",
+    "preset": "special1",
+    "label": "Время",
+    "options": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Порог сигнала» · Сборочные системы",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Порог сигнала» · Сборочные системы",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/build-thresholds/sample.html",
+    "handoff": "components/build-thresholds/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Thresholds": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special1"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special1",
+    "Время",
+    [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ]
+  ],
+  "domain": {
+    "code": "Build",
+    "type": "watch",
+    "name": "Сборочные системы",
+    "ic": "terminal",
+    "names": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Время",
+    "unit": "с",
+    "base": 192,
+    "verb": "Отметить"
+  },
+  "relatedScenario": "BuildScene",
+  "compositionFamily": "watch/special1"
+}

@@ -1,0 +1,252 @@
+{
+  "id": "mega-menu",
+  "name": "MegaMenu",
+  "version": "0.3.0",
+  "title": "Мегаменю",
+  "group": "web",
+  "preview": "index.html#enterprise/light/item-MegaMenu",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Выбрать рубрику",
+  "parts": [
+    "Категории",
+    "ссылки",
+    "анонс"
+  ],
+  "parameters": {
+    "example": "Ресурсы и поддержка",
+    "fields": {
+      "sections": "Array",
+      "active": "string | object",
+      "open": "boolean"
+    }
+  },
+  "states": {
+    "sample": "Ресурсы и поддержка",
+    "boundary": "Закрытие возвращает фокус к пункту меню",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Выбрать рубрику"
+  },
+  "interaction": [
+    "Выбрать рубрику",
+    "Закрытие возвращает фокус к пункту меню"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-MegaMenu · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Закрытие возвращает фокус к пункту меню",
+  "acceptance": [
+    "На первом экране видно «Мегаменю». Пример — Ресурсы и поддержка",
+    "Выбрать рубрику",
+    "Закрытие возвращает фокус к пункту меню"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Ресурсы и поддержка",
+    "search": "MegaMenu",
+    "markup": "components/mega-menu/sample.html",
+    "cssClasses": [
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/mega-menu/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "menu",
+  "relatedScenario": "KnowledgeSite",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Категории",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "ссылки",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "анонс",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Категории": [
+      "color.text",
+      "typography.body"
+    ],
+    "ссылки": [
+      "color.text",
+      "typography.body"
+    ],
+    "анонс": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "1"
+    },
+    {
+      "event": "navigate",
+      "target": "#enterprise/light/item-KnowledgeSite"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Выбрать рубрику",
+      "guard": "Закрытие возвращает фокус к пункту меню"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-MegaMenu",
+      "markup": "components/mega-menu/sample.html",
+      "density": "regular",
+      "title": "Ресурсы и поддержка"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "#enterprise/light/item-KnowledgeSite"
+      }
+    },
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "#enterprise/light/item-KnowledgeSite"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Ресурсы и поддержка",
+      "action": "Выбрать рубрику",
+      "check": "Закрытие возвращает фокус к пункту меню"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Категории, ссылки, анонс"
+    }
+  ]
+}

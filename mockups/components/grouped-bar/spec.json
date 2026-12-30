@@ -1,0 +1,199 @@
+{
+  "id": "grouped-bar",
+  "name": "GroupedBar",
+  "version": "0.3.0",
+  "title": "Группы столбцов",
+  "group": "charts",
+  "preview": "index.html#enterprise/light/item-GroupedBar",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сравните узлы за один интервал",
+  "parts": [
+    "Группы",
+    "столбцы",
+    "легенда"
+  ],
+  "parameters": {
+    "example": "Узлы A и B"
+  },
+  "states": {
+    "sample": "Узлы A и B",
+    "boundary": "Группы имеют одинаковую ширину"
+  },
+  "interaction": [
+    "Сравните узлы за один интервал",
+    "Группы имеют одинаковую ширину"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сравниваемые значения используют согласованные единицы и единую область масштаба.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-GroupedBar · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Группы имеют одинаковую ширину",
+  "acceptance": [
+    "При открытии карточки «Группы столбцов» воспроизводится пример «Узлы A и B».",
+    "Группы имеют одинаковую ширину",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Узлы A и B",
+    "search": "GroupedBar",
+    "markup": "components/grouped-bar/sample.html",
+    "cssClasses": [
+      "chartBox",
+      "large",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLegend"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(GroupedBar)",
+    "handoff": "components/grouped-bar/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Группы",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "столбцы",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "легенда",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Группы": [
+      "color.text",
+      "typography.body"
+    ],
+    "столбцы": [
+      "color.text",
+      "typography.body"
+    ],
+    "легенда": [
+      "color.muted",
+      "typography.caption"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сравните узлы за один интервал",
+      "guard": "Группы имеют одинаковую ширину"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-GroupedBar",
+      "markup": "components/grouped-bar/sample.html",
+      "density": "regular",
+      "title": "Узлы A и B"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "Узлы A и B",
+      "action": "Сравните узлы за один интервал",
+      "check": "Группы имеют одинаковую ширину"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Группы, столбцы, легенда"
+    }
+  ]
+}

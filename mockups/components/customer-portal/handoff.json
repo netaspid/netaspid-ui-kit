@@ -1,0 +1,315 @@
+{
+  "name": "CustomerPortal",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/customer-portal/sample.html",
+    "handoff": "components/customer-portal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "example": "Заказ № 304 · Мой кабинет",
+  "uses": [
+    "Sparkline",
+    "SegmentedControl",
+    "InvoiceStatus",
+    "CreditBalance",
+    "PaymentPicker"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат",
+    "InvoiceStatus",
+    "CreditBalance",
+    "PaymentPicker"
+  ],
+  "classes": [
+    "big3",
+    "both3",
+    "bt3",
+    "field3",
+    "fullScreen3",
+    "ico",
+    "in3",
+    "kind-choice",
+    "kind-ring",
+    "kind-sheet",
+    "kind-steps",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "layout3",
+    "meter3",
+    "mini3",
+    "module3",
+    "mut3",
+    "option3",
+    "pill3",
+    "scene",
+    "screen3",
+    "sig3",
+    "solid3",
+    "sq3",
+    "stage",
+    "steps3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 8,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Новые\",\"В пути\",\"Архив\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Заказы · Новые",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Новые"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "1 Создан"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "2 Отправлен"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "3 Оплачен"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:-1",
+        "aria-label": "Назад",
+        "title": "Назад",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1"
+      },
+      "text": "Дальше"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "data-val3": "r",
+        "type": "range",
+        "aria-label": "Остаток",
+        "value": "58",
+        "min": "0",
+        "max": "100"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "К Картой"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "Пп При получении"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "i:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "i:1"
+    },
+    {
+      "trigger": "input/change",
+      "control": 6,
+      "command": "r"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "i:1"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "order": 2,
+      "source": "components/sparkline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "order": 3,
+      "source": "components/segmented-control/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "InvoiceStatus",
+      "order": 5,
+      "source": "components/invoice-status/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "CreditBalance",
+      "order": 6,
+      "source": "components/credit-balance/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "PaymentPicker",
+      "order": 7,
+      "source": "components/payment-picker/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Откройте весь экран и проверьте его блоки · Мой кабинет",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

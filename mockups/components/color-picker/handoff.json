@@ -1,0 +1,112 @@
+{
+  "name": "ColorPicker",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Акцент темы",
+    "search": "ColorPicker",
+    "markup": "components/color-picker/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'ColorPicker'",
+    "handoff": "components/color-picker/handoff.json"
+  },
+  "example": "Акцент темы",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Цветовой образец",
+    "код HEX"
+  ],
+  "classes": [
+    "large",
+    "scene",
+    "stage",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "type": "color",
+        "value": "#145BFA",
+        "data-ctrl": "color"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "color"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Цветовой образец",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "код HEX",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Выберите цвет для образца",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Изменение не перезаписывает палитру"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

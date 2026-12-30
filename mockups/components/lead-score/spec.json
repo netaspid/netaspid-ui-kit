@@ -1,0 +1,211 @@
+{
+  "id": "lead-score",
+  "name": "LeadScore",
+  "version": "0.3.0",
+  "title": "Оценка интереса",
+  "group": "crm",
+  "preview": "index.html#enterprise/light/item-LeadScore",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Посмотреть причины оценки",
+  "parts": [
+    "Баллы",
+    "градация",
+    "факторы"
+  ],
+  "parameters": {
+    "example": "78 из 100",
+    "fields": {
+      "score": "number",
+      "maximum": "number",
+      "reasons": "Array"
+    }
+  },
+  "states": {
+    "sample": "78 из 100",
+    "boundary": "При недостатке данных балл отсутствует",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Посмотреть причины оценки"
+  },
+  "interaction": [
+    "Посмотреть причины оценки",
+    "При недостатке данных балл отсутствует"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-LeadScore · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Порядок чтения следует составу. У полей есть метки, у значков подпись. Графики требуют текстового эквивалента."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "При недостатке данных балл отсутствует",
+  "acceptance": [
+    "На первом экране видно «Оценка интереса». Пример — 78 из 100",
+    "Посмотреть причины оценки",
+    "При недостатке данных балл отсутствует"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "78 из 100",
+    "search": "LeadScore",
+    "markup": "components/lead-score/sample.html",
+    "cssClasses": [
+      "domainD",
+      "good",
+      "labRow",
+      "large",
+      "neutral",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/lead-score/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "target",
+  "relatedScenario": "SalesDesk",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Баллы",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "градация",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "факторы",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Баллы": [
+      "color.text",
+      "typography.body"
+    ],
+    "градация": [
+      "color.text",
+      "typography.body"
+    ],
+    "факторы": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Посмотреть причины оценки",
+      "guard": "При недостатке данных балл отсутствует"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-LeadScore",
+      "markup": "components/lead-score/sample.html",
+      "density": "regular",
+      "title": "78 из 100"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "78 из 100",
+      "action": "Посмотреть причины оценки",
+      "check": "При недостатке данных балл отсутствует"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Баллы, градация, факторы"
+    }
+  ]
+}

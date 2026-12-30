@@ -1,0 +1,173 @@
+{
+  "id": "museum-share",
+  "name": "MuseumShare",
+  "title": "Структура показателя · Музейные фонды",
+  "preview": "index.html#enterprise/light/item-MuseumShare",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-museum",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите сегмент и изучите его долю · Музейные фонды",
+  "parts": [
+    "Основа",
+    "CapacitySegments",
+    "ToggleGroup",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "CapacitySegments",
+    "ToggleGroup"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Музейные фонды · Эскиз · Скульптура · Фотография · Предметы · 26 ед. · Принять",
+    "preset": "split",
+    "label": "Предметы",
+    "options": [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите сегмент и изучите его долю · Музейные фонды",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите сегмент и изучите его долю · Музейные фонды",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/museum-share/sample.html",
+    "handoff": "components/museum-share/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "split"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "split",
+    "Предметы",
+    [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ]
+  ],
+  "domain": {
+    "code": "Museum",
+    "type": "review",
+    "name": "Музейные фонды",
+    "ic": "building",
+    "names": [
+      "Эскиз",
+      "Скульптура",
+      "Фотография"
+    ],
+    "stages": [
+      "Приём",
+      "Описание",
+      "В фонде"
+    ],
+    "measure": "Предметы",
+    "unit": "ед.",
+    "base": 26,
+    "verb": "Принять"
+  },
+  "relatedScenario": "MuseumScene",
+  "compositionFamily": "split"
+}

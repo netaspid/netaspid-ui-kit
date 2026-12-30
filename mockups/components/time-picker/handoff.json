@@ -1,0 +1,125 @@
+{
+  "name": "TimePicker",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "14:30",
+    "search": "TimePicker",
+    "markup": "components/time-picker/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'TimePicker'",
+    "handoff": "components/time-picker/handoff.json"
+  },
+  "example": "14:30",
+  "uses": [
+    "Field"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Часы",
+    "минуты",
+    "подпись"
+  ],
+  "classes": [
+    "formLbl",
+    "large",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "type": "time",
+        "value": "14:30"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "time"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Часы",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "минуты",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "подпись",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Укажите время выполнения",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Действуют границы суток"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

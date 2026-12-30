@@ -1,0 +1,173 @@
+{
+  "id": "cloud-selection-total",
+  "name": "CloudSelectionTotal",
+  "title": "Итог выборки · Облачные ресурсы",
+  "preview": "index.html#enterprise/light/item-CloudSelectionTotal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-cloud",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Измените выбор и проверьте сумму · Облачные ресурсы",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "CapacitySegments",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "CapacitySegments"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Облачные ресурсы · Аналитика · API · Архив · Память · 128 ГБ · Выделить",
+    "preset": "sum",
+    "label": "Память",
+    "options": [
+      "Аналитика",
+      "API",
+      "Архив"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените выбор и проверьте сумму · Облачные ресурсы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените выбор и проверьте сумму · Облачные ресурсы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/cloud-selection-total/sample.html",
+    "handoff": "components/cloud-selection-total/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "sum"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "sum",
+    "Память",
+    [
+      "Аналитика",
+      "API",
+      "Архив"
+    ]
+  ],
+  "domain": {
+    "code": "Cloud",
+    "type": "quota",
+    "name": "Облачные ресурсы",
+    "ic": "cloud",
+    "names": [
+      "Аналитика",
+      "API",
+      "Архив"
+    ],
+    "stages": [
+      "План",
+      "Бронь",
+      "Назначено"
+    ],
+    "measure": "Память",
+    "unit": "ГБ",
+    "base": 128,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "CloudScene",
+  "compositionFamily": "sum"
+}

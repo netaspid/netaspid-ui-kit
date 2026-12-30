@@ -1,0 +1,247 @@
+{
+  "id": "article-card",
+  "name": "ArticleCard",
+  "version": "0.3.0",
+  "title": "Карточка статьи",
+  "group": "web",
+  "preview": "index.html#enterprise/light/item-ArticleCard",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Оценить тему и время чтения",
+  "parts": [
+    "Обложка",
+    "рубрика",
+    "заголовок",
+    "время"
+  ],
+  "parameters": {
+    "example": "Сети без простоев",
+    "fields": {
+      "article": "string | object",
+      "readingTime": "number",
+      "category": "string | object"
+    }
+  },
+  "states": {
+    "sample": "Сети без простоев",
+    "boundary": "Длинное название переносится на новую строку",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Оценить тему и время чтения"
+  },
+  "interaction": [
+    "Оценить тему и время чтения",
+    "Длинное название переносится на новую строку"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-ArticleCard · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Длинное название переносится на новую строку",
+  "acceptance": [
+    "На первом экране видно «Карточка статьи». Пример — Сети без простоев",
+    "Оценить тему и время чтения",
+    "Длинное название переносится на новую строку"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Сети без простоев",
+    "search": "ArticleCard",
+    "markup": "components/article-card/sample.html",
+    "cssClasses": [
+      "apart",
+      "domainD",
+      "figD",
+      "ico",
+      "labRow",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/article-card/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "KnowledgeSite"
+  ],
+  "icon": "article",
+  "relatedScenario": "KnowledgeSite",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Обложка",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "рубрика",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "заголовок",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "время",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Обложка": [
+      "color.text",
+      "typography.body"
+    ],
+    "рубрика": [
+      "color.text",
+      "typography.body"
+    ],
+    "заголовок": [
+      "color.text",
+      "typography.body"
+    ],
+    "время": [
+      "color.text",
+      "typography.data"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "navigate",
+      "target": "#enterprise/light/item-KnowledgeSite"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Оценить тему и время чтения",
+      "guard": "Длинное название переносится на новую строку"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-ArticleCard",
+      "markup": "components/article-card/sample.html",
+      "density": "regular",
+      "title": "Сети без простоев"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "#enterprise/light/item-KnowledgeSite"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Сети без простоев",
+      "action": "Оценить тему и время чтения",
+      "check": "Длинное название переносится на новую строку"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Обложка, рубрика, заголовок, время"
+    }
+  ]
+}

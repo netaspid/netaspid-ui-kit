@@ -1,0 +1,185 @@
+{
+  "id": "policy-status-action",
+  "name": "PolicyStatusAction",
+  "title": "Действие со статусом · Страхование",
+  "preview": "index.html#enterprise/light/item-PolicyStatusAction",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-policy",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Примените действие и верните статус · Страхование",
+  "parts": [
+    "Основа",
+    "Select",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Страхование · Полис 12 · Полис 50 · Полис 80 · Стоимость · 8200 ₽ · Согласовать",
+    "preset": "action",
+    "label": "Стоимость",
+    "options": [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Примените действие и верните статус · Страхование",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Примените действие и верните статус · Страхование",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/policy-status-action/sample.html",
+    "handoff": "components/policy-status-action/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "action"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "action",
+    "Стоимость",
+    [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ]
+  ],
+  "domain": {
+    "code": "Policy",
+    "type": "review",
+    "name": "Страхование",
+    "ic": "shield",
+    "names": [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ],
+    "stages": [
+      "Заявка",
+      "Проверка",
+      "Принято"
+    ],
+    "measure": "Стоимость",
+    "unit": "₽",
+    "base": 8200,
+    "verb": "Согласовать"
+  },
+  "relatedScenario": "PolicyScene",
+  "compositionFamily": "action"
+}

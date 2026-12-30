@@ -1,0 +1,173 @@
+{
+  "id": "repair-share",
+  "name": "RepairShare",
+  "title": "Структура показателя · Ремонт техники",
+  "preview": "index.html#enterprise/light/item-RepairShare",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-repair",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите сегмент и изучите его долю · Ремонт техники",
+  "parts": [
+    "Основа",
+    "CapacitySegments",
+    "ToggleGroup",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "CapacitySegments",
+    "ToggleGroup"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Ремонт техники · Ноутбук · Планшет · Монитор · Трудозатраты · 4 ч · Передать",
+    "preset": "split",
+    "label": "Трудозатраты",
+    "options": [
+      "Ноутбук",
+      "Планшет",
+      "Монитор"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите сегмент и изучите его долю · Ремонт техники",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите сегмент и изучите его долю · Ремонт техники",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/repair-share/sample.html",
+    "handoff": "components/repair-share/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "split"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "split",
+    "Трудозатраты",
+    [
+      "Ноутбук",
+      "Планшет",
+      "Монитор"
+    ]
+  ],
+  "domain": {
+    "code": "Repair",
+    "type": "flow",
+    "name": "Ремонт техники",
+    "ic": "maintenance",
+    "names": [
+      "Ноутбук",
+      "Планшет",
+      "Монитор"
+    ],
+    "stages": [
+      "Осмотр",
+      "Ремонт",
+      "Выдача"
+    ],
+    "measure": "Трудозатраты",
+    "unit": "ч",
+    "base": 4,
+    "verb": "Передать"
+  },
+  "relatedScenario": "RepairScene",
+  "compositionFamily": "split"
+}

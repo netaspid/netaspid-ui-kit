@@ -1,0 +1,252 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "version": "0.3.0",
+  "title": "Вкладки",
+  "group": "navigation",
+  "preview": "index.html#enterprise/light/item-Tabs",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Переключите вкладки",
+  "parts": [
+    "Вкладка",
+    "индикатор",
+    "содержимое"
+  ],
+  "parameters": {
+    "example": "Обзор, Метрики, События"
+  },
+  "states": {
+    "sample": "Обзор, Метрики, События",
+    "boundary": "У каждой вкладки своё содержимое",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Переключите вкладки"
+  },
+  "interaction": [
+    "Переключите вкладки",
+    "У каждой вкладки своё содержимое"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сохранять текущий раздел при изменении оформления.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Tabs · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border",
+    "color.success",
+    "color.warning",
+    "color.danger",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "У каждой вкладки своё содержимое",
+  "acceptance": [
+    "При открытии карточки «Вкладки» воспроизводится пример «Обзор, Метрики, События».",
+    "У каждой вкладки своё содержимое",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Обзор, Метрики, События",
+    "search": "Tabs",
+    "markup": "components/tabs/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uSeg",
+      "uTabs"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Tabs'",
+    "handoff": "components/tabs/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "Details"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Вкладка",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "индикатор",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "содержимое",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Вкладка": [
+      "color.text",
+      "typography.body"
+    ],
+    "индикатор": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ],
+    "содержимое": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "tabitem"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Переключите вкладки",
+      "guard": "У каждой вкладки своё содержимое"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Tabs",
+      "markup": "components/tabs/sample.html",
+      "density": "regular",
+      "title": "Обзор, Метрики, События"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "tabitem",
+        "data-index": "0",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "tabitem",
+        "data-index": "1",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "tabitem",
+        "data-index": "2",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Обзор, Метрики, События",
+      "action": "Переключите вкладки",
+      "check": "У каждой вкладки своё содержимое"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Вкладка, индикатор, содержимое"
+    }
+  ],
+  "uses": [
+    "Button"
+  ]
+}

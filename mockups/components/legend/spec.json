@@ -1,0 +1,323 @@
+{
+  "id": "legend",
+  "name": "Legend",
+  "version": "0.3.0",
+  "title": "Легенда",
+  "group": "charts",
+  "preview": "index.html#enterprise/light/item-Legend",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Скройте или верните ряд",
+  "parts": [
+    "Метки рядов",
+    "линии"
+  ],
+  "parameters": {
+    "example": "Чтение и запись"
+  },
+  "states": {
+    "sample": "Чтение и запись",
+    "boundary": "Один ряд остаётся видимым",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Скройте или верните ряд"
+  },
+  "interaction": [
+    "Скройте или верните ряд",
+    "Один ряд остаётся видимым"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сравниваемые значения используют согласованные единицы и единую область масштаба.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Legend · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Один ряд остаётся видимым",
+  "acceptance": [
+    "При открытии карточки «Легенда» воспроизводится пример «Чтение и запись».",
+    "Один ряд остаётся видимым",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Чтение и запись",
+    "search": "Legend",
+    "markup": "components/legend/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLegend",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Legend)",
+    "handoff": "components/legend/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "TimeSeries",
+    "Radar",
+    "PolarArea",
+    "RadialBar",
+    "Sunburst",
+    "Chord",
+    "RoseWind",
+    "CircularProgress",
+    "SemiDonut",
+    "Waffle",
+    "CalendarHeatmap",
+    "DotMatrix",
+    "UnitChart",
+    "Hexbin",
+    "CorrelationMatrix",
+    "ConfusionMatrix",
+    "Marimekko",
+    "Streamgraph",
+    "Ridgeline",
+    "ViolinPlot",
+    "DensityCurve",
+    "ConfidenceBand",
+    "ForecastFan",
+    "StepChart",
+    "Lollipop",
+    "Dumbbell",
+    "BumpChart",
+    "SlopeChart",
+    "ConnectedScatter",
+    "ParallelCoordinates",
+    "BulletChart",
+    "FunnelChart",
+    "Pyramid",
+    "PopulationMirror",
+    "DivergingBar",
+    "RangeBars",
+    "ParetoChart",
+    "MosaicPlot",
+    "GanttChart",
+    "SwimlaneChart",
+    "OHLC",
+    "DepthChart",
+    "SparkBars",
+    "WinLoss",
+    "HorizonChart",
+    "CyclePlot",
+    "CumulativeFlow",
+    "ControlChart",
+    "ErrorBars",
+    "DistributionStrip",
+    "EventRaster"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Метки рядов",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "линии",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Метки рядов": [
+      "color.text",
+      "typography.body"
+    ],
+    "линии": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "series"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-series]",
+      "key": "a"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-series]",
+      "key": "b"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "unzoom"
+    },
+    {
+      "event": "pointer/keyboard",
+      "selector": "[data-plot]",
+      "key": "Legend"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Скройте или верните ряд",
+      "guard": "Один ряд остаётся видимым"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Legend",
+      "markup": "components/legend/sample.html",
+      "density": "regular",
+      "title": "Чтение и запись"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "series",
+        "data-series": "a",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "series",
+        "data-series": "b",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "hidden": true,
+        "data-act": "unzoom"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Legend · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Legend"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Чтение и запись",
+      "action": "Скройте или верните ряд",
+      "check": "Один ряд остаётся видимым"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Метки рядов, линии"
+    }
+  ]
+}

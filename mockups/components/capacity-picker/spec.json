@@ -1,0 +1,154 @@
+{
+  "id": "capacity-picker",
+  "name": "CapacityPicker",
+  "title": "Вместимость",
+  "preview": "index.html#enterprise/light/item-CapacityPicker",
+  "scope": "product",
+  "status": "proposed",
+  "group": "patterns",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Измените значение и проверьте крайние положения · Гостей",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "IconButton"
+  ],
+  "appearsIn": [
+    "BookingPage"
+  ],
+  "parameters": {
+    "example": "Гостей · users",
+    "preset": "qty",
+    "label": "Гостей",
+    "options": [
+      "users"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените значение и проверьте крайние положения · Гостей",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените значение и проверьте крайние положения · Гостей",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/capacity-picker/sample.html",
+    "handoff": "components/capacity-picker/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "qty"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "qty",
+    "Гостей",
+    [
+      "users"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "default → focused → pressed → result",
+      "guard": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Гостей · users",
+      "action": "Измените значение и проверьте крайние положения · Гостей",
+      "expect": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ]
+}

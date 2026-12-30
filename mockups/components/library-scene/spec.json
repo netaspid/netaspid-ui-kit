@@ -1,0 +1,238 @@
+{
+  "id": "library-scene",
+  "name": "LibraryScene",
+  "title": "Выдача из фонда",
+  "preview": "index.html#enterprise/light/item-LibraryScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Выдать» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "LibraryQuantityStepper",
+    "LibraryPercentInput",
+    "LibraryRangeSlider",
+    "LibraryCapacitySegments",
+    "LibraryFanSpeed",
+    "LibraryChoiceCards",
+    "LibraryIdentity",
+    "LibraryJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "LibraryQuantityStepper",
+    "LibraryPercentInput",
+    "LibraryRangeSlider",
+    "LibraryCapacitySegments",
+    "LibraryFanSpeed",
+    "LibraryChoiceCards",
+    "LibraryIdentity",
+    "LibraryJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Библиотека · Проза · История · Наука · Тираж · 45 экз. · Выдать",
+    "preset": "quota",
+    "label": "Библиотека",
+    "options": [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Выдать» и проверьте запись в истории",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Проверить нулевой остаток и превышение доступного объёма",
+  "acceptance": [
+    "Выберите объект, выполните действие «Выдать» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/library-scene/sample.html",
+    "initialState": "components/library-scene/fixture.json",
+    "handoff": "components/library-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "LibraryQuantityStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryPercentInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryRangeSlider": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryCapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryFanSpeed": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryChoiceCards": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LibraryJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quota"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Library",
+    "type": "quota",
+    "name": "Библиотека",
+    "ic": "book",
+    "names": [
+      "Проза",
+      "История",
+      "Наука"
+    ],
+    "stages": [
+      "В фонде",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Тираж",
+    "unit": "экз.",
+    "base": 45,
+    "verb": "Выдать"
+  },
+  "icon": "book",
+  "stateTransitions": [
+    {
+      "path": "free → requested → reserved → undo",
+      "guard": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Библиотека · Проза · История · Наука · Тираж · 45 экз. · Выдать",
+      "action": "Выберите объект, выполните действие «Выдать» и проверьте запись в истории",
+      "expect": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ]
+}

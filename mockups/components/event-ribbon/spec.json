@@ -1,0 +1,232 @@
+{
+  "id": "event-ribbon",
+  "name": "EventRibbon",
+  "version": "0.3.0",
+  "title": "Лента состояний",
+  "group": "patterns",
+  "preview": "index.html#enterprise/light/item-EventRibbon",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сопоставить период проблем с рабочим временем",
+  "parts": [
+    "Интервал",
+    "фаза",
+    "длительность",
+    "легенда"
+  ],
+  "parameters": {
+    "example": "09–15 ч · деградация",
+    "fields": {
+      "period": "Range",
+      "intervals": "Phase[]"
+    }
+  },
+  "states": {
+    "sample": "09–15 ч · деградация",
+    "boundary": "Пробел данных обозначен самостоятельным сегментом",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Сопоставить период проблем с рабочим временем"
+  },
+  "interaction": [
+    "Сопоставить период проблем с рабочим временем",
+    "Пробел данных обозначен самостоятельным сегментом"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-EventRibbon · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.muted",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Пробел данных обозначен самостоятельным сегментом",
+  "acceptance": [
+    "09–15 ч · деградация",
+    "Сопоставить период проблем с рабочим временем",
+    "Пробел данных обозначен самостоятельным сегментом"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "09–15 ч · деградация",
+    "search": "EventRibbon",
+    "markup": "components/event-ribbon/sample.html",
+    "cssClasses": [
+      "apart",
+      "labRow",
+      "labTape",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLegend"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/event-ribbon/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "IncidentReview",
+    "AirEventRibbon",
+    "GridEventRibbon",
+    "AgroEventRibbon",
+    "WaterEventRibbon",
+    "StreamEventRibbon",
+    "BuildEventRibbon",
+    "TowerEventRibbon",
+    "ParkingEventRibbon",
+    "SolarEventRibbon",
+    "RobotEventRibbon"
+  ],
+  "icon": "timeline",
+  "uses": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Интервал",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "фаза",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "длительность",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "легенда",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Интервал": [
+      "color.text",
+      "typography.body"
+    ],
+    "фаза": [
+      "color.text",
+      "typography.body"
+    ],
+    "длительность": [
+      "color.text",
+      "typography.body"
+    ],
+    "легенда": [
+      "color.muted",
+      "typography.caption"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Сопоставить период проблем с рабочим временем",
+      "guard": "Пробел данных обозначен самостоятельным сегментом"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-EventRibbon",
+      "markup": "components/event-ribbon/sample.html",
+      "density": "regular",
+      "title": "09–15 ч · деградация"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "09–15 ч · деградация",
+      "action": "Сопоставить период проблем с рабочим временем",
+      "check": "Пробел данных обозначен самостоятельным сегментом"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Интервал, фаза, длительность, легенда"
+    }
+  ]
+}

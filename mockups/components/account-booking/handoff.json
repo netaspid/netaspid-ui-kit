@@ -1,0 +1,216 @@
+{
+  "name": "AccountBooking",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/account-booking/sample.html",
+    "handoff": "components/account-booking/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Банковские продукты · Расходы · Покупки · Сервисы · Лимит · 60 тыс. ₽ · Применить",
+  "uses": [
+    "Select",
+    "TimeSlots",
+    "ToggleButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "TimeSlots",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "frame3",
+    "ico",
+    "kind-plan",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "solid3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Расходы\",\"Покупки\",\"Сервисы\"]",
+        "data-notes3": "[\"ACC–407 · Запрос\",\"ACC–408 · Проверка\",\"ACC–409 · Задано\"]",
+        "data-sel3": "0",
+        "aria-label": "Банковские продукты · Расходы",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Расходы ACC–407 · Запрос"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "k",
+        "data-opts3": "[\"09:00\",\"10:30\",\"12:00\",\"14:00\",\"16:30\",\"18:00\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Начало · 09:00",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "09:00"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "x"
+      },
+      "text": "Применить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 1,
+      "command": "k"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "x"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "TimeSlots",
+      "order": 3,
+      "source": "components/time-slots/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ToggleButton",
+      "order": 4,
+      "source": "components/toggle-button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите время и запланируйте действие · Банковские продукты",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Account",
+    "type": "quota",
+    "name": "Банковские продукты",
+    "ic": "card",
+    "names": [
+      "Расходы",
+      "Покупки",
+      "Сервисы"
+    ],
+    "stages": [
+      "Запрос",
+      "Проверка",
+      "Задано"
+    ],
+    "measure": "Лимит",
+    "unit": "тыс. ₽",
+    "base": 60,
+    "verb": "Применить"
+  }
+}

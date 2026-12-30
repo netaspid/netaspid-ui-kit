@@ -1,0 +1,250 @@
+{
+  "name": "PipelineMonitor",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Сборка №184 · 5 этапов",
+    "search": "PipelineMonitor",
+    "markup": "components/pipeline-monitor/sample.html",
+    "cssClasses": [
+      "apart",
+      "bad",
+      "good",
+      "ico",
+      "jobL",
+      "jobsL",
+      "labBox",
+      "labRow",
+      "labScroll",
+      "logL",
+      "neutral",
+      "uBtn",
+      "uLine",
+      "uMeter",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/pipeline-monitor/fixture.json",
+    "dependencies": [
+      "components/step-graph/spec.json",
+      "components/log-viewer/spec.json",
+      "components/status/spec.json",
+      "components/button/spec.json"
+    ],
+    "handoff": "components/pipeline-monitor/handoff.json"
+  },
+  "example": "Сборка №184 · 5 этапов",
+  "uses": [
+    "StepGraph",
+    "LogViewer",
+    "Status",
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Этапы",
+    "развилка",
+    "журналы",
+    "условие запуска",
+    "повтор"
+  ],
+  "classes": [
+    "apart",
+    "bad",
+    "good",
+    "ico",
+    "jobL",
+    "jobsL",
+    "labBox",
+    "labRow",
+    "labScroll",
+    "logL",
+    "neutral",
+    "uBtn",
+    "uLine",
+    "uMeter",
+    "uchip",
+    "warn"
+  ],
+  "cssInline": [
+    "--hi"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "select:0"
+      },
+      "text": "Сборка Готово"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "select:1"
+      },
+      "text": "Тесты Ошибка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "select:2"
+      },
+      "text": "Анализ Готово"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "select:3"
+      },
+      "text": "Упаковка Ожидание"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "select:4"
+      },
+      "text": "Выпуск Ожидание"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "run"
+      },
+      "text": "Повторить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "select:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "select:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "select:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "select:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "select:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "run"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Этапы",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "развилка",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "журналы",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "условие запуска",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "повтор",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Откройте блокирующий этап, повторите его и завершите выпуск",
+    "Зависимые этапы ждут успешного завершения обеих веток",
+    "Зависимые этапы ждут успешного завершения обеих веток"
+  ],
+  "focus": [
+    "У каждого узла есть текстовый эквивалент состояния. Enter открывает журнал узла."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "policy-signal",
+  "name": "PolicySignal",
+  "title": "Аналитическая панель · Страхование",
+  "preview": "index.html#enterprise/light/item-PolicySignal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-policy",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте интервал и отклонения · Страхование",
+  "parts": [
+    "Основа",
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Страхование · Полис 12 · Полис 50 · Полис 80 · Стоимость · 8200 ₽ · Согласовать",
+    "preset": "trend",
+    "label": "Стоимость",
+    "options": [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Сопоставьте интервал и отклонения · Страхование",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Сопоставьте интервал и отклонения · Страхование",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/policy-signal/sample.html",
+    "handoff": "components/policy-signal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ConfidenceBand": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ControlChart": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SparkBars": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "trend"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "trend",
+    "Стоимость",
+    [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ]
+  ],
+  "domain": {
+    "code": "Policy",
+    "type": "review",
+    "name": "Страхование",
+    "ic": "shield",
+    "names": [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ],
+    "stages": [
+      "Заявка",
+      "Проверка",
+      "Принято"
+    ],
+    "measure": "Стоимость",
+    "unit": "₽",
+    "base": 8200,
+    "verb": "Согласовать"
+  },
+  "relatedScenario": "PolicyScene",
+  "compositionFamily": "trend"
+}

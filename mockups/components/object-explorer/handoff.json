@@ -1,0 +1,502 @@
+{
+  "name": "ObjectExplorer",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "6 пулов · NVMe-01",
+    "search": "ObjectExplorer",
+    "markup": "components/object-explorer/sample.html",
+    "cssClasses": [
+      "apart",
+      "good",
+      "ico",
+      "labBox",
+      "labRow",
+      "labScroll",
+      "labSplit",
+      "labTabs",
+      "labTape",
+      "markL",
+      "neutral",
+      "pickL",
+      "poolFill",
+      "ruleL",
+      "statCell",
+      "statList",
+      "tableBox",
+      "uBtn",
+      "uLegend",
+      "uLine",
+      "uMeter",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/object-explorer/fixture.json",
+    "dependencies": [
+      "components/data-grid/spec.json",
+      "components/metric-token/spec.json",
+      "components/capacity-segments/spec.json",
+      "components/compare-table/spec.json",
+      "components/property-grid/spec.json",
+      "components/activity-feed/spec.json",
+      "components/time-series/spec.json",
+      "components/confirmation/spec.json"
+    ],
+    "handoff": "components/object-explorer/handoff.json"
+  },
+  "example": "6 пулов · NVMe-01",
+  "uses": [
+    "DataGrid",
+    "MetricToken",
+    "CapacitySegments",
+    "CompareTable",
+    "PropertyGrid",
+    "ActivityFeed",
+    "TimeSeries",
+    "Confirmation"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Реестр пулов",
+    "сводные показатели",
+    "действия",
+    "связанные тома",
+    "нагрузка",
+    "сравнение"
+  ],
+  "classes": [
+    "apart",
+    "good",
+    "ico",
+    "labBox",
+    "labRow",
+    "labScroll",
+    "labSplit",
+    "labTabs",
+    "labTape",
+    "markL",
+    "neutral",
+    "pickL",
+    "poolFill",
+    "ruleL",
+    "statCell",
+    "statList",
+    "tableBox",
+    "uBtn",
+    "uLegend",
+    "uLine",
+    "uMeter",
+    "uchip",
+    "warn"
+  ],
+  "cssInline": [
+    "--hi",
+    "--lineA",
+    "--lineB",
+    "--lineC"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "svgCount": 9,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "view:0"
+      },
+      "text": "Рядом"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:1"
+      },
+      "text": "В столбец"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:2"
+      },
+      "text": "Сравнение"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить NVMe-01",
+        "aria-pressed": "true",
+        "data-lab": "mark:0"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "pick:0"
+      },
+      "text": "NVMe-01"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить Flash-02",
+        "aria-pressed": "true",
+        "data-lab": "mark:1"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:1"
+      },
+      "text": "Flash-02"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить Archive-A",
+        "aria-pressed": "false",
+        "data-lab": "mark:2"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:2"
+      },
+      "text": "Archive-A"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить Backup-B",
+        "aria-pressed": "false",
+        "data-lab": "mark:3"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:3"
+      },
+      "text": "Backup-B"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить ERP-east",
+        "aria-pressed": "false",
+        "data-lab": "mark:4"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:4"
+      },
+      "text": "ERP-east"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-label": "Сравнить Media",
+        "aria-pressed": "false",
+        "data-lab": "mark:5"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:5"
+      },
+      "text": "Media"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "newvol"
+      },
+      "text": "Создать том"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "tab:0"
+      },
+      "text": "Сводка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:1"
+      },
+      "text": "Тома"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:2"
+      },
+      "text": "IOPS"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:3"
+      },
+      "text": "События"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:4"
+      },
+      "text": "Свойства"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "view:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "view:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "view:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "mark:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "pick:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "mark:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "pick:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "mark:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "pick:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "mark:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "pick:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "mark:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 12,
+      "command": "pick:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 13,
+      "command": "mark:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 14,
+      "command": "pick:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 15,
+      "command": "newvol"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 16,
+      "command": "tab:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 17,
+      "command": "tab:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 18,
+      "command": "tab:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 19,
+      "command": "tab:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 20,
+      "command": "tab:4"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Реестр пулов",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "сводные показатели",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "действия",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    },
+    {
+      "name": "связанные тома",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "нагрузка",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "сравнение",
+      "order": 6,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Выберите строку и создайте том в пределах доступного объёма",
+    "При превышении лимита объём и число томов не изменяются",
+    "При превышении лимита объём и число томов не изменяются"
+  ],
+  "focus": [
+    "Ctrl или ⌘ добавляет к сравнению, Shift выбирает интервал. Доступна отдельная отметка каждой строки."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

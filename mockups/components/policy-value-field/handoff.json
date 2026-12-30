@@ -1,0 +1,162 @@
+{
+  "name": "PolicyValueField",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/policy-value-field/sample.html",
+    "handoff": "components/policy-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Страхование · Полис 12 · Полис 50 · Полис 80 · Стоимость · 8200 ₽ · Согласовать",
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "in3",
+    "kind-unit",
+    "kit3",
+    "large",
+    "meter3",
+    "mut3",
+    "pill3",
+    "scene",
+    "stage",
+    "unit3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "data-val3": "sum",
+        "type": "number",
+        "aria-label": "Стоимость",
+        "value": "8200",
+        "min": "0",
+        "max": "9999999",
+        "step": "1"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "sum"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "UnitInput",
+      "order": 2,
+      "source": "components/unit-input/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "NumericDelta",
+      "order": 3,
+      "source": "components/numeric-delta/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "number",
+  "transition": "pristine → editing → validated → committed",
+  "checks": [
+    "Задайте значение и сравните с исходным · Страхование",
+    "Удерживать единицу измерения у значения. В продукте отделить временную пустую строку от нуля и отрицательного числа.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Policy",
+    "type": "review",
+    "name": "Страхование",
+    "ic": "shield",
+    "names": [
+      "Полис 12",
+      "Полис 50",
+      "Полис 80"
+    ],
+    "stages": [
+      "Заявка",
+      "Проверка",
+      "Принято"
+    ],
+    "measure": "Стоимость",
+    "unit": "₽",
+    "base": 8200,
+    "verb": "Согласовать"
+  }
+}

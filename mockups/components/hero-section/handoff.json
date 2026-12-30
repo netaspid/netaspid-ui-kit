@@ -1,0 +1,152 @@
+{
+  "name": "HeroSection",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Облако для команды",
+    "search": "HeroSection",
+    "markup": "components/hero-section/sample.html",
+    "cssClasses": [
+      "domainD",
+      "heroD",
+      "ico",
+      "large",
+      "mini",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/hero-section/handoff.json"
+  },
+  "example": "Облако для команды",
+  "uses": [
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Заголовок",
+    "предложение",
+    "действие",
+    "графика"
+  ],
+  "classes": [
+    "domainD",
+    "heroD",
+    "ico",
+    "large",
+    "mini",
+    "patternL",
+    "scene",
+    "stage",
+    "uBtn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal",
+    "shared.sizes"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-LaunchPage"
+      },
+      "text": "Выбрать тариф"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "navigation",
+      "control": 0,
+      "command": "#enterprise/light/item-LaunchPage"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Заголовок",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "предложение",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "действие",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    },
+    {
+      "name": "графика",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Перейти к выбору тарифа",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Действие сохраняется при переносе заголовка"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

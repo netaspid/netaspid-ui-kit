@@ -1,0 +1,200 @@
+{
+  "name": "SprintFanSpeed",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sprint-fan-speed/sample.html",
+    "handoff": "components/sprint-fan-speed/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "example": "Ресурсы команды · Сервис · Портал · Терминал · Резерв · 72 ч · Выделить",
+  "uses": [
+    "Select",
+    "FanSpeed"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "FanSpeed",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bare3",
+    "big3",
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "in3",
+    "kind-special4",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "stage",
+    "sub3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Сервис\",\"Портал\",\"Терминал\"]",
+        "data-notes3": "[\"SPR–407 · План\",\"SPR–408 · Оценка\",\"SPR–409 · Взято\"]",
+        "data-sel3": "0",
+        "aria-label": "Ресурсы команды · Сервис",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Сервис SPR–407 · План"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "data-val3": "r",
+        "type": "range",
+        "aria-label": "Лимит",
+        "value": "65",
+        "min": "0",
+        "max": "100"
+      }
+    },
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-SprintScene"
+      },
+      "text": "Сценарий"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "input/change",
+      "control": 1,
+      "command": "r"
+    },
+    {
+      "trigger": "navigation",
+      "control": 2,
+      "command": "#enterprise/light/item-SprintScene"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FanSpeed",
+      "order": 3,
+      "source": "components/fan-speed/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите запись и настройте элемент «Регулятор» · Ресурсы команды",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Sprint",
+    "type": "quota",
+    "name": "Ресурсы команды",
+    "ic": "board",
+    "names": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ],
+    "stages": [
+      "План",
+      "Оценка",
+      "Взято"
+    ],
+    "measure": "Резерв",
+    "unit": "ч",
+    "base": 72,
+    "verb": "Выделить"
+  }
+}

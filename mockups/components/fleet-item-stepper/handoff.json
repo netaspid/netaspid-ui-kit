@@ -1,0 +1,212 @@
+{
+  "name": "FleetItemStepper",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fleet-item-stepper/sample.html",
+    "handoff": "components/fleet-item-stepper/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "example": "Управление парком · Фургон 1 · Авто 54 · Тягач 8 · Пробег · 185 км · Провести",
+  "uses": [
+    "Select",
+    "ItemStepper"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "ItemStepper",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bare3",
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-special5",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "sq3",
+    "stage",
+    "sub3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Фургон 1\",\"Авто 54\",\"Тягач 8\"]",
+        "data-notes3": "[\"FLE–407 · Гараж\",\"FLE–408 · На линии\",\"FLE–409 · Возврат\"]",
+        "data-sel3": "0",
+        "aria-label": "Управление парком · Фургон 1",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Фургон 1 FLE–407 · Гараж"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "dec",
+        "aria-label": "Уменьшить",
+        "title": "Уменьшить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "inc",
+        "aria-label": "Увеличить",
+        "title": "Увеличить"
+      }
+    },
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-FleetScene"
+      },
+      "text": "Сценарий"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "dec"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "inc"
+    },
+    {
+      "trigger": "navigation",
+      "control": 3,
+      "command": "#enterprise/light/item-FleetScene"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ItemStepper",
+      "order": 3,
+      "source": "components/item-stepper/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите запись и настройте элемент «Количество мест» · Управление парком",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Fleet",
+    "type": "delivery",
+    "name": "Управление парком",
+    "ic": "route",
+    "names": [
+      "Фургон 1",
+      "Авто 54",
+      "Тягач 8"
+    ],
+    "stages": [
+      "Гараж",
+      "На линии",
+      "Возврат"
+    ],
+    "measure": "Пробег",
+    "unit": "км",
+    "base": 185,
+    "verb": "Провести"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "budget-scene",
+  "name": "BudgetScene",
+  "title": "Распределение средств",
+  "preview": "index.html#enterprise/light/item-BudgetScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "BudgetQuantityStepper",
+    "BudgetPercentInput",
+    "BudgetRangeSlider",
+    "BudgetCapacitySegments",
+    "BudgetFanSpeed",
+    "BudgetChoiceCards",
+    "BudgetIdentity",
+    "BudgetJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "BudgetQuantityStepper",
+    "BudgetPercentInput",
+    "BudgetRangeSlider",
+    "BudgetCapacitySegments",
+    "BudgetFanSpeed",
+    "BudgetChoiceCards",
+    "BudgetIdentity",
+    "BudgetJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+    "preset": "quota",
+    "label": "Планирование бюджета",
+    "options": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Проверить нулевой остаток и превышение доступного объёма",
+  "acceptance": [
+    "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/budget-scene/sample.html",
+    "initialState": "components/budget-scene/fixture.json",
+    "handoff": "components/budget-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "BudgetQuantityStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetPercentInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetRangeSlider": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetCapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetFanSpeed": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetChoiceCards": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "BudgetJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quota"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Budget",
+    "type": "quota",
+    "name": "Планирование бюджета",
+    "ic": "wallet",
+    "names": [
+      "Маркетинг",
+      "Разработка",
+      "Резерв"
+    ],
+    "stages": [
+      "План",
+      "Резерв",
+      "Выделено"
+    ],
+    "measure": "Расход",
+    "unit": "тыс. ₽",
+    "base": 360,
+    "verb": "Выделить"
+  },
+  "icon": "wallet",
+  "stateTransitions": [
+    {
+      "path": "free → requested → reserved → undo",
+      "guard": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Планирование бюджета · Маркетинг · Разработка · Резерв · Расход · 360 тыс. ₽ · Выделить",
+      "action": "Выберите объект, выполните действие «Выделить» и проверьте запись в истории",
+      "expect": "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "name": "DocumentReview",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Регламент доставки · редакция 3",
+    "search": "DocumentReview",
+    "markup": "components/document-review/sample.html",
+    "cssClasses": [
+      "apart",
+      "docL",
+      "ico",
+      "labBox",
+      "labQuote",
+      "labRow",
+      "labSplit",
+      "neutral",
+      "plain",
+      "uBtn",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/document-review/fixture.json",
+    "dependencies": [
+      "components/review-thread/spec.json",
+      "components/approval-card/spec.json",
+      "components/text-area/spec.json",
+      "components/badge/spec.json"
+    ],
+    "handoff": "components/document-review/handoff.json"
+  },
+  "example": "Регламент доставки · редакция 3",
+  "uses": [
+    "ReviewThread",
+    "ApprovalCard",
+    "TextArea",
+    "Badge"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Документ",
+    "якорь",
+    "обсуждение",
+    "решения",
+    "итог"
+  ],
+  "classes": [
+    "apart",
+    "docL",
+    "ico",
+    "labBox",
+    "labQuote",
+    "labRow",
+    "labSplit",
+    "neutral",
+    "plain",
+    "uBtn",
+    "uchip",
+    "warn"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 7,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "approveL",
+        "disabled": true
+      },
+      "text": "Согласовать"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "section:0"
+      },
+      "text": "01. Сборка Заказы до 15:00 передаются в службу доставки в тот же рабочий день."
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "section:1"
+      },
+      "text": "02. Сроки Доставка по городу занимает два дня. Уведомление придёт на указанный номер."
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "section:2"
+      },
+      "text": "03. Адрес Если адрес изменился, свяжитесь с диспетчером до передачи груза курьеру."
+    },
+    {
+      "element": "textarea",
+      "attributes": {
+        "id": "noteL",
+        "rows": "3",
+        "maxlength": "400",
+        "placeholder": "Ответить на замечание",
+        "aria-label": "Комментарий"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "resolve"
+      },
+      "text": "Решено"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "post"
+      },
+      "text": "Ответить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "approveL"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "section:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "section:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "section:2"
+    },
+    {
+      "trigger": "input/change",
+      "control": 4,
+      "command": "textarea"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "resolve"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "post"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Документ",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "якорь",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "обсуждение",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "решения",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    },
+    {
+      "name": "итог",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Выберите фрагмент и закройте замечания до согласования",
+    "Пока остались замечания, согласовать редакцию нельзя",
+    "Пока остались замечания, согласовать редакцию нельзя"
+  ],
+  "focus": [
+    "Выбор фрагмента доступен с клавиатуры. Счётчики относятся ко всему документу."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

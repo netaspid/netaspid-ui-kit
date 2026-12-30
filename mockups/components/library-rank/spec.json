@@ -1,0 +1,173 @@
+{
+  "id": "library-rank",
+  "name": "LibraryRank",
+  "title": "Ранжирование · Библиотека",
+  "preview": "index.html#enterprise/light/item-LibraryRank",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-library",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Поменяйте направление сортировки · Библиотека",
+  "parts": [
+    "Основа",
+    "Progress",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Progress",
+    "IconButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Библиотека · Проза · История · Наука · Тираж · 45 экз. · Выдать",
+    "preset": "rank",
+    "label": "Тираж",
+    "options": [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Поменяйте направление сортировки · Библиотека",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Поменяйте направление сортировки · Библиотека",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/library-rank/sample.html",
+    "handoff": "components/library-rank/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "rank"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "rank",
+    "Тираж",
+    [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  ],
+  "domain": {
+    "code": "Library",
+    "type": "quota",
+    "name": "Библиотека",
+    "ic": "book",
+    "names": [
+      "Проза",
+      "История",
+      "Наука"
+    ],
+    "stages": [
+      "В фонде",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Тираж",
+    "unit": "экз.",
+    "base": 45,
+    "verb": "Выдать"
+  },
+  "relatedScenario": "LibraryScene",
+  "compositionFamily": "rank"
+}

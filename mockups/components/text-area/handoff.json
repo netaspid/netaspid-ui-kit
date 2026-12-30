@@ -1,0 +1,127 @@
+{
+  "name": "TextArea",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Описание пула",
+    "search": "TextArea",
+    "markup": "components/text-area/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'TextArea'",
+    "handoff": "components/text-area/handoff.json"
+  },
+  "example": "Описание пула",
+  "uses": [
+    "Field"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Подпись",
+    "текст",
+    "счётчик"
+  ],
+  "classes": [
+    "formLbl",
+    "large",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "textarea",
+      "attributes": {
+        "data-ctrl": "textarea",
+        "rows": "2",
+        "maxlength": "120",
+        "placeholder": "Описание"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "textarea"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Подпись",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    },
+    {
+      "name": "текст",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "счётчик",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Введите описание до 120 символов",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Достигнутый лимит не допускает дальнейшего ввода"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

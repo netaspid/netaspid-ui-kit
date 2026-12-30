@@ -1,0 +1,173 @@
+{
+  "id": "build-stage-map",
+  "name": "BuildStageMap",
+  "title": "Матрица переходов · Сборочные системы",
+  "preview": "index.html#enterprise/light/item-BuildStageMap",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-build",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте объект и этап в ячейке · Сборочные системы",
+  "parts": [
+    "Основа",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Сборочные системы · Тесты · Линтер · Сборка · Время · 192 с · Отметить",
+    "preset": "matrix",
+    "label": "Время",
+    "options": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Сопоставьте объект и этап в ячейке · Сборочные системы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Сопоставьте объект и этап в ячейке · Сборочные системы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/build-stage-map/sample.html",
+    "handoff": "components/build-stage-map/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "matrix"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "matrix",
+    "Время",
+    [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ]
+  ],
+  "domain": {
+    "code": "Build",
+    "type": "watch",
+    "name": "Сборочные системы",
+    "ic": "terminal",
+    "names": [
+      "Тесты",
+      "Линтер",
+      "Сборка"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Время",
+    "unit": "с",
+    "base": 192,
+    "verb": "Отметить"
+  },
+  "relatedScenario": "BuildScene",
+  "compositionFamily": "matrix"
+}

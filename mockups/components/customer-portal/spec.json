@@ -1,0 +1,198 @@
+{
+  "id": "customer-portal",
+  "name": "CustomerPortal",
+  "title": "Кабинет клиента",
+  "preview": "index.html#enterprise/light/item-CustomerPortal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "templates",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Откройте весь экран и проверьте его блоки · Мой кабинет",
+  "parts": [
+    "Основа",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат",
+    "InvoiceStatus",
+    "CreditBalance",
+    "PaymentPicker"
+  ],
+  "uses": [
+    "Sparkline",
+    "SegmentedControl",
+    "InvoiceStatus",
+    "CreditBalance",
+    "PaymentPicker"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Заказ № 304 · Мой кабинет",
+    "preset": "sheet",
+    "label": "Заказы",
+    "options": [
+      "Новые",
+      "В пути",
+      "Архив"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Смените контекст и сопоставьте значения · Заказы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Смените контекст и сопоставьте значения · Заказы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/customer-portal/sample.html",
+    "handoff": "components/customer-portal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "InvoiceStatus": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CreditBalance": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "PaymentPicker": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "sheet"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "sheet",
+    "Заказы",
+    [
+      "Новые",
+      "В пути",
+      "Архив"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Заказ № 304 · Мой кабинет",
+      "action": "Откройте весь экран и проверьте его блоки · Мой кабинет",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "screen": {
+    "head": "Мой кабинет",
+    "icon": "user",
+    "slots": [
+      "InvoiceStatus",
+      "CreditBalance",
+      "PaymentPicker"
+    ],
+    "sub": "Заказ № 304"
+  }
+}

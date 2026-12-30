@@ -1,0 +1,255 @@
+{
+  "id": "chip",
+  "name": "Chip",
+  "version": "0.3.0",
+  "title": "Фильтр",
+  "group": "basic",
+  "preview": "index.html#enterprise/light/item-Chip",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Включайте и выключайте категории независимо",
+  "parts": [
+    "Метка",
+    "индикатор выбора"
+  ],
+  "parameters": {
+    "example": "NVMe, SSD, HDD"
+  },
+  "states": {
+    "sample": "NVMe, SSD, HDD",
+    "boundary": "Разрешён пустой выбор",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Включайте и выключайте категории независимо"
+  },
+  "interaction": [
+    "Включайте и выключайте категории независимо",
+    "Разрешён пустой выбор"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Контур, размер и цвет определяются вариантом и состоянием.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Chip · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "color.success",
+    "color.warning",
+    "color.danger",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Разрешён пустой выбор",
+  "acceptance": [
+    "При открытии карточки «Фильтр» воспроизводится пример «NVMe, SSD, HDD».",
+    "Разрешён пустой выбор",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "NVMe, SSD, HDD",
+    "search": "Chip",
+    "markup": "components/chip/sample.html",
+    "cssClasses": [
+      "center",
+      "large",
+      "plain",
+      "scene",
+      "stage",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Chip'",
+    "handoff": "components/chip/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "MultiSelect",
+    "DismissibleChip",
+    "TagInput",
+    "SearchTokens",
+    "ClosableTabs",
+    "QueryEditor",
+    "LogFilter",
+    "SearchableMultiSelect",
+    "TokenField"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Метка",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "индикатор выбора",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Метка": [
+      "color.text",
+      "typography.body"
+    ],
+    "индикатор выбора": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "pickChip"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Включайте и выключайте категории независимо",
+      "guard": "Разрешён пустой выбор"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Chip",
+      "markup": "components/chip/sample.html",
+      "density": "regular",
+      "title": "NVMe, SSD, HDD"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "pickChip",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "pickChip",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "pickChip",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "NVMe, SSD, HDD",
+      "action": "Включайте и выключайте категории независимо",
+      "check": "Разрешён пустой выбор"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Метка, индикатор выбора"
+    }
+  ],
+  "uses": [
+    "Icon"
+  ]
+}

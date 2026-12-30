@@ -1,0 +1,120 @@
+{
+  "name": "PermissionCell",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Аналитик · чтение отчётов",
+    "search": "PermissionCell",
+    "markup": "components/permission-cell/sample.html",
+    "cssClasses": [
+      "good",
+      "ico",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/permission-cell/handoff.json"
+  },
+  "example": "Аналитик · чтение отчётов",
+  "uses": [
+    "Status"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Роль",
+    "источник",
+    "решение"
+  ],
+  "classes": [
+    "good",
+    "ico",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uLine",
+    "uchip"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Роль",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "источник",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "решение",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Отличить наследование от явного решения",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Недоступная редактированию ячейка объясняет причину"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

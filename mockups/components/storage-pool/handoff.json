@@ -1,0 +1,122 @@
+{
+  "name": "StoragePool",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "NVMe-01 66 из 96 ТБ",
+    "search": "StoragePool",
+    "markup": "components/storage-pool/sample.html",
+    "cssClasses": [
+      "good",
+      "large",
+      "metricNum",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter",
+      "uStack",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'StoragePool'",
+    "handoff": "components/storage-pool/handoff.json"
+  },
+  "example": "NVMe-01 66 из 96 ТБ",
+  "uses": [
+    "CapacitySegments"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Имя",
+    "занятое место",
+    "шкала"
+  ],
+  "classes": [
+    "good",
+    "large",
+    "metricNum",
+    "scene",
+    "stage",
+    "uLine",
+    "uMeter",
+    "uStack",
+    "uchip"
+  ],
+  "cssInline": [
+    "--hi"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Имя",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "занятое место",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "шкала",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сравните занятое и доступное место",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Числовые значения видны рядом со шкалой"
+  ],
+  "focus": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

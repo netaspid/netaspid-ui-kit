@@ -1,0 +1,217 @@
+{
+  "id": "timeline",
+  "name": "Timeline",
+  "title": "Хронология проекта",
+  "preview": "index.html#enterprise/light/item-Timeline",
+  "scope": "product",
+  "status": "proposed",
+  "group": "data",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Выберите событие и посмотрите, какой этап ему предшествовал",
+  "parts": [
+    "Основа",
+    "Avatar",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Avatar",
+    "Status"
+  ],
+  "appearsIn": [
+    "IncidentReview",
+    "ClinicJournal",
+    "MeetJournal",
+    "HotelJournal",
+    "GarageJournal",
+    "SalonJournal",
+    "TableJournal",
+    "StudioJournal",
+    "CourseJournal",
+    "SportJournal",
+    "VenueJournal",
+    "CourierJournal",
+    "CargoJournal",
+    "RailJournal",
+    "FleetJournal",
+    "MealJournal",
+    "FulfillJournal",
+    "ReturnsJournal",
+    "FieldJournal",
+    "MoveJournal",
+    "PortJournal",
+    "RecruitJournal",
+    "OnboardJournal",
+    "EstateJournal",
+    "SupportJournal",
+    "WorkshopJournal",
+    "RepairJournal",
+    "PrintJournal",
+    "ContentJournal",
+    "DevJournal",
+    "MunicipalJournal",
+    "PolicyJournal",
+    "ContractJournal",
+    "ExpenseJournal",
+    "GrantJournal",
+    "PitchJournal",
+    "LocaleJournal",
+    "AuthorJournal",
+    "MuseumJournal",
+    "DatasetJournal",
+    "DesignJournal",
+    "BudgetJournal",
+    "AccountJournal",
+    "MediaJournal",
+    "CloudJournal",
+    "LicenseJournal",
+    "SupplyJournal",
+    "LibraryJournal",
+    "RentalJournal",
+    "FundJournal",
+    "SprintJournal",
+    "AirJournal",
+    "GridJournal",
+    "AgroJournal",
+    "WaterJournal",
+    "StreamJournal",
+    "BuildJournal",
+    "TowerJournal",
+    "ParkingJournal",
+    "SolarJournal",
+    "RobotJournal"
+  ],
+  "parameters": {
+    "example": "Проекты · Поставки · Договоры · Курсы",
+    "preset": "Timeline",
+    "label": "Проекты",
+    "options": [
+      "Поставки",
+      "Договоры",
+      "Курсы"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите событие и посмотрите, какой этап ему предшествовал",
+    "На первой точке предыдущего статуса нет"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "На первой точке предыдущего статуса нет",
+  "acceptance": [
+    "Выберите событие и посмотрите, какой этап ему предшествовал",
+    "Сверить результат с sample.html при сбросе",
+    "На первой точке предыдущего статуса нет"
+  ],
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/timeline/sample.html",
+    "handoff": "components/timeline/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Avatar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "Timeline"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "stateTransitions": [
+    {
+      "path": "loaded → filtered / sorted / selected → inspected → updated",
+      "guard": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Проекты · Поставки · Договоры · Курсы",
+      "action": "Выберите событие и посмотрите, какой этап ему предшествовал",
+      "expect": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "search",
+  "name": "Search",
+  "version": "0.3.0",
+  "title": "Поиск",
+  "group": "forms",
+  "preview": "index.html#enterprise/light/item-Search",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Отфильтруйте устройства по названию",
+  "parts": [
+    "Лупа",
+    "поле",
+    "результаты"
+  ],
+  "parameters": {
+    "example": "SSD, NVMe, HDD"
+  },
+  "states": {
+    "sample": "SSD, NVMe, HDD",
+    "boundary": "При пустой выдаче показывается подсказка",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Отфильтруйте устройства по названию"
+  },
+  "interaction": [
+    "Отфильтруйте устройства по названию",
+    "При пустой выдаче показывается подсказка"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Подпись постоянно видима. Значение, подсказку и ошибку отображать раздельно.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Search · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md"
+  ],
+  "keyboardAndA11y": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "При пустой выдаче показывается подсказка",
+  "acceptance": [
+    "При открытии карточки «Поиск» воспроизводится пример «SSD, NVMe, HDD».",
+    "При пустой выдаче показывается подсказка",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "SSD, NVMe, HDD",
+    "search": "Search",
+    "markup": "components/search/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "withIco"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Search'",
+    "handoff": "components/search/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "Select",
+    "TopBar",
+    "CommandPalette",
+    "SavedViews"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Лупа",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "поле",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "результаты",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Лупа": [
+      "color.text",
+      "typography.body"
+    ],
+    "поле": [
+      "color.text",
+      "typography.body"
+    ],
+    "результаты": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "disk-search"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "search"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Отфильтруйте устройства по названию",
+      "guard": "При пустой выдаче показывается подсказка"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Search",
+      "markup": "components/search/sample.html",
+      "density": "regular",
+      "title": "SSD, NVMe, HDD"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "data-ctrl": "disk-search",
+        "type": "search",
+        "placeholder": "Поиск диска",
+        "aria-label": "Поиск диска"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "SSD, NVMe, HDD",
+      "action": "Отфильтруйте устройства по названию",
+      "check": "При пустой выдаче показывается подсказка"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Лупа, поле, результаты"
+    }
+  ],
+  "uses": [
+    "Input",
+    "Icon"
+  ]
+}

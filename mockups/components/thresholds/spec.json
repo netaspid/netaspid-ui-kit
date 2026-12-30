@@ -1,0 +1,285 @@
+{
+  "id": "thresholds",
+  "name": "Thresholds",
+  "version": "0.3.0",
+  "title": "Пороговые линии",
+  "group": "charts",
+  "preview": "index.html#enterprise/light/item-Thresholds",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Настройте высоту порога",
+  "parts": [
+    "График",
+    "линия порога",
+    "значение"
+  ],
+  "parameters": {
+    "example": "Порог IOPS"
+  },
+  "states": {
+    "sample": "Порог IOPS",
+    "boundary": "Порог остаётся в пределах шкалы",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Настройте высоту порога"
+  },
+  "interaction": [
+    "Настройте высоту порога",
+    "Порог остаётся в пределах шкалы"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сравниваемые значения используют согласованные единицы и единую область масштаба.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Thresholds · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "color.accent",
+    "shared.sizes"
+  ],
+  "keyboardAndA11y": [
+    "Добавить доступное название графика и текстовые значения. У интерактивных рядов стрелки перемещают курсор."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Порог остаётся в пределах шкалы",
+  "acceptance": [
+    "При открытии карточки «Пороговые линии» воспроизводится пример «Порог IOPS».",
+    "Порог остаётся в пределах шкалы",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Порог IOPS",
+    "search": "Thresholds",
+    "markup": "components/thresholds/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "plotNote",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLine",
+      "uLink",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Thresholds)",
+    "handoff": "components/thresholds/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AirThresholds",
+    "GridThresholds",
+    "AgroThresholds",
+    "WaterThresholds",
+    "StreamThresholds",
+    "BuildThresholds",
+    "TowerThresholds",
+    "ParkingThresholds",
+    "SolarThresholds",
+    "RobotThresholds"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "График",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "линия порога",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "значение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "График": [
+      "color.text",
+      "color.accent",
+      "shared.sizes"
+    ],
+    "линия порога": [
+      "color.text",
+      "typography.body"
+    ],
+    "значение": [
+      "color.text",
+      "typography.data"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "unzoom"
+    },
+    {
+      "event": "pointer/keyboard",
+      "selector": "[data-plot]",
+      "key": "Thresholds"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "threshold"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "range"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Настройте высоту порога",
+      "guard": "Порог остаётся в пределах шкалы"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Thresholds",
+      "markup": "components/thresholds/sample.html",
+      "density": "regular",
+      "title": "Порог IOPS"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "hidden": true,
+        "data-act": "unzoom"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "Thresholds · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "Thresholds"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "aria-label": "Порог",
+        "type": "range",
+        "min": "10",
+        "max": "90",
+        "value": "72",
+        "data-ctrl": "threshold"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Порог IOPS",
+      "action": "Настройте высоту порога",
+      "check": "Порог остаётся в пределах шкалы"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — График, линия порога, значение"
+    }
+  ]
+}

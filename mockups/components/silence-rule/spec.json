@@ -1,0 +1,248 @@
+{
+  "id": "silence-rule",
+  "name": "SilenceRule",
+  "version": "0.3.0",
+  "title": "Пауза уведомлений",
+  "group": "monitoring",
+  "preview": "index.html#enterprise/light/item-SilenceRule",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Ограничить время тишины",
+  "parts": [
+    "Область",
+    "срок",
+    "активность"
+  ],
+  "parameters": {
+    "example": "API · 30 мин",
+    "fields": {
+      "scope": "string | object",
+      "expiresAt": "string | object",
+      "enabled": "boolean"
+    }
+  },
+  "states": {
+    "sample": "API · 30 мин",
+    "boundary": "В период тишины измерения продолжаются",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Ограничить время тишины"
+  },
+  "interaction": [
+    "Ограничить время тишины",
+    "В период тишины измерения продолжаются"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-SilenceRule · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.border",
+    "radius.md",
+    "color.accent",
+    "color.on-accent",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "В период тишины измерения продолжаются",
+  "acceptance": [
+    "На первом экране видно «Пауза уведомлений». Пример — API · 30 мин",
+    "Ограничить время тишины",
+    "В период тишины измерения продолжаются"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "API · 30 мин",
+    "search": "SilenceRule",
+    "markup": "components/silence-rule/sample.html",
+    "cssClasses": [
+      "domainD",
+      "good",
+      "ico",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/silence-rule/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AlertConsole"
+  ],
+  "icon": "bell",
+  "relatedScenario": "AlertConsole",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Область",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "срок",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "активность",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Область": [
+      "color.surface",
+      "color.border",
+      "radius.md"
+    ],
+    "срок": [
+      "color.text",
+      "typography.body"
+    ],
+    "активность": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "1"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Ограничить время тишины",
+      "guard": "В период тишины измерения продолжаются"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-SilenceRule",
+      "markup": "components/silence-rule/sample.html",
+      "density": "regular",
+      "title": "API · 30 мин"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "API · 30 мин",
+      "action": "Ограничить время тишины",
+      "check": "В период тишины измерения продолжаются"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Область, срок, активность"
+    }
+  ]
+}

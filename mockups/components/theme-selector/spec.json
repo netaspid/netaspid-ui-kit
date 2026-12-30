@@ -1,0 +1,100 @@
+{
+  "id": "theme-selector",
+  "version": "0.3.0",
+  "title": "Выбор цветовой темы",
+  "scope": "viewer",
+  "status": "proposed",
+  "intent": "Проверить все четыре темы на одном стиле. Размеры относятся к панели каталога.",
+  "preview": "index.html#enterprise/light/overview",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "group — рамка и подложка",
+    "option — кнопка с пиктограммой 17 px",
+    "label — локализованная подпись"
+  ],
+  "parameters": {
+    "value": "light | graphite | oled | paper",
+    "default": "light",
+    "style": "Сохраняется при смене темы",
+    "order": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "labels": {
+      "light": "Светлая",
+      "graphite": "Графит",
+      "oled": "OLED",
+      "paper": "Бумага"
+    },
+    "icons": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "height": 34,
+    "outerInset": 4,
+    "optionGap": 3,
+    "radius": 6,
+    "controlRadius": 9
+  },
+  "states": {
+    "rest": "muted на поверхности",
+    "hover": "text на inset",
+    "selected": "on-accent на accent, aria-pressed=true",
+    "active": "Уменьшение до 98,2%",
+    "focus": "Кольцо 2 px с отступом 3 px в каталоге"
+  },
+  "interaction": [
+    "Выбор меняет тему всей страницы, сохраняет стиль и раздел в адресе.",
+    "Повторный выбор не снимает тему.",
+    "Переход назад восстанавливает адресованный вариант."
+  ],
+  "keyboardAndA11y": [
+    "role=group с подписью «Цветовая тема».",
+    "Tab, Shift+Tab, Enter, пробел. Влево и вправо по кругу, Home и End к краям.",
+    "Выбор читается как aria-pressed."
+  ],
+  "responsive": [
+    "При ширине до 585 px значок над подписью. Четыре равные колонки.",
+    "Сенсорный режим использует увеличенные цели."
+  ],
+  "tokens": [
+    "color.accent",
+    "color.on-accent",
+    "color.text",
+    "color.muted",
+    "color.inset",
+    "color.surface",
+    "color.focus"
+  ],
+  "acceptance": [
+    "В группе ровно один активный вариант.",
+    "В OLED canvas равен #000000.",
+    "Изменение темы не сбрасывает фразу пробы шрифта."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

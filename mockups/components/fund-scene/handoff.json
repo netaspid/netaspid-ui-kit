@@ -1,0 +1,382 @@
+{
+  "name": "FundScene",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fund-scene/sample.html",
+    "initialState": "components/fund-scene/fixture.json",
+    "handoff": "components/fund-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "example": "Благотворительность · Фонд 1 · Оборудование · Обучение · Взносы · 320 тыс. ₽ · Распределить",
+  "uses": [
+    "FundQuantityStepper",
+    "FundPercentInput",
+    "FundRangeSlider",
+    "FundCapacitySegments",
+    "FundFanSpeed",
+    "FundChoiceCards",
+    "FundIdentity",
+    "FundJournal",
+    "UndoRedo"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "FundQuantityStepper",
+    "FundPercentInput",
+    "FundRangeSlider",
+    "FundCapacitySegments",
+    "FundFanSpeed",
+    "FundChoiceCards",
+    "FundIdentity",
+    "FundJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "classes": [
+    "apart",
+    "both3",
+    "btnobj3",
+    "ico",
+    "labBox",
+    "labRow",
+    "labTabs",
+    "lane3",
+    "meter3",
+    "mut3",
+    "pill3",
+    "plain",
+    "sig3",
+    "statCell",
+    "statList",
+    "suite3",
+    "tiny",
+    "uBtn",
+    "vgroup3",
+    "work3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 10,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "obj:0"
+      },
+      "text": "Фонд 1 Сбор"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:1"
+      },
+      "text": "Оборудование Заявка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "obj:2"
+      },
+      "text": "Обучение Закреплено"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "unit:-1",
+        "disabled": true,
+        "aria-label": "Уменьшить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "unit:1",
+        "aria-label": "Увеличить"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "amount:0"
+      },
+      "text": "1"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "amount:1"
+      },
+      "text": "Половина"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "amount:2"
+      },
+      "text": "Весь остаток"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "amount:3"
+      },
+      "text": "Сверх лимита"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "perform"
+      },
+      "text": "Распределить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "revert3",
+        "disabled": true
+      },
+      "text": "Отменить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "obj:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "obj:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "obj:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "unit:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "unit:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "amount:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "amount:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "amount:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "amount:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "perform"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "revert3"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "FundQuantityStepper",
+      "order": 2,
+      "source": "components/fund-quantity-stepper/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundPercentInput",
+      "order": 3,
+      "source": "components/fund-percent-input/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundRangeSlider",
+      "order": 4,
+      "source": "components/fund-range-slider/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundCapacitySegments",
+      "order": 5,
+      "source": "components/fund-capacity-segments/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundFanSpeed",
+      "order": 6,
+      "source": "components/fund-fan-speed/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundChoiceCards",
+      "order": 7,
+      "source": "components/fund-choice-cards/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundIdentity",
+      "order": 8,
+      "source": "components/fund-identity/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "FundJournal",
+      "order": 9,
+      "source": "components/fund-journal/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "UndoRedo",
+      "order": 10,
+      "source": "components/undo-redo/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "История и отмена",
+      "order": 11,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "quota",
+  "transition": "free → requested → reserved → undo",
+  "checks": [
+    "Выберите объект, выполните действие «Распределить» и проверьте запись в истории",
+    "Суммарная выдача не превышает лимит. При полном остатке разрешить ровно одну выдачу всего остатка.",
+    "Проверить нулевой остаток и превышение доступного объёма"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

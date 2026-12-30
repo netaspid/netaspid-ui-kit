@@ -1,0 +1,179 @@
+{
+  "id": "library-quantity-stepper",
+  "name": "LibraryQuantityStepper",
+  "title": "Размер пакета · Библиотека",
+  "preview": "index.html#enterprise/light/item-LibraryQuantityStepper",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-library",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Размер пакета» · Библиотека",
+  "parts": [
+    "Основа",
+    "Select",
+    "QuantityStepper",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "QuantityStepper"
+  ],
+  "appearsIn": [
+    "LibraryScene"
+  ],
+  "parameters": {
+    "example": "Библиотека · Проза · История · Наука · Тираж · 45 экз. · Выдать",
+    "preset": "special0",
+    "label": "Тираж",
+    "options": [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Размер пакета» · Библиотека",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Размер пакета» · Библиотека",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/library-quantity-stepper/sample.html",
+    "handoff": "components/library-quantity-stepper/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "QuantityStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special0"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special0",
+    "Тираж",
+    [
+      "Проза",
+      "История",
+      "Наука"
+    ]
+  ],
+  "domain": {
+    "code": "Library",
+    "type": "quota",
+    "name": "Библиотека",
+    "ic": "book",
+    "names": [
+      "Проза",
+      "История",
+      "Наука"
+    ],
+    "stages": [
+      "В фонде",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Тираж",
+    "unit": "экз.",
+    "base": 45,
+    "verb": "Выдать"
+  },
+  "relatedScenario": "LibraryScene",
+  "compositionFamily": "quota/special0"
+}

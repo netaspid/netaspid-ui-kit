@@ -1,0 +1,250 @@
+{
+  "id": "billing-cycle",
+  "name": "BillingCycle",
+  "version": "0.3.0",
+  "title": "Период оплаты",
+  "group": "landing",
+  "preview": "index.html#enterprise/light/item-BillingCycle",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Пересчитать стоимость за период",
+  "parts": [
+    "Месяц",
+    "год",
+    "экономия"
+  ],
+  "parameters": {
+    "example": "Год со скидкой",
+    "fields": {
+      "period": "string | object",
+      "discount": "number",
+      "total": "number"
+    }
+  },
+  "states": {
+    "sample": "Год со скидкой",
+    "boundary": "Цена за месяц не заменяет итог за год",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Пересчитать стоимость за период"
+  },
+  "interaction": [
+    "Пересчитать стоимость за период",
+    "Цена за месяц не заменяет итог за год"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-BillingCycle · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Цена за месяц не заменяет итог за год",
+  "acceptance": [
+    "На первом экране видно «Период оплаты». Пример — Год со скидкой",
+    "Пересчитать стоимость за период",
+    "Цена за месяц не заменяет итог за год"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Год со скидкой",
+    "search": "BillingCycle",
+    "markup": "components/billing-cycle/sample.html",
+    "cssClasses": [
+      "domainD",
+      "labRow",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/billing-cycle/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "LaunchPage"
+  ],
+  "icon": "calendar",
+  "relatedScenario": "LaunchPage",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Месяц",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "год",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "экономия",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Месяц": [
+      "color.text",
+      "typography.body"
+    ],
+    "год": [
+      "color.text",
+      "typography.body"
+    ],
+    "экономия": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "0"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-local]",
+      "key": "1"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Пересчитать стоимость за период",
+      "guard": "Цена за месяц не заменяет итог за год"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-BillingCycle",
+      "markup": "components/billing-cycle/sample.html",
+      "density": "regular",
+      "title": "Год со скидкой"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "0",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Год со скидкой",
+      "action": "Пересчитать стоимость за период",
+      "check": "Цена за месяц не заменяет итог за год"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Месяц, год, экономия"
+    }
+  ]
+}

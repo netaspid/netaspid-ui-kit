@@ -1,0 +1,185 @@
+{
+  "id": "tower-status-action",
+  "name": "TowerStatusAction",
+  "title": "Действие со статусом · Телеком",
+  "preview": "index.html#enterprise/light/item-TowerStatusAction",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-tower",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Примените действие и верните статус · Телеком",
+  "parts": [
+    "Основа",
+    "Select",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Телеком · Точка 8 · Сектор A · Сектор B · Задержка · 30 мс · Принять",
+    "preset": "action",
+    "label": "Задержка",
+    "options": [
+      "Точка 8",
+      "Сектор A",
+      "Сектор B"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Примените действие и верните статус · Телеком",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Примените действие и верните статус · Телеком",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/tower-status-action/sample.html",
+    "handoff": "components/tower-status-action/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "action"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "action",
+    "Задержка",
+    [
+      "Точка 8",
+      "Сектор A",
+      "Сектор B"
+    ]
+  ],
+  "domain": {
+    "code": "Tower",
+    "type": "watch",
+    "name": "Телеком",
+    "ic": "signal",
+    "names": [
+      "Точка 8",
+      "Сектор A",
+      "Сектор B"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Задержка",
+    "unit": "мс",
+    "base": 30,
+    "verb": "Принять"
+  },
+  "relatedScenario": "TowerScene",
+  "compositionFamily": "action"
+}

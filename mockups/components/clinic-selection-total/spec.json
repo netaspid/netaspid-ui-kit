@@ -1,0 +1,173 @@
+{
+  "id": "clinic-selection-total",
+  "name": "ClinicSelectionTotal",
+  "title": "Итог выборки · Запись в клинику",
+  "preview": "index.html#enterprise/light/item-ClinicSelectionTotal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-clinic",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Измените выбор и проверьте сумму · Запись в клинику",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "CapacitySegments",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "CapacitySegments"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Запись в клинику · Приём · Диагностика · Консультация · Длительность · 30 мин · Записать",
+    "preset": "sum",
+    "label": "Длительность",
+    "options": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените выбор и проверьте сумму · Запись в клинику",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените выбор и проверьте сумму · Запись в клинику",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/clinic-selection-total/sample.html",
+    "handoff": "components/clinic-selection-total/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "sum"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "sum",
+    "Длительность",
+    [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  ],
+  "domain": {
+    "code": "Clinic",
+    "type": "slots",
+    "name": "Запись в клинику",
+    "ic": "clinic",
+    "names": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ],
+    "stages": [
+      "Заявка",
+      "Подтверждено",
+      "Назначено"
+    ],
+    "measure": "Длительность",
+    "unit": "мин",
+    "base": 30,
+    "verb": "Записать"
+  },
+  "relatedScenario": "ClinicScene",
+  "compositionFamily": "sum"
+}

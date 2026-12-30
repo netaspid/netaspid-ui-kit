@@ -1,0 +1,250 @@
+{
+  "id": "deal-card",
+  "name": "DealCard",
+  "version": "0.3.0",
+  "title": "Карточка сделки",
+  "group": "crm",
+  "preview": "index.html#enterprise/light/item-DealCard",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Проверить состояние переговоров",
+  "parts": [
+    "Цена",
+    "этап",
+    "следующее действие"
+  ],
+  "parameters": {
+    "example": "Поставка · 420 тыс. ₽",
+    "fields": {
+      "amount": "number",
+      "currency": "string | object",
+      "stage": "string | object",
+      "next": "string | object"
+    }
+  },
+  "states": {
+    "sample": "Поставка · 420 тыс. ₽",
+    "boundary": "Сумма сохраняет валюту при смене этапа",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Проверить состояние переговоров"
+  },
+  "interaction": [
+    "Проверить состояние переговоров",
+    "Сумма сохраняет валюту при смене этапа"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-DealCard · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Сумма сохраняет валюту при смене этапа",
+  "acceptance": [
+    "На первом экране видно «Карточка сделки». Пример — Поставка · 420 тыс. ₽",
+    "Проверить состояние переговоров",
+    "Сумма сохраняет валюту при смене этапа"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Поставка · 420 тыс. ₽",
+    "search": "DealCard",
+    "markup": "components/deal-card/sample.html",
+    "cssClasses": [
+      "apart",
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "neutral",
+      "patternL",
+      "scene",
+      "stage",
+      "uBtn",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/deal-card/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "SalesDesk"
+  ],
+  "icon": "handshake",
+  "relatedScenario": "SalesDesk",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Цена",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "этап",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "следующее действие",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Цена": [
+      "color.text",
+      "typography.data"
+    ],
+    "этап": [
+      "color.text",
+      "typography.body"
+    ],
+    "следующее действие": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "navigate",
+      "target": "#enterprise/light/item-SalesDesk"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Проверить состояние переговоров",
+      "guard": "Сумма сохраняет валюту при смене этапа"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-DealCard",
+      "markup": "components/deal-card/sample.html",
+      "density": "regular",
+      "title": "Поставка · 420 тыс. ₽"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "#enterprise/light/item-SalesDesk"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Поставка · 420 тыс. ₽",
+      "action": "Проверить состояние переговоров",
+      "check": "Сумма сохраняет валюту при смене этапа"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Цена, этап, следующее действие"
+    }
+  ],
+  "uses": [
+    "Avatar",
+    "Status"
+  ]
+}

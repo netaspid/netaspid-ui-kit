@@ -1,0 +1,131 @@
+{
+  "name": "EventRibbon",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "09–15 ч · деградация",
+    "search": "EventRibbon",
+    "markup": "components/event-ribbon/sample.html",
+    "cssClasses": [
+      "apart",
+      "labRow",
+      "labTape",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLegend"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/event-ribbon/handoff.json"
+  },
+  "example": "09–15 ч · деградация",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Интервал",
+    "фаза",
+    "длительность",
+    "легенда"
+  ],
+  "classes": [
+    "apart",
+    "labRow",
+    "labTape",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uLegend"
+  ],
+  "cssInline": [
+    "--line",
+    "--lineB",
+    "--warnP"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Интервал",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "фаза",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "длительность",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "легенда",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сопоставить период проблем с рабочим временем",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Пробел данных обозначен самостоятельным сегментом"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

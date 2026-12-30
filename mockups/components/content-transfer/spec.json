@@ -1,0 +1,185 @@
+{
+  "id": "content-transfer",
+  "name": "ContentTransfer",
+  "title": "Передача ответственности · Редакция",
+  "preview": "index.html#enterprise/light/item-ContentTransfer",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-content",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Передайте объект следующему сотруднику · Редакция",
+  "parts": [
+    "Основа",
+    "Select",
+    "Avatar",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Avatar",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Редакция · Интервью · Заметка · Лонгрид · Объём · 820 слов · Передать",
+    "preset": "handoff",
+    "label": "Объём",
+    "options": [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Передайте объект следующему сотруднику · Редакция",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Передайте объект следующему сотруднику · Редакция",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/content-transfer/sample.html",
+    "handoff": "components/content-transfer/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Avatar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "handoff"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "handoff",
+    "Объём",
+    [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ]
+  ],
+  "domain": {
+    "code": "Content",
+    "type": "flow",
+    "name": "Редакция",
+    "ic": "book",
+    "names": [
+      "Интервью",
+      "Заметка",
+      "Лонгрид"
+    ],
+    "stages": [
+      "Черновик",
+      "Редактура",
+      "Готово"
+    ],
+    "measure": "Объём",
+    "unit": "слов",
+    "base": 820,
+    "verb": "Передать"
+  },
+  "relatedScenario": "ContentScene",
+  "compositionFamily": "handoff"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "UptimeStrip",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Последние 30 дней",
+    "search": "UptimeStrip",
+    "markup": "components/uptime-strip/sample.html",
+    "cssClasses": [
+      "apart",
+      "domainD",
+      "labRow",
+      "large",
+      "neutral",
+      "patternL",
+      "scene",
+      "stage",
+      "stripD",
+      "uLegend",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/uptime-strip/handoff.json"
+  },
+  "example": "Последние 30 дней",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Сегменты",
+    "дата",
+    "процент"
+  ],
+  "classes": [
+    "apart",
+    "domainD",
+    "labRow",
+    "large",
+    "neutral",
+    "patternL",
+    "scene",
+    "stage",
+    "stripD",
+    "uLegend",
+    "uchip"
+  ],
+  "cssInline": [
+    "--badP",
+    "--goodP",
+    "--line"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Сегменты",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "дата",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "процент",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Найти день со сбоем",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Отсутствие замеров отличается от простоя"
+  ],
+  "focus": [
+    "Порядок чтения следует составу. У полей есть метки, у значков подпись. Графики требуют текстового эквивалента."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

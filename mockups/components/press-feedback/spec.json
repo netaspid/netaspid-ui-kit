@@ -1,0 +1,82 @@
+{
+  "id": "press-feedback",
+  "version": "0.3.0",
+  "title": "Отклик на нажатие",
+  "scope": "viewer",
+  "status": "proposed",
+  "intent": "Живая демонстрация пяти характеров движения на одном образце.",
+  "preview": "index.html#enterprise/light/geometry",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "Фон образца",
+    "Поверхность 160 × 72 px",
+    "Значок 31 px",
+    "Подпись",
+    "Таблица длительностей"
+  ],
+  "parameters": {
+    "effect": [
+      "instant",
+      "fade",
+      "ripple",
+      "press",
+      "glow"
+    ],
+    "duration": "feedback.duration, ms",
+    "easing": "motion.standard",
+    "source": "guide/FOUNDATIONS.md#motion",
+    "peak": 0.34
+  },
+  "states": {
+    "rest": "accent + on-accent, shadow.md",
+    "active": "pressed",
+    "release": "Эффект из feedback активного стиля",
+    "reduced": "Без анимации, статическая смена фона сохраняется"
+  },
+  "interaction": [
+    "Указатель задаёт начало волны. Клавиатурный ввод использует центр.",
+    "Повторное нажатие перезапускает изменение формы. Для ripple волны независимы."
+  ],
+  "keyboardAndA11y": [
+    "Нативная кнопка с именем. Enter и пробел. Учитывается prefers-reduced-motion."
+  ],
+  "responsive": [
+    "Образец сохраняет размер. Эффект ограничен границами с радиусом lg."
+  ],
+  "tokens": [
+    "motion",
+    "feedback",
+    "radius.lg",
+    "shadow.md",
+    "color.accent",
+    "color.on-accent",
+    "color.pressed"
+  ],
+  "acceptance": [
+    "В Enterprise длительность нажатия 0 мс.",
+    "После завершения форма возвращается к исходной.",
+    "Эффект не двигает соседей."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

@@ -1,0 +1,193 @@
+{
+  "id": "grant-signal",
+  "name": "GrantSignal",
+  "title": "Аналитическая панель · Гранты",
+  "preview": "index.html#enterprise/light/item-GrantSignal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-grant",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте интервал и отклонения · Гранты",
+  "parts": [
+    "Основа",
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Гранты · Город · Культура · Наука · Оценка · 72 балл. · Подтвердить",
+    "preset": "trend",
+    "label": "Оценка",
+    "options": [
+      "Город",
+      "Культура",
+      "Наука"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Сопоставьте интервал и отклонения · Гранты",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Сопоставьте интервал и отклонения · Гранты",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grant-signal/sample.html",
+    "handoff": "components/grant-signal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ConfidenceBand": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ControlChart": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SparkBars": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "trend"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "trend",
+    "Оценка",
+    [
+      "Город",
+      "Культура",
+      "Наука"
+    ]
+  ],
+  "domain": {
+    "code": "Grant",
+    "type": "review",
+    "name": "Гранты",
+    "ic": "approval",
+    "names": [
+      "Город",
+      "Культура",
+      "Наука"
+    ],
+    "stages": [
+      "Анкета",
+      "Эксперт",
+      "Итог"
+    ],
+    "measure": "Оценка",
+    "unit": "балл.",
+    "base": 72,
+    "verb": "Подтвердить"
+  },
+  "relatedScenario": "GrantScene",
+  "compositionFamily": "trend"
+}

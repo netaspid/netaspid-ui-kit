@@ -1,0 +1,617 @@
+{
+  "name": "ClinicCalendarGrid",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/clinic-calendar-grid/sample.html",
+    "handoff": "components/clinic-calendar-grid/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "example": "Запись в клинику · Приём · Диагностика · Консультация · Длительность · 30 мин · Записать",
+  "uses": [
+    "Select",
+    "CalendarGrid"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "CalendarGrid",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bare3",
+    "both3",
+    "bt3",
+    "dates3",
+    "field3",
+    "ico",
+    "kind-special1",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "stage",
+    "sub3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Приём\",\"Диагностика\",\"Консультация\"]",
+        "data-notes3": "[\"CLI–407 · Заявка\",\"CLI–408 · Подтверждено\",\"CLI–409 · Назначено\"]",
+        "data-sel3": "0",
+        "aria-label": "Запись в клинику · Приём",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Приём CLI–407 · Заявка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "1"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "2"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "3"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:3",
+        "aria-pressed": "false"
+      },
+      "text": "4"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:4",
+        "aria-pressed": "false"
+      },
+      "text": "5"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:5",
+        "aria-pressed": "false"
+      },
+      "text": "6"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:6",
+        "aria-pressed": "false"
+      },
+      "text": "7"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:7",
+        "aria-pressed": "false"
+      },
+      "text": "8"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:8",
+        "aria-pressed": "false"
+      },
+      "text": "9"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:9",
+        "aria-pressed": "false"
+      },
+      "text": "10"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:10",
+        "aria-pressed": "false"
+      },
+      "text": "11"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:11",
+        "aria-pressed": "false"
+      },
+      "text": "12"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:12",
+        "aria-pressed": "false"
+      },
+      "text": "13"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:13",
+        "aria-pressed": "false"
+      },
+      "text": "14"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:14",
+        "aria-pressed": "false"
+      },
+      "text": "15"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:15",
+        "aria-pressed": "false"
+      },
+      "text": "16"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:16",
+        "aria-pressed": "false"
+      },
+      "text": "17"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:17",
+        "aria-pressed": "false"
+      },
+      "text": "18"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:18",
+        "aria-pressed": "false"
+      },
+      "text": "19"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:19",
+        "aria-pressed": "false"
+      },
+      "text": "20"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:20",
+        "aria-pressed": "false"
+      },
+      "text": "21"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:21",
+        "aria-pressed": "false"
+      },
+      "text": "22"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:22",
+        "aria-pressed": "false"
+      },
+      "text": "23"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:23",
+        "aria-pressed": "false"
+      },
+      "text": "24"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:24",
+        "aria-pressed": "false"
+      },
+      "text": "25"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:25",
+        "aria-pressed": "false"
+      },
+      "text": "26"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:26",
+        "aria-pressed": "false"
+      },
+      "text": "27"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:27",
+        "aria-pressed": "false"
+      },
+      "text": "28"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:28",
+        "aria-pressed": "false"
+      },
+      "text": "29"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:29",
+        "aria-pressed": "false"
+      },
+      "text": "30"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:30",
+        "aria-pressed": "false"
+      },
+      "text": "31"
+    },
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-ClinicScene"
+      },
+      "text": "Сценарий"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "i:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "i:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "i:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "i:6"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "i:7"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "i:8"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "i:9"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "i:10"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 12,
+      "command": "i:11"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 13,
+      "command": "i:12"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 14,
+      "command": "i:13"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 15,
+      "command": "i:14"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 16,
+      "command": "i:15"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 17,
+      "command": "i:16"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 18,
+      "command": "i:17"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 19,
+      "command": "i:18"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 20,
+      "command": "i:19"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 21,
+      "command": "i:20"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 22,
+      "command": "i:21"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 23,
+      "command": "i:22"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 24,
+      "command": "i:23"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 25,
+      "command": "i:24"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 26,
+      "command": "i:25"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 27,
+      "command": "i:26"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 28,
+      "command": "i:27"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 29,
+      "command": "i:28"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 30,
+      "command": "i:29"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 31,
+      "command": "i:30"
+    },
+    {
+      "trigger": "navigation",
+      "control": 32,
+      "command": "#enterprise/light/item-ClinicScene"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "CalendarGrid",
+      "order": 3,
+      "source": "components/calendar-grid/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите запись и настройте элемент «Календарь» · Запись в клинику",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Clinic",
+    "type": "slots",
+    "name": "Запись в клинику",
+    "ic": "clinic",
+    "names": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ],
+    "stages": [
+      "Заявка",
+      "Подтверждено",
+      "Назначено"
+    ],
+    "measure": "Длительность",
+    "unit": "мин",
+    "base": 30,
+    "verb": "Записать"
+  }
+}

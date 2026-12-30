@@ -1,0 +1,185 @@
+{
+  "id": "move-rule",
+  "name": "MoveRule",
+  "title": "Условие выборки · Переезды",
+  "preview": "index.html#enterprise/light/item-MoveRule",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-move",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Настройте численное условие и изучите результат · Переезды",
+  "parts": [
+    "Основа",
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Переезды · Квартира · Студия · Офис · Объём · 24 м³ · Завершить этап",
+    "preset": "filter",
+    "label": "Объём",
+    "options": [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Настройте численное условие и изучите результат · Переезды",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Настройте численное условие и изучите результат · Переезды",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/move-rule/sample.html",
+    "handoff": "components/move-rule/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FilterCondition": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "OperatorSelect": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "filter"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "filter",
+    "Объём",
+    [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ]
+  ],
+  "domain": {
+    "code": "Move",
+    "type": "delivery",
+    "name": "Переезды",
+    "ic": "box-stack",
+    "names": [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ],
+    "stages": [
+      "Упаковка",
+      "Перевозка",
+      "Приёмка"
+    ],
+    "measure": "Объём",
+    "unit": "м³",
+    "base": 24,
+    "verb": "Завершить этап"
+  },
+  "relatedScenario": "MoveScene",
+  "compositionFamily": "filter"
+}

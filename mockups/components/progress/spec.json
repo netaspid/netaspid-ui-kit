@@ -1,0 +1,417 @@
+{
+  "id": "progress",
+  "name": "Progress",
+  "version": "0.3.0",
+  "title": "Прогресс",
+  "group": "basic",
+  "preview": "index.html#enterprise/light/item-Progress",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сдвиньте ползунок, чтобы проверить шкалу",
+  "parts": [
+    "Шкала",
+    "заполнение",
+    "процент"
+  ],
+  "parameters": {
+    "example": "Восстановление 68 %"
+  },
+  "states": {
+    "sample": "Восстановление 68 %",
+    "boundary": "Значение ограничено диапазоном от 0 до 100",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Сдвиньте ползунок, чтобы проверить шкалу"
+  },
+  "interaction": [
+    "Сдвиньте ползунок, чтобы проверить шкалу",
+    "Значение ограничено диапазоном от 0 до 100"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Контур, размер и цвет определяются вариантом и состоянием.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Progress · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes"
+  ],
+  "keyboardAndA11y": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Значение ограничено диапазоном от 0 до 100",
+  "acceptance": [
+    "При открытии карточки «Прогресс» воспроизводится пример «Восстановление 68 %».",
+    "Значение ограничено диапазоном от 0 до 100",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Восстановление 68 %",
+    "search": "Progress",
+    "markup": "components/progress/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter",
+      "uStack"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Progress'",
+    "handoff": "components/progress/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "TreeGrid",
+    "Details",
+    "CapacitySegments",
+    "ApprovalCard",
+    "SalesFunnel",
+    "EnergyMeter",
+    "CurrencyInput",
+    "UnitInput",
+    "PercentInput",
+    "DurationInput",
+    "RangeSlider",
+    "FileQueue",
+    "ProgressRing",
+    "UploadProgress",
+    "TaskCenter",
+    "PoolQuota",
+    "DiskWear",
+    "SmartAttributes",
+    "FanSpeed",
+    "BatteryRuntime",
+    "FirmwareQueue",
+    "ZoomControl",
+    "FontInspector",
+    "SessionManager",
+    "TaskTile",
+    "WorkloadGauge",
+    "TimeBudget",
+    "CostEstimator",
+    "CreditBalance",
+    "ReceiptField",
+    "Waitlist",
+    "CompareSlider",
+    "VolumeMixer",
+    "ScreenBrightness",
+    "FileTransfer",
+    "SalesTarget",
+    "DealValue",
+    "CustomerHealth",
+    "CampaignQueue",
+    "ErrorBudget",
+    "UptimeTarget",
+    "ProbeList",
+    "BeforeAfter",
+    "SavingsCalculator",
+    "PriceSlider",
+    "OfferTimer",
+    "Dimmer",
+    "WhiteBalance",
+    "HumidityGauge",
+    "CurtainPosition",
+    "StockLevel",
+    "FacetPrice",
+    "FreeShipping",
+    "OpacityControl",
+    "UnitMark",
+    "ScaleInput",
+    "TimezoneOffset",
+    "RecordBoard",
+    "ClinicThreshold",
+    "ClinicRank",
+    "MeetThreshold",
+    "MeetRank",
+    "HotelThreshold",
+    "HotelRank",
+    "GarageThreshold",
+    "GarageRank",
+    "SalonThreshold",
+    "SalonRank",
+    "TableThreshold",
+    "TableRank",
+    "StudioThreshold",
+    "StudioRank",
+    "CourseThreshold",
+    "CourseRank",
+    "SportThreshold",
+    "SportRank",
+    "VenueThreshold",
+    "VenueRank",
+    "CourierThreshold",
+    "CourierRank",
+    "CargoThreshold",
+    "CargoRank",
+    "RailThreshold",
+    "RailRank",
+    "FleetThreshold",
+    "FleetRank",
+    "MealThreshold",
+    "MealRank",
+    "FulfillThreshold",
+    "FulfillRank",
+    "ReturnsThreshold",
+    "ReturnsRank",
+    "FieldThreshold",
+    "FieldRank",
+    "MoveThreshold",
+    "MoveRank",
+    "PortThreshold",
+    "PortRank",
+    "RecruitThreshold",
+    "RecruitRank",
+    "OnboardThreshold",
+    "OnboardRank",
+    "EstateThreshold",
+    "EstateRank",
+    "SupportThreshold",
+    "SupportRank",
+    "WorkshopThreshold",
+    "WorkshopRank",
+    "RepairThreshold",
+    "RepairRank",
+    "PrintThreshold",
+    "PrintRank",
+    "ContentThreshold",
+    "ContentRank",
+    "DevThreshold",
+    "DevRank",
+    "MunicipalThreshold",
+    "MunicipalRank",
+    "PolicyThreshold",
+    "PolicyRank",
+    "ContractThreshold",
+    "ContractRank",
+    "ExpenseThreshold",
+    "ExpenseRank",
+    "GrantThreshold",
+    "GrantRank",
+    "PitchThreshold",
+    "PitchRank",
+    "LocaleThreshold",
+    "LocaleRank",
+    "AuthorThreshold",
+    "AuthorRank",
+    "MuseumThreshold",
+    "MuseumRank",
+    "DatasetThreshold",
+    "DatasetRank",
+    "DesignThreshold",
+    "DesignRank",
+    "BudgetThreshold",
+    "BudgetRank",
+    "AccountThreshold",
+    "AccountRank",
+    "MediaThreshold",
+    "MediaRank",
+    "CloudThreshold",
+    "CloudRank",
+    "LicenseThreshold",
+    "LicenseRank",
+    "SupplyThreshold",
+    "SupplyRank",
+    "LibraryThreshold",
+    "LibraryRank",
+    "RentalThreshold",
+    "RentalRank",
+    "FundThreshold",
+    "FundRank",
+    "SprintThreshold",
+    "SprintRank",
+    "AirThreshold",
+    "AirRank",
+    "GridThreshold",
+    "GridRank",
+    "AgroThreshold",
+    "AgroRank",
+    "WaterThreshold",
+    "WaterRank",
+    "StreamThreshold",
+    "StreamRank",
+    "BuildThreshold",
+    "BuildRank",
+    "TowerThreshold",
+    "TowerRank",
+    "ParkingThreshold",
+    "ParkingRank",
+    "SolarThreshold",
+    "SolarRank",
+    "RobotThreshold",
+    "RobotRank"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Шкала",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "заполнение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "процент",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Шкала": [
+      "color.text",
+      "typography.body"
+    ],
+    "заполнение": [
+      "color.text",
+      "typography.body"
+    ],
+    "процент": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "progress"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "range"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Сдвиньте ползунок, чтобы проверить шкалу",
+      "guard": "Значение ограничено диапазоном от 0 до 100"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Progress",
+      "markup": "components/progress/sample.html",
+      "density": "regular",
+      "title": "Восстановление 68 %"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "68",
+        "data-ctrl": "progress",
+        "aria-label": "Прогресс"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Восстановление 68 %",
+      "action": "Сдвиньте ползунок, чтобы проверить шкалу",
+      "check": "Значение ограничено диапазоном от 0 до 100"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Шкала, заполнение, процент"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "move-stage-map",
+  "name": "MoveStageMap",
+  "title": "Матрица переходов · Переезды",
+  "preview": "index.html#enterprise/light/item-MoveStageMap",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-move",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сопоставьте объект и этап в ячейке · Переезды",
+  "parts": [
+    "Основа",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Переезды · Квартира · Студия · Офис · Объём · 24 м³ · Завершить этап",
+    "preset": "matrix",
+    "label": "Объём",
+    "options": [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Сопоставьте объект и этап в ячейке · Переезды",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Сопоставьте объект и этап в ячейке · Переезды",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/move-stage-map/sample.html",
+    "handoff": "components/move-stage-map/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "matrix"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "matrix",
+    "Объём",
+    [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ]
+  ],
+  "domain": {
+    "code": "Move",
+    "type": "delivery",
+    "name": "Переезды",
+    "ic": "box-stack",
+    "names": [
+      "Квартира",
+      "Студия",
+      "Офис"
+    ],
+    "stages": [
+      "Упаковка",
+      "Перевозка",
+      "Приёмка"
+    ],
+    "measure": "Объём",
+    "unit": "м³",
+    "base": 24,
+    "verb": "Завершить этап"
+  },
+  "relatedScenario": "MoveScene",
+  "compositionFamily": "matrix"
+}

@@ -1,0 +1,162 @@
+{
+  "id": "disk-wear",
+  "name": "DiskWear",
+  "title": "Износ носителя",
+  "preview": "index.html#enterprise/light/item-DiskWear",
+  "scope": "product",
+  "status": "proposed",
+  "group": "infrastructure",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Измените величину и проверьте подпись · Ресурс SSD",
+  "parts": [
+    "Основа",
+    "Input",
+    "Progress",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Input",
+    "Progress"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Ресурс SSD · 83 · %",
+    "preset": "ring",
+    "label": "Ресурс SSD",
+    "options": [
+      "83",
+      "%"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Измените величину и проверьте подпись · Ресурс SSD",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Измените величину и проверьте подпись · Ресурс SSD",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/disk-wear/sample.html",
+    "handoff": "components/disk-wear/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Input": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "ring"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "ring",
+    "Ресурс SSD",
+    [
+      "83",
+      "%"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → preview → committed",
+      "guard": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Ресурс SSD · 83 · %",
+      "action": "Измените величину и проверьте подпись · Ресурс SSD",
+      "expect": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "permission-cell",
+  "name": "PermissionCell",
+  "version": "0.3.0",
+  "title": "Эффективное право",
+  "group": "patterns",
+  "preview": "index.html#enterprise/light/item-PermissionCell",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Отличить наследование от явного решения",
+  "parts": [
+    "Роль",
+    "источник",
+    "решение"
+  ],
+  "parameters": {
+    "example": "Аналитик · чтение отчётов",
+    "fields": {
+      "roleId": "string",
+      "action": "string",
+      "decision": "Decision",
+      "inherited": "boolean"
+    }
+  },
+  "states": {
+    "sample": "Аналитик · чтение отчётов",
+    "boundary": "Недоступная редактированию ячейка объясняет причину",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Отличить наследование от явного решения"
+  },
+  "interaction": [
+    "Отличить наследование от явного решения",
+    "Недоступная редактированию ячейка объясняет причину"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-PermissionCell · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "keyboardAndA11y": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Недоступная редактированию ячейка объясняет причину",
+  "acceptance": [
+    "Аналитик · чтение отчётов",
+    "Отличить наследование от явного решения",
+    "Недоступная редактированию ячейка объясняет причину"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Аналитик · чтение отчётов",
+    "search": "PermissionCell",
+    "markup": "components/permission-cell/sample.html",
+    "cssClasses": [
+      "good",
+      "ico",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/permission-cell/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AccessMatrix"
+  ],
+  "icon": "lock",
+  "uses": [
+    "Status"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Роль",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "источник",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "решение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Роль": [
+      "color.text",
+      "typography.body"
+    ],
+    "источник": [
+      "color.text",
+      "typography.body"
+    ],
+    "решение": [
+      "color.success",
+      "color.warning",
+      "color.danger",
+      "typography.label"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Отличить наследование от явного решения",
+      "guard": "Недоступная редактированию ячейка объясняет причину"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-PermissionCell",
+      "markup": "components/permission-cell/sample.html",
+      "density": "regular",
+      "title": "Аналитик · чтение отчётов"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "Аналитик · чтение отчётов",
+      "action": "Отличить наследование от явного решения",
+      "check": "Недоступная редактированию ячейка объясняет причину"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Роль, источник, решение"
+    }
+  ]
+}

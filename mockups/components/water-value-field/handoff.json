@@ -1,0 +1,162 @@
+{
+  "name": "WaterValueField",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/water-value-field/sample.html",
+    "handoff": "components/water-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Водоснабжение · Ввод 1 · Секция 2 · Ввод 3 · Расход · 27 м³/ч · Отметить",
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "in3",
+    "kind-unit",
+    "kit3",
+    "large",
+    "meter3",
+    "mut3",
+    "pill3",
+    "scene",
+    "stage",
+    "unit3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "data-val3": "sum",
+        "type": "number",
+        "aria-label": "Расход",
+        "value": "27",
+        "min": "0",
+        "max": "9999999",
+        "step": "1"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "sum"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "UnitInput",
+      "order": 2,
+      "source": "components/unit-input/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "NumericDelta",
+      "order": 3,
+      "source": "components/numeric-delta/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "number",
+  "transition": "pristine → editing → validated → committed",
+  "checks": [
+    "Задайте значение и сравните с исходным · Водоснабжение",
+    "Удерживать единицу измерения у значения. В продукте отделить временную пустую строку от нуля и отрицательного числа.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Water",
+    "type": "watch",
+    "name": "Водоснабжение",
+    "ic": "water",
+    "names": [
+      "Ввод 1",
+      "Секция 2",
+      "Ввод 3"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Расход",
+    "unit": "м³/ч",
+    "base": 27,
+    "verb": "Отметить"
+  }
+}

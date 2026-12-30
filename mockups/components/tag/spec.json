@@ -1,0 +1,250 @@
+{
+  "id": "tag",
+  "name": "Tag",
+  "version": "0.3.0",
+  "title": "Метка",
+  "group": "basic",
+  "preview": "index.html#enterprise/light/item-Tag",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Удалите метку и восстановите набор",
+  "parts": [
+    "Название",
+    "кнопка удаления"
+  ],
+  "parameters": {
+    "example": "Production, RAID 6"
+  },
+  "states": {
+    "sample": "Production, RAID 6",
+    "boundary": "После удаления последней метки доступно восстановление",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Удалите метку и восстановите набор"
+  },
+  "interaction": [
+    "Удалите метку и восстановите набор",
+    "После удаления последней метки доступно восстановление"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Контур, размер и цвет определяются вариантом и состоянием.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Tag · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "После удаления последней метки доступно восстановление",
+  "acceptance": [
+    "При открытии карточки «Метка» воспроизводится пример «Production, RAID 6».",
+    "После удаления последней метки доступно восстановление",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Production, RAID 6",
+    "search": "Tag",
+    "markup": "components/tag/sample.html",
+    "cssClasses": [
+      "center",
+      "chipBtn",
+      "ghost",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Tag'",
+    "handoff": "components/tag/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Название",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "кнопка удаления",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Название": [
+      "color.text",
+      "typography.body"
+    ],
+    "кнопка удаления": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "delTag"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "replay"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Удалите метку и восстановите набор",
+      "guard": "После удаления последней метки доступно восстановление"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Tag",
+      "markup": "components/tag/sample.html",
+      "density": "regular",
+      "title": "Production, RAID 6"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "delTag"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "delTag"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "replay",
+        "aria-label": "Восстановить",
+        "title": "Восстановить"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Production, RAID 6",
+      "action": "Удалите метку и восстановите набор",
+      "check": "После удаления последней метки доступно восстановление"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Название, кнопка удаления"
+    }
+  ],
+  "uses": [
+    "Icon"
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "id": "icon-button",
+  "name": "IconButton",
+  "version": "0.3.0",
+  "title": "Кнопка с иконкой",
+  "group": "basic",
+  "preview": "index.html#enterprise/light/item-IconButton",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Переключите избранное или выполните быстрое действие",
+  "parts": [
+    "Квадрат",
+    "пиктограмма",
+    "доступное имя"
+  ],
+  "parameters": {
+    "example": "Избранное, Обновить, Копировать",
+    "variants": [
+      "toggle",
+      "action"
+    ],
+    "state": [
+      "rest",
+      "active",
+      "pressed"
+    ],
+    "requires": "aria-label",
+    "minTapTarget": 44
+  },
+  "states": {
+    "sample": "Избранное, Обновить, Копировать",
+    "boundary": "Имя остаётся доступным без видимой подписи",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Переключите избранное или выполните быстрое действие"
+  },
+  "interaction": [
+    "Переключите избранное или выполните быстрое действие",
+    "Имя остаётся доступным без видимой подписи"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Контур, размер и цвет определяются вариантом и состоянием.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-IconButton · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes"
+  ],
+  "keyboardAndA11y": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Имя остаётся доступным без видимой подписи",
+  "acceptance": [
+    "При открытии карточки «Кнопка с иконкой» воспроизводится пример «Избранное, Обновить, Копировать».",
+    "Имя остаётся доступным без видимой подписи",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Избранное, Обновить, Копировать",
+    "search": "IconButton",
+    "markup": "components/icon-button/sample.html",
+    "cssClasses": [
+      "center",
+      "ghost",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'IconButton'",
+    "handoff": "components/icon-button/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "SplitButton",
+    "Password",
+    "NumberInput",
+    "Pagination",
+    "TreeNavigation",
+    "List",
+    "VirtualTable",
+    "FilterBuilder",
+    "ColumnChooser",
+    "InlineEdit",
+    "EmptyState",
+    "LogViewer",
+    "Toast",
+    "Modal",
+    "Drawer",
+    "ItemStepper",
+    "Taskbar",
+    "FileBrowser",
+    "Thermostat",
+    "ProductCard",
+    "CounterButton",
+    "DismissibleChip",
+    "QuantityStepper",
+    "TagInput",
+    "SearchTokens",
+    "FormStepper",
+    "ClosableTabs",
+    "PageJumper",
+    "CursorPagination",
+    "WizardRail",
+    "StepProgress",
+    "TourSteps",
+    "RackElevation",
+    "PortBank",
+    "CableTrace",
+    "RouteTrace",
+    "RaidStripe",
+    "HostMapping",
+    "SnapshotLine",
+    "ThermalMap",
+    "Hypervisor",
+    "ClusterTopology",
+    "NetworkFabric",
+    "ProvisioningForm",
+    "RuleGraph",
+    "WorkflowBuilder",
+    "LayerManager",
+    "SnapGrid",
+    "MiniMap",
+    "QueryEditor",
+    "MacroRecorder",
+    "UndoHistory",
+    "IntegrationSetup",
+    "SignInPage",
+    "ProductCatalog",
+    "MediaLibrary",
+    "HomeDashboard",
+    "ProjectMilestone",
+    "KanbanLane",
+    "TaskDependency",
+    "InvoiceStatus",
+    "PaymentRoute",
+    "AvailabilityGrid",
+    "ShiftRoster",
+    "RoomSelector",
+    "CapacityPicker",
+    "ResourceTimeline",
+    "RouteStops",
+    "AttachmentStrip",
+    "WindowSwitcher",
+    "DisplayLayout",
+    "PrinterQueue",
+    "DealPipeline",
+    "ProposalWizard",
+    "TerritoryMap",
+    "AlertTimeline",
+    "AnomalyMap",
+    "ServiceDependency",
+    "RegionStatus",
+    "EscalationChain",
+    "LogFilter",
+    "DeployMarker",
+    "WatchList",
+    "RelatedPosts",
+    "AudioChapter",
+    "ValueProps",
+    "ProductTour",
+    "IntegrationCloud",
+    "LaunchRoadmap",
+    "RoomSwitcher",
+    "VacuumMap",
+    "MotionTimeline",
+    "LeakDetector",
+    "EnergyFlow",
+    "DevicePair",
+    "AutomationChain",
+    "ProductGallery",
+    "ReviewPhotos",
+    "AddToBasket",
+    "ReturnWizard",
+    "StepperButton",
+    "StepMarker",
+    "TokenField",
+    "ChoiceMatrix",
+    "DotPagination",
+    "GroupedRows",
+    "RowExpansion",
+    "MasterDetail",
+    "RecordGallery",
+    "SelectionSummary",
+    "SortStack",
+    "CellHistory",
+    "DataQuality",
+    "Deduplication",
+    "GridTotals",
+    "TransposedGrid",
+    "ProgressTable",
+    "PinnedRows",
+    "AuditTrail",
+    "DrillDown",
+    "ClinicIdentity",
+    "ClinicRank",
+    "MeetIdentity",
+    "MeetRank",
+    "HotelIdentity",
+    "HotelRank",
+    "GarageIdentity",
+    "GarageRank",
+    "SalonIdentity",
+    "SalonRank",
+    "TableIdentity",
+    "TableRank",
+    "StudioIdentity",
+    "StudioRank",
+    "CourseIdentity",
+    "CourseRank",
+    "SportIdentity",
+    "SportRank",
+    "VenueIdentity",
+    "VenueRank",
+    "CourierIdentity",
+    "CourierRank",
+    "CargoIdentity",
+    "CargoRank",
+    "RailIdentity",
+    "RailRank",
+    "FleetIdentity",
+    "FleetRank",
+    "MealIdentity",
+    "MealRank",
+    "FulfillIdentity",
+    "FulfillRank",
+    "ReturnsIdentity",
+    "ReturnsRank",
+    "FieldIdentity",
+    "FieldRank",
+    "MoveIdentity",
+    "MoveRank",
+    "PortIdentity",
+    "PortRank",
+    "RecruitIdentity",
+    "RecruitRank",
+    "OnboardIdentity",
+    "OnboardRank",
+    "EstateIdentity",
+    "EstateRank",
+    "SupportIdentity",
+    "SupportRank",
+    "WorkshopIdentity",
+    "WorkshopRank",
+    "RepairIdentity",
+    "RepairRank",
+    "PrintIdentity",
+    "PrintRank",
+    "ContentIdentity",
+    "ContentRank",
+    "DevIdentity",
+    "DevRank",
+    "MunicipalIdentity",
+    "MunicipalRank",
+    "PolicyIdentity",
+    "PolicyRank",
+    "ContractIdentity",
+    "ContractRank",
+    "ExpenseIdentity",
+    "ExpenseRank",
+    "GrantIdentity",
+    "GrantRank",
+    "PitchIdentity",
+    "PitchRank",
+    "LocaleIdentity",
+    "LocaleRank",
+    "AuthorIdentity",
+    "AuthorRank",
+    "MuseumIdentity",
+    "MuseumRank",
+    "DatasetIdentity",
+    "DatasetRank",
+    "DesignIdentity",
+    "DesignRank",
+    "BudgetIdentity",
+    "BudgetRank",
+    "AccountIdentity",
+    "AccountRank",
+    "MediaIdentity",
+    "MediaRank",
+    "CloudIdentity",
+    "CloudRank",
+    "LicenseIdentity",
+    "LicenseRank",
+    "SupplyIdentity",
+    "SupplyRank",
+    "LibraryIdentity",
+    "LibraryRank",
+    "RentalIdentity",
+    "RentalRank",
+    "FundIdentity",
+    "FundRank",
+    "SprintIdentity",
+    "SprintRank",
+    "AirIdentity",
+    "AirRank",
+    "GridIdentity",
+    "GridRank",
+    "AgroIdentity",
+    "AgroRank",
+    "WaterIdentity",
+    "WaterRank",
+    "StreamIdentity",
+    "StreamRank",
+    "BuildIdentity",
+    "BuildRank",
+    "TowerIdentity",
+    "TowerRank",
+    "ParkingIdentity",
+    "ParkingRank",
+    "SolarIdentity",
+    "SolarRank",
+    "RobotIdentity",
+    "RobotRank"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Квадрат",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "пиктограмма",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "доступное имя",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Квадрат": [
+      "color.text",
+      "typography.body"
+    ],
+    "пиктограмма": [
+      "color.text",
+      "color.accent",
+      "shared.sizes"
+    ],
+    "доступное имя": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "favorite"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "refresh"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "copyName"
+    }
+  ],
+  "variants": {
+    "variants": [
+      "toggle",
+      "action"
+    ],
+    "state": [
+      "rest",
+      "active",
+      "pressed"
+    ],
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Переключите избранное или выполните быстрое действие",
+      "guard": "Имя остаётся доступным без видимой подписи"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-IconButton",
+      "markup": "components/icon-button/sample.html",
+      "density": "regular",
+      "title": "Избранное, Обновить, Копировать"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "favorite",
+        "aria-label": "Избранное",
+        "title": "Избранное",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "refresh",
+        "aria-label": "Обновить",
+        "title": "Обновить"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "copyName",
+        "aria-label": "Копировать имя",
+        "title": "Копировать имя"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Избранное, Обновить, Копировать",
+      "action": "Переключите избранное или выполните быстрое действие",
+      "check": "Имя остаётся доступным без видимой подписи"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Квадрат, пиктограмма, доступное имя"
+    }
+  ],
+  "uses": [
+    "Icon"
+  ]
+}

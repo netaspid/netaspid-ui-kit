@@ -1,0 +1,278 @@
+{
+  "name": "ContractSignal",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/contract-signal/sample.html",
+    "handoff": "components/contract-signal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Договоры · Аренда · Подряд · Поставка · Объём · 18 стр. · Согласовать",
+  "uses": [
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "ConfidenceBand",
+    "ControlChart",
+    "SparkBars",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-trend",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "rich3",
+    "scene",
+    "sig3",
+    "stage",
+    "tabs3",
+    "uGraph",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Аренда\",\"Подряд\",\"Поставка\"]",
+        "data-notes3": "[\"CON–407 · Проект\",\"CON–408 · Сверка\",\"CON–409 · Принято\"]",
+        "data-sel3": "0",
+        "aria-label": "Договоры · Аренда",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Аренда CON–407 · Проект"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "7 д"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "30 д"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "90 д"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "k:0",
+        "aria-pressed": "true"
+      },
+      "text": "Прогноз"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "k:1",
+        "aria-pressed": "false"
+      },
+      "text": "Частота"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "k:2",
+        "aria-pressed": "false"
+      },
+      "text": "Границы"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "k:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "k:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "k:2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ConfidenceBand",
+      "order": 3,
+      "source": "components/confidence-band/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ControlChart",
+      "order": 4,
+      "source": "components/control-chart/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "SparkBars",
+      "order": 5,
+      "source": "components/spark-bars/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 6,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Сопоставьте интервал и отклонения · Договоры",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Contract",
+    "type": "review",
+    "name": "Договоры",
+    "ic": "sign",
+    "names": [
+      "Аренда",
+      "Подряд",
+      "Поставка"
+    ],
+    "stages": [
+      "Проект",
+      "Сверка",
+      "Принято"
+    ],
+    "measure": "Объём",
+    "unit": "стр.",
+    "base": 18,
+    "verb": "Согласовать"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "discount-approval",
+  "name": "DiscountApproval",
+  "title": "Согласование скидки",
+  "preview": "index.html#enterprise/light/item-DiscountApproval",
+  "scope": "product",
+  "status": "proposed",
+  "group": "crm",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Проверьте подтверждение и отмену · Подтвердить 8 %",
+  "parts": [
+    "Основа",
+    "Button",
+    "IconLabel",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Button",
+    "IconLabel"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Подтвердить 8 % · approval",
+    "preset": "confirm",
+    "label": "Подтвердить 8 %",
+    "options": [
+      "approval"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Проверьте подтверждение и отмену · Подтвердить 8 %",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Проверьте подтверждение и отмену · Подтвердить 8 %",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/discount-approval/sample.html",
+    "handoff": "components/discount-approval/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconLabel": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "confirm"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "confirm",
+    "Подтвердить 8 %",
+    [
+      "approval"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "default → focused → pressed → result",
+      "guard": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Подтвердить 8 % · approval",
+      "action": "Проверьте подтверждение и отмену · Подтвердить 8 %",
+      "expect": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ]
+}

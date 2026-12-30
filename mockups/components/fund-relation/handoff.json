@@ -1,0 +1,197 @@
+{
+  "name": "FundRelation",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fund-relation/sample.html",
+    "handoff": "components/fund-relation/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Благотворительность · Фонд 1 · Оборудование · Обучение · Взносы · 320 тыс. ₽ · Распределить",
+  "uses": [
+    "Select",
+    "IconLabel",
+    "Status"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "IconLabel",
+    "Status",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "frame3",
+    "ico",
+    "kind-relation",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "sq3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 6,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Фонд 1\",\"Оборудование\",\"Обучение\"]",
+        "data-notes3": "[\"FUN–407 · Сбор\",\"FUN–408 · Заявка\",\"FUN–409 · Закреплено\"]",
+        "data-sel3": "0",
+        "aria-label": "Благотворительность · Фонд 1",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Фонд 1 FUN–407 · Сбор"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "next",
+        "aria-label": "Следующий",
+        "title": "Следующий"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "next"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "IconLabel",
+      "order": 3,
+      "source": "components/icon-label/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Status",
+      "order": 4,
+      "source": "components/status/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Перейдите по цепочке объектов · Благотворительность",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Fund",
+    "type": "quota",
+    "name": "Благотворительность",
+    "ic": "heart",
+    "names": [
+      "Фонд 1",
+      "Оборудование",
+      "Обучение"
+    ],
+    "stages": [
+      "Сбор",
+      "Заявка",
+      "Закреплено"
+    ],
+    "measure": "Взносы",
+    "unit": "тыс. ₽",
+    "base": 320,
+    "verb": "Распределить"
+  }
+}

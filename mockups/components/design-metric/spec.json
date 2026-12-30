@@ -1,0 +1,185 @@
+{
+  "id": "design-metric",
+  "name": "DesignMetric",
+  "title": "Индикатор за период · Проектирование",
+  "preview": "index.html#enterprise/light/item-DesignMetric",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-design",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Сравните динамику по периодам · Проектирование",
+  "parts": [
+    "Основа",
+    "Select",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Sparkline",
+    "SegmentedControl"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Проектирование · План · Фасад · Разрез · Листы · 16 шт. · Согласовать",
+    "preset": "metric",
+    "label": "Листы",
+    "options": [
+      "План",
+      "Фасад",
+      "Разрез"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Сравните динамику по периодам · Проектирование",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Сравните динамику по периодам · Проектирование",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/design-metric/sample.html",
+    "handoff": "components/design-metric/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "metric"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "metric",
+    "Листы",
+    [
+      "План",
+      "Фасад",
+      "Разрез"
+    ]
+  ],
+  "domain": {
+    "code": "Design",
+    "type": "review",
+    "name": "Проектирование",
+    "ic": "geometry",
+    "names": [
+      "План",
+      "Фасад",
+      "Разрез"
+    ],
+    "stages": [
+      "Эскиз",
+      "Проверка",
+      "Утверждено"
+    ],
+    "measure": "Листы",
+    "unit": "шт.",
+    "base": 16,
+    "verb": "Согласовать"
+  },
+  "relatedScenario": "DesignScene",
+  "compositionFamily": "metric"
+}

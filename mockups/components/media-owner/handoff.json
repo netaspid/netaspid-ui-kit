@@ -1,0 +1,201 @@
+{
+  "name": "MediaOwner",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/media-owner/sample.html",
+    "handoff": "components/media-owner/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Медиапланирование · Видео · Статьи · Аудио · Показы · 48 тыс. · Разместить",
+  "uses": [
+    "Select",
+    "PersonPicker"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "PersonPicker",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-assign",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "solid3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 5,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Видео\",\"Статьи\",\"Аудио\"]",
+        "data-notes3": "[\"MED–407 · Черновик\",\"MED–408 · Резерв\",\"MED–409 · В плане\"]",
+        "data-sel3": "0",
+        "aria-label": "Медиапланирование · Видео",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Видео MED–407 · Черновик"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "person",
+        "data-opts3": "[\"Анна Белова\",\"Илья Миронов\",\"Лев Орлов\",\"Мира Ли\"]",
+        "data-notes3": "[]",
+        "data-sel3": "1",
+        "aria-label": "Ответственный · Илья Миронов",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Илья Миронов"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "x"
+      },
+      "text": "Разместить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "fieldpick",
+      "control": 1,
+      "command": "person"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "x"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "PersonPicker",
+      "order": 3,
+      "source": "components/person-picker/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите объект и ответственного · Медиапланирование",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Media",
+    "type": "quota",
+    "name": "Медиапланирование",
+    "ic": "broadcast",
+    "names": [
+      "Видео",
+      "Статьи",
+      "Аудио"
+    ],
+    "stages": [
+      "Черновик",
+      "Резерв",
+      "В плане"
+    ],
+    "measure": "Показы",
+    "unit": "тыс.",
+    "base": 48,
+    "verb": "Разместить"
+  }
+}

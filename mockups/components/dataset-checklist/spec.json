@@ -1,0 +1,173 @@
+{
+  "id": "dataset-checklist",
+  "name": "DatasetChecklist",
+  "title": "Проверка комплекта · Разметка данных",
+  "preview": "index.html#enterprise/light/item-DatasetChecklist",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-dataset",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Отметьте записи и проследите за прогрессом · Разметка данных",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "ProgressRing",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "ProgressRing"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Разметка данных · Изображения · Тексты · Аудио · Примеры · 1800 шт. · Принять",
+    "preset": "quality",
+    "label": "Примеры",
+    "options": [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Отметьте записи и проследите за прогрессом · Разметка данных",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Отметьте записи и проследите за прогрессом · Разметка данных",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/dataset-checklist/sample.html",
+    "handoff": "components/dataset-checklist/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ProgressRing": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quality"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "quality",
+    "Примеры",
+    [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ]
+  ],
+  "domain": {
+    "code": "Dataset",
+    "type": "review",
+    "name": "Разметка данных",
+    "ic": "layers",
+    "names": [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ],
+    "stages": [
+      "Сырьё",
+      "Разметка",
+      "Принято"
+    ],
+    "measure": "Примеры",
+    "unit": "шт.",
+    "base": 1800,
+    "verb": "Принять"
+  },
+  "relatedScenario": "DatasetScene",
+  "compositionFamily": "quality"
+}

@@ -1,0 +1,229 @@
+{
+  "id": "rebuild",
+  "name": "Rebuild",
+  "version": "0.3.0",
+  "title": "Восстановление массива",
+  "group": "infrastructure",
+  "preview": "index.html#enterprise/light/item-Rebuild",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Запустите ход операции в макете",
+  "parts": [
+    "Процент",
+    "шкала",
+    "скорость"
+  ],
+  "parameters": {
+    "example": "Восстановление RAID"
+  },
+  "states": {
+    "sample": "Восстановление RAID",
+    "boundary": "По достижении 100 % индикатор останавливается",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Запустите ход операции в макете"
+  },
+  "interaction": [
+    "Запустите ход операции в макете",
+    "По достижении 100 % индикатор останавливается"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Rebuild · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "У объекта есть имя, номер и состояние. Выбор доступен клавиатурой, опасный статус сопровождается текстом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "По достижении 100 % индикатор останавливается",
+  "acceptance": [
+    "При открытии карточки «Восстановление массива» воспроизводится пример «Восстановление RAID».",
+    "По достижении 100 % индикатор останавливается",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Восстановление RAID",
+    "search": "Rebuild",
+    "markup": "components/rebuild/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "plain",
+      "scene",
+      "stage",
+      "uBtn",
+      "uLine",
+      "uMeter",
+      "uStack"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Rebuild'",
+    "handoff": "components/rebuild/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Процент",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "шкала",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "скорость",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Процент": [
+      "color.text",
+      "typography.body"
+    ],
+    "шкала": [
+      "color.text",
+      "typography.body"
+    ],
+    "скорость": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "rebuild"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Запустите ход операции в макете",
+      "guard": "По достижении 100 % индикатор останавливается"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Rebuild",
+      "markup": "components/rebuild/sample.html",
+      "density": "regular",
+      "title": "Восстановление RAID"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "rebuild"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Восстановление RAID",
+      "action": "Запустите ход операции в макете",
+      "check": "По достижении 100 % индикатор останавливается"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Процент, шкала, скорость"
+    }
+  ]
+}

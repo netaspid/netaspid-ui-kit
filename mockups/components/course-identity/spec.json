@@ -1,0 +1,183 @@
+{
+  "id": "course-identity",
+  "name": "CourseIdentity",
+  "title": "Карточка объекта · Онлайн-обучение",
+  "preview": "index.html#enterprise/light/item-CourseIdentity",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-course",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Переключите объект стрелками · Онлайн-обучение",
+  "parts": [
+    "Основа",
+    "Status",
+    "IconButton",
+    "Sparkline",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Status",
+    "IconButton",
+    "Sparkline"
+  ],
+  "appearsIn": [
+    "CourseScene"
+  ],
+  "parameters": {
+    "example": "Онлайн-обучение · Дизайн · Аналитика · Языки · Группа · 12 чел. · Зачислить",
+    "preset": "identity",
+    "label": "Группа",
+    "options": [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Переключите объект стрелками · Онлайн-обучение",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Переключите объект стрелками · Онлайн-обучение",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/course-identity/sample.html",
+    "handoff": "components/course-identity/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "identity"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "identity",
+    "Группа",
+    [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ]
+  ],
+  "domain": {
+    "code": "Course",
+    "type": "slots",
+    "name": "Онлайн-обучение",
+    "ic": "education",
+    "names": [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ],
+    "stages": [
+      "Набор",
+      "Проверка",
+      "Запись"
+    ],
+    "measure": "Группа",
+    "unit": "чел.",
+    "base": 12,
+    "verb": "Зачислить"
+  },
+  "relatedScenario": "CourseScene",
+  "compositionFamily": "identity"
+}

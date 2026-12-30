@@ -1,0 +1,179 @@
+{
+  "id": "sprint-capacity-segments",
+  "name": "SprintCapacitySegments",
+  "title": "Структура · Ресурсы команды",
+  "preview": "index.html#enterprise/light/item-SprintCapacitySegments",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-sprint",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Структура» · Ресурсы команды",
+  "parts": [
+    "Основа",
+    "Select",
+    "CapacitySegments",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "CapacitySegments"
+  ],
+  "appearsIn": [
+    "SprintScene"
+  ],
+  "parameters": {
+    "example": "Ресурсы команды · Сервис · Портал · Терминал · Резерв · 72 ч · Выделить",
+    "preset": "special3",
+    "label": "Резерв",
+    "options": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Структура» · Ресурсы команды",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Структура» · Ресурсы команды",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sprint-capacity-segments/sample.html",
+    "handoff": "components/sprint-capacity-segments/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special3"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special3",
+    "Резерв",
+    [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ]
+  ],
+  "domain": {
+    "code": "Sprint",
+    "type": "quota",
+    "name": "Ресурсы команды",
+    "ic": "board",
+    "names": [
+      "Сервис",
+      "Портал",
+      "Терминал"
+    ],
+    "stages": [
+      "План",
+      "Оценка",
+      "Взято"
+    ],
+    "measure": "Резерв",
+    "unit": "ч",
+    "base": 72,
+    "verb": "Выделить"
+  },
+  "relatedScenario": "SprintScene",
+  "compositionFamily": "quota/special3"
+}

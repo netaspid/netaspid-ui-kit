@@ -1,0 +1,85 @@
+{
+  "id": "capacity-summary",
+  "version": "0.3.0",
+  "title": "Ёмкость пула",
+  "scope": "example",
+  "status": "proposed",
+  "intent": "Иллюстрация на условных данных. Телеметрия и реальный виджет СХД в объём этапа не входят.",
+  "preview": "index.html#enterprise/light/compare/themes",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "Значок drive",
+    "Название пула",
+    "Занятая ёмкость",
+    "Шкала",
+    "Общая ёмкость",
+    "Процент"
+  ],
+  "parameters": {
+    "fixture": {
+      "label": "Пул NVMe",
+      "used": 66,
+      "total": 96,
+      "unit": "ТБ"
+    },
+    "formula": "100 × used / total",
+    "digits": 2,
+    "decimalSeparator": ",",
+    "height": 7,
+    "border": 1,
+    "padding": 16,
+    "metric": "typography.h3",
+    "file": "icons/drive.svg"
+  },
+  "states": {
+    "sample": "66 ТБ из 96 ТБ, заполнено 68,75 %",
+    "picked": "Обводка выбранного варианта 2 px снаружи",
+    "invalid": "Возможное будущее правило — при total ≤ 0 выводить «Нет данных» без процентной шкалы. В макете источник статичен."
+  },
+  "interaction": [
+    "Нажатие на плитку сравнения открывает обзор выбранной пары.",
+    "Миниатюра темы в обзоре переключает тему без смены стиля."
+  ],
+  "keyboardAndA11y": [
+    "Вся плитка является одной кнопкой. Значение и процент читаются в тексте. Декоративная шкала не требует остановки Tab."
+  ],
+  "responsive": [
+    "Обзор использует 4 или 2 колонки. Подробное сравнение использует 2 или 1 колонку."
+  ],
+  "tokens": [
+    "color.surface",
+    "color.border",
+    "color.muted",
+    "color.text",
+    "color.accent",
+    "typography.h3",
+    "radius.md",
+    "shadow.sm"
+  ],
+  "acceptance": [
+    "66 / 96 = 0,6875. Длина заполнения 68,75%.",
+    "Во всех 20 вариантах меняется оформление, данные неизменны."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

@@ -1,0 +1,179 @@
+{
+  "id": "municipal-resource-timeline",
+  "name": "MunicipalResourceTimeline",
+  "title": "Сроки · Городские сервисы",
+  "preview": "index.html#enterprise/light/item-MunicipalResourceTimeline",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-municipal",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Сроки» · Городские сервисы",
+  "parts": [
+    "Основа",
+    "Select",
+    "ResourceTimeline",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "ResourceTimeline"
+  ],
+  "appearsIn": [
+    "MunicipalScene"
+  ],
+  "parameters": {
+    "example": "Городские сервисы · Освещение · Парк · Тротуар · Заявители · 34 чел. · Перевести",
+    "preset": "special2",
+    "label": "Заявители",
+    "options": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Сроки» · Городские сервисы",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Сроки» · Городские сервисы",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/municipal-resource-timeline/sample.html",
+    "handoff": "components/municipal-resource-timeline/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ResourceTimeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special2"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special2",
+    "Заявители",
+    [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ]
+  ],
+  "domain": {
+    "code": "Municipal",
+    "type": "flow",
+    "name": "Городские сервисы",
+    "ic": "pin-map",
+    "names": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ],
+    "stages": [
+      "Заявка",
+      "Работа",
+      "Приёмка"
+    ],
+    "measure": "Заявители",
+    "unit": "чел.",
+    "base": 34,
+    "verb": "Перевести"
+  },
+  "relatedScenario": "MunicipalScene",
+  "compositionFamily": "flow/special2"
+}

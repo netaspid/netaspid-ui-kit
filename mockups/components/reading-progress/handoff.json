@@ -1,0 +1,115 @@
+{
+  "name": "ReadingProgress",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Прочитано 65 %",
+    "search": "ReadingProgress",
+    "markup": "components/reading-progress/sample.html",
+    "cssClasses": [
+      "domainD",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uMeter"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/reading-progress/handoff.json"
+  },
+  "example": "Прочитано 65 %",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Заголовок",
+    "полоса",
+    "остаток"
+  ],
+  "classes": [
+    "domainD",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uLine",
+    "uMeter"
+  ],
+  "cssInline": [
+    "--hi"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Заголовок",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "полоса",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "остаток",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Оценить оставшийся объём статьи",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Страница короче экрана считается прочитанной"
+  ],
+  "focus": [
+    "Порядок чтения следует составу. У полей есть метки, у значков подпись. Графики требуют текстового эквивалента."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

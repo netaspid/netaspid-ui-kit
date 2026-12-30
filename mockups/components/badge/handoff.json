@@ -1,0 +1,134 @@
+{
+  "name": "Badge",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "3 новых события",
+    "search": "Badge",
+    "markup": "components/badge/sample.html",
+    "cssClasses": [
+      "badgeDemo",
+      "ico",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Badge'",
+    "handoff": "components/badge/handoff.json"
+  },
+  "example": "3 новых события",
+  "uses": [
+    "Icon"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Иконка",
+    "число",
+    "подпись"
+  ],
+  "classes": [
+    "badgeDemo",
+    "ico",
+    "large",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "typography.data",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "read",
+        "aria-label": "Три новых события"
+      },
+      "text": "3"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "read"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Иконка",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.accent",
+        "shared.sizes"
+      ]
+    },
+    {
+      "name": "число",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "подпись",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Отметьте события прочитанными",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "При нуле числовой бейдж скрыт"
+  ],
+  "focus": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

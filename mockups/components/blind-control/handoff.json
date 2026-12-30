@@ -1,0 +1,139 @@
+{
+  "name": "BlindControl",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Шторы наполовину",
+    "search": "BlindControl",
+    "markup": "components/blind-control/sample.html",
+    "cssClasses": [
+      "domainD",
+      "figD",
+      "ico",
+      "large",
+      "patternL",
+      "scaleD",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/blind-control/handoff.json"
+  },
+  "example": "Шторы наполовину",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Открытие",
+    "процент",
+    "команды"
+  ],
+  "classes": [
+    "domainD",
+    "figD",
+    "ico",
+    "large",
+    "patternL",
+    "scaleD",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "50",
+        "data-suffix": "%"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "%"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Открытие",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "процент",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "команды",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    }
+  ],
+  "model": "range",
+  "transition": "idle → preview → committed",
+  "checks": [
+    "Изменить раскрытие",
+    "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы.",
+    "Ноль обозначает полностью закрыто"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

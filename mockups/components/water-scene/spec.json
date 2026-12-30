@@ -1,0 +1,238 @@
+{
+  "id": "water-scene",
+  "name": "WaterScene",
+  "title": "Контроль расхода",
+  "preview": "index.html#enterprise/light/item-WaterScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Отметить» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "WaterAnomalyMap",
+    "WaterThresholds",
+    "WaterLatencyProbe",
+    "WaterEventRibbon",
+    "WaterToggleGroup",
+    "WaterTopology",
+    "WaterIdentity",
+    "WaterJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "WaterAnomalyMap",
+    "WaterThresholds",
+    "WaterLatencyProbe",
+    "WaterEventRibbon",
+    "WaterToggleGroup",
+    "WaterTopology",
+    "WaterIdentity",
+    "WaterJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Водоснабжение · Ввод 1 · Секция 2 · Ввод 3 · Расход · 27 м³/ч · Отметить",
+    "preset": "watch",
+    "label": "Водоснабжение",
+    "options": [
+      "Ввод 1",
+      "Секция 2",
+      "Ввод 3"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Отметить» и проверьте запись в истории",
+    "Порог равен текущему значению. Повторное подтверждение недоступно"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Порог равен текущему значению. Повторное подтверждение недоступно",
+  "acceptance": [
+    "Выберите объект, выполните действие «Отметить» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Порог равен текущему значению. Повторное подтверждение недоступно"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/water-scene/sample.html",
+    "initialState": "components/water-scene/fixture.json",
+    "handoff": "components/water-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "WaterAnomalyMap": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterThresholds": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterLatencyProbe": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterEventRibbon": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterTopology": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "WaterJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "watch"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Water",
+    "type": "watch",
+    "name": "Водоснабжение",
+    "ic": "water",
+    "names": [
+      "Ввод 1",
+      "Секция 2",
+      "Ввод 3"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Расход",
+    "unit": "м³/ч",
+    "base": 27,
+    "verb": "Отметить"
+  },
+  "icon": "water",
+  "stateTransitions": [
+    {
+      "path": "normal → above limit → acknowledged → undo",
+      "guard": "При равенстве порогу действие недоступно. Учитывать смену измерения и единицы."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Водоснабжение · Ввод 1 · Секция 2 · Ввод 3 · Расход · 27 м³/ч · Отметить",
+      "action": "Выберите объект, выполните действие «Отметить» и проверьте запись в истории",
+      "expect": "При равенстве порогу действие недоступно. Учитывать смену измерения и единицы."
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "meal-share",
+  "name": "MealShare",
+  "title": "Структура показателя · Доставка еды",
+  "preview": "index.html#enterprise/light/item-MealShare",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-meal",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите сегмент и изучите его долю · Доставка еды",
+  "parts": [
+    "Основа",
+    "CapacitySegments",
+    "ToggleGroup",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "CapacitySegments",
+    "ToggleGroup"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Доставка еды · Кофе · Ланч · Набор №4 · Ожидание · 24 мин · Передать",
+    "preset": "split",
+    "label": "Ожидание",
+    "options": [
+      "Кофе",
+      "Ланч",
+      "Набор №4"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите сегмент и изучите его долю · Доставка еды",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите сегмент и изучите его долю · Доставка еды",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/meal-share/sample.html",
+    "handoff": "components/meal-share/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "CapacitySegments": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "split"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "split",
+    "Ожидание",
+    [
+      "Кофе",
+      "Ланч",
+      "Набор №4"
+    ]
+  ],
+  "domain": {
+    "code": "Meal",
+    "type": "delivery",
+    "name": "Доставка еды",
+    "ic": "kitchen",
+    "names": [
+      "Кофе",
+      "Ланч",
+      "Набор №4"
+    ],
+    "stages": [
+      "Кухня",
+      "Курьер",
+      "Выдано"
+    ],
+    "measure": "Ожидание",
+    "unit": "мин",
+    "base": 24,
+    "verb": "Передать"
+  },
+  "relatedScenario": "MealScene",
+  "compositionFamily": "split"
+}

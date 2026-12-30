@@ -1,0 +1,41 @@
+:root {
+  --ns-accent: #384ac5;
+  --ns-accent-hover: #2939aa;
+  --ns-on-accent: #fff;
+  --ns-ink: #24261f;
+  --ns-paper: #fafaf6;
+  --ns-surface-hover: #eeefe8;
+  --ns-border: #8a8c80;
+  --ns-disabled-bg: #e6e7df;
+  --ns-disabled-ink: #626459;
+  --ns-focus: #384ac5;
+  --ns-radius: 6px;
+  --ns-control-sm: 32px;
+  --ns-control-md: 42px;
+  --ns-control-lg: 52px;
+}
+
+.ns-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  border: 1px solid transparent;
+  border-radius: var(--ns-radius);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.ns-button--sm { min-height: var(--ns-control-sm); padding: 5px 12px; font-size: 13px; }
+.ns-button--md { min-height: var(--ns-control-md); padding: 9px 18px; font-size: 15px; }
+.ns-button--lg { min-height: var(--ns-control-lg); padding: 12px 24px; font-size: 17px; }
+.ns-button--primary { background: var(--ns-accent); color: var(--ns-on-accent); }
+.ns-button--primary:hover:enabled { background: var(--ns-accent-hover); }
+.ns-button--secondary { background: var(--ns-paper); color: var(--ns-ink); border-color: var(--ns-border); }
+.ns-button--ghost { background: transparent; color: var(--ns-accent); }
+.ns-button--secondary:hover:enabled, .ns-button--ghost:hover:enabled { background: var(--ns-surface-hover); }
+.ns-button:active:enabled { transform: translateY(1px); }
+.ns-button:focus-visible { outline: 3px solid var(--ns-focus); outline-offset: 3px; }
+.ns-button:disabled { background: var(--ns-disabled-bg); color: var(--ns-disabled-ink); border-color: transparent; cursor: default; }

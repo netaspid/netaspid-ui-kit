@@ -1,0 +1,156 @@
+{
+  "name": "Wizard",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Создание пула",
+    "search": "Wizard",
+    "markup": "components/wizard/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uBtn",
+      "uLine",
+      "uMeter",
+      "uRow",
+      "uStack",
+      "walk"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Wizard'",
+    "handoff": "components/wizard/handoff.json"
+  },
+  "example": "Создание пула",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Шаг",
+    "содержимое",
+    "назад",
+    "далее"
+  ],
+  "classes": [
+    "large",
+    "scene",
+    "stage",
+    "uBtn",
+    "uLine",
+    "uMeter",
+    "uRow",
+    "uStack",
+    "walk"
+  ],
+  "cssInline": [
+    "--hi"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "value": "pool-01",
+        "aria-label": "Имя пула"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "step-next"
+      },
+      "text": "Далее"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "input"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "step-next"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Шаг",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "содержимое",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "назад",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "далее",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Пройдите три шага",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Выполнение имитируется локально"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

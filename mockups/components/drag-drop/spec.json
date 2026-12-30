@@ -1,0 +1,276 @@
+{
+  "id": "drag-drop",
+  "name": "DragDrop",
+  "version": "0.3.0",
+  "title": "Сортировка перетаскиванием",
+  "group": "advanced",
+  "preview": "index.html#enterprise/light/item-DragDrop",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Измените порядок перетаскиванием",
+  "parts": [
+    "Маркеры",
+    "строки",
+    "позиция"
+  ],
+  "parameters": {
+    "example": "Очередь панелей"
+  },
+  "states": {
+    "sample": "Очередь панелей",
+    "boundary": "Есть кнопочная альтернатива",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Измените порядок перетаскиванием"
+  },
+  "interaction": [
+    "Измените порядок перетаскиванием",
+    "Есть кнопочная альтернатива"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "В макете используются локальные состояния вкладки. Изменения не затрагивают оборудование.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-DragDrop · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "keyboardAndA11y": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Есть кнопочная альтернатива",
+  "acceptance": [
+    "При открытии карточки «Сортировка перетаскиванием» воспроизводится пример «Очередь панелей».",
+    "Есть кнопочная альтернатива",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Очередь панелей",
+    "search": "DragDrop",
+    "markup": "components/drag-drop/sample.html",
+    "cssClasses": [
+      "ghost",
+      "ico",
+      "large",
+      "listOrg",
+      "movable",
+      "scene",
+      "stage",
+      "tileOrganizer",
+      "tiny",
+      "uBtn",
+      "uLine",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'DragDrop'",
+    "handoff": "components/drag-drop/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "DashboardGrid",
+    "ServiceBoard"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Маркеры",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "строки",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "позиция",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Маркеры": [
+      "color.text",
+      "typography.body"
+    ],
+    "строки": [
+      "color.text",
+      "typography.body"
+    ],
+    "позиция": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "drop",
+      "value": "sourceId, targetId"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "movefirst"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Измените порядок перетаскиванием",
+      "guard": "Есть кнопочная альтернатива"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-DragDrop",
+      "markup": "components/drag-drop/sample.html",
+      "density": "regular",
+      "title": "Очередь панелей"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "div",
+      "attrs": {
+        "draggable": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "draggable": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "draggable": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "movefirst",
+        "aria-label": "Переместить выше",
+        "title": "Переместить выше"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Очередь панелей",
+      "action": "Измените порядок перетаскиванием",
+      "check": "Есть кнопочная альтернатива"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Маркеры, строки, позиция"
+    }
+  ]
+}

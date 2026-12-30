@@ -1,0 +1,185 @@
+{
+  "id": "workshop-booking",
+  "name": "WorkshopBooking",
+  "title": "Отложенная операция · Производство",
+  "preview": "index.html#enterprise/light/item-WorkshopBooking",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-workshop",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите время и запланируйте действие · Производство",
+  "parts": [
+    "Основа",
+    "Select",
+    "TimeSlots",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "TimeSlots",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Производство · Узел A · Корпус · Секция 9 · Выпуск · 64 шт. · Продвинуть",
+    "preset": "plan",
+    "label": "Выпуск",
+    "options": [
+      "Узел A",
+      "Корпус",
+      "Секция 9"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите время и запланируйте действие · Производство",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите время и запланируйте действие · Производство",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/workshop-booking/sample.html",
+    "handoff": "components/workshop-booking/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "TimeSlots": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "plan"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "plan",
+    "Выпуск",
+    [
+      "Узел A",
+      "Корпус",
+      "Секция 9"
+    ]
+  ],
+  "domain": {
+    "code": "Workshop",
+    "type": "flow",
+    "name": "Производство",
+    "ic": "factory",
+    "names": [
+      "Узел A",
+      "Корпус",
+      "Секция 9"
+    ],
+    "stages": [
+      "Сборка",
+      "Контроль",
+      "Выпуск"
+    ],
+    "measure": "Выпуск",
+    "unit": "шт.",
+    "base": 64,
+    "verb": "Продвинуть"
+  },
+  "relatedScenario": "WorkshopScene",
+  "compositionFamily": "plan"
+}

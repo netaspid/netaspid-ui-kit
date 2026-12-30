@@ -1,0 +1,185 @@
+{
+  "id": "course-rule",
+  "name": "CourseRule",
+  "title": "Условие выборки · Онлайн-обучение",
+  "preview": "index.html#enterprise/light/item-CourseRule",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-course",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Настройте численное условие и изучите результат · Онлайн-обучение",
+  "parts": [
+    "Основа",
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Онлайн-обучение · Дизайн · Аналитика · Языки · Группа · 12 чел. · Зачислить",
+    "preset": "filter",
+    "label": "Группа",
+    "options": [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Настройте численное условие и изучите результат · Онлайн-обучение",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Настройте численное условие и изучите результат · Онлайн-обучение",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/course-rule/sample.html",
+    "handoff": "components/course-rule/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FilterCondition": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "OperatorSelect": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "filter"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "filter",
+    "Группа",
+    [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ]
+  ],
+  "domain": {
+    "code": "Course",
+    "type": "slots",
+    "name": "Онлайн-обучение",
+    "ic": "education",
+    "names": [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ],
+    "stages": [
+      "Набор",
+      "Проверка",
+      "Запись"
+    ],
+    "measure": "Группа",
+    "unit": "чел.",
+    "base": 12,
+    "verb": "Зачислить"
+  },
+  "relatedScenario": "CourseScene",
+  "compositionFamily": "filter"
+}

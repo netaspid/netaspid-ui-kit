@@ -1,0 +1,185 @@
+{
+  "id": "courier-status-action",
+  "name": "CourierStatusAction",
+  "title": "Действие со статусом · Курьерская доставка",
+  "preview": "index.html#enterprise/light/item-CourierStatusAction",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-courier",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Примените действие и верните статус · Курьерская доставка",
+  "parts": [
+    "Основа",
+    "Select",
+    "Status",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Status",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Курьерская доставка · Заказ 508 · Заказ 321 · Заказ 880 · Плечо · 11 км · Передать",
+    "preset": "action",
+    "label": "Плечо",
+    "options": [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Примените действие и верните статус · Курьерская доставка",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Примените действие и верните статус · Курьерская доставка",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/courier-status-action/sample.html",
+    "handoff": "components/courier-status-action/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "action"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "action",
+    "Плечо",
+    [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ]
+  ],
+  "domain": {
+    "code": "Courier",
+    "type": "delivery",
+    "name": "Курьерская доставка",
+    "ic": "truck",
+    "names": [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ],
+    "stages": [
+      "Пункт",
+      "В пути",
+      "Вручено"
+    ],
+    "measure": "Плечо",
+    "unit": "км",
+    "base": 11,
+    "verb": "Передать"
+  },
+  "relatedScenario": "CourierScene",
+  "compositionFamily": "action"
+}

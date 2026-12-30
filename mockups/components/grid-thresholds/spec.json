@@ -1,0 +1,179 @@
+{
+  "id": "grid-thresholds",
+  "name": "GridThresholds",
+  "title": "Порог сигнала · Электросеть",
+  "preview": "index.html#enterprise/light/item-GridThresholds",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-grid",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Порог сигнала» · Электросеть",
+  "parts": [
+    "Основа",
+    "Select",
+    "Thresholds",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Thresholds"
+  ],
+  "appearsIn": [
+    "GridScene"
+  ],
+  "parameters": {
+    "example": "Электросеть · Секция А · Линия 8 · Блок 4 · Нагрузка · 146 кВт · Отметить",
+    "preset": "special1",
+    "label": "Нагрузка",
+    "options": [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Порог сигнала» · Электросеть",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Порог сигнала» · Электросеть",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grid-thresholds/sample.html",
+    "handoff": "components/grid-thresholds/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Thresholds": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special1"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special1",
+    "Нагрузка",
+    [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ]
+  ],
+  "domain": {
+    "code": "Grid",
+    "type": "watch",
+    "name": "Электросеть",
+    "ic": "energy",
+    "names": [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Нагрузка",
+    "unit": "кВт",
+    "base": 146,
+    "verb": "Отметить"
+  },
+  "relatedScenario": "GridScene",
+  "compositionFamily": "watch/special1"
+}

@@ -1,0 +1,145 @@
+{
+  "name": "Breadcrumbs",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "СХД, Пулы, NVMe",
+    "search": "Breadcrumbs",
+    "markup": "components/breadcrumbs/sample.html",
+    "cssClasses": [
+      "crumbs",
+      "ghost",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Breadcrumbs'",
+    "handoff": "components/breadcrumbs/handoff.json"
+  },
+  "example": "СХД, Пулы, NVMe",
+  "uses": [
+    "Link"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Родители",
+    "разделители",
+    "текущая страница"
+  ],
+  "classes": [
+    "crumbs",
+    "ghost",
+    "ico",
+    "large",
+    "scene",
+    "stage",
+    "uBtn",
+    "uRow"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "crumb"
+      },
+      "text": "СХД"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "crumb"
+      },
+      "text": "Пулы"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "crumb"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "crumb"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Родители",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "разделители",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "текущая страница",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Вернитесь к родительскому разделу",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Текущий сегмент обозначен текстом"
+  ],
+  "focus": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

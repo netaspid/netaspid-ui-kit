@@ -1,0 +1,164 @@
+{
+  "id": "shift-roster",
+  "name": "ShiftRoster",
+  "title": "График дежурств",
+  "preview": "index.html#enterprise/light/item-ShiftRoster",
+  "scope": "product",
+  "status": "proposed",
+  "group": "patterns",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Выберите объект на схеме и сопоставьте подпись · Сегодня",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "IconButton",
+    "Status"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Сегодня · user · user · users",
+    "preset": "rack",
+    "label": "Сегодня",
+    "options": [
+      "user",
+      "user",
+      "users"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект на схеме и сопоставьте подпись · Сегодня",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите объект на схеме и сопоставьте подпись · Сегодня",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/shift-roster/sample.html",
+    "handoff": "components/shift-roster/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "control3 / kitDo3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "rack"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "rack",
+    "Сегодня",
+    [
+      "user",
+      "user",
+      "users"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "default → focused → pressed → result",
+      "guard": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Сегодня · user · user · users",
+      "action": "Выберите объект на схеме и сопоставьте подпись · Сегодня",
+      "expect": "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись."
+    }
+  ]
+}

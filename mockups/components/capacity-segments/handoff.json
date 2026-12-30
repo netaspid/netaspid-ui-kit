@@ -1,0 +1,123 @@
+{
+  "name": "CapacitySegments",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "48 ТиБ данных и 8 ТиБ резерва из 80",
+    "search": "CapacitySegments",
+    "markup": "components/capacity-segments/sample.html",
+    "cssClasses": [
+      "apart",
+      "labRow",
+      "labTape",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "uLegend"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/capacity-segments/handoff.json"
+  },
+  "example": "48 ТиБ данных и 8 ТиБ резерва из 80",
+  "uses": [
+    "Progress"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Сегменты",
+    "итог",
+    "легенда"
+  ],
+  "classes": [
+    "apart",
+    "labRow",
+    "labTape",
+    "large",
+    "patternL",
+    "scene",
+    "stage",
+    "uLegend"
+  ],
+  "cssInline": [
+    "--lineA",
+    "--lineB",
+    "--lineC"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.muted",
+    "typography.caption"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Сегменты",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "итог",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "легенда",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Проверить вклад каждого источника в объём",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "При нулевом лимите проценты заменяются тире"
+  ],
+  "focus": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

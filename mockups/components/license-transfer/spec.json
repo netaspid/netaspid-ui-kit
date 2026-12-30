@@ -1,0 +1,185 @@
+{
+  "id": "license-transfer",
+  "name": "LicenseTransfer",
+  "title": "Передача ответственности · Подписки и лицензии",
+  "preview": "index.html#enterprise/light/item-LicenseTransfer",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-license",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Передайте объект следующему сотруднику · Подписки и лицензии",
+  "parts": [
+    "Основа",
+    "Select",
+    "Avatar",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Avatar",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Подписки и лицензии · Studio · Office · Design · Места · 35 шт. · Назначить",
+    "preset": "handoff",
+    "label": "Места",
+    "options": [
+      "Studio",
+      "Office",
+      "Design"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Передайте объект следующему сотруднику · Подписки и лицензии",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Передайте объект следующему сотруднику · Подписки и лицензии",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/license-transfer/sample.html",
+    "handoff": "components/license-transfer/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Avatar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "handoff"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "handoff",
+    "Места",
+    [
+      "Studio",
+      "Office",
+      "Design"
+    ]
+  ],
+  "domain": {
+    "code": "License",
+    "type": "quota",
+    "name": "Подписки и лицензии",
+    "ic": "key",
+    "names": [
+      "Studio",
+      "Office",
+      "Design"
+    ],
+    "stages": [
+      "Заявка",
+      "Подготовка",
+      "Назначено"
+    ],
+    "measure": "Места",
+    "unit": "шт.",
+    "base": 35,
+    "verb": "Назначить"
+  },
+  "relatedScenario": "LicenseScene",
+  "compositionFamily": "handoff"
+}

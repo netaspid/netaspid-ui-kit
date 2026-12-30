@@ -1,0 +1,198 @@
+{
+  "id": "sign-in-page",
+  "name": "SignInPage",
+  "title": "Вход в приложение",
+  "preview": "index.html#enterprise/light/item-SignInPage",
+  "scope": "product",
+  "status": "proposed",
+  "group": "templates",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Откройте весь экран и проверьте его блоки · Войти в кабинет",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "StepMarker",
+    "Состояние и результат",
+    "EmailInput",
+    "OtpInput",
+    "UserSwitcher"
+  ],
+  "uses": [
+    "IconButton",
+    "StepMarker",
+    "EmailInput",
+    "OtpInput",
+    "UserSwitcher"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Тестовый профиль · Войти в кабинет",
+    "preset": "wizard",
+    "label": "Рабочая область",
+    "options": [
+      "Адрес",
+      "Код",
+      "Вход"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Перейдите к следующему шагу и вернитесь · Рабочая область",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Перейдите к следующему шагу и вернитесь · Рабочая область",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/sign-in-page/sample.html",
+    "handoff": "components/sign-in-page/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "StepMarker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "EmailInput": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "OtpInput": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UserSwitcher": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "wizard"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "wizard",
+    "Рабочая область",
+    [
+      "Адрес",
+      "Код",
+      "Вход"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Тестовый профиль · Войти в кабинет",
+      "action": "Откройте весь экран и проверьте его блоки · Войти в кабинет",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "screen": {
+    "head": "Войти в кабинет",
+    "icon": "lock",
+    "slots": [
+      "EmailInput",
+      "OtpInput",
+      "UserSwitcher"
+    ],
+    "sub": "Тестовый профиль"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "text-area",
+  "name": "TextArea",
+  "version": "0.3.0",
+  "title": "Многострочный ввод",
+  "group": "forms",
+  "preview": "index.html#enterprise/light/item-TextArea",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Введите описание до 120 символов",
+  "parts": [
+    "Подпись",
+    "текст",
+    "счётчик"
+  ],
+  "parameters": {
+    "example": "Описание пула",
+    "maxLength": 120
+  },
+  "states": {
+    "sample": "Описание пула",
+    "boundary": "Достигнутый лимит не допускает дальнейшего ввода",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Введите описание до 120 символов"
+  },
+  "interaction": [
+    "Введите описание до 120 символов",
+    "Достигнутый лимит не допускает дальнейшего ввода"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Подпись постоянно видима. Значение, подсказку и ошибку отображать раздельно.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-TextArea · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Достигнутый лимит не допускает дальнейшего ввода",
+  "acceptance": [
+    "При открытии карточки «Многострочный ввод» воспроизводится пример «Описание пула».",
+    "Достигнутый лимит не допускает дальнейшего ввода",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Описание пула",
+    "search": "TextArea",
+    "markup": "components/text-area/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'TextArea'",
+    "handoff": "components/text-area/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "DocumentReview"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Подпись",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "текст",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "счётчик",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Подпись": [
+      "color.muted",
+      "typography.caption"
+    ],
+    "текст": [
+      "color.text",
+      "typography.body"
+    ],
+    "счётчик": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "textarea"
+    },
+    {
+      "event": "change",
+      "control": "textarea",
+      "value": "text"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Введите описание до 120 символов",
+      "guard": "Достигнутый лимит не допускает дальнейшего ввода"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-TextArea",
+      "markup": "components/text-area/sample.html",
+      "density": "regular",
+      "title": "Описание пула"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "textarea",
+      "attrs": {
+        "data-ctrl": "textarea",
+        "rows": "2",
+        "maxlength": "120",
+        "placeholder": "Описание"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Описание пула",
+      "action": "Введите описание до 120 символов",
+      "check": "Достигнутый лимит не допускает дальнейшего ввода"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Подпись, текст, счётчик"
+    }
+  ],
+  "uses": [
+    "Field"
+  ]
+}

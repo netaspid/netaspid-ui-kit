@@ -1,0 +1,179 @@
+{
+  "id": "agro-latency-probe",
+  "name": "AgroLatencyProbe",
+  "title": "Замер · Теплицы",
+  "preview": "index.html#enterprise/light/item-AgroLatencyProbe",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-agro",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Замер» · Теплицы",
+  "parts": [
+    "Основа",
+    "Select",
+    "LatencyProbe",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "LatencyProbe"
+  ],
+  "appearsIn": [
+    "AgroScene"
+  ],
+  "parameters": {
+    "example": "Теплицы · Блок 1 · Сектор А · Секция 3 · Влажность · 52 % · Принять",
+    "preset": "special2",
+    "label": "Влажность",
+    "options": [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Замер» · Теплицы",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Замер» · Теплицы",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/agro-latency-probe/sample.html",
+    "handoff": "components/agro-latency-probe/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LatencyProbe": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special2"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special2",
+    "Влажность",
+    [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ]
+  ],
+  "domain": {
+    "code": "Agro",
+    "type": "watch",
+    "name": "Теплицы",
+    "ic": "humidity",
+    "names": [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ],
+    "stages": [
+      "Норма",
+      "Внимание",
+      "Проверено"
+    ],
+    "measure": "Влажность",
+    "unit": "%",
+    "base": 52,
+    "verb": "Принять"
+  },
+  "relatedScenario": "AgroScene",
+  "compositionFamily": "watch/special2"
+}

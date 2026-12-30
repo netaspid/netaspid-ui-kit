@@ -1,0 +1,217 @@
+{
+  "name": "AgroBatch",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/agro-batch/sample.html",
+    "handoff": "components/agro-batch/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Теплицы · Блок 1 · Сектор А · Секция 3 · Влажность · 52 % · Принять",
+  "uses": [
+    "Checkbox",
+    "Button",
+    "Status"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "Button",
+    "Status",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "bt3",
+    "ck3",
+    "ico",
+    "kind-bulk",
+    "kit3",
+    "lane3",
+    "large",
+    "pill3",
+    "scene",
+    "solid3",
+    "stage",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:0",
+        "role": "checkbox",
+        "aria-label": "Блок 1",
+        "aria-checked": "true"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:1",
+        "role": "checkbox",
+        "aria-label": "Сектор А",
+        "aria-checked": "false"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:2",
+        "role": "checkbox",
+        "aria-label": "Секция 3",
+        "aria-checked": "false"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "x"
+      },
+      "text": "Принять"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "set:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "set:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "set:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "x"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "order": 2,
+      "source": "components/checkbox/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Button",
+      "order": 3,
+      "source": "components/button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Status",
+      "order": 4,
+      "source": "components/status/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "multiple",
+  "transition": "empty → partial → full → partial → empty",
+  "checks": [
+    "Выберите несколько записей и примените действие · Теплицы",
+    "Для выбора по идентификаторам исключить дубли. При последнем снятии предоставить пустой список и возможность нового выбора.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Agro",
+    "type": "watch",
+    "name": "Теплицы",
+    "ic": "humidity",
+    "names": [
+      "Блок 1",
+      "Сектор А",
+      "Секция 3"
+    ],
+    "stages": [
+      "Норма",
+      "Внимание",
+      "Проверено"
+    ],
+    "measure": "Влажность",
+    "unit": "%",
+    "base": 52,
+    "verb": "Принять"
+  }
+}

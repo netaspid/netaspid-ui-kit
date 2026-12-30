@@ -1,0 +1,175 @@
+{
+  "name": "NumberInput",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Ёмкость 64 ГиБ",
+    "search": "NumberInput",
+    "markup": "components/number-input/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "ghost",
+      "ico",
+      "large",
+      "numberRow",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'NumberInput'",
+    "handoff": "components/number-input/handoff.json"
+  },
+  "example": "Ёмкость 64 ГиБ",
+  "uses": [
+    "Input",
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Кнопки шага",
+    "число",
+    "единица"
+  ],
+  "classes": [
+    "formLbl",
+    "ghost",
+    "ico",
+    "large",
+    "numberRow",
+    "scene",
+    "stage",
+    "tiny",
+    "uBtn",
+    "uRow"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.accent",
+    "color.on-accent",
+    "motion.normal",
+    "typography.data"
+  ],
+  "svgCount": 2,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "dec",
+        "aria-label": "Уменьшить",
+        "title": "Уменьшить"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "number",
+        "aria-label": "Ёмкость",
+        "data-ctrl": "number",
+        "min": "1",
+        "max": "1024",
+        "value": "64"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "inc",
+        "aria-label": "Увеличить",
+        "title": "Увеличить"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "dec"
+    },
+    {
+      "trigger": "input/change",
+      "control": 1,
+      "command": "number"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "inc"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Кнопки шага",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    },
+    {
+      "name": "число",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "единица",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    }
+  ],
+  "model": "number",
+  "transition": "pristine → editing → validated → committed",
+  "checks": [
+    "Измените значение с шагом 1",
+    "Удерживать единицу измерения у значения. В продукте отделить временную пустую строку от нуля и отрицательного числа.",
+    "Границы от 1 до 1024"
+  ],
+  "focus": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

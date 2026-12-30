@@ -1,0 +1,198 @@
+{
+  "id": "project-home",
+  "name": "ProjectHome",
+  "title": "Пространство проекта",
+  "preview": "index.html#enterprise/light/item-ProjectHome",
+  "scope": "product",
+  "status": "proposed",
+  "group": "templates",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Откройте весь экран и проверьте его блоки · Мобильный кабинет",
+  "parts": [
+    "Основа",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат",
+    "ProjectMilestone",
+    "AssigneePicker",
+    "TaskTile"
+  ],
+  "uses": [
+    "Sparkline",
+    "SegmentedControl",
+    "ProjectMilestone",
+    "AssigneePicker",
+    "TaskTile"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Спринт № 8 · Мобильный кабинет",
+    "preset": "sheet",
+    "label": "План",
+    "options": [
+      "Текущие",
+      "Закрытые",
+      "Отложено"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Смените контекст и сопоставьте значения · План",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Смените контекст и сопоставьте значения · План",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/project-home/sample.html",
+    "handoff": "components/project-home/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Sparkline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ProjectMilestone": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "AssigneePicker": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "TaskTile": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "sheet"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "sheet",
+    "План",
+    [
+      "Текущие",
+      "Закрытые",
+      "Отложено"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → expanded → filtered → selected",
+      "guard": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Спринт № 8 · Мобильный кабинет",
+      "action": "Откройте весь экран и проверьте его блоки · Мобильный кабинет",
+      "expect": "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору."
+    }
+  ],
+  "screen": {
+    "head": "Мобильный кабинет",
+    "icon": "board",
+    "slots": [
+      "ProjectMilestone",
+      "AssigneePicker",
+      "TaskTile"
+    ],
+    "sub": "Спринт № 8"
+  }
+}

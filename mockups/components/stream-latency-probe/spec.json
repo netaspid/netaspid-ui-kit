@@ -1,0 +1,179 @@
+{
+  "id": "stream-latency-probe",
+  "name": "StreamLatencyProbe",
+  "title": "Замер · Стриминг",
+  "preview": "index.html#enterprise/light/item-StreamLatencyProbe",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-stream",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Замер» · Стриминг",
+  "parts": [
+    "Основа",
+    "Select",
+    "LatencyProbe",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "LatencyProbe"
+  ],
+  "appearsIn": [
+    "StreamScene"
+  ],
+  "parameters": {
+    "example": "Стриминг · Эфир · Вебинар · Лекция · Зрители · 2170 чел. · Принять",
+    "preset": "special2",
+    "label": "Зрители",
+    "options": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Замер» · Стриминг",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Замер» · Стриминг",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/stream-latency-probe/sample.html",
+    "handoff": "components/stream-latency-probe/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "LatencyProbe": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special2"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special2",
+    "Зрители",
+    [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ]
+  ],
+  "domain": {
+    "code": "Stream",
+    "type": "watch",
+    "name": "Стриминг",
+    "ic": "broadcast",
+    "names": [
+      "Эфир",
+      "Вебинар",
+      "Лекция"
+    ],
+    "stages": [
+      "Эфир",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Зрители",
+    "unit": "чел.",
+    "base": 2170,
+    "verb": "Принять"
+  },
+  "relatedScenario": "StreamScene",
+  "compositionFamily": "watch/special2"
+}

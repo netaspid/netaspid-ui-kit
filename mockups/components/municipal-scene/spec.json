@@ -1,0 +1,238 @@
+{
+  "id": "municipal-scene",
+  "name": "MunicipalScene",
+  "title": "Обработка городской заявки",
+  "preview": "index.html#enterprise/light/item-MunicipalScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Перевести» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "MunicipalStageRail",
+    "MunicipalKanbanLane",
+    "MunicipalResourceTimeline",
+    "MunicipalPriorityPicker",
+    "MunicipalAvatarGroup",
+    "MunicipalFormStepper",
+    "MunicipalIdentity",
+    "MunicipalJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "MunicipalStageRail",
+    "MunicipalKanbanLane",
+    "MunicipalResourceTimeline",
+    "MunicipalPriorityPicker",
+    "MunicipalAvatarGroup",
+    "MunicipalFormStepper",
+    "MunicipalIdentity",
+    "MunicipalJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Городские сервисы · Освещение · Парк · Тротуар · Заявители · 34 чел. · Перевести",
+    "preset": "flow",
+    "label": "Городские сервисы",
+    "options": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Перевести» и проверьте запись в истории",
+    "Перенос затрагивает только выбранную запись"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Перенос затрагивает только выбранную запись",
+  "acceptance": [
+    "Выберите объект, выполните действие «Перевести» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Перенос затрагивает только выбранную запись"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/municipal-scene/sample.html",
+    "initialState": "components/municipal-scene/fixture.json",
+    "handoff": "components/municipal-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "MunicipalStageRail": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalKanbanLane": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalResourceTimeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalPriorityPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalAvatarGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalFormStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "MunicipalJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "flow"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Municipal",
+    "type": "flow",
+    "name": "Городские сервисы",
+    "ic": "pin-map",
+    "names": [
+      "Освещение",
+      "Парк",
+      "Тротуар"
+    ],
+    "stages": [
+      "Заявка",
+      "Работа",
+      "Приёмка"
+    ],
+    "measure": "Заявители",
+    "unit": "чел.",
+    "base": 34,
+    "verb": "Перевести"
+  },
+  "icon": "pin-map",
+  "stateTransitions": [
+    {
+      "path": "planned → active → done → undo",
+      "guard": "Изменить этап выбранного объекта. Для последнего этапа отключить переход дальше."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Городские сервисы · Освещение · Парк · Тротуар · Заявители · 34 чел. · Перевести",
+      "action": "Выберите объект, выполните действие «Перевести» и проверьте запись в истории",
+      "expect": "Изменить этап выбранного объекта. Для последнего этапа отключить переход дальше."
+    }
+  ]
+}

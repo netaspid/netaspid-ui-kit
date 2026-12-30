@@ -1,0 +1,4697 @@
+{
+  "status": "design-preview",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "strokeWidth": 1.7,
+  "stroke": "currentColor",
+  "linecap": "round",
+  "linejoin": "round",
+  "files": [
+    "enclosure.svg",
+    "drive.svg",
+    "disk.svg",
+    "storage.svg",
+    "hdd.svg",
+    "ssd.svg",
+    "nvme.svg",
+    "controller.svg",
+    "raid.svg",
+    "pool.svg",
+    "lun.svg",
+    "volume.svg",
+    "snapshot.svg",
+    "clone.svg",
+    "replica.svg",
+    "mirror.svg",
+    "rebuild.svg",
+    "spare.svg",
+    "dedup.svg",
+    "cache.svg",
+    "stripe.svg",
+    "thin.svg",
+    "backup.svg",
+    "archive.svg",
+    "compression.svg",
+    "block.svg",
+    "shelf-back.svg",
+    "iops.svg",
+    "network.svg",
+    "switch.svg",
+    "router.svg",
+    "port.svg",
+    "fibre.svg",
+    "sas.svg",
+    "multipath.svg",
+    "path-off.svg",
+    "heartbeat.svg",
+    "cluster.svg",
+    "qdevice.svg",
+    "server.svg",
+    "rack.svg",
+    "cpu.svg",
+    "memory.svg",
+    "fan.svg",
+    "psu.svg",
+    "temperature.svg",
+    "ups.svg",
+    "cable.svg",
+    "cloud.svg",
+    "wifi.svg",
+    "globe.svg",
+    "firewall.svg",
+    "terminal.svg",
+    "virtual.svg",
+    "copy.svg",
+    "check.svg",
+    "close.svg",
+    "search.svg",
+    "link.svg",
+    "expand.svg",
+    "download.svg",
+    "upload.svg",
+    "plus.svg",
+    "minus.svg",
+    "trash.svg",
+    "edit.svg",
+    "filter.svg",
+    "sort.svg",
+    "refresh.svg",
+    "redo.svg",
+    "undo.svg",
+    "save.svg",
+    "export.svg",
+    "lock.svg",
+    "unlock.svg",
+    "power.svg",
+    "play.svg",
+    "pause.svg",
+    "stop.svg",
+    "reset.svg",
+    "eye-off.svg",
+    "contrast.svg",
+    "more.svg",
+    "sliders.svg",
+    "pin.svg",
+    "zoom-in.svg",
+    "zoom-out.svg",
+    "panel.svg",
+    "menu.svg",
+    "overview.svg",
+    "palette.svg",
+    "type.svg",
+    "surface.svg",
+    "shadow.svg",
+    "double.svg",
+    "geometry.svg",
+    "compare.svg",
+    "code.svg",
+    "light.svg",
+    "graphite.svg",
+    "oled.svg",
+    "paper.svg",
+    "grid.svg",
+    "home.svg",
+    "components.svg",
+    "shapes.svg",
+    "folder.svg",
+    "file-add.svg",
+    "calendar.svg",
+    "clock.svg",
+    "user.svg",
+    "users.svg",
+    "mail.svg",
+    "bell.svg",
+    "heart.svg",
+    "star.svg",
+    "chat.svg",
+    "tag.svg",
+    "bookmark.svg",
+    "flag.svg",
+    "key.svg",
+    "shield.svg",
+    "keypad.svg",
+    "command.svg",
+    "table.svg",
+    "forms.svg",
+    "list.svg",
+    "grip.svg",
+    "panels.svg",
+    "compass.svg",
+    "phone.svg",
+    "monitor.svg",
+    "settings.svg",
+    "line-chart.svg",
+    "chart-area.svg",
+    "bar-chart.svg",
+    "pie.svg",
+    "donut.svg",
+    "gauge.svg",
+    "trend-up.svg",
+    "trend-down.svg",
+    "scatter.svg",
+    "target.svg",
+    "crosshair.svg",
+    "activity.svg",
+    "candle.svg",
+    "split.svg",
+    "timeline.svg",
+    "threshold.svg",
+    "wave.svg",
+    "info.svg",
+    "success.svg",
+    "warning.svg",
+    "error.svg",
+    "alert.svg",
+    "help.svg",
+    "pending.svg",
+    "offline.svg",
+    "ban.svg",
+    "bolt.svg",
+    "shield-off.svg",
+    "pulse.svg",
+    "signal.svg",
+    "up.svg",
+    "down.svg",
+    "left.svg",
+    "right.svg",
+    "chevron-up.svg",
+    "chevron-down.svg",
+    "chevron-left.svg",
+    "chevron-right.svg",
+    "move.svg",
+    "maximize.svg",
+    "minimize.svg",
+    "swap.svg",
+    "enter.svg",
+    "warehouse.svg",
+    "parcel.svg",
+    "truck.svg",
+    "shop.svg",
+    "cart.svg",
+    "barcode.svg",
+    "receipt.svg",
+    "wallet.svg",
+    "card.svg",
+    "factory.svg",
+    "maintenance.svg",
+    "robot.svg",
+    "forklift.svg",
+    "rail.svg",
+    "box-stack.svg",
+    "scale.svg",
+    "board.svg",
+    "ticket.svg",
+    "gantt.svg",
+    "event.svg",
+    "book.svg",
+    "article.svg",
+    "sign.svg",
+    "approval.svg",
+    "diff.svg",
+    "branch.svg",
+    "flow.svg",
+    "layers.svg",
+    "image.svg",
+    "attachment.svg",
+    "comment.svg",
+    "cursor.svg",
+    "pin-map.svg",
+    "map.svg",
+    "route.svg",
+    "building.svg",
+    "clinic.svg",
+    "education.svg",
+    "badge-id.svg",
+    "org.svg",
+    "headset.svg",
+    "timer.svg",
+    "energy.svg",
+    "water.svg",
+    "wind.svg",
+    "parking.svg",
+    "broadcast.svg",
+    "solar.svg",
+    "lamp.svg",
+    "socket.svg",
+    "thermostat.svg",
+    "curtains.svg",
+    "room.svg",
+    "motion.svg",
+    "blind.svg",
+    "heater.svg",
+    "humidity.svg",
+    "door.svg",
+    "scene.svg",
+    "sofa.svg",
+    "bed.svg",
+    "kitchen.svg",
+    "valve.svg",
+    "meter.svg",
+    "window.svg",
+    "dock.svg",
+    "launcher.svg",
+    "keyboard.svg",
+    "workspaces.svg",
+    "battery.svg",
+    "speaker.svg",
+    "snap-layout.svg",
+    "funnel.svg",
+    "handshake.svg",
+    "target-user.svg",
+    "call.svg",
+    "browser.svg",
+    "landing.svg",
+    "coupon.svg",
+    "bag.svg",
+    "anchor.svg",
+    "slot-book.svg",
+    "bed-night.svg",
+    "courier.svg",
+    "transit.svg",
+    "filter-rule.svg",
+    "rail-stop.svg",
+    "van.svg",
+    "sort-stack.svg",
+    "inspect.svg",
+    "pin-row.svg",
+    "swap-cols.svg",
+    "frozen.svg",
+    "spark-node.svg",
+    "loss.svg",
+    "quota.svg",
+    "gate.svg",
+    "split-path.svg",
+    "threshold-high.svg",
+    "text-check.svg",
+    "hue.svg",
+    "panel-span.svg",
+    "zoom-band.svg",
+    "ticket-cut.svg",
+    "sun-panel.svg",
+    "drain.svg",
+    "plant.svg",
+    "headcount.svg",
+    "assembly.svg",
+    "flat.svg",
+    "academy.svg",
+    "check-lane.svg",
+    "server-add.svg",
+    "server-remove.svg",
+    "server-pass.svg",
+    "server-block.svg",
+    "server-go.svg",
+    "server-wait.svg",
+    "server-warn.svg",
+    "server-change.svg",
+    "cluster-add.svg",
+    "cluster-remove.svg",
+    "cluster-pass.svg",
+    "cluster-block.svg",
+    "cluster-go.svg",
+    "cluster-wait.svg",
+    "cluster-warn.svg",
+    "cluster-change.svg",
+    "port-add.svg",
+    "port-remove.svg",
+    "port-pass.svg",
+    "port-block.svg",
+    "port-go.svg",
+    "port-wait.svg",
+    "port-warn.svg",
+    "port-change.svg",
+    "pool-add.svg",
+    "pool-remove.svg",
+    "pool-pass.svg",
+    "pool-block.svg",
+    "pool-go.svg",
+    "pool-wait.svg",
+    "pool-warn.svg",
+    "pool-change.svg",
+    "volume-add.svg",
+    "volume-remove.svg",
+    "volume-pass.svg",
+    "volume-block.svg",
+    "volume-go.svg",
+    "volume-wait.svg",
+    "volume-warn.svg",
+    "volume-change.svg",
+    "snapshot-add.svg",
+    "snapshot-remove.svg",
+    "snapshot-pass.svg",
+    "snapshot-block.svg",
+    "snapshot-go.svg",
+    "snapshot-wait.svg",
+    "snapshot-warn.svg",
+    "snapshot-change.svg",
+    "controller-add.svg",
+    "controller-remove.svg",
+    "controller-pass.svg",
+    "controller-block.svg",
+    "controller-go.svg",
+    "controller-wait.svg",
+    "controller-warn.svg",
+    "controller-change.svg",
+    "backup-add.svg",
+    "backup-remove.svg",
+    "backup-pass.svg",
+    "backup-block.svg",
+    "backup-go.svg",
+    "backup-wait.svg",
+    "backup-warn.svg",
+    "backup-change.svg",
+    "rack-add.svg",
+    "rack-remove.svg",
+    "rack-pass.svg",
+    "rack-block.svg",
+    "rack-go.svg",
+    "rack-wait.svg",
+    "rack-warn.svg",
+    "rack-change.svg",
+    "network-add.svg",
+    "network-remove.svg",
+    "network-pass.svg",
+    "network-block.svg",
+    "network-go.svg",
+    "network-wait.svg",
+    "network-warn.svg",
+    "network-change.svg",
+    "storage-add.svg",
+    "storage-remove.svg",
+    "storage-pass.svg",
+    "storage-block.svg",
+    "storage-go.svg",
+    "storage-wait.svg",
+    "storage-warn.svg",
+    "storage-change.svg",
+    "cable-add.svg",
+    "cable-remove.svg",
+    "cable-pass.svg",
+    "cable-block.svg",
+    "cable-go.svg",
+    "cable-wait.svg",
+    "cable-warn.svg",
+    "cable-change.svg",
+    "ups-add.svg",
+    "ups-remove.svg",
+    "ups-pass.svg",
+    "ups-block.svg",
+    "ups-go.svg",
+    "ups-wait.svg",
+    "ups-warn.svg",
+    "ups-change.svg",
+    "firewall-add.svg",
+    "firewall-remove.svg",
+    "firewall-pass.svg",
+    "firewall-block.svg",
+    "firewall-go.svg",
+    "firewall-wait.svg",
+    "firewall-warn.svg",
+    "firewall-change.svg",
+    "virtual-add.svg",
+    "virtual-remove.svg",
+    "virtual-pass.svg",
+    "virtual-block.svg",
+    "virtual-go.svg",
+    "virtual-wait.svg",
+    "virtual-warn.svg",
+    "virtual-change.svg",
+    "drive-add.svg",
+    "drive-remove.svg",
+    "drive-pass.svg",
+    "drive-block.svg",
+    "drive-go.svg",
+    "drive-wait.svg",
+    "drive-warn.svg",
+    "drive-change.svg",
+    "box-stack-add.svg",
+    "box-stack-remove.svg",
+    "box-stack-pass.svg",
+    "box-stack-block.svg",
+    "box-stack-go.svg",
+    "box-stack-wait.svg",
+    "box-stack-warn.svg",
+    "box-stack-change.svg",
+    "parcel-add.svg",
+    "parcel-remove.svg",
+    "parcel-pass.svg",
+    "parcel-block.svg",
+    "parcel-go.svg",
+    "parcel-wait.svg",
+    "parcel-warn.svg",
+    "parcel-change.svg",
+    "ticket-add.svg",
+    "ticket-remove.svg",
+    "ticket-pass.svg",
+    "ticket-block.svg",
+    "ticket-go.svg",
+    "ticket-wait.svg",
+    "ticket-warn.svg",
+    "ticket-change.svg",
+    "cart-add.svg",
+    "cart-remove.svg",
+    "cart-pass.svg",
+    "cart-block.svg",
+    "cart-go.svg",
+    "cart-wait.svg",
+    "cart-warn.svg",
+    "cart-change.svg",
+    "bag-add.svg",
+    "bag-remove.svg",
+    "bag-pass.svg",
+    "bag-block.svg",
+    "bag-go.svg",
+    "bag-wait.svg",
+    "bag-warn.svg",
+    "bag-change.svg",
+    "user-add.svg",
+    "user-remove.svg",
+    "user-pass.svg",
+    "user-block.svg",
+    "user-go.svg",
+    "user-wait.svg",
+    "user-warn.svg",
+    "user-change.svg",
+    "users-add.svg",
+    "users-remove.svg",
+    "users-pass.svg",
+    "users-block.svg",
+    "users-go.svg",
+    "users-wait.svg",
+    "users-warn.svg",
+    "users-change.svg",
+    "approval-add.svg",
+    "approval-remove.svg",
+    "approval-pass.svg",
+    "approval-block.svg",
+    "approval-go.svg",
+    "approval-wait.svg",
+    "approval-warn.svg",
+    "approval-change.svg",
+    "article-add.svg",
+    "article-remove.svg",
+    "article-pass.svg",
+    "article-block.svg",
+    "article-go.svg",
+    "article-wait.svg",
+    "article-warn.svg",
+    "article-change.svg",
+    "file-add-add.svg",
+    "file-add-remove.svg",
+    "file-add-pass.svg",
+    "file-add-block.svg",
+    "file-add-go.svg",
+    "file-add-wait.svg",
+    "file-add-warn.svg",
+    "file-add-change.svg",
+    "folder-add.svg",
+    "folder-remove.svg",
+    "folder-pass.svg",
+    "folder-block.svg",
+    "folder-go.svg",
+    "folder-wait.svg",
+    "folder-warn.svg",
+    "folder-change.svg",
+    "calendar-add.svg",
+    "calendar-remove.svg",
+    "calendar-pass.svg",
+    "calendar-block.svg",
+    "calendar-go.svg",
+    "calendar-wait.svg",
+    "calendar-warn.svg",
+    "calendar-change.svg",
+    "building-add.svg",
+    "building-remove.svg",
+    "building-pass.svg",
+    "building-block.svg",
+    "building-go.svg",
+    "building-wait.svg",
+    "building-warn.svg",
+    "building-change.svg",
+    "image-add.svg",
+    "image-remove.svg",
+    "image-pass.svg",
+    "image-block.svg",
+    "image-go.svg",
+    "image-wait.svg",
+    "image-warn.svg",
+    "image-change.svg",
+    "clinic-add.svg",
+    "clinic-remove.svg",
+    "clinic-pass.svg",
+    "clinic-block.svg",
+    "clinic-go.svg",
+    "clinic-wait.svg",
+    "clinic-warn.svg",
+    "clinic-change.svg",
+    "book-add.svg",
+    "book-remove.svg",
+    "book-pass.svg",
+    "book-block.svg",
+    "book-go.svg",
+    "book-wait.svg",
+    "book-warn.svg",
+    "book-change.svg",
+    "cloud-add.svg",
+    "cloud-remove.svg",
+    "cloud-pass.svg",
+    "cloud-block.svg",
+    "cloud-go.svg",
+    "cloud-wait.svg",
+    "cloud-warn.svg",
+    "cloud-change.svg",
+    "card-add.svg",
+    "card-remove.svg",
+    "card-pass.svg",
+    "card-block.svg",
+    "card-go.svg",
+    "card-wait.svg",
+    "card-warn.svg",
+    "card-change.svg",
+    "wallet-add.svg",
+    "wallet-remove.svg",
+    "wallet-pass.svg",
+    "wallet-block.svg",
+    "wallet-go.svg",
+    "wallet-wait.svg",
+    "wallet-warn.svg",
+    "wallet-change.svg",
+    "education-add.svg",
+    "education-remove.svg",
+    "education-pass.svg",
+    "education-block.svg",
+    "education-go.svg",
+    "education-wait.svg",
+    "education-warn.svg",
+    "education-change.svg",
+    "event-add.svg",
+    "event-remove.svg",
+    "event-pass.svg",
+    "event-block.svg",
+    "event-go.svg",
+    "event-wait.svg",
+    "event-warn.svg",
+    "event-change.svg",
+    "truck-add.svg",
+    "truck-remove.svg",
+    "truck-pass.svg",
+    "truck-block.svg",
+    "truck-go.svg",
+    "truck-wait.svg",
+    "truck-warn.svg",
+    "truck-change.svg",
+    "factory-add.svg",
+    "factory-remove.svg",
+    "factory-pass.svg",
+    "factory-block.svg",
+    "factory-go.svg",
+    "factory-wait.svg",
+    "factory-warn.svg",
+    "factory-change.svg",
+    "board-add.svg",
+    "board-remove.svg",
+    "board-pass.svg",
+    "board-block.svg",
+    "board-go.svg",
+    "board-wait.svg",
+    "board-warn.svg",
+    "board-change.svg",
+    "room-add.svg",
+    "room-remove.svg",
+    "room-pass.svg",
+    "room-block.svg",
+    "room-go.svg",
+    "room-wait.svg",
+    "room-warn.svg",
+    "room-change.svg",
+    "lamp-add.svg",
+    "lamp-remove.svg",
+    "lamp-pass.svg",
+    "lamp-block.svg",
+    "lamp-go.svg",
+    "lamp-wait.svg",
+    "lamp-warn.svg",
+    "lamp-change.svg",
+    "heater-add.svg",
+    "heater-remove.svg",
+    "heater-pass.svg",
+    "heater-block.svg",
+    "heater-go.svg",
+    "heater-wait.svg",
+    "heater-warn.svg",
+    "heater-change.svg",
+    "meter-add.svg",
+    "meter-remove.svg",
+    "meter-pass.svg",
+    "meter-block.svg",
+    "meter-go.svg",
+    "meter-wait.svg",
+    "meter-warn.svg",
+    "meter-change.svg",
+    "thermostat-add.svg",
+    "thermostat-remove.svg",
+    "thermostat-pass.svg",
+    "thermostat-block.svg",
+    "thermostat-go.svg",
+    "thermostat-wait.svg",
+    "thermostat-warn.svg",
+    "thermostat-change.svg",
+    "battery-add.svg",
+    "battery-remove.svg",
+    "battery-pass.svg",
+    "battery-block.svg",
+    "battery-go.svg",
+    "battery-wait.svg",
+    "battery-warn.svg",
+    "battery-change.svg",
+    "branch-add.svg",
+    "branch-remove.svg",
+    "branch-pass.svg",
+    "branch-block.svg",
+    "branch-go.svg",
+    "branch-wait.svg",
+    "branch-warn.svg",
+    "branch-change.svg",
+    "flow-add.svg",
+    "flow-remove.svg",
+    "flow-pass.svg",
+    "flow-block.svg",
+    "flow-go.svg",
+    "flow-wait.svg",
+    "flow-warn.svg",
+    "flow-change.svg",
+    "broadcast-add.svg",
+    "broadcast-remove.svg",
+    "broadcast-pass.svg",
+    "broadcast-block.svg",
+    "broadcast-go.svg",
+    "broadcast-wait.svg",
+    "broadcast-warn.svg",
+    "broadcast-change.svg",
+    "robot-add.svg",
+    "robot-remove.svg",
+    "robot-pass.svg",
+    "robot-block.svg",
+    "robot-go.svg",
+    "robot-wait.svg",
+    "robot-warn.svg",
+    "robot-change.svg",
+    "maintenance-add.svg",
+    "maintenance-remove.svg",
+    "maintenance-pass.svg",
+    "maintenance-block.svg",
+    "maintenance-go.svg",
+    "maintenance-wait.svg",
+    "maintenance-warn.svg",
+    "maintenance-change.svg",
+    "sign-add.svg",
+    "sign-remove.svg",
+    "sign-pass.svg",
+    "sign-block.svg",
+    "sign-go.svg",
+    "sign-wait.svg",
+    "sign-warn.svg",
+    "sign-change.svg",
+    "badge-id-add.svg",
+    "badge-id-remove.svg",
+    "badge-id-pass.svg",
+    "badge-id-block.svg",
+    "badge-id-go.svg",
+    "badge-id-wait.svg",
+    "badge-id-warn.svg",
+    "badge-id-change.svg",
+    "key-add.svg",
+    "key-remove.svg",
+    "key-pass.svg",
+    "key-block.svg",
+    "key-go.svg",
+    "key-wait.svg",
+    "key-warn.svg",
+    "key-change.svg",
+    "globe-add.svg",
+    "globe-remove.svg",
+    "globe-pass.svg",
+    "globe-block.svg",
+    "globe-go.svg",
+    "globe-wait.svg",
+    "globe-warn.svg",
+    "globe-change.svg",
+    "warehouse-add.svg",
+    "warehouse-remove.svg",
+    "warehouse-pass.svg",
+    "warehouse-block.svg",
+    "warehouse-go.svg",
+    "warehouse-wait.svg",
+    "warehouse-warn.svg",
+    "warehouse-change.svg",
+    "layers-add.svg",
+    "layers-remove.svg",
+    "layers-pass.svg",
+    "layers-block.svg",
+    "layers-go.svg",
+    "layers-wait.svg",
+    "layers-warn.svg",
+    "layers-change.svg",
+    "phone-add.svg",
+    "phone-remove.svg",
+    "phone-pass.svg",
+    "phone-block.svg",
+    "phone-go.svg",
+    "phone-wait.svg",
+    "phone-warn.svg",
+    "phone-change.svg",
+    "monitor-add.svg",
+    "monitor-remove.svg",
+    "monitor-pass.svg",
+    "monitor-block.svg",
+    "monitor-go.svg",
+    "monitor-wait.svg",
+    "monitor-warn.svg",
+    "monitor-change.svg",
+    "browser-add.svg",
+    "browser-remove.svg",
+    "browser-pass.svg",
+    "browser-block.svg",
+    "browser-go.svg",
+    "browser-wait.svg",
+    "browser-warn.svg",
+    "browser-change.svg"
+  ],
+  "domainExamples": [
+    "enclosure",
+    "drive",
+    "disk",
+    "storage",
+    "hdd",
+    "ssd",
+    "nvme",
+    "controller",
+    "raid",
+    "pool",
+    "lun",
+    "volume",
+    "snapshot",
+    "clone",
+    "replica",
+    "mirror",
+    "rebuild",
+    "spare",
+    "dedup",
+    "cache",
+    "stripe",
+    "thin",
+    "backup",
+    "archive",
+    "compression",
+    "block",
+    "shelf-back",
+    "iops",
+    "network",
+    "switch",
+    "router",
+    "port",
+    "fibre",
+    "sas",
+    "multipath",
+    "path-off",
+    "heartbeat",
+    "cluster",
+    "qdevice",
+    "server",
+    "rack",
+    "cpu",
+    "memory",
+    "fan",
+    "psu",
+    "temperature",
+    "ups",
+    "cable",
+    "cloud",
+    "wifi",
+    "globe",
+    "firewall",
+    "terminal",
+    "virtual"
+  ],
+  "groups": {
+    "storage": "СХД",
+    "network": "Сеть и серверы",
+    "action": "Действия",
+    "ui": "Интерфейс",
+    "charts": "Графики",
+    "status": "Статусы",
+    "direction": "Направления",
+    "work": "Логистика",
+    "content": "Процессы",
+    "places": "Объекты",
+    "living": "Умный дом",
+    "desktop": "ОС и бизнес",
+    "service": "Объекты и сервисы",
+    "compound": "Объекты с действием"
+  },
+  "items": {
+    "enclosure": {
+      "name": "Дисковая полка JBOD",
+      "group": "storage",
+      "file": "icons/enclosure.svg"
+    },
+    "drive": {
+      "name": "Сервер стоечный",
+      "group": "storage",
+      "file": "icons/drive.svg"
+    },
+    "disk": {
+      "name": "Диск накопитель",
+      "group": "storage",
+      "file": "icons/disk.svg"
+    },
+    "storage": {
+      "name": "База данных",
+      "group": "storage",
+      "file": "icons/storage.svg"
+    },
+    "hdd": {
+      "name": "Жёсткий диск HDD",
+      "group": "storage",
+      "file": "icons/hdd.svg"
+    },
+    "ssd": {
+      "name": "Накопитель SSD",
+      "group": "storage",
+      "file": "icons/ssd.svg"
+    },
+    "nvme": {
+      "name": "NVMe M.2",
+      "group": "storage",
+      "file": "icons/nvme.svg"
+    },
+    "controller": {
+      "name": "Контроллер СХД",
+      "group": "storage",
+      "file": "icons/controller.svg"
+    },
+    "raid": {
+      "name": "Дисковая группа RAID",
+      "group": "storage",
+      "file": "icons/raid.svg"
+    },
+    "pool": {
+      "name": "Пул хранения",
+      "group": "storage",
+      "file": "icons/pool.svg"
+    },
+    "lun": {
+      "name": "Логический диск LUN",
+      "group": "storage",
+      "file": "icons/lun.svg"
+    },
+    "volume": {
+      "name": "Том данных",
+      "group": "storage",
+      "file": "icons/volume.svg"
+    },
+    "snapshot": {
+      "name": "Снимок тома",
+      "group": "storage",
+      "file": "icons/snapshot.svg"
+    },
+    "clone": {
+      "name": "Клон",
+      "group": "storage",
+      "file": "icons/clone.svg"
+    },
+    "replica": {
+      "name": "Репликация",
+      "group": "storage",
+      "file": "icons/replica.svg"
+    },
+    "mirror": {
+      "name": "Зеркало",
+      "group": "storage",
+      "file": "icons/mirror.svg"
+    },
+    "rebuild": {
+      "name": "Перестроение восстановление",
+      "group": "storage",
+      "file": "icons/rebuild.svg"
+    },
+    "spare": {
+      "name": "Горячий резерв hot spare",
+      "group": "storage",
+      "file": "icons/spare.svg"
+    },
+    "dedup": {
+      "name": "Дедупликация",
+      "group": "storage",
+      "file": "icons/dedup.svg"
+    },
+    "cache": {
+      "name": "Кэш",
+      "group": "storage",
+      "file": "icons/cache.svg"
+    },
+    "stripe": {
+      "name": "Чередование полос",
+      "group": "storage",
+      "file": "icons/stripe.svg"
+    },
+    "thin": {
+      "name": "Тонкое выделение",
+      "group": "storage",
+      "file": "icons/thin.svg"
+    },
+    "backup": {
+      "name": "Резервная копия",
+      "group": "storage",
+      "file": "icons/backup.svg"
+    },
+    "archive": {
+      "name": "Архив",
+      "group": "storage",
+      "file": "icons/archive.svg"
+    },
+    "compression": {
+      "name": "Сжатие",
+      "group": "storage",
+      "file": "icons/compression.svg"
+    },
+    "block": {
+      "name": "Блок данных",
+      "group": "storage",
+      "file": "icons/block.svg"
+    },
+    "shelf-back": {
+      "name": "Задняя панель полки",
+      "group": "storage",
+      "file": "icons/shelf-back.svg"
+    },
+    "iops": {
+      "name": "Операции IOPS",
+      "group": "storage",
+      "file": "icons/iops.svg"
+    },
+    "network": {
+      "name": "Сеть",
+      "group": "network",
+      "file": "icons/network.svg"
+    },
+    "switch": {
+      "name": "Коммутатор",
+      "group": "network",
+      "file": "icons/switch.svg"
+    },
+    "router": {
+      "name": "Маршрутизатор",
+      "group": "network",
+      "file": "icons/router.svg"
+    },
+    "port": {
+      "name": "Порт Ethernet RJ45",
+      "group": "network",
+      "file": "icons/port.svg"
+    },
+    "fibre": {
+      "name": "Оптический порт FC SFP",
+      "group": "network",
+      "file": "icons/fibre.svg"
+    },
+    "sas": {
+      "name": "Разъём SAS",
+      "group": "network",
+      "file": "icons/sas.svg"
+    },
+    "multipath": {
+      "name": "Многопутный доступ",
+      "group": "network",
+      "file": "icons/multipath.svg"
+    },
+    "path-off": {
+      "name": "Потеря пути",
+      "group": "network",
+      "file": "icons/path-off.svg"
+    },
+    "heartbeat": {
+      "name": "Связь контроллеров heartbeat",
+      "group": "network",
+      "file": "icons/heartbeat.svg"
+    },
+    "cluster": {
+      "name": "Кластер",
+      "group": "network",
+      "file": "icons/cluster.svg"
+    },
+    "qdevice": {
+      "name": "Свидетель кворума",
+      "group": "network",
+      "file": "icons/qdevice.svg"
+    },
+    "server": {
+      "name": "Вычислительный узел",
+      "group": "network",
+      "file": "icons/server.svg"
+    },
+    "rack": {
+      "name": "Серверная стойка",
+      "group": "network",
+      "file": "icons/rack.svg"
+    },
+    "cpu": {
+      "name": "Процессор",
+      "group": "network",
+      "file": "icons/cpu.svg"
+    },
+    "memory": {
+      "name": "Память RAM",
+      "group": "network",
+      "file": "icons/memory.svg"
+    },
+    "fan": {
+      "name": "Вентилятор",
+      "group": "network",
+      "file": "icons/fan.svg"
+    },
+    "psu": {
+      "name": "Питание БП",
+      "group": "network",
+      "file": "icons/psu.svg"
+    },
+    "temperature": {
+      "name": "Температура",
+      "group": "network",
+      "file": "icons/temperature.svg"
+    },
+    "ups": {
+      "name": "Батарея ИБП",
+      "group": "network",
+      "file": "icons/ups.svg"
+    },
+    "cable": {
+      "name": "Кабель",
+      "group": "network",
+      "file": "icons/cable.svg"
+    },
+    "cloud": {
+      "name": "Облако",
+      "group": "network",
+      "file": "icons/cloud.svg"
+    },
+    "wifi": {
+      "name": "Беспроводная сеть",
+      "group": "network",
+      "file": "icons/wifi.svg"
+    },
+    "globe": {
+      "name": "Интернет",
+      "group": "network",
+      "file": "icons/globe.svg"
+    },
+    "firewall": {
+      "name": "Межсетевой экран",
+      "group": "network",
+      "file": "icons/firewall.svg"
+    },
+    "terminal": {
+      "name": "Терминал",
+      "group": "network",
+      "file": "icons/terminal.svg"
+    },
+    "virtual": {
+      "name": "Виртуальная машина VM",
+      "group": "network",
+      "file": "icons/virtual.svg"
+    },
+    "copy": {
+      "name": "Копировать",
+      "group": "action",
+      "file": "icons/copy.svg"
+    },
+    "check": {
+      "name": "Готово галочка",
+      "group": "action",
+      "file": "icons/check.svg"
+    },
+    "close": {
+      "name": "Закрыть",
+      "group": "action",
+      "file": "icons/close.svg"
+    },
+    "search": {
+      "name": "Поиск найти",
+      "group": "action",
+      "file": "icons/search.svg"
+    },
+    "link": {
+      "name": "Ссылка",
+      "group": "action",
+      "file": "icons/link.svg"
+    },
+    "expand": {
+      "name": "Развернуть",
+      "group": "action",
+      "file": "icons/expand.svg"
+    },
+    "download": {
+      "name": "Скачать экспорт",
+      "group": "action",
+      "file": "icons/download.svg"
+    },
+    "upload": {
+      "name": "Загрузить импорт",
+      "group": "action",
+      "file": "icons/upload.svg"
+    },
+    "plus": {
+      "name": "Добавить создать",
+      "group": "action",
+      "file": "icons/plus.svg"
+    },
+    "minus": {
+      "name": "Вычесть",
+      "group": "action",
+      "file": "icons/minus.svg"
+    },
+    "trash": {
+      "name": "Удалить корзина",
+      "group": "action",
+      "file": "icons/trash.svg"
+    },
+    "edit": {
+      "name": "Изменить карандаш",
+      "group": "action",
+      "file": "icons/edit.svg"
+    },
+    "filter": {
+      "name": "Фильтр",
+      "group": "action",
+      "file": "icons/filter.svg"
+    },
+    "sort": {
+      "name": "Сортировка",
+      "group": "action",
+      "file": "icons/sort.svg"
+    },
+    "refresh": {
+      "name": "Обновить синхронизировать",
+      "group": "action",
+      "file": "icons/refresh.svg"
+    },
+    "redo": {
+      "name": "Повторить",
+      "group": "action",
+      "file": "icons/redo.svg"
+    },
+    "undo": {
+      "name": "Отменить",
+      "group": "action",
+      "file": "icons/undo.svg"
+    },
+    "save": {
+      "name": "Сохранить",
+      "group": "action",
+      "file": "icons/save.svg"
+    },
+    "export": {
+      "name": "Поделиться",
+      "group": "action",
+      "file": "icons/export.svg"
+    },
+    "lock": {
+      "name": "Закрытый замок",
+      "group": "action",
+      "file": "icons/lock.svg"
+    },
+    "unlock": {
+      "name": "Открытый замок",
+      "group": "action",
+      "file": "icons/unlock.svg"
+    },
+    "power": {
+      "name": "Включить питание",
+      "group": "action",
+      "file": "icons/power.svg"
+    },
+    "play": {
+      "name": "Запуск",
+      "group": "action",
+      "file": "icons/play.svg"
+    },
+    "pause": {
+      "name": "Пауза",
+      "group": "action",
+      "file": "icons/pause.svg"
+    },
+    "stop": {
+      "name": "Остановить",
+      "group": "action",
+      "file": "icons/stop.svg"
+    },
+    "reset": {
+      "name": "Сбросить",
+      "group": "action",
+      "file": "icons/reset.svg"
+    },
+    "eye-off": {
+      "name": "Скрыть",
+      "group": "action",
+      "file": "icons/eye-off.svg"
+    },
+    "contrast": {
+      "name": "Просмотр глаз",
+      "group": "action",
+      "file": "icons/contrast.svg"
+    },
+    "more": {
+      "name": "Ещё действия",
+      "group": "action",
+      "file": "icons/more.svg"
+    },
+    "sliders": {
+      "name": "Параметры настройки",
+      "group": "action",
+      "file": "icons/sliders.svg"
+    },
+    "pin": {
+      "name": "Закрепить",
+      "group": "action",
+      "file": "icons/pin.svg"
+    },
+    "zoom-in": {
+      "name": "Увеличить",
+      "group": "action",
+      "file": "icons/zoom-in.svg"
+    },
+    "zoom-out": {
+      "name": "Уменьшить",
+      "group": "action",
+      "file": "icons/zoom-out.svg"
+    },
+    "panel": {
+      "name": "Панель",
+      "group": "ui",
+      "file": "icons/panel.svg"
+    },
+    "menu": {
+      "name": "Меню",
+      "group": "ui",
+      "file": "icons/menu.svg"
+    },
+    "overview": {
+      "name": "Обзор приложения",
+      "group": "ui",
+      "file": "icons/overview.svg"
+    },
+    "palette": {
+      "name": "Палитра",
+      "group": "ui",
+      "file": "icons/palette.svg"
+    },
+    "type": {
+      "name": "Текст типографика",
+      "group": "ui",
+      "file": "icons/type.svg"
+    },
+    "surface": {
+      "name": "Слои",
+      "group": "ui",
+      "file": "icons/surface.svg"
+    },
+    "shadow": {
+      "name": "Тень",
+      "group": "ui",
+      "file": "icons/shadow.svg"
+    },
+    "double": {
+      "name": "Перекрытие",
+      "group": "ui",
+      "file": "icons/double.svg"
+    },
+    "geometry": {
+      "name": "Геометрия",
+      "group": "ui",
+      "file": "icons/geometry.svg"
+    },
+    "compare": {
+      "name": "Сравнить",
+      "group": "ui",
+      "file": "icons/compare.svg"
+    },
+    "code": {
+      "name": "Код",
+      "group": "ui",
+      "file": "icons/code.svg"
+    },
+    "light": {
+      "name": "Светлая тема",
+      "group": "ui",
+      "file": "icons/light.svg"
+    },
+    "graphite": {
+      "name": "Тёмная тема",
+      "group": "ui",
+      "file": "icons/graphite.svg"
+    },
+    "oled": {
+      "name": "Контраст OLED",
+      "group": "ui",
+      "file": "icons/oled.svg"
+    },
+    "paper": {
+      "name": "Документ бумага",
+      "group": "ui",
+      "file": "icons/paper.svg"
+    },
+    "grid": {
+      "name": "Сетка",
+      "group": "ui",
+      "file": "icons/grid.svg"
+    },
+    "home": {
+      "name": "Главная",
+      "group": "ui",
+      "file": "icons/home.svg"
+    },
+    "components": {
+      "name": "Компоненты",
+      "group": "ui",
+      "file": "icons/components.svg"
+    },
+    "shapes": {
+      "name": "Иконки фигуры",
+      "group": "ui",
+      "file": "icons/shapes.svg"
+    },
+    "folder": {
+      "name": "Папка",
+      "group": "ui",
+      "file": "icons/folder.svg"
+    },
+    "file-add": {
+      "name": "Новый файл",
+      "group": "ui",
+      "file": "icons/file-add.svg"
+    },
+    "calendar": {
+      "name": "Дата календарь",
+      "group": "ui",
+      "file": "icons/calendar.svg"
+    },
+    "clock": {
+      "name": "Время",
+      "group": "ui",
+      "file": "icons/clock.svg"
+    },
+    "user": {
+      "name": "Профиль пользователя",
+      "group": "ui",
+      "file": "icons/user.svg"
+    },
+    "users": {
+      "name": "Пользователи группы",
+      "group": "ui",
+      "file": "icons/users.svg"
+    },
+    "mail": {
+      "name": "Письмо",
+      "group": "ui",
+      "file": "icons/mail.svg"
+    },
+    "bell": {
+      "name": "Оповещения",
+      "group": "ui",
+      "file": "icons/bell.svg"
+    },
+    "heart": {
+      "name": "Нравится",
+      "group": "ui",
+      "file": "icons/heart.svg"
+    },
+    "star": {
+      "name": "Избранное",
+      "group": "ui",
+      "file": "icons/star.svg"
+    },
+    "chat": {
+      "name": "Сообщение чат",
+      "group": "ui",
+      "file": "icons/chat.svg"
+    },
+    "tag": {
+      "name": "Метка тег",
+      "group": "ui",
+      "file": "icons/tag.svg"
+    },
+    "bookmark": {
+      "name": "Закладка",
+      "group": "ui",
+      "file": "icons/bookmark.svg"
+    },
+    "flag": {
+      "name": "Флаг",
+      "group": "ui",
+      "file": "icons/flag.svg"
+    },
+    "key": {
+      "name": "Ключ доступа",
+      "group": "ui",
+      "file": "icons/key.svg"
+    },
+    "shield": {
+      "name": "Защита",
+      "group": "ui",
+      "file": "icons/shield.svg"
+    },
+    "keypad": {
+      "name": "Клавиатура",
+      "group": "ui",
+      "file": "icons/keypad.svg"
+    },
+    "command": {
+      "name": "Команды",
+      "group": "ui",
+      "file": "icons/command.svg"
+    },
+    "table": {
+      "name": "Таблица",
+      "group": "ui",
+      "file": "icons/table.svg"
+    },
+    "forms": {
+      "name": "Форма",
+      "group": "ui",
+      "file": "icons/forms.svg"
+    },
+    "list": {
+      "name": "Список",
+      "group": "ui",
+      "file": "icons/list.svg"
+    },
+    "grip": {
+      "name": "Переместить",
+      "group": "ui",
+      "file": "icons/grip.svg"
+    },
+    "panels": {
+      "name": "Дашборд",
+      "group": "ui",
+      "file": "icons/panels.svg"
+    },
+    "compass": {
+      "name": "Навигация",
+      "group": "ui",
+      "file": "icons/compass.svg"
+    },
+    "phone": {
+      "name": "Телефон",
+      "group": "ui",
+      "file": "icons/phone.svg"
+    },
+    "monitor": {
+      "name": "Монитор",
+      "group": "ui",
+      "file": "icons/monitor.svg"
+    },
+    "settings": {
+      "name": "Настройки",
+      "group": "ui",
+      "file": "icons/settings.svg"
+    },
+    "line-chart": {
+      "name": "Линейный график",
+      "group": "charts",
+      "file": "icons/line-chart.svg"
+    },
+    "chart-area": {
+      "name": "Область",
+      "group": "charts",
+      "file": "icons/chart-area.svg"
+    },
+    "bar-chart": {
+      "name": "Столбцы",
+      "group": "charts",
+      "file": "icons/bar-chart.svg"
+    },
+    "pie": {
+      "name": "Круговая диаграмма",
+      "group": "charts",
+      "file": "icons/pie.svg"
+    },
+    "donut": {
+      "name": "Кольцевая диаграмма",
+      "group": "charts",
+      "file": "icons/donut.svg"
+    },
+    "gauge": {
+      "name": "Индикатор шкала",
+      "group": "charts",
+      "file": "icons/gauge.svg"
+    },
+    "trend-up": {
+      "name": "Рост",
+      "group": "charts",
+      "file": "icons/trend-up.svg"
+    },
+    "trend-down": {
+      "name": "Падение",
+      "group": "charts",
+      "file": "icons/trend-down.svg"
+    },
+    "scatter": {
+      "name": "Точечная диаграмма",
+      "group": "charts",
+      "file": "icons/scatter.svg"
+    },
+    "target": {
+      "name": "Цель",
+      "group": "charts",
+      "file": "icons/target.svg"
+    },
+    "crosshair": {
+      "name": "Курсор",
+      "group": "charts",
+      "file": "icons/crosshair.svg"
+    },
+    "activity": {
+      "name": "Мониторинг активности",
+      "group": "charts",
+      "file": "icons/activity.svg"
+    },
+    "candle": {
+      "name": "Свечи",
+      "group": "charts",
+      "file": "icons/candle.svg"
+    },
+    "split": {
+      "name": "Разделение потоков",
+      "group": "charts",
+      "file": "icons/split.svg"
+    },
+    "timeline": {
+      "name": "Временная шкала",
+      "group": "charts",
+      "file": "icons/timeline.svg"
+    },
+    "threshold": {
+      "name": "Порог",
+      "group": "charts",
+      "file": "icons/threshold.svg"
+    },
+    "wave": {
+      "name": "Волна",
+      "group": "charts",
+      "file": "icons/wave.svg"
+    },
+    "info": {
+      "name": "Информация",
+      "group": "status",
+      "file": "icons/info.svg"
+    },
+    "success": {
+      "name": "Успешно",
+      "group": "status",
+      "file": "icons/success.svg"
+    },
+    "warning": {
+      "name": "Предупреждение",
+      "group": "status",
+      "file": "icons/warning.svg"
+    },
+    "error": {
+      "name": "Ошибка",
+      "group": "status",
+      "file": "icons/error.svg"
+    },
+    "alert": {
+      "name": "Тревога",
+      "group": "status",
+      "file": "icons/alert.svg"
+    },
+    "help": {
+      "name": "Справка",
+      "group": "status",
+      "file": "icons/help.svg"
+    },
+    "pending": {
+      "name": "Ожидание",
+      "group": "status",
+      "file": "icons/pending.svg"
+    },
+    "offline": {
+      "name": "Нет связи",
+      "group": "status",
+      "file": "icons/offline.svg"
+    },
+    "ban": {
+      "name": "Запрещено",
+      "group": "status",
+      "file": "icons/ban.svg"
+    },
+    "bolt": {
+      "name": "Молния",
+      "group": "status",
+      "file": "icons/bolt.svg"
+    },
+    "shield-off": {
+      "name": "Уязвимость",
+      "group": "status",
+      "file": "icons/shield-off.svg"
+    },
+    "pulse": {
+      "name": "Здоровье",
+      "group": "status",
+      "file": "icons/pulse.svg"
+    },
+    "signal": {
+      "name": "Уровень сигнала",
+      "group": "status",
+      "file": "icons/signal.svg"
+    },
+    "up": {
+      "name": "Вверх",
+      "group": "direction",
+      "file": "icons/up.svg"
+    },
+    "down": {
+      "name": "Вниз",
+      "group": "direction",
+      "file": "icons/down.svg"
+    },
+    "left": {
+      "name": "Влево",
+      "group": "direction",
+      "file": "icons/left.svg"
+    },
+    "right": {
+      "name": "Вправо",
+      "group": "direction",
+      "file": "icons/right.svg"
+    },
+    "chevron-up": {
+      "name": "Свернуть",
+      "group": "direction",
+      "file": "icons/chevron-up.svg"
+    },
+    "chevron-down": {
+      "name": "Раскрыть",
+      "group": "direction",
+      "file": "icons/chevron-down.svg"
+    },
+    "chevron-left": {
+      "name": "Назад",
+      "group": "direction",
+      "file": "icons/chevron-left.svg"
+    },
+    "chevron-right": {
+      "name": "Вперёд",
+      "group": "direction",
+      "file": "icons/chevron-right.svg"
+    },
+    "move": {
+      "name": "Передвинуть",
+      "group": "direction",
+      "file": "icons/move.svg"
+    },
+    "maximize": {
+      "name": "Увеличить окно",
+      "group": "direction",
+      "file": "icons/maximize.svg"
+    },
+    "minimize": {
+      "name": "Уменьшить окно",
+      "group": "direction",
+      "file": "icons/minimize.svg"
+    },
+    "swap": {
+      "name": "Поменять местами",
+      "group": "direction",
+      "file": "icons/swap.svg"
+    },
+    "enter": {
+      "name": "Ввод",
+      "group": "direction",
+      "file": "icons/enter.svg"
+    },
+    "warehouse": {
+      "name": "Склад и логистика",
+      "group": "work",
+      "file": "icons/warehouse.svg"
+    },
+    "parcel": {
+      "name": "Посылка упаковка",
+      "group": "work",
+      "file": "icons/parcel.svg"
+    },
+    "truck": {
+      "name": "Доставка грузовик",
+      "group": "work",
+      "file": "icons/truck.svg"
+    },
+    "shop": {
+      "name": "Магазин",
+      "group": "work",
+      "file": "icons/shop.svg"
+    },
+    "cart": {
+      "name": "Корзина покупок",
+      "group": "work",
+      "file": "icons/cart.svg"
+    },
+    "barcode": {
+      "name": "Штрихкод",
+      "group": "work",
+      "file": "icons/barcode.svg"
+    },
+    "receipt": {
+      "name": "Чек покупки",
+      "group": "work",
+      "file": "icons/receipt.svg"
+    },
+    "wallet": {
+      "name": "Кошелёк",
+      "group": "work",
+      "file": "icons/wallet.svg"
+    },
+    "card": {
+      "name": "Банковская карта",
+      "group": "work",
+      "file": "icons/card.svg"
+    },
+    "factory": {
+      "name": "Производственный цех",
+      "group": "work",
+      "file": "icons/factory.svg"
+    },
+    "maintenance": {
+      "name": "Обслуживание ремонт",
+      "group": "work",
+      "file": "icons/maintenance.svg"
+    },
+    "robot": {
+      "name": "Манипулятор робот",
+      "group": "work",
+      "file": "icons/robot.svg"
+    },
+    "forklift": {
+      "name": "Погрузчик",
+      "group": "work",
+      "file": "icons/forklift.svg"
+    },
+    "rail": {
+      "name": "Железная дорога",
+      "group": "work",
+      "file": "icons/rail.svg"
+    },
+    "box-stack": {
+      "name": "Паллеты упаковки",
+      "group": "work",
+      "file": "icons/box-stack.svg"
+    },
+    "scale": {
+      "name": "Весы",
+      "group": "work",
+      "file": "icons/scale.svg"
+    },
+    "board": {
+      "name": "Доска задач",
+      "group": "content",
+      "file": "icons/board.svg"
+    },
+    "ticket": {
+      "name": "Заявка билет",
+      "group": "content",
+      "file": "icons/ticket.svg"
+    },
+    "gantt": {
+      "name": "График работ диаграмма Ганта",
+      "group": "content",
+      "file": "icons/gantt.svg"
+    },
+    "event": {
+      "name": "Встреча событие",
+      "group": "content",
+      "file": "icons/event.svg"
+    },
+    "book": {
+      "name": "Справочник книга",
+      "group": "content",
+      "file": "icons/book.svg"
+    },
+    "article": {
+      "name": "Статья публикация",
+      "group": "content",
+      "file": "icons/article.svg"
+    },
+    "sign": {
+      "name": "Подпись",
+      "group": "content",
+      "file": "icons/sign.svg"
+    },
+    "approval": {
+      "name": "Согласование",
+      "group": "content",
+      "file": "icons/approval.svg"
+    },
+    "diff": {
+      "name": "Различия версий",
+      "group": "content",
+      "file": "icons/diff.svg"
+    },
+    "branch": {
+      "name": "Ветка изменений",
+      "group": "content",
+      "file": "icons/branch.svg"
+    },
+    "flow": {
+      "name": "Этапы процесса",
+      "group": "content",
+      "file": "icons/flow.svg"
+    },
+    "layers": {
+      "name": "Состав слои",
+      "group": "content",
+      "file": "icons/layers.svg"
+    },
+    "image": {
+      "name": "Изображение галерея",
+      "group": "content",
+      "file": "icons/image.svg"
+    },
+    "attachment": {
+      "name": "Вложение",
+      "group": "content",
+      "file": "icons/attachment.svg"
+    },
+    "comment": {
+      "name": "Обсуждение",
+      "group": "content",
+      "file": "icons/comment.svg"
+    },
+    "cursor": {
+      "name": "Указатель выбор",
+      "group": "content",
+      "file": "icons/cursor.svg"
+    },
+    "pin-map": {
+      "name": "Метка адрес",
+      "group": "places",
+      "file": "icons/pin-map.svg"
+    },
+    "map": {
+      "name": "Карта местность",
+      "group": "places",
+      "file": "icons/map.svg"
+    },
+    "route": {
+      "name": "Маршрут",
+      "group": "places",
+      "file": "icons/route.svg"
+    },
+    "building": {
+      "name": "Офис здание",
+      "group": "places",
+      "file": "icons/building.svg"
+    },
+    "clinic": {
+      "name": "Клиника медицинский центр",
+      "group": "places",
+      "file": "icons/clinic.svg"
+    },
+    "education": {
+      "name": "Курс образование",
+      "group": "places",
+      "file": "icons/education.svg"
+    },
+    "badge-id": {
+      "name": "Пропуск сотрудник",
+      "group": "places",
+      "file": "icons/badge-id.svg"
+    },
+    "org": {
+      "name": "Организация отделы",
+      "group": "places",
+      "file": "icons/org.svg"
+    },
+    "headset": {
+      "name": "Поддержка оператор",
+      "group": "places",
+      "file": "icons/headset.svg"
+    },
+    "timer": {
+      "name": "Секундомер SLA",
+      "group": "places",
+      "file": "icons/timer.svg"
+    },
+    "energy": {
+      "name": "Энергопотребление",
+      "group": "places",
+      "file": "icons/energy.svg"
+    },
+    "water": {
+      "name": "Поток жидкости",
+      "group": "places",
+      "file": "icons/water.svg"
+    },
+    "wind": {
+      "name": "Вентиляция воздух",
+      "group": "places",
+      "file": "icons/wind.svg"
+    },
+    "parking": {
+      "name": "Парковочное место",
+      "group": "places",
+      "file": "icons/parking.svg"
+    },
+    "broadcast": {
+      "name": "Телеметрия маяк",
+      "group": "places",
+      "file": "icons/broadcast.svg"
+    },
+    "solar": {
+      "name": "Солнечная панель",
+      "group": "places",
+      "file": "icons/solar.svg"
+    },
+    "lamp": {
+      "name": "Свет лампа",
+      "group": "living",
+      "file": "icons/lamp.svg"
+    },
+    "socket": {
+      "name": "Розетка",
+      "group": "living",
+      "file": "icons/socket.svg"
+    },
+    "thermostat": {
+      "name": "Термостат",
+      "group": "living",
+      "file": "icons/thermostat.svg"
+    },
+    "curtains": {
+      "name": "Шторы привод",
+      "group": "living",
+      "file": "icons/curtains.svg"
+    },
+    "room": {
+      "name": "План комнаты",
+      "group": "living",
+      "file": "icons/room.svg"
+    },
+    "motion": {
+      "name": "Датчик движения",
+      "group": "living",
+      "file": "icons/motion.svg"
+    },
+    "blind": {
+      "name": "Жалюзи",
+      "group": "living",
+      "file": "icons/blind.svg"
+    },
+    "heater": {
+      "name": "Радиатор отопления",
+      "group": "living",
+      "file": "icons/heater.svg"
+    },
+    "humidity": {
+      "name": "Влажность",
+      "group": "living",
+      "file": "icons/humidity.svg"
+    },
+    "door": {
+      "name": "Дверь",
+      "group": "living",
+      "file": "icons/door.svg"
+    },
+    "scene": {
+      "name": "Сценарий дома",
+      "group": "living",
+      "file": "icons/scene.svg"
+    },
+    "sofa": {
+      "name": "Гостиная",
+      "group": "living",
+      "file": "icons/sofa.svg"
+    },
+    "bed": {
+      "name": "Спальня",
+      "group": "living",
+      "file": "icons/bed.svg"
+    },
+    "kitchen": {
+      "name": "Кухня",
+      "group": "living",
+      "file": "icons/kitchen.svg"
+    },
+    "valve": {
+      "name": "Клапан",
+      "group": "living",
+      "file": "icons/valve.svg"
+    },
+    "meter": {
+      "name": "Счётчик",
+      "group": "living",
+      "file": "icons/meter.svg"
+    },
+    "window": {
+      "name": "Окно приложения",
+      "group": "desktop",
+      "file": "icons/window.svg"
+    },
+    "dock": {
+      "name": "Панель задач",
+      "group": "desktop",
+      "file": "icons/dock.svg"
+    },
+    "launcher": {
+      "name": "Запуск приложений",
+      "group": "desktop",
+      "file": "icons/launcher.svg"
+    },
+    "keyboard": {
+      "name": "Клавиатура",
+      "group": "desktop",
+      "file": "icons/keyboard.svg"
+    },
+    "workspaces": {
+      "name": "Рабочие столы",
+      "group": "desktop",
+      "file": "icons/workspaces.svg"
+    },
+    "battery": {
+      "name": "Заряд батареи",
+      "group": "desktop",
+      "file": "icons/battery.svg"
+    },
+    "speaker": {
+      "name": "Звук громкость",
+      "group": "desktop",
+      "file": "icons/speaker.svg"
+    },
+    "snap-layout": {
+      "name": "Привязка окон",
+      "group": "desktop",
+      "file": "icons/snap-layout.svg"
+    },
+    "funnel": {
+      "name": "Воронка продаж",
+      "group": "desktop",
+      "file": "icons/funnel.svg"
+    },
+    "handshake": {
+      "name": "Сделка",
+      "group": "desktop",
+      "file": "icons/handshake.svg"
+    },
+    "target-user": {
+      "name": "Лид",
+      "group": "desktop",
+      "file": "icons/target-user.svg"
+    },
+    "call": {
+      "name": "Телефонный звонок",
+      "group": "desktop",
+      "file": "icons/call.svg"
+    },
+    "browser": {
+      "name": "Браузер",
+      "group": "desktop",
+      "file": "icons/browser.svg"
+    },
+    "landing": {
+      "name": "Первый экран",
+      "group": "desktop",
+      "file": "icons/landing.svg"
+    },
+    "coupon": {
+      "name": "Скидка купон",
+      "group": "desktop",
+      "file": "icons/coupon.svg"
+    },
+    "bag": {
+      "name": "Пакет покупок",
+      "group": "desktop",
+      "file": "icons/bag.svg"
+    },
+    "anchor": {
+      "name": "Морской причал",
+      "group": "service",
+      "file": "icons/anchor.svg"
+    },
+    "slot-book": {
+      "name": "Окно записи",
+      "group": "service",
+      "file": "icons/slot-book.svg"
+    },
+    "bed-night": {
+      "name": "Ночной тариф",
+      "group": "service",
+      "file": "icons/bed-night.svg"
+    },
+    "courier": {
+      "name": "Доставка до двери",
+      "group": "service",
+      "file": "icons/courier.svg"
+    },
+    "transit": {
+      "name": "Смена маршрута",
+      "group": "service",
+      "file": "icons/transit.svg"
+    },
+    "filter-rule": {
+      "name": "Поле и условие",
+      "group": "service",
+      "file": "icons/filter-rule.svg"
+    },
+    "rail-stop": {
+      "name": "Остановка",
+      "group": "service",
+      "file": "icons/rail-stop.svg"
+    },
+    "van": {
+      "name": "Автофургон",
+      "group": "service",
+      "file": "icons/van.svg"
+    },
+    "sort-stack": {
+      "name": "Приоритет сортировки",
+      "group": "service",
+      "file": "icons/sort-stack.svg"
+    },
+    "inspect": {
+      "name": "Панель свойств",
+      "group": "service",
+      "file": "icons/inspect.svg"
+    },
+    "pin-row": {
+      "name": "Фиксация строки",
+      "group": "service",
+      "file": "icons/pin-row.svg"
+    },
+    "swap-cols": {
+      "name": "Смена порядка",
+      "group": "service",
+      "file": "icons/swap-cols.svg"
+    },
+    "frozen": {
+      "name": "Срез показаний",
+      "group": "service",
+      "file": "icons/frozen.svg"
+    },
+    "spark-node": {
+      "name": "Наблюдаемый узел",
+      "group": "service",
+      "file": "icons/spark-node.svg"
+    },
+    "loss": {
+      "name": "Потеря сигнала",
+      "group": "service",
+      "file": "icons/loss.svg"
+    },
+    "quota": {
+      "name": "Резерв лимита",
+      "group": "service",
+      "file": "icons/quota.svg"
+    },
+    "gate": {
+      "name": "Контроль перехода",
+      "group": "service",
+      "file": "icons/gate.svg"
+    },
+    "split-path": {
+      "name": "Развилка",
+      "group": "service",
+      "file": "icons/split-path.svg"
+    },
+    "threshold-high": {
+      "name": "Выход за границу",
+      "group": "service",
+      "file": "icons/threshold-high.svg"
+    },
+    "text-check": {
+      "name": "Проверка текста",
+      "group": "service",
+      "file": "icons/text-check.svg"
+    },
+    "hue": {
+      "name": "Тон цвета",
+      "group": "service",
+      "file": "icons/hue.svg"
+    },
+    "panel-span": {
+      "name": "Ширина панели",
+      "group": "service",
+      "file": "icons/panel-span.svg"
+    },
+    "zoom-band": {
+      "name": "Масштаб отрезка",
+      "group": "service",
+      "file": "icons/zoom-band.svg"
+    },
+    "ticket-cut": {
+      "name": "Контроль билета",
+      "group": "service",
+      "file": "icons/ticket-cut.svg"
+    },
+    "sun-panel": {
+      "name": "Солнечная панель",
+      "group": "service",
+      "file": "icons/sun-panel.svg"
+    },
+    "drain": {
+      "name": "Слив",
+      "group": "service",
+      "file": "icons/drain.svg"
+    },
+    "plant": {
+      "name": "Теплица",
+      "group": "service",
+      "file": "icons/plant.svg"
+    },
+    "headcount": {
+      "name": "Набор команды",
+      "group": "service",
+      "file": "icons/headcount.svg"
+    },
+    "assembly": {
+      "name": "Сборка узла",
+      "group": "service",
+      "file": "icons/assembly.svg"
+    },
+    "flat": {
+      "name": "План квартиры",
+      "group": "service",
+      "file": "icons/flat.svg"
+    },
+    "academy": {
+      "name": "Академия",
+      "group": "service",
+      "file": "icons/academy.svg"
+    },
+    "check-lane": {
+      "name": "Контроль приёмки",
+      "group": "service",
+      "file": "icons/check-lane.svg"
+    },
+    "server-add": {
+      "name": "Вычислительный узел · создать",
+      "group": "compound",
+      "file": "icons/server-add.svg"
+    },
+    "server-remove": {
+      "name": "Вычислительный узел · исключить",
+      "group": "compound",
+      "file": "icons/server-remove.svg"
+    },
+    "server-pass": {
+      "name": "Вычислительный узел · проверено",
+      "group": "compound",
+      "file": "icons/server-pass.svg"
+    },
+    "server-block": {
+      "name": "Вычислительный узел · недоступно",
+      "group": "compound",
+      "file": "icons/server-block.svg"
+    },
+    "server-go": {
+      "name": "Вычислительный узел · открыть",
+      "group": "compound",
+      "file": "icons/server-go.svg"
+    },
+    "server-wait": {
+      "name": "Вычислительный узел · пауза",
+      "group": "compound",
+      "file": "icons/server-wait.svg"
+    },
+    "server-warn": {
+      "name": "Вычислительный узел · внимание",
+      "group": "compound",
+      "file": "icons/server-warn.svg"
+    },
+    "server-change": {
+      "name": "Вычислительный узел · редактировать",
+      "group": "compound",
+      "file": "icons/server-change.svg"
+    },
+    "cluster-add": {
+      "name": "Кластер · создать",
+      "group": "compound",
+      "file": "icons/cluster-add.svg"
+    },
+    "cluster-remove": {
+      "name": "Кластер · исключить",
+      "group": "compound",
+      "file": "icons/cluster-remove.svg"
+    },
+    "cluster-pass": {
+      "name": "Кластер · проверено",
+      "group": "compound",
+      "file": "icons/cluster-pass.svg"
+    },
+    "cluster-block": {
+      "name": "Кластер · недоступно",
+      "group": "compound",
+      "file": "icons/cluster-block.svg"
+    },
+    "cluster-go": {
+      "name": "Кластер · открыть",
+      "group": "compound",
+      "file": "icons/cluster-go.svg"
+    },
+    "cluster-wait": {
+      "name": "Кластер · пауза",
+      "group": "compound",
+      "file": "icons/cluster-wait.svg"
+    },
+    "cluster-warn": {
+      "name": "Кластер · внимание",
+      "group": "compound",
+      "file": "icons/cluster-warn.svg"
+    },
+    "cluster-change": {
+      "name": "Кластер · редактировать",
+      "group": "compound",
+      "file": "icons/cluster-change.svg"
+    },
+    "port-add": {
+      "name": "Порт Ethernet RJ45 · создать",
+      "group": "compound",
+      "file": "icons/port-add.svg"
+    },
+    "port-remove": {
+      "name": "Порт Ethernet RJ45 · исключить",
+      "group": "compound",
+      "file": "icons/port-remove.svg"
+    },
+    "port-pass": {
+      "name": "Порт Ethernet RJ45 · проверено",
+      "group": "compound",
+      "file": "icons/port-pass.svg"
+    },
+    "port-block": {
+      "name": "Порт Ethernet RJ45 · недоступно",
+      "group": "compound",
+      "file": "icons/port-block.svg"
+    },
+    "port-go": {
+      "name": "Порт Ethernet RJ45 · открыть",
+      "group": "compound",
+      "file": "icons/port-go.svg"
+    },
+    "port-wait": {
+      "name": "Порт Ethernet RJ45 · пауза",
+      "group": "compound",
+      "file": "icons/port-wait.svg"
+    },
+    "port-warn": {
+      "name": "Порт Ethernet RJ45 · внимание",
+      "group": "compound",
+      "file": "icons/port-warn.svg"
+    },
+    "port-change": {
+      "name": "Порт Ethernet RJ45 · редактировать",
+      "group": "compound",
+      "file": "icons/port-change.svg"
+    },
+    "pool-add": {
+      "name": "Пул хранения · создать",
+      "group": "compound",
+      "file": "icons/pool-add.svg"
+    },
+    "pool-remove": {
+      "name": "Пул хранения · исключить",
+      "group": "compound",
+      "file": "icons/pool-remove.svg"
+    },
+    "pool-pass": {
+      "name": "Пул хранения · проверено",
+      "group": "compound",
+      "file": "icons/pool-pass.svg"
+    },
+    "pool-block": {
+      "name": "Пул хранения · недоступно",
+      "group": "compound",
+      "file": "icons/pool-block.svg"
+    },
+    "pool-go": {
+      "name": "Пул хранения · открыть",
+      "group": "compound",
+      "file": "icons/pool-go.svg"
+    },
+    "pool-wait": {
+      "name": "Пул хранения · пауза",
+      "group": "compound",
+      "file": "icons/pool-wait.svg"
+    },
+    "pool-warn": {
+      "name": "Пул хранения · внимание",
+      "group": "compound",
+      "file": "icons/pool-warn.svg"
+    },
+    "pool-change": {
+      "name": "Пул хранения · редактировать",
+      "group": "compound",
+      "file": "icons/pool-change.svg"
+    },
+    "volume-add": {
+      "name": "Том данных · создать",
+      "group": "compound",
+      "file": "icons/volume-add.svg"
+    },
+    "volume-remove": {
+      "name": "Том данных · исключить",
+      "group": "compound",
+      "file": "icons/volume-remove.svg"
+    },
+    "volume-pass": {
+      "name": "Том данных · проверено",
+      "group": "compound",
+      "file": "icons/volume-pass.svg"
+    },
+    "volume-block": {
+      "name": "Том данных · недоступно",
+      "group": "compound",
+      "file": "icons/volume-block.svg"
+    },
+    "volume-go": {
+      "name": "Том данных · открыть",
+      "group": "compound",
+      "file": "icons/volume-go.svg"
+    },
+    "volume-wait": {
+      "name": "Том данных · пауза",
+      "group": "compound",
+      "file": "icons/volume-wait.svg"
+    },
+    "volume-warn": {
+      "name": "Том данных · внимание",
+      "group": "compound",
+      "file": "icons/volume-warn.svg"
+    },
+    "volume-change": {
+      "name": "Том данных · редактировать",
+      "group": "compound",
+      "file": "icons/volume-change.svg"
+    },
+    "snapshot-add": {
+      "name": "Снимок тома · создать",
+      "group": "compound",
+      "file": "icons/snapshot-add.svg"
+    },
+    "snapshot-remove": {
+      "name": "Снимок тома · исключить",
+      "group": "compound",
+      "file": "icons/snapshot-remove.svg"
+    },
+    "snapshot-pass": {
+      "name": "Снимок тома · проверено",
+      "group": "compound",
+      "file": "icons/snapshot-pass.svg"
+    },
+    "snapshot-block": {
+      "name": "Снимок тома · недоступно",
+      "group": "compound",
+      "file": "icons/snapshot-block.svg"
+    },
+    "snapshot-go": {
+      "name": "Снимок тома · открыть",
+      "group": "compound",
+      "file": "icons/snapshot-go.svg"
+    },
+    "snapshot-wait": {
+      "name": "Снимок тома · пауза",
+      "group": "compound",
+      "file": "icons/snapshot-wait.svg"
+    },
+    "snapshot-warn": {
+      "name": "Снимок тома · внимание",
+      "group": "compound",
+      "file": "icons/snapshot-warn.svg"
+    },
+    "snapshot-change": {
+      "name": "Снимок тома · редактировать",
+      "group": "compound",
+      "file": "icons/snapshot-change.svg"
+    },
+    "controller-add": {
+      "name": "Контроллер СХД · создать",
+      "group": "compound",
+      "file": "icons/controller-add.svg"
+    },
+    "controller-remove": {
+      "name": "Контроллер СХД · исключить",
+      "group": "compound",
+      "file": "icons/controller-remove.svg"
+    },
+    "controller-pass": {
+      "name": "Контроллер СХД · проверено",
+      "group": "compound",
+      "file": "icons/controller-pass.svg"
+    },
+    "controller-block": {
+      "name": "Контроллер СХД · недоступно",
+      "group": "compound",
+      "file": "icons/controller-block.svg"
+    },
+    "controller-go": {
+      "name": "Контроллер СХД · открыть",
+      "group": "compound",
+      "file": "icons/controller-go.svg"
+    },
+    "controller-wait": {
+      "name": "Контроллер СХД · пауза",
+      "group": "compound",
+      "file": "icons/controller-wait.svg"
+    },
+    "controller-warn": {
+      "name": "Контроллер СХД · внимание",
+      "group": "compound",
+      "file": "icons/controller-warn.svg"
+    },
+    "controller-change": {
+      "name": "Контроллер СХД · редактировать",
+      "group": "compound",
+      "file": "icons/controller-change.svg"
+    },
+    "backup-add": {
+      "name": "Резервная копия · создать",
+      "group": "compound",
+      "file": "icons/backup-add.svg"
+    },
+    "backup-remove": {
+      "name": "Резервная копия · исключить",
+      "group": "compound",
+      "file": "icons/backup-remove.svg"
+    },
+    "backup-pass": {
+      "name": "Резервная копия · проверено",
+      "group": "compound",
+      "file": "icons/backup-pass.svg"
+    },
+    "backup-block": {
+      "name": "Резервная копия · недоступно",
+      "group": "compound",
+      "file": "icons/backup-block.svg"
+    },
+    "backup-go": {
+      "name": "Резервная копия · открыть",
+      "group": "compound",
+      "file": "icons/backup-go.svg"
+    },
+    "backup-wait": {
+      "name": "Резервная копия · пауза",
+      "group": "compound",
+      "file": "icons/backup-wait.svg"
+    },
+    "backup-warn": {
+      "name": "Резервная копия · внимание",
+      "group": "compound",
+      "file": "icons/backup-warn.svg"
+    },
+    "backup-change": {
+      "name": "Резервная копия · редактировать",
+      "group": "compound",
+      "file": "icons/backup-change.svg"
+    },
+    "rack-add": {
+      "name": "Серверная стойка · создать",
+      "group": "compound",
+      "file": "icons/rack-add.svg"
+    },
+    "rack-remove": {
+      "name": "Серверная стойка · исключить",
+      "group": "compound",
+      "file": "icons/rack-remove.svg"
+    },
+    "rack-pass": {
+      "name": "Серверная стойка · проверено",
+      "group": "compound",
+      "file": "icons/rack-pass.svg"
+    },
+    "rack-block": {
+      "name": "Серверная стойка · недоступно",
+      "group": "compound",
+      "file": "icons/rack-block.svg"
+    },
+    "rack-go": {
+      "name": "Серверная стойка · открыть",
+      "group": "compound",
+      "file": "icons/rack-go.svg"
+    },
+    "rack-wait": {
+      "name": "Серверная стойка · пауза",
+      "group": "compound",
+      "file": "icons/rack-wait.svg"
+    },
+    "rack-warn": {
+      "name": "Серверная стойка · внимание",
+      "group": "compound",
+      "file": "icons/rack-warn.svg"
+    },
+    "rack-change": {
+      "name": "Серверная стойка · редактировать",
+      "group": "compound",
+      "file": "icons/rack-change.svg"
+    },
+    "network-add": {
+      "name": "Сеть · создать",
+      "group": "compound",
+      "file": "icons/network-add.svg"
+    },
+    "network-remove": {
+      "name": "Сеть · исключить",
+      "group": "compound",
+      "file": "icons/network-remove.svg"
+    },
+    "network-pass": {
+      "name": "Сеть · проверено",
+      "group": "compound",
+      "file": "icons/network-pass.svg"
+    },
+    "network-block": {
+      "name": "Сеть · недоступно",
+      "group": "compound",
+      "file": "icons/network-block.svg"
+    },
+    "network-go": {
+      "name": "Сеть · открыть",
+      "group": "compound",
+      "file": "icons/network-go.svg"
+    },
+    "network-wait": {
+      "name": "Сеть · пауза",
+      "group": "compound",
+      "file": "icons/network-wait.svg"
+    },
+    "network-warn": {
+      "name": "Сеть · внимание",
+      "group": "compound",
+      "file": "icons/network-warn.svg"
+    },
+    "network-change": {
+      "name": "Сеть · редактировать",
+      "group": "compound",
+      "file": "icons/network-change.svg"
+    },
+    "storage-add": {
+      "name": "База данных · создать",
+      "group": "compound",
+      "file": "icons/storage-add.svg"
+    },
+    "storage-remove": {
+      "name": "База данных · исключить",
+      "group": "compound",
+      "file": "icons/storage-remove.svg"
+    },
+    "storage-pass": {
+      "name": "База данных · проверено",
+      "group": "compound",
+      "file": "icons/storage-pass.svg"
+    },
+    "storage-block": {
+      "name": "База данных · недоступно",
+      "group": "compound",
+      "file": "icons/storage-block.svg"
+    },
+    "storage-go": {
+      "name": "База данных · открыть",
+      "group": "compound",
+      "file": "icons/storage-go.svg"
+    },
+    "storage-wait": {
+      "name": "База данных · пауза",
+      "group": "compound",
+      "file": "icons/storage-wait.svg"
+    },
+    "storage-warn": {
+      "name": "База данных · внимание",
+      "group": "compound",
+      "file": "icons/storage-warn.svg"
+    },
+    "storage-change": {
+      "name": "База данных · редактировать",
+      "group": "compound",
+      "file": "icons/storage-change.svg"
+    },
+    "cable-add": {
+      "name": "Кабель · создать",
+      "group": "compound",
+      "file": "icons/cable-add.svg"
+    },
+    "cable-remove": {
+      "name": "Кабель · исключить",
+      "group": "compound",
+      "file": "icons/cable-remove.svg"
+    },
+    "cable-pass": {
+      "name": "Кабель · проверено",
+      "group": "compound",
+      "file": "icons/cable-pass.svg"
+    },
+    "cable-block": {
+      "name": "Кабель · недоступно",
+      "group": "compound",
+      "file": "icons/cable-block.svg"
+    },
+    "cable-go": {
+      "name": "Кабель · открыть",
+      "group": "compound",
+      "file": "icons/cable-go.svg"
+    },
+    "cable-wait": {
+      "name": "Кабель · пауза",
+      "group": "compound",
+      "file": "icons/cable-wait.svg"
+    },
+    "cable-warn": {
+      "name": "Кабель · внимание",
+      "group": "compound",
+      "file": "icons/cable-warn.svg"
+    },
+    "cable-change": {
+      "name": "Кабель · редактировать",
+      "group": "compound",
+      "file": "icons/cable-change.svg"
+    },
+    "ups-add": {
+      "name": "Батарея ИБП · создать",
+      "group": "compound",
+      "file": "icons/ups-add.svg"
+    },
+    "ups-remove": {
+      "name": "Батарея ИБП · исключить",
+      "group": "compound",
+      "file": "icons/ups-remove.svg"
+    },
+    "ups-pass": {
+      "name": "Батарея ИБП · проверено",
+      "group": "compound",
+      "file": "icons/ups-pass.svg"
+    },
+    "ups-block": {
+      "name": "Батарея ИБП · недоступно",
+      "group": "compound",
+      "file": "icons/ups-block.svg"
+    },
+    "ups-go": {
+      "name": "Батарея ИБП · открыть",
+      "group": "compound",
+      "file": "icons/ups-go.svg"
+    },
+    "ups-wait": {
+      "name": "Батарея ИБП · пауза",
+      "group": "compound",
+      "file": "icons/ups-wait.svg"
+    },
+    "ups-warn": {
+      "name": "Батарея ИБП · внимание",
+      "group": "compound",
+      "file": "icons/ups-warn.svg"
+    },
+    "ups-change": {
+      "name": "Батарея ИБП · редактировать",
+      "group": "compound",
+      "file": "icons/ups-change.svg"
+    },
+    "firewall-add": {
+      "name": "Межсетевой экран · создать",
+      "group": "compound",
+      "file": "icons/firewall-add.svg"
+    },
+    "firewall-remove": {
+      "name": "Межсетевой экран · исключить",
+      "group": "compound",
+      "file": "icons/firewall-remove.svg"
+    },
+    "firewall-pass": {
+      "name": "Межсетевой экран · проверено",
+      "group": "compound",
+      "file": "icons/firewall-pass.svg"
+    },
+    "firewall-block": {
+      "name": "Межсетевой экран · недоступно",
+      "group": "compound",
+      "file": "icons/firewall-block.svg"
+    },
+    "firewall-go": {
+      "name": "Межсетевой экран · открыть",
+      "group": "compound",
+      "file": "icons/firewall-go.svg"
+    },
+    "firewall-wait": {
+      "name": "Межсетевой экран · пауза",
+      "group": "compound",
+      "file": "icons/firewall-wait.svg"
+    },
+    "firewall-warn": {
+      "name": "Межсетевой экран · внимание",
+      "group": "compound",
+      "file": "icons/firewall-warn.svg"
+    },
+    "firewall-change": {
+      "name": "Межсетевой экран · редактировать",
+      "group": "compound",
+      "file": "icons/firewall-change.svg"
+    },
+    "virtual-add": {
+      "name": "Виртуальная машина VM · создать",
+      "group": "compound",
+      "file": "icons/virtual-add.svg"
+    },
+    "virtual-remove": {
+      "name": "Виртуальная машина VM · исключить",
+      "group": "compound",
+      "file": "icons/virtual-remove.svg"
+    },
+    "virtual-pass": {
+      "name": "Виртуальная машина VM · проверено",
+      "group": "compound",
+      "file": "icons/virtual-pass.svg"
+    },
+    "virtual-block": {
+      "name": "Виртуальная машина VM · недоступно",
+      "group": "compound",
+      "file": "icons/virtual-block.svg"
+    },
+    "virtual-go": {
+      "name": "Виртуальная машина VM · открыть",
+      "group": "compound",
+      "file": "icons/virtual-go.svg"
+    },
+    "virtual-wait": {
+      "name": "Виртуальная машина VM · пауза",
+      "group": "compound",
+      "file": "icons/virtual-wait.svg"
+    },
+    "virtual-warn": {
+      "name": "Виртуальная машина VM · внимание",
+      "group": "compound",
+      "file": "icons/virtual-warn.svg"
+    },
+    "virtual-change": {
+      "name": "Виртуальная машина VM · редактировать",
+      "group": "compound",
+      "file": "icons/virtual-change.svg"
+    },
+    "drive-add": {
+      "name": "Сервер стоечный · создать",
+      "group": "compound",
+      "file": "icons/drive-add.svg"
+    },
+    "drive-remove": {
+      "name": "Сервер стоечный · исключить",
+      "group": "compound",
+      "file": "icons/drive-remove.svg"
+    },
+    "drive-pass": {
+      "name": "Сервер стоечный · проверено",
+      "group": "compound",
+      "file": "icons/drive-pass.svg"
+    },
+    "drive-block": {
+      "name": "Сервер стоечный · недоступно",
+      "group": "compound",
+      "file": "icons/drive-block.svg"
+    },
+    "drive-go": {
+      "name": "Сервер стоечный · открыть",
+      "group": "compound",
+      "file": "icons/drive-go.svg"
+    },
+    "drive-wait": {
+      "name": "Сервер стоечный · пауза",
+      "group": "compound",
+      "file": "icons/drive-wait.svg"
+    },
+    "drive-warn": {
+      "name": "Сервер стоечный · внимание",
+      "group": "compound",
+      "file": "icons/drive-warn.svg"
+    },
+    "drive-change": {
+      "name": "Сервер стоечный · редактировать",
+      "group": "compound",
+      "file": "icons/drive-change.svg"
+    },
+    "box-stack-add": {
+      "name": "Паллеты упаковки · создать",
+      "group": "compound",
+      "file": "icons/box-stack-add.svg"
+    },
+    "box-stack-remove": {
+      "name": "Паллеты упаковки · исключить",
+      "group": "compound",
+      "file": "icons/box-stack-remove.svg"
+    },
+    "box-stack-pass": {
+      "name": "Паллеты упаковки · проверено",
+      "group": "compound",
+      "file": "icons/box-stack-pass.svg"
+    },
+    "box-stack-block": {
+      "name": "Паллеты упаковки · недоступно",
+      "group": "compound",
+      "file": "icons/box-stack-block.svg"
+    },
+    "box-stack-go": {
+      "name": "Паллеты упаковки · открыть",
+      "group": "compound",
+      "file": "icons/box-stack-go.svg"
+    },
+    "box-stack-wait": {
+      "name": "Паллеты упаковки · пауза",
+      "group": "compound",
+      "file": "icons/box-stack-wait.svg"
+    },
+    "box-stack-warn": {
+      "name": "Паллеты упаковки · внимание",
+      "group": "compound",
+      "file": "icons/box-stack-warn.svg"
+    },
+    "box-stack-change": {
+      "name": "Паллеты упаковки · редактировать",
+      "group": "compound",
+      "file": "icons/box-stack-change.svg"
+    },
+    "parcel-add": {
+      "name": "Посылка упаковка · создать",
+      "group": "compound",
+      "file": "icons/parcel-add.svg"
+    },
+    "parcel-remove": {
+      "name": "Посылка упаковка · исключить",
+      "group": "compound",
+      "file": "icons/parcel-remove.svg"
+    },
+    "parcel-pass": {
+      "name": "Посылка упаковка · проверено",
+      "group": "compound",
+      "file": "icons/parcel-pass.svg"
+    },
+    "parcel-block": {
+      "name": "Посылка упаковка · недоступно",
+      "group": "compound",
+      "file": "icons/parcel-block.svg"
+    },
+    "parcel-go": {
+      "name": "Посылка упаковка · открыть",
+      "group": "compound",
+      "file": "icons/parcel-go.svg"
+    },
+    "parcel-wait": {
+      "name": "Посылка упаковка · пауза",
+      "group": "compound",
+      "file": "icons/parcel-wait.svg"
+    },
+    "parcel-warn": {
+      "name": "Посылка упаковка · внимание",
+      "group": "compound",
+      "file": "icons/parcel-warn.svg"
+    },
+    "parcel-change": {
+      "name": "Посылка упаковка · редактировать",
+      "group": "compound",
+      "file": "icons/parcel-change.svg"
+    },
+    "ticket-add": {
+      "name": "Заявка билет · создать",
+      "group": "compound",
+      "file": "icons/ticket-add.svg"
+    },
+    "ticket-remove": {
+      "name": "Заявка билет · исключить",
+      "group": "compound",
+      "file": "icons/ticket-remove.svg"
+    },
+    "ticket-pass": {
+      "name": "Заявка билет · проверено",
+      "group": "compound",
+      "file": "icons/ticket-pass.svg"
+    },
+    "ticket-block": {
+      "name": "Заявка билет · недоступно",
+      "group": "compound",
+      "file": "icons/ticket-block.svg"
+    },
+    "ticket-go": {
+      "name": "Заявка билет · открыть",
+      "group": "compound",
+      "file": "icons/ticket-go.svg"
+    },
+    "ticket-wait": {
+      "name": "Заявка билет · пауза",
+      "group": "compound",
+      "file": "icons/ticket-wait.svg"
+    },
+    "ticket-warn": {
+      "name": "Заявка билет · внимание",
+      "group": "compound",
+      "file": "icons/ticket-warn.svg"
+    },
+    "ticket-change": {
+      "name": "Заявка билет · редактировать",
+      "group": "compound",
+      "file": "icons/ticket-change.svg"
+    },
+    "cart-add": {
+      "name": "Корзина покупок · создать",
+      "group": "compound",
+      "file": "icons/cart-add.svg"
+    },
+    "cart-remove": {
+      "name": "Корзина покупок · исключить",
+      "group": "compound",
+      "file": "icons/cart-remove.svg"
+    },
+    "cart-pass": {
+      "name": "Корзина покупок · проверено",
+      "group": "compound",
+      "file": "icons/cart-pass.svg"
+    },
+    "cart-block": {
+      "name": "Корзина покупок · недоступно",
+      "group": "compound",
+      "file": "icons/cart-block.svg"
+    },
+    "cart-go": {
+      "name": "Корзина покупок · открыть",
+      "group": "compound",
+      "file": "icons/cart-go.svg"
+    },
+    "cart-wait": {
+      "name": "Корзина покупок · пауза",
+      "group": "compound",
+      "file": "icons/cart-wait.svg"
+    },
+    "cart-warn": {
+      "name": "Корзина покупок · внимание",
+      "group": "compound",
+      "file": "icons/cart-warn.svg"
+    },
+    "cart-change": {
+      "name": "Корзина покупок · редактировать",
+      "group": "compound",
+      "file": "icons/cart-change.svg"
+    },
+    "bag-add": {
+      "name": "Пакет покупок · создать",
+      "group": "compound",
+      "file": "icons/bag-add.svg"
+    },
+    "bag-remove": {
+      "name": "Пакет покупок · исключить",
+      "group": "compound",
+      "file": "icons/bag-remove.svg"
+    },
+    "bag-pass": {
+      "name": "Пакет покупок · проверено",
+      "group": "compound",
+      "file": "icons/bag-pass.svg"
+    },
+    "bag-block": {
+      "name": "Пакет покупок · недоступно",
+      "group": "compound",
+      "file": "icons/bag-block.svg"
+    },
+    "bag-go": {
+      "name": "Пакет покупок · открыть",
+      "group": "compound",
+      "file": "icons/bag-go.svg"
+    },
+    "bag-wait": {
+      "name": "Пакет покупок · пауза",
+      "group": "compound",
+      "file": "icons/bag-wait.svg"
+    },
+    "bag-warn": {
+      "name": "Пакет покупок · внимание",
+      "group": "compound",
+      "file": "icons/bag-warn.svg"
+    },
+    "bag-change": {
+      "name": "Пакет покупок · редактировать",
+      "group": "compound",
+      "file": "icons/bag-change.svg"
+    },
+    "user-add": {
+      "name": "Профиль пользователя · создать",
+      "group": "compound",
+      "file": "icons/user-add.svg"
+    },
+    "user-remove": {
+      "name": "Профиль пользователя · исключить",
+      "group": "compound",
+      "file": "icons/user-remove.svg"
+    },
+    "user-pass": {
+      "name": "Профиль пользователя · проверено",
+      "group": "compound",
+      "file": "icons/user-pass.svg"
+    },
+    "user-block": {
+      "name": "Профиль пользователя · недоступно",
+      "group": "compound",
+      "file": "icons/user-block.svg"
+    },
+    "user-go": {
+      "name": "Профиль пользователя · открыть",
+      "group": "compound",
+      "file": "icons/user-go.svg"
+    },
+    "user-wait": {
+      "name": "Профиль пользователя · пауза",
+      "group": "compound",
+      "file": "icons/user-wait.svg"
+    },
+    "user-warn": {
+      "name": "Профиль пользователя · внимание",
+      "group": "compound",
+      "file": "icons/user-warn.svg"
+    },
+    "user-change": {
+      "name": "Профиль пользователя · редактировать",
+      "group": "compound",
+      "file": "icons/user-change.svg"
+    },
+    "users-add": {
+      "name": "Пользователи группы · создать",
+      "group": "compound",
+      "file": "icons/users-add.svg"
+    },
+    "users-remove": {
+      "name": "Пользователи группы · исключить",
+      "group": "compound",
+      "file": "icons/users-remove.svg"
+    },
+    "users-pass": {
+      "name": "Пользователи группы · проверено",
+      "group": "compound",
+      "file": "icons/users-pass.svg"
+    },
+    "users-block": {
+      "name": "Пользователи группы · недоступно",
+      "group": "compound",
+      "file": "icons/users-block.svg"
+    },
+    "users-go": {
+      "name": "Пользователи группы · открыть",
+      "group": "compound",
+      "file": "icons/users-go.svg"
+    },
+    "users-wait": {
+      "name": "Пользователи группы · пауза",
+      "group": "compound",
+      "file": "icons/users-wait.svg"
+    },
+    "users-warn": {
+      "name": "Пользователи группы · внимание",
+      "group": "compound",
+      "file": "icons/users-warn.svg"
+    },
+    "users-change": {
+      "name": "Пользователи группы · редактировать",
+      "group": "compound",
+      "file": "icons/users-change.svg"
+    },
+    "approval-add": {
+      "name": "Согласование · создать",
+      "group": "compound",
+      "file": "icons/approval-add.svg"
+    },
+    "approval-remove": {
+      "name": "Согласование · исключить",
+      "group": "compound",
+      "file": "icons/approval-remove.svg"
+    },
+    "approval-pass": {
+      "name": "Согласование · проверено",
+      "group": "compound",
+      "file": "icons/approval-pass.svg"
+    },
+    "approval-block": {
+      "name": "Согласование · недоступно",
+      "group": "compound",
+      "file": "icons/approval-block.svg"
+    },
+    "approval-go": {
+      "name": "Согласование · открыть",
+      "group": "compound",
+      "file": "icons/approval-go.svg"
+    },
+    "approval-wait": {
+      "name": "Согласование · пауза",
+      "group": "compound",
+      "file": "icons/approval-wait.svg"
+    },
+    "approval-warn": {
+      "name": "Согласование · внимание",
+      "group": "compound",
+      "file": "icons/approval-warn.svg"
+    },
+    "approval-change": {
+      "name": "Согласование · редактировать",
+      "group": "compound",
+      "file": "icons/approval-change.svg"
+    },
+    "article-add": {
+      "name": "Статья публикация · создать",
+      "group": "compound",
+      "file": "icons/article-add.svg"
+    },
+    "article-remove": {
+      "name": "Статья публикация · исключить",
+      "group": "compound",
+      "file": "icons/article-remove.svg"
+    },
+    "article-pass": {
+      "name": "Статья публикация · проверено",
+      "group": "compound",
+      "file": "icons/article-pass.svg"
+    },
+    "article-block": {
+      "name": "Статья публикация · недоступно",
+      "group": "compound",
+      "file": "icons/article-block.svg"
+    },
+    "article-go": {
+      "name": "Статья публикация · открыть",
+      "group": "compound",
+      "file": "icons/article-go.svg"
+    },
+    "article-wait": {
+      "name": "Статья публикация · пауза",
+      "group": "compound",
+      "file": "icons/article-wait.svg"
+    },
+    "article-warn": {
+      "name": "Статья публикация · внимание",
+      "group": "compound",
+      "file": "icons/article-warn.svg"
+    },
+    "article-change": {
+      "name": "Статья публикация · редактировать",
+      "group": "compound",
+      "file": "icons/article-change.svg"
+    },
+    "file-add-add": {
+      "name": "Новый файл · создать",
+      "group": "compound",
+      "file": "icons/file-add-add.svg"
+    },
+    "file-add-remove": {
+      "name": "Новый файл · исключить",
+      "group": "compound",
+      "file": "icons/file-add-remove.svg"
+    },
+    "file-add-pass": {
+      "name": "Новый файл · проверено",
+      "group": "compound",
+      "file": "icons/file-add-pass.svg"
+    },
+    "file-add-block": {
+      "name": "Новый файл · недоступно",
+      "group": "compound",
+      "file": "icons/file-add-block.svg"
+    },
+    "file-add-go": {
+      "name": "Новый файл · открыть",
+      "group": "compound",
+      "file": "icons/file-add-go.svg"
+    },
+    "file-add-wait": {
+      "name": "Новый файл · пауза",
+      "group": "compound",
+      "file": "icons/file-add-wait.svg"
+    },
+    "file-add-warn": {
+      "name": "Новый файл · внимание",
+      "group": "compound",
+      "file": "icons/file-add-warn.svg"
+    },
+    "file-add-change": {
+      "name": "Новый файл · редактировать",
+      "group": "compound",
+      "file": "icons/file-add-change.svg"
+    },
+    "folder-add": {
+      "name": "Папка · создать",
+      "group": "compound",
+      "file": "icons/folder-add.svg"
+    },
+    "folder-remove": {
+      "name": "Папка · исключить",
+      "group": "compound",
+      "file": "icons/folder-remove.svg"
+    },
+    "folder-pass": {
+      "name": "Папка · проверено",
+      "group": "compound",
+      "file": "icons/folder-pass.svg"
+    },
+    "folder-block": {
+      "name": "Папка · недоступно",
+      "group": "compound",
+      "file": "icons/folder-block.svg"
+    },
+    "folder-go": {
+      "name": "Папка · открыть",
+      "group": "compound",
+      "file": "icons/folder-go.svg"
+    },
+    "folder-wait": {
+      "name": "Папка · пауза",
+      "group": "compound",
+      "file": "icons/folder-wait.svg"
+    },
+    "folder-warn": {
+      "name": "Папка · внимание",
+      "group": "compound",
+      "file": "icons/folder-warn.svg"
+    },
+    "folder-change": {
+      "name": "Папка · редактировать",
+      "group": "compound",
+      "file": "icons/folder-change.svg"
+    },
+    "calendar-add": {
+      "name": "Дата календарь · создать",
+      "group": "compound",
+      "file": "icons/calendar-add.svg"
+    },
+    "calendar-remove": {
+      "name": "Дата календарь · исключить",
+      "group": "compound",
+      "file": "icons/calendar-remove.svg"
+    },
+    "calendar-pass": {
+      "name": "Дата календарь · проверено",
+      "group": "compound",
+      "file": "icons/calendar-pass.svg"
+    },
+    "calendar-block": {
+      "name": "Дата календарь · недоступно",
+      "group": "compound",
+      "file": "icons/calendar-block.svg"
+    },
+    "calendar-go": {
+      "name": "Дата календарь · открыть",
+      "group": "compound",
+      "file": "icons/calendar-go.svg"
+    },
+    "calendar-wait": {
+      "name": "Дата календарь · пауза",
+      "group": "compound",
+      "file": "icons/calendar-wait.svg"
+    },
+    "calendar-warn": {
+      "name": "Дата календарь · внимание",
+      "group": "compound",
+      "file": "icons/calendar-warn.svg"
+    },
+    "calendar-change": {
+      "name": "Дата календарь · редактировать",
+      "group": "compound",
+      "file": "icons/calendar-change.svg"
+    },
+    "building-add": {
+      "name": "Офис здание · создать",
+      "group": "compound",
+      "file": "icons/building-add.svg"
+    },
+    "building-remove": {
+      "name": "Офис здание · исключить",
+      "group": "compound",
+      "file": "icons/building-remove.svg"
+    },
+    "building-pass": {
+      "name": "Офис здание · проверено",
+      "group": "compound",
+      "file": "icons/building-pass.svg"
+    },
+    "building-block": {
+      "name": "Офис здание · недоступно",
+      "group": "compound",
+      "file": "icons/building-block.svg"
+    },
+    "building-go": {
+      "name": "Офис здание · открыть",
+      "group": "compound",
+      "file": "icons/building-go.svg"
+    },
+    "building-wait": {
+      "name": "Офис здание · пауза",
+      "group": "compound",
+      "file": "icons/building-wait.svg"
+    },
+    "building-warn": {
+      "name": "Офис здание · внимание",
+      "group": "compound",
+      "file": "icons/building-warn.svg"
+    },
+    "building-change": {
+      "name": "Офис здание · редактировать",
+      "group": "compound",
+      "file": "icons/building-change.svg"
+    },
+    "image-add": {
+      "name": "Изображение галерея · создать",
+      "group": "compound",
+      "file": "icons/image-add.svg"
+    },
+    "image-remove": {
+      "name": "Изображение галерея · исключить",
+      "group": "compound",
+      "file": "icons/image-remove.svg"
+    },
+    "image-pass": {
+      "name": "Изображение галерея · проверено",
+      "group": "compound",
+      "file": "icons/image-pass.svg"
+    },
+    "image-block": {
+      "name": "Изображение галерея · недоступно",
+      "group": "compound",
+      "file": "icons/image-block.svg"
+    },
+    "image-go": {
+      "name": "Изображение галерея · открыть",
+      "group": "compound",
+      "file": "icons/image-go.svg"
+    },
+    "image-wait": {
+      "name": "Изображение галерея · пауза",
+      "group": "compound",
+      "file": "icons/image-wait.svg"
+    },
+    "image-warn": {
+      "name": "Изображение галерея · внимание",
+      "group": "compound",
+      "file": "icons/image-warn.svg"
+    },
+    "image-change": {
+      "name": "Изображение галерея · редактировать",
+      "group": "compound",
+      "file": "icons/image-change.svg"
+    },
+    "clinic-add": {
+      "name": "Клиника медицинский центр · создать",
+      "group": "compound",
+      "file": "icons/clinic-add.svg"
+    },
+    "clinic-remove": {
+      "name": "Клиника медицинский центр · исключить",
+      "group": "compound",
+      "file": "icons/clinic-remove.svg"
+    },
+    "clinic-pass": {
+      "name": "Клиника медицинский центр · проверено",
+      "group": "compound",
+      "file": "icons/clinic-pass.svg"
+    },
+    "clinic-block": {
+      "name": "Клиника медицинский центр · недоступно",
+      "group": "compound",
+      "file": "icons/clinic-block.svg"
+    },
+    "clinic-go": {
+      "name": "Клиника медицинский центр · открыть",
+      "group": "compound",
+      "file": "icons/clinic-go.svg"
+    },
+    "clinic-wait": {
+      "name": "Клиника медицинский центр · пауза",
+      "group": "compound",
+      "file": "icons/clinic-wait.svg"
+    },
+    "clinic-warn": {
+      "name": "Клиника медицинский центр · внимание",
+      "group": "compound",
+      "file": "icons/clinic-warn.svg"
+    },
+    "clinic-change": {
+      "name": "Клиника медицинский центр · редактировать",
+      "group": "compound",
+      "file": "icons/clinic-change.svg"
+    },
+    "book-add": {
+      "name": "Справочник книга · создать",
+      "group": "compound",
+      "file": "icons/book-add.svg"
+    },
+    "book-remove": {
+      "name": "Справочник книга · исключить",
+      "group": "compound",
+      "file": "icons/book-remove.svg"
+    },
+    "book-pass": {
+      "name": "Справочник книга · проверено",
+      "group": "compound",
+      "file": "icons/book-pass.svg"
+    },
+    "book-block": {
+      "name": "Справочник книга · недоступно",
+      "group": "compound",
+      "file": "icons/book-block.svg"
+    },
+    "book-go": {
+      "name": "Справочник книга · открыть",
+      "group": "compound",
+      "file": "icons/book-go.svg"
+    },
+    "book-wait": {
+      "name": "Справочник книга · пауза",
+      "group": "compound",
+      "file": "icons/book-wait.svg"
+    },
+    "book-warn": {
+      "name": "Справочник книга · внимание",
+      "group": "compound",
+      "file": "icons/book-warn.svg"
+    },
+    "book-change": {
+      "name": "Справочник книга · редактировать",
+      "group": "compound",
+      "file": "icons/book-change.svg"
+    },
+    "cloud-add": {
+      "name": "Облако · создать",
+      "group": "compound",
+      "file": "icons/cloud-add.svg"
+    },
+    "cloud-remove": {
+      "name": "Облако · исключить",
+      "group": "compound",
+      "file": "icons/cloud-remove.svg"
+    },
+    "cloud-pass": {
+      "name": "Облако · проверено",
+      "group": "compound",
+      "file": "icons/cloud-pass.svg"
+    },
+    "cloud-block": {
+      "name": "Облако · недоступно",
+      "group": "compound",
+      "file": "icons/cloud-block.svg"
+    },
+    "cloud-go": {
+      "name": "Облако · открыть",
+      "group": "compound",
+      "file": "icons/cloud-go.svg"
+    },
+    "cloud-wait": {
+      "name": "Облако · пауза",
+      "group": "compound",
+      "file": "icons/cloud-wait.svg"
+    },
+    "cloud-warn": {
+      "name": "Облако · внимание",
+      "group": "compound",
+      "file": "icons/cloud-warn.svg"
+    },
+    "cloud-change": {
+      "name": "Облако · редактировать",
+      "group": "compound",
+      "file": "icons/cloud-change.svg"
+    },
+    "card-add": {
+      "name": "Банковская карта · создать",
+      "group": "compound",
+      "file": "icons/card-add.svg"
+    },
+    "card-remove": {
+      "name": "Банковская карта · исключить",
+      "group": "compound",
+      "file": "icons/card-remove.svg"
+    },
+    "card-pass": {
+      "name": "Банковская карта · проверено",
+      "group": "compound",
+      "file": "icons/card-pass.svg"
+    },
+    "card-block": {
+      "name": "Банковская карта · недоступно",
+      "group": "compound",
+      "file": "icons/card-block.svg"
+    },
+    "card-go": {
+      "name": "Банковская карта · открыть",
+      "group": "compound",
+      "file": "icons/card-go.svg"
+    },
+    "card-wait": {
+      "name": "Банковская карта · пауза",
+      "group": "compound",
+      "file": "icons/card-wait.svg"
+    },
+    "card-warn": {
+      "name": "Банковская карта · внимание",
+      "group": "compound",
+      "file": "icons/card-warn.svg"
+    },
+    "card-change": {
+      "name": "Банковская карта · редактировать",
+      "group": "compound",
+      "file": "icons/card-change.svg"
+    },
+    "wallet-add": {
+      "name": "Кошелёк · создать",
+      "group": "compound",
+      "file": "icons/wallet-add.svg"
+    },
+    "wallet-remove": {
+      "name": "Кошелёк · исключить",
+      "group": "compound",
+      "file": "icons/wallet-remove.svg"
+    },
+    "wallet-pass": {
+      "name": "Кошелёк · проверено",
+      "group": "compound",
+      "file": "icons/wallet-pass.svg"
+    },
+    "wallet-block": {
+      "name": "Кошелёк · недоступно",
+      "group": "compound",
+      "file": "icons/wallet-block.svg"
+    },
+    "wallet-go": {
+      "name": "Кошелёк · открыть",
+      "group": "compound",
+      "file": "icons/wallet-go.svg"
+    },
+    "wallet-wait": {
+      "name": "Кошелёк · пауза",
+      "group": "compound",
+      "file": "icons/wallet-wait.svg"
+    },
+    "wallet-warn": {
+      "name": "Кошелёк · внимание",
+      "group": "compound",
+      "file": "icons/wallet-warn.svg"
+    },
+    "wallet-change": {
+      "name": "Кошелёк · редактировать",
+      "group": "compound",
+      "file": "icons/wallet-change.svg"
+    },
+    "education-add": {
+      "name": "Курс образование · создать",
+      "group": "compound",
+      "file": "icons/education-add.svg"
+    },
+    "education-remove": {
+      "name": "Курс образование · исключить",
+      "group": "compound",
+      "file": "icons/education-remove.svg"
+    },
+    "education-pass": {
+      "name": "Курс образование · проверено",
+      "group": "compound",
+      "file": "icons/education-pass.svg"
+    },
+    "education-block": {
+      "name": "Курс образование · недоступно",
+      "group": "compound",
+      "file": "icons/education-block.svg"
+    },
+    "education-go": {
+      "name": "Курс образование · открыть",
+      "group": "compound",
+      "file": "icons/education-go.svg"
+    },
+    "education-wait": {
+      "name": "Курс образование · пауза",
+      "group": "compound",
+      "file": "icons/education-wait.svg"
+    },
+    "education-warn": {
+      "name": "Курс образование · внимание",
+      "group": "compound",
+      "file": "icons/education-warn.svg"
+    },
+    "education-change": {
+      "name": "Курс образование · редактировать",
+      "group": "compound",
+      "file": "icons/education-change.svg"
+    },
+    "event-add": {
+      "name": "Встреча событие · создать",
+      "group": "compound",
+      "file": "icons/event-add.svg"
+    },
+    "event-remove": {
+      "name": "Встреча событие · исключить",
+      "group": "compound",
+      "file": "icons/event-remove.svg"
+    },
+    "event-pass": {
+      "name": "Встреча событие · проверено",
+      "group": "compound",
+      "file": "icons/event-pass.svg"
+    },
+    "event-block": {
+      "name": "Встреча событие · недоступно",
+      "group": "compound",
+      "file": "icons/event-block.svg"
+    },
+    "event-go": {
+      "name": "Встреча событие · открыть",
+      "group": "compound",
+      "file": "icons/event-go.svg"
+    },
+    "event-wait": {
+      "name": "Встреча событие · пауза",
+      "group": "compound",
+      "file": "icons/event-wait.svg"
+    },
+    "event-warn": {
+      "name": "Встреча событие · внимание",
+      "group": "compound",
+      "file": "icons/event-warn.svg"
+    },
+    "event-change": {
+      "name": "Встреча событие · редактировать",
+      "group": "compound",
+      "file": "icons/event-change.svg"
+    },
+    "truck-add": {
+      "name": "Доставка грузовик · создать",
+      "group": "compound",
+      "file": "icons/truck-add.svg"
+    },
+    "truck-remove": {
+      "name": "Доставка грузовик · исключить",
+      "group": "compound",
+      "file": "icons/truck-remove.svg"
+    },
+    "truck-pass": {
+      "name": "Доставка грузовик · проверено",
+      "group": "compound",
+      "file": "icons/truck-pass.svg"
+    },
+    "truck-block": {
+      "name": "Доставка грузовик · недоступно",
+      "group": "compound",
+      "file": "icons/truck-block.svg"
+    },
+    "truck-go": {
+      "name": "Доставка грузовик · открыть",
+      "group": "compound",
+      "file": "icons/truck-go.svg"
+    },
+    "truck-wait": {
+      "name": "Доставка грузовик · пауза",
+      "group": "compound",
+      "file": "icons/truck-wait.svg"
+    },
+    "truck-warn": {
+      "name": "Доставка грузовик · внимание",
+      "group": "compound",
+      "file": "icons/truck-warn.svg"
+    },
+    "truck-change": {
+      "name": "Доставка грузовик · редактировать",
+      "group": "compound",
+      "file": "icons/truck-change.svg"
+    },
+    "factory-add": {
+      "name": "Производственный цех · создать",
+      "group": "compound",
+      "file": "icons/factory-add.svg"
+    },
+    "factory-remove": {
+      "name": "Производственный цех · исключить",
+      "group": "compound",
+      "file": "icons/factory-remove.svg"
+    },
+    "factory-pass": {
+      "name": "Производственный цех · проверено",
+      "group": "compound",
+      "file": "icons/factory-pass.svg"
+    },
+    "factory-block": {
+      "name": "Производственный цех · недоступно",
+      "group": "compound",
+      "file": "icons/factory-block.svg"
+    },
+    "factory-go": {
+      "name": "Производственный цех · открыть",
+      "group": "compound",
+      "file": "icons/factory-go.svg"
+    },
+    "factory-wait": {
+      "name": "Производственный цех · пауза",
+      "group": "compound",
+      "file": "icons/factory-wait.svg"
+    },
+    "factory-warn": {
+      "name": "Производственный цех · внимание",
+      "group": "compound",
+      "file": "icons/factory-warn.svg"
+    },
+    "factory-change": {
+      "name": "Производственный цех · редактировать",
+      "group": "compound",
+      "file": "icons/factory-change.svg"
+    },
+    "board-add": {
+      "name": "Доска задач · создать",
+      "group": "compound",
+      "file": "icons/board-add.svg"
+    },
+    "board-remove": {
+      "name": "Доска задач · исключить",
+      "group": "compound",
+      "file": "icons/board-remove.svg"
+    },
+    "board-pass": {
+      "name": "Доска задач · проверено",
+      "group": "compound",
+      "file": "icons/board-pass.svg"
+    },
+    "board-block": {
+      "name": "Доска задач · недоступно",
+      "group": "compound",
+      "file": "icons/board-block.svg"
+    },
+    "board-go": {
+      "name": "Доска задач · открыть",
+      "group": "compound",
+      "file": "icons/board-go.svg"
+    },
+    "board-wait": {
+      "name": "Доска задач · пауза",
+      "group": "compound",
+      "file": "icons/board-wait.svg"
+    },
+    "board-warn": {
+      "name": "Доска задач · внимание",
+      "group": "compound",
+      "file": "icons/board-warn.svg"
+    },
+    "board-change": {
+      "name": "Доска задач · редактировать",
+      "group": "compound",
+      "file": "icons/board-change.svg"
+    },
+    "room-add": {
+      "name": "План комнаты · создать",
+      "group": "compound",
+      "file": "icons/room-add.svg"
+    },
+    "room-remove": {
+      "name": "План комнаты · исключить",
+      "group": "compound",
+      "file": "icons/room-remove.svg"
+    },
+    "room-pass": {
+      "name": "План комнаты · проверено",
+      "group": "compound",
+      "file": "icons/room-pass.svg"
+    },
+    "room-block": {
+      "name": "План комнаты · недоступно",
+      "group": "compound",
+      "file": "icons/room-block.svg"
+    },
+    "room-go": {
+      "name": "План комнаты · открыть",
+      "group": "compound",
+      "file": "icons/room-go.svg"
+    },
+    "room-wait": {
+      "name": "План комнаты · пауза",
+      "group": "compound",
+      "file": "icons/room-wait.svg"
+    },
+    "room-warn": {
+      "name": "План комнаты · внимание",
+      "group": "compound",
+      "file": "icons/room-warn.svg"
+    },
+    "room-change": {
+      "name": "План комнаты · редактировать",
+      "group": "compound",
+      "file": "icons/room-change.svg"
+    },
+    "lamp-add": {
+      "name": "Свет лампа · создать",
+      "group": "compound",
+      "file": "icons/lamp-add.svg"
+    },
+    "lamp-remove": {
+      "name": "Свет лампа · исключить",
+      "group": "compound",
+      "file": "icons/lamp-remove.svg"
+    },
+    "lamp-pass": {
+      "name": "Свет лампа · проверено",
+      "group": "compound",
+      "file": "icons/lamp-pass.svg"
+    },
+    "lamp-block": {
+      "name": "Свет лампа · недоступно",
+      "group": "compound",
+      "file": "icons/lamp-block.svg"
+    },
+    "lamp-go": {
+      "name": "Свет лампа · открыть",
+      "group": "compound",
+      "file": "icons/lamp-go.svg"
+    },
+    "lamp-wait": {
+      "name": "Свет лампа · пауза",
+      "group": "compound",
+      "file": "icons/lamp-wait.svg"
+    },
+    "lamp-warn": {
+      "name": "Свет лампа · внимание",
+      "group": "compound",
+      "file": "icons/lamp-warn.svg"
+    },
+    "lamp-change": {
+      "name": "Свет лампа · редактировать",
+      "group": "compound",
+      "file": "icons/lamp-change.svg"
+    },
+    "heater-add": {
+      "name": "Радиатор отопления · создать",
+      "group": "compound",
+      "file": "icons/heater-add.svg"
+    },
+    "heater-remove": {
+      "name": "Радиатор отопления · исключить",
+      "group": "compound",
+      "file": "icons/heater-remove.svg"
+    },
+    "heater-pass": {
+      "name": "Радиатор отопления · проверено",
+      "group": "compound",
+      "file": "icons/heater-pass.svg"
+    },
+    "heater-block": {
+      "name": "Радиатор отопления · недоступно",
+      "group": "compound",
+      "file": "icons/heater-block.svg"
+    },
+    "heater-go": {
+      "name": "Радиатор отопления · открыть",
+      "group": "compound",
+      "file": "icons/heater-go.svg"
+    },
+    "heater-wait": {
+      "name": "Радиатор отопления · пауза",
+      "group": "compound",
+      "file": "icons/heater-wait.svg"
+    },
+    "heater-warn": {
+      "name": "Радиатор отопления · внимание",
+      "group": "compound",
+      "file": "icons/heater-warn.svg"
+    },
+    "heater-change": {
+      "name": "Радиатор отопления · редактировать",
+      "group": "compound",
+      "file": "icons/heater-change.svg"
+    },
+    "meter-add": {
+      "name": "Счётчик · создать",
+      "group": "compound",
+      "file": "icons/meter-add.svg"
+    },
+    "meter-remove": {
+      "name": "Счётчик · исключить",
+      "group": "compound",
+      "file": "icons/meter-remove.svg"
+    },
+    "meter-pass": {
+      "name": "Счётчик · проверено",
+      "group": "compound",
+      "file": "icons/meter-pass.svg"
+    },
+    "meter-block": {
+      "name": "Счётчик · недоступно",
+      "group": "compound",
+      "file": "icons/meter-block.svg"
+    },
+    "meter-go": {
+      "name": "Счётчик · открыть",
+      "group": "compound",
+      "file": "icons/meter-go.svg"
+    },
+    "meter-wait": {
+      "name": "Счётчик · пауза",
+      "group": "compound",
+      "file": "icons/meter-wait.svg"
+    },
+    "meter-warn": {
+      "name": "Счётчик · внимание",
+      "group": "compound",
+      "file": "icons/meter-warn.svg"
+    },
+    "meter-change": {
+      "name": "Счётчик · редактировать",
+      "group": "compound",
+      "file": "icons/meter-change.svg"
+    },
+    "thermostat-add": {
+      "name": "Термостат · создать",
+      "group": "compound",
+      "file": "icons/thermostat-add.svg"
+    },
+    "thermostat-remove": {
+      "name": "Термостат · исключить",
+      "group": "compound",
+      "file": "icons/thermostat-remove.svg"
+    },
+    "thermostat-pass": {
+      "name": "Термостат · проверено",
+      "group": "compound",
+      "file": "icons/thermostat-pass.svg"
+    },
+    "thermostat-block": {
+      "name": "Термостат · недоступно",
+      "group": "compound",
+      "file": "icons/thermostat-block.svg"
+    },
+    "thermostat-go": {
+      "name": "Термостат · открыть",
+      "group": "compound",
+      "file": "icons/thermostat-go.svg"
+    },
+    "thermostat-wait": {
+      "name": "Термостат · пауза",
+      "group": "compound",
+      "file": "icons/thermostat-wait.svg"
+    },
+    "thermostat-warn": {
+      "name": "Термостат · внимание",
+      "group": "compound",
+      "file": "icons/thermostat-warn.svg"
+    },
+    "thermostat-change": {
+      "name": "Термостат · редактировать",
+      "group": "compound",
+      "file": "icons/thermostat-change.svg"
+    },
+    "battery-add": {
+      "name": "Заряд батареи · создать",
+      "group": "compound",
+      "file": "icons/battery-add.svg"
+    },
+    "battery-remove": {
+      "name": "Заряд батареи · исключить",
+      "group": "compound",
+      "file": "icons/battery-remove.svg"
+    },
+    "battery-pass": {
+      "name": "Заряд батареи · проверено",
+      "group": "compound",
+      "file": "icons/battery-pass.svg"
+    },
+    "battery-block": {
+      "name": "Заряд батареи · недоступно",
+      "group": "compound",
+      "file": "icons/battery-block.svg"
+    },
+    "battery-go": {
+      "name": "Заряд батареи · открыть",
+      "group": "compound",
+      "file": "icons/battery-go.svg"
+    },
+    "battery-wait": {
+      "name": "Заряд батареи · пауза",
+      "group": "compound",
+      "file": "icons/battery-wait.svg"
+    },
+    "battery-warn": {
+      "name": "Заряд батареи · внимание",
+      "group": "compound",
+      "file": "icons/battery-warn.svg"
+    },
+    "battery-change": {
+      "name": "Заряд батареи · редактировать",
+      "group": "compound",
+      "file": "icons/battery-change.svg"
+    },
+    "branch-add": {
+      "name": "Ветка изменений · создать",
+      "group": "compound",
+      "file": "icons/branch-add.svg"
+    },
+    "branch-remove": {
+      "name": "Ветка изменений · исключить",
+      "group": "compound",
+      "file": "icons/branch-remove.svg"
+    },
+    "branch-pass": {
+      "name": "Ветка изменений · проверено",
+      "group": "compound",
+      "file": "icons/branch-pass.svg"
+    },
+    "branch-block": {
+      "name": "Ветка изменений · недоступно",
+      "group": "compound",
+      "file": "icons/branch-block.svg"
+    },
+    "branch-go": {
+      "name": "Ветка изменений · открыть",
+      "group": "compound",
+      "file": "icons/branch-go.svg"
+    },
+    "branch-wait": {
+      "name": "Ветка изменений · пауза",
+      "group": "compound",
+      "file": "icons/branch-wait.svg"
+    },
+    "branch-warn": {
+      "name": "Ветка изменений · внимание",
+      "group": "compound",
+      "file": "icons/branch-warn.svg"
+    },
+    "branch-change": {
+      "name": "Ветка изменений · редактировать",
+      "group": "compound",
+      "file": "icons/branch-change.svg"
+    },
+    "flow-add": {
+      "name": "Этапы процесса · создать",
+      "group": "compound",
+      "file": "icons/flow-add.svg"
+    },
+    "flow-remove": {
+      "name": "Этапы процесса · исключить",
+      "group": "compound",
+      "file": "icons/flow-remove.svg"
+    },
+    "flow-pass": {
+      "name": "Этапы процесса · проверено",
+      "group": "compound",
+      "file": "icons/flow-pass.svg"
+    },
+    "flow-block": {
+      "name": "Этапы процесса · недоступно",
+      "group": "compound",
+      "file": "icons/flow-block.svg"
+    },
+    "flow-go": {
+      "name": "Этапы процесса · открыть",
+      "group": "compound",
+      "file": "icons/flow-go.svg"
+    },
+    "flow-wait": {
+      "name": "Этапы процесса · пауза",
+      "group": "compound",
+      "file": "icons/flow-wait.svg"
+    },
+    "flow-warn": {
+      "name": "Этапы процесса · внимание",
+      "group": "compound",
+      "file": "icons/flow-warn.svg"
+    },
+    "flow-change": {
+      "name": "Этапы процесса · редактировать",
+      "group": "compound",
+      "file": "icons/flow-change.svg"
+    },
+    "broadcast-add": {
+      "name": "Телеметрия маяк · создать",
+      "group": "compound",
+      "file": "icons/broadcast-add.svg"
+    },
+    "broadcast-remove": {
+      "name": "Телеметрия маяк · исключить",
+      "group": "compound",
+      "file": "icons/broadcast-remove.svg"
+    },
+    "broadcast-pass": {
+      "name": "Телеметрия маяк · проверено",
+      "group": "compound",
+      "file": "icons/broadcast-pass.svg"
+    },
+    "broadcast-block": {
+      "name": "Телеметрия маяк · недоступно",
+      "group": "compound",
+      "file": "icons/broadcast-block.svg"
+    },
+    "broadcast-go": {
+      "name": "Телеметрия маяк · открыть",
+      "group": "compound",
+      "file": "icons/broadcast-go.svg"
+    },
+    "broadcast-wait": {
+      "name": "Телеметрия маяк · пауза",
+      "group": "compound",
+      "file": "icons/broadcast-wait.svg"
+    },
+    "broadcast-warn": {
+      "name": "Телеметрия маяк · внимание",
+      "group": "compound",
+      "file": "icons/broadcast-warn.svg"
+    },
+    "broadcast-change": {
+      "name": "Телеметрия маяк · редактировать",
+      "group": "compound",
+      "file": "icons/broadcast-change.svg"
+    },
+    "robot-add": {
+      "name": "Манипулятор робот · создать",
+      "group": "compound",
+      "file": "icons/robot-add.svg"
+    },
+    "robot-remove": {
+      "name": "Манипулятор робот · исключить",
+      "group": "compound",
+      "file": "icons/robot-remove.svg"
+    },
+    "robot-pass": {
+      "name": "Манипулятор робот · проверено",
+      "group": "compound",
+      "file": "icons/robot-pass.svg"
+    },
+    "robot-block": {
+      "name": "Манипулятор робот · недоступно",
+      "group": "compound",
+      "file": "icons/robot-block.svg"
+    },
+    "robot-go": {
+      "name": "Манипулятор робот · открыть",
+      "group": "compound",
+      "file": "icons/robot-go.svg"
+    },
+    "robot-wait": {
+      "name": "Манипулятор робот · пауза",
+      "group": "compound",
+      "file": "icons/robot-wait.svg"
+    },
+    "robot-warn": {
+      "name": "Манипулятор робот · внимание",
+      "group": "compound",
+      "file": "icons/robot-warn.svg"
+    },
+    "robot-change": {
+      "name": "Манипулятор робот · редактировать",
+      "group": "compound",
+      "file": "icons/robot-change.svg"
+    },
+    "maintenance-add": {
+      "name": "Обслуживание ремонт · создать",
+      "group": "compound",
+      "file": "icons/maintenance-add.svg"
+    },
+    "maintenance-remove": {
+      "name": "Обслуживание ремонт · исключить",
+      "group": "compound",
+      "file": "icons/maintenance-remove.svg"
+    },
+    "maintenance-pass": {
+      "name": "Обслуживание ремонт · проверено",
+      "group": "compound",
+      "file": "icons/maintenance-pass.svg"
+    },
+    "maintenance-block": {
+      "name": "Обслуживание ремонт · недоступно",
+      "group": "compound",
+      "file": "icons/maintenance-block.svg"
+    },
+    "maintenance-go": {
+      "name": "Обслуживание ремонт · открыть",
+      "group": "compound",
+      "file": "icons/maintenance-go.svg"
+    },
+    "maintenance-wait": {
+      "name": "Обслуживание ремонт · пауза",
+      "group": "compound",
+      "file": "icons/maintenance-wait.svg"
+    },
+    "maintenance-warn": {
+      "name": "Обслуживание ремонт · внимание",
+      "group": "compound",
+      "file": "icons/maintenance-warn.svg"
+    },
+    "maintenance-change": {
+      "name": "Обслуживание ремонт · редактировать",
+      "group": "compound",
+      "file": "icons/maintenance-change.svg"
+    },
+    "sign-add": {
+      "name": "Подпись · создать",
+      "group": "compound",
+      "file": "icons/sign-add.svg"
+    },
+    "sign-remove": {
+      "name": "Подпись · исключить",
+      "group": "compound",
+      "file": "icons/sign-remove.svg"
+    },
+    "sign-pass": {
+      "name": "Подпись · проверено",
+      "group": "compound",
+      "file": "icons/sign-pass.svg"
+    },
+    "sign-block": {
+      "name": "Подпись · недоступно",
+      "group": "compound",
+      "file": "icons/sign-block.svg"
+    },
+    "sign-go": {
+      "name": "Подпись · открыть",
+      "group": "compound",
+      "file": "icons/sign-go.svg"
+    },
+    "sign-wait": {
+      "name": "Подпись · пауза",
+      "group": "compound",
+      "file": "icons/sign-wait.svg"
+    },
+    "sign-warn": {
+      "name": "Подпись · внимание",
+      "group": "compound",
+      "file": "icons/sign-warn.svg"
+    },
+    "sign-change": {
+      "name": "Подпись · редактировать",
+      "group": "compound",
+      "file": "icons/sign-change.svg"
+    },
+    "badge-id-add": {
+      "name": "Пропуск сотрудник · создать",
+      "group": "compound",
+      "file": "icons/badge-id-add.svg"
+    },
+    "badge-id-remove": {
+      "name": "Пропуск сотрудник · исключить",
+      "group": "compound",
+      "file": "icons/badge-id-remove.svg"
+    },
+    "badge-id-pass": {
+      "name": "Пропуск сотрудник · проверено",
+      "group": "compound",
+      "file": "icons/badge-id-pass.svg"
+    },
+    "badge-id-block": {
+      "name": "Пропуск сотрудник · недоступно",
+      "group": "compound",
+      "file": "icons/badge-id-block.svg"
+    },
+    "badge-id-go": {
+      "name": "Пропуск сотрудник · открыть",
+      "group": "compound",
+      "file": "icons/badge-id-go.svg"
+    },
+    "badge-id-wait": {
+      "name": "Пропуск сотрудник · пауза",
+      "group": "compound",
+      "file": "icons/badge-id-wait.svg"
+    },
+    "badge-id-warn": {
+      "name": "Пропуск сотрудник · внимание",
+      "group": "compound",
+      "file": "icons/badge-id-warn.svg"
+    },
+    "badge-id-change": {
+      "name": "Пропуск сотрудник · редактировать",
+      "group": "compound",
+      "file": "icons/badge-id-change.svg"
+    },
+    "key-add": {
+      "name": "Ключ доступа · создать",
+      "group": "compound",
+      "file": "icons/key-add.svg"
+    },
+    "key-remove": {
+      "name": "Ключ доступа · исключить",
+      "group": "compound",
+      "file": "icons/key-remove.svg"
+    },
+    "key-pass": {
+      "name": "Ключ доступа · проверено",
+      "group": "compound",
+      "file": "icons/key-pass.svg"
+    },
+    "key-block": {
+      "name": "Ключ доступа · недоступно",
+      "group": "compound",
+      "file": "icons/key-block.svg"
+    },
+    "key-go": {
+      "name": "Ключ доступа · открыть",
+      "group": "compound",
+      "file": "icons/key-go.svg"
+    },
+    "key-wait": {
+      "name": "Ключ доступа · пауза",
+      "group": "compound",
+      "file": "icons/key-wait.svg"
+    },
+    "key-warn": {
+      "name": "Ключ доступа · внимание",
+      "group": "compound",
+      "file": "icons/key-warn.svg"
+    },
+    "key-change": {
+      "name": "Ключ доступа · редактировать",
+      "group": "compound",
+      "file": "icons/key-change.svg"
+    },
+    "globe-add": {
+      "name": "Интернет · создать",
+      "group": "compound",
+      "file": "icons/globe-add.svg"
+    },
+    "globe-remove": {
+      "name": "Интернет · исключить",
+      "group": "compound",
+      "file": "icons/globe-remove.svg"
+    },
+    "globe-pass": {
+      "name": "Интернет · проверено",
+      "group": "compound",
+      "file": "icons/globe-pass.svg"
+    },
+    "globe-block": {
+      "name": "Интернет · недоступно",
+      "group": "compound",
+      "file": "icons/globe-block.svg"
+    },
+    "globe-go": {
+      "name": "Интернет · открыть",
+      "group": "compound",
+      "file": "icons/globe-go.svg"
+    },
+    "globe-wait": {
+      "name": "Интернет · пауза",
+      "group": "compound",
+      "file": "icons/globe-wait.svg"
+    },
+    "globe-warn": {
+      "name": "Интернет · внимание",
+      "group": "compound",
+      "file": "icons/globe-warn.svg"
+    },
+    "globe-change": {
+      "name": "Интернет · редактировать",
+      "group": "compound",
+      "file": "icons/globe-change.svg"
+    },
+    "warehouse-add": {
+      "name": "Склад и логистика · создать",
+      "group": "compound",
+      "file": "icons/warehouse-add.svg"
+    },
+    "warehouse-remove": {
+      "name": "Склад и логистика · исключить",
+      "group": "compound",
+      "file": "icons/warehouse-remove.svg"
+    },
+    "warehouse-pass": {
+      "name": "Склад и логистика · проверено",
+      "group": "compound",
+      "file": "icons/warehouse-pass.svg"
+    },
+    "warehouse-block": {
+      "name": "Склад и логистика · недоступно",
+      "group": "compound",
+      "file": "icons/warehouse-block.svg"
+    },
+    "warehouse-go": {
+      "name": "Склад и логистика · открыть",
+      "group": "compound",
+      "file": "icons/warehouse-go.svg"
+    },
+    "warehouse-wait": {
+      "name": "Склад и логистика · пауза",
+      "group": "compound",
+      "file": "icons/warehouse-wait.svg"
+    },
+    "warehouse-warn": {
+      "name": "Склад и логистика · внимание",
+      "group": "compound",
+      "file": "icons/warehouse-warn.svg"
+    },
+    "warehouse-change": {
+      "name": "Склад и логистика · редактировать",
+      "group": "compound",
+      "file": "icons/warehouse-change.svg"
+    },
+    "layers-add": {
+      "name": "Состав слои · создать",
+      "group": "compound",
+      "file": "icons/layers-add.svg"
+    },
+    "layers-remove": {
+      "name": "Состав слои · исключить",
+      "group": "compound",
+      "file": "icons/layers-remove.svg"
+    },
+    "layers-pass": {
+      "name": "Состав слои · проверено",
+      "group": "compound",
+      "file": "icons/layers-pass.svg"
+    },
+    "layers-block": {
+      "name": "Состав слои · недоступно",
+      "group": "compound",
+      "file": "icons/layers-block.svg"
+    },
+    "layers-go": {
+      "name": "Состав слои · открыть",
+      "group": "compound",
+      "file": "icons/layers-go.svg"
+    },
+    "layers-wait": {
+      "name": "Состав слои · пауза",
+      "group": "compound",
+      "file": "icons/layers-wait.svg"
+    },
+    "layers-warn": {
+      "name": "Состав слои · внимание",
+      "group": "compound",
+      "file": "icons/layers-warn.svg"
+    },
+    "layers-change": {
+      "name": "Состав слои · редактировать",
+      "group": "compound",
+      "file": "icons/layers-change.svg"
+    },
+    "phone-add": {
+      "name": "Телефон · создать",
+      "group": "compound",
+      "file": "icons/phone-add.svg"
+    },
+    "phone-remove": {
+      "name": "Телефон · исключить",
+      "group": "compound",
+      "file": "icons/phone-remove.svg"
+    },
+    "phone-pass": {
+      "name": "Телефон · проверено",
+      "group": "compound",
+      "file": "icons/phone-pass.svg"
+    },
+    "phone-block": {
+      "name": "Телефон · недоступно",
+      "group": "compound",
+      "file": "icons/phone-block.svg"
+    },
+    "phone-go": {
+      "name": "Телефон · открыть",
+      "group": "compound",
+      "file": "icons/phone-go.svg"
+    },
+    "phone-wait": {
+      "name": "Телефон · пауза",
+      "group": "compound",
+      "file": "icons/phone-wait.svg"
+    },
+    "phone-warn": {
+      "name": "Телефон · внимание",
+      "group": "compound",
+      "file": "icons/phone-warn.svg"
+    },
+    "phone-change": {
+      "name": "Телефон · редактировать",
+      "group": "compound",
+      "file": "icons/phone-change.svg"
+    },
+    "monitor-add": {
+      "name": "Монитор · создать",
+      "group": "compound",
+      "file": "icons/monitor-add.svg"
+    },
+    "monitor-remove": {
+      "name": "Монитор · исключить",
+      "group": "compound",
+      "file": "icons/monitor-remove.svg"
+    },
+    "monitor-pass": {
+      "name": "Монитор · проверено",
+      "group": "compound",
+      "file": "icons/monitor-pass.svg"
+    },
+    "monitor-block": {
+      "name": "Монитор · недоступно",
+      "group": "compound",
+      "file": "icons/monitor-block.svg"
+    },
+    "monitor-go": {
+      "name": "Монитор · открыть",
+      "group": "compound",
+      "file": "icons/monitor-go.svg"
+    },
+    "monitor-wait": {
+      "name": "Монитор · пауза",
+      "group": "compound",
+      "file": "icons/monitor-wait.svg"
+    },
+    "monitor-warn": {
+      "name": "Монитор · внимание",
+      "group": "compound",
+      "file": "icons/monitor-warn.svg"
+    },
+    "monitor-change": {
+      "name": "Монитор · редактировать",
+      "group": "compound",
+      "file": "icons/monitor-change.svg"
+    },
+    "browser-add": {
+      "name": "Браузер · создать",
+      "group": "compound",
+      "file": "icons/browser-add.svg"
+    },
+    "browser-remove": {
+      "name": "Браузер · исключить",
+      "group": "compound",
+      "file": "icons/browser-remove.svg"
+    },
+    "browser-pass": {
+      "name": "Браузер · проверено",
+      "group": "compound",
+      "file": "icons/browser-pass.svg"
+    },
+    "browser-block": {
+      "name": "Браузер · недоступно",
+      "group": "compound",
+      "file": "icons/browser-block.svg"
+    },
+    "browser-go": {
+      "name": "Браузер · открыть",
+      "group": "compound",
+      "file": "icons/browser-go.svg"
+    },
+    "browser-wait": {
+      "name": "Браузер · пауза",
+      "group": "compound",
+      "file": "icons/browser-wait.svg"
+    },
+    "browser-warn": {
+      "name": "Браузер · внимание",
+      "group": "compound",
+      "file": "icons/browser-warn.svg"
+    },
+    "browser-change": {
+      "name": "Браузер · редактировать",
+      "group": "compound",
+      "file": "icons/browser-change.svg"
+    }
+  }
+}

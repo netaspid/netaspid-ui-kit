@@ -1,0 +1,173 @@
+{
+  "id": "venue-value-field",
+  "name": "VenueValueField",
+  "title": "Отклонение от базы · Билеты и события",
+  "preview": "index.html#enterprise/light/item-VenueValueField",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-venue",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Задайте значение и сравните с исходным · Билеты и события",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Билеты и события · Показ · Лекция · Концерт · Цена · 1700 ₽ · Занять место",
+    "preset": "unit",
+    "label": "Цена",
+    "options": [
+      "Показ",
+      "Лекция",
+      "Концерт"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Задайте значение и сравните с исходным · Билеты и события",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Задайте значение и сравните с исходным · Билеты и события",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/venue-value-field/sample.html",
+    "handoff": "components/venue-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "unit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "unit",
+    "Цена",
+    [
+      "Показ",
+      "Лекция",
+      "Концерт"
+    ]
+  ],
+  "domain": {
+    "code": "Venue",
+    "type": "slots",
+    "name": "Билеты и события",
+    "ic": "ticket",
+    "names": [
+      "Показ",
+      "Лекция",
+      "Концерт"
+    ],
+    "stages": [
+      "В продаже",
+      "Корзина",
+      "Бронь"
+    ],
+    "measure": "Цена",
+    "unit": "₽",
+    "base": 1700,
+    "verb": "Занять место"
+  },
+  "relatedScenario": "VenueScene",
+  "compositionFamily": "unit"
+}

@@ -1,0 +1,409 @@
+{
+  "name": "SmartHome",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Три комнаты · общий режим",
+    "search": "SmartHome",
+    "markup": "components/smart-home/sample.html",
+    "cssClasses": [
+      "apart",
+      "big",
+      "dialD",
+      "floorD",
+      "ghost",
+      "good",
+      "ico",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labTabs",
+      "plain",
+      "ruleL",
+      "scaleD",
+      "statCell",
+      "statList",
+      "uBtn",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/smart-home/fixture.json",
+    "dependencies": [
+      "components/room-card/spec.json",
+      "components/floor-plan/spec.json",
+      "components/thermostat/spec.json",
+      "components/light-control/spec.json",
+      "components/blind-control/spec.json",
+      "components/outlet-tile/spec.json",
+      "components/climate-sensor/spec.json",
+      "components/scene-preset/spec.json",
+      "components/energy-meter/spec.json"
+    ],
+    "handoff": "components/smart-home/handoff.json"
+  },
+  "example": "Три комнаты · общий режим",
+  "uses": [
+    "RoomCard",
+    "FloorPlan",
+    "Thermostat",
+    "LightControl",
+    "BlindControl",
+    "OutletTile",
+    "ClimateSensor",
+    "ScenePreset",
+    "EnergyMeter"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "План",
+    "три зоны",
+    "устройства",
+    "сценарии",
+    "показания"
+  ],
+  "classes": [
+    "apart",
+    "big",
+    "dialD",
+    "floorD",
+    "ghost",
+    "good",
+    "ico",
+    "labBox",
+    "labRow",
+    "labSplit",
+    "labTabs",
+    "plain",
+    "ruleL",
+    "scaleD",
+    "statCell",
+    "statList",
+    "uBtn",
+    "uchip"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 16,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "evening"
+      },
+      "text": "Вечер"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "away"
+      },
+      "text": "Никого нет"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "saveScene"
+      },
+      "text": "Сохранить сцену"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "loadScene",
+        "disabled": true
+      },
+      "text": "Моя сцена"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "room:0"
+      },
+      "text": "Гостиная 22 °C · 64 %"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:1"
+      },
+      "text": "Кухня 21 °C · 92 %"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:2"
+      },
+      "text": "Спальня 19 °C · 42 %"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "room:0"
+      },
+      "text": "Гостиная"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:1"
+      },
+      "text": "Кухня"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "room:2"
+      },
+      "text": "Спальня"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "range",
+        "min": "16",
+        "max": "28",
+        "value": "23",
+        "data-suffix": " °C",
+        "data-home": "target"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "light",
+        "aria-pressed": "true",
+        "aria-label": "<div class=",
+        "labrow\"": true
+      },
+      "text": "Свет \"> Вкл."
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "range",
+        "min": "1",
+        "max": "100",
+        "value": "64",
+        "data-suffix": "%",
+        "data-home": "level"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "50",
+        "data-suffix": "%",
+        "data-home": "blinds"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "outlet",
+        "aria-pressed": "false",
+        "aria-label": "<div class=",
+        "labrow\"": true
+      },
+      "text": "Розетка \"> Выкл."
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "online"
+      },
+      "text": "Имитировать потерю связи"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "evening"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "away"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "saveScene"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "loadScene"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "room:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "room:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "room:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "room:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "room:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "room:2"
+    },
+    {
+      "trigger": "input/change",
+      "control": 10,
+      "command": " °C"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "light"
+    },
+    {
+      "trigger": "input/change",
+      "control": 12,
+      "command": "%"
+    },
+    {
+      "trigger": "input/change",
+      "control": 13,
+      "command": "%"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 14,
+      "command": "outlet"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 15,
+      "command": "online"
+    }
+  ],
+  "slots": [
+    {
+      "name": "План",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "три зоны",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "устройства",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "сценарии",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    },
+    {
+      "name": "показания",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.data"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Настройте комнату, сохраните свою сцену и примените её после изменений",
+    "При потере связи устройства не принимают новые настройки до восстановления",
+    "При потере связи устройства не принимают новые настройки до восстановления"
+  ],
+  "focus": [
+    "При выборе комнаты доступно имя. Для ползунков используются стрелки и числовой результат."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

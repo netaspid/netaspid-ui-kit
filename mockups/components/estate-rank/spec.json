@@ -1,0 +1,173 @@
+{
+  "id": "estate-rank",
+  "name": "EstateRank",
+  "title": "Ранжирование · Недвижимость",
+  "preview": "index.html#enterprise/light/item-EstateRank",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-estate",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Поменяйте направление сортировки · Недвижимость",
+  "parts": [
+    "Основа",
+    "Progress",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Progress",
+    "IconButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Недвижимость · Студия 24 · Лот 39 · Дом 12 · Площадь · 68 м² · Перевести",
+    "preset": "rank",
+    "label": "Площадь",
+    "options": [
+      "Студия 24",
+      "Лот 39",
+      "Дом 12"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Поменяйте направление сортировки · Недвижимость",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Поменяйте направление сортировки · Недвижимость",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/estate-rank/sample.html",
+    "handoff": "components/estate-rank/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "rank"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "rank",
+    "Площадь",
+    [
+      "Студия 24",
+      "Лот 39",
+      "Дом 12"
+    ]
+  ],
+  "domain": {
+    "code": "Estate",
+    "type": "flow",
+    "name": "Недвижимость",
+    "ic": "building",
+    "names": [
+      "Студия 24",
+      "Лот 39",
+      "Дом 12"
+    ],
+    "stages": [
+      "Лид",
+      "Показ",
+      "Бронь"
+    ],
+    "measure": "Площадь",
+    "unit": "м²",
+    "base": 68,
+    "verb": "Перевести"
+  },
+  "relatedScenario": "EstateScene",
+  "compositionFamily": "rank"
+}

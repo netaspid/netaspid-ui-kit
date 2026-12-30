@@ -1,0 +1,175 @@
+{
+  "id": "locale-journal",
+  "name": "LocaleJournal",
+  "title": "Журнал маршрута · Переводы",
+  "preview": "index.html#enterprise/light/item-LocaleJournal",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-locale",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Изучите историю выбранного объекта · Переводы",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Timeline",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Timeline"
+  ],
+  "appearsIn": [
+    "LocaleScene"
+  ],
+  "parameters": {
+    "example": "Переводы · Приложение · Сайт · Справка · Строки · 420 шт. · Одобрить",
+    "preset": "log",
+    "label": "Строки",
+    "options": [
+      "Приложение",
+      "Сайт",
+      "Справка"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Изучите историю выбранного объекта · Переводы",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Изучите историю выбранного объекта · Переводы",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/locale-journal/sample.html",
+    "handoff": "components/locale-journal/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Timeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "log"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "log",
+    "Строки",
+    [
+      "Приложение",
+      "Сайт",
+      "Справка"
+    ]
+  ],
+  "domain": {
+    "code": "Locale",
+    "type": "review",
+    "name": "Переводы",
+    "ic": "globe",
+    "names": [
+      "Приложение",
+      "Сайт",
+      "Справка"
+    ],
+    "stages": [
+      "Текст",
+      "Вычитка",
+      "Готово"
+    ],
+    "measure": "Строки",
+    "unit": "шт.",
+    "base": 420,
+    "verb": "Одобрить"
+  },
+  "relatedScenario": "LocaleScene",
+  "compositionFamily": "log"
+}

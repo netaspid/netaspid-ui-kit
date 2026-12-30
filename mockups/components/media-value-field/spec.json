@@ -1,0 +1,173 @@
+{
+  "id": "media-value-field",
+  "name": "MediaValueField",
+  "title": "Отклонение от базы · Медиапланирование",
+  "preview": "index.html#enterprise/light/item-MediaValueField",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-media",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Задайте значение и сравните с исходным · Медиапланирование",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Медиапланирование · Видео · Статьи · Аудио · Показы · 48 тыс. · Разместить",
+    "preset": "unit",
+    "label": "Показы",
+    "options": [
+      "Видео",
+      "Статьи",
+      "Аудио"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Задайте значение и сравните с исходным · Медиапланирование",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Задайте значение и сравните с исходным · Медиапланирование",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/media-value-field/sample.html",
+    "handoff": "components/media-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "unit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "unit",
+    "Показы",
+    [
+      "Видео",
+      "Статьи",
+      "Аудио"
+    ]
+  ],
+  "domain": {
+    "code": "Media",
+    "type": "quota",
+    "name": "Медиапланирование",
+    "ic": "broadcast",
+    "names": [
+      "Видео",
+      "Статьи",
+      "Аудио"
+    ],
+    "stages": [
+      "Черновик",
+      "Резерв",
+      "В плане"
+    ],
+    "measure": "Показы",
+    "unit": "тыс.",
+    "base": 48,
+    "verb": "Разместить"
+  },
+  "relatedScenario": "MediaScene",
+  "compositionFamily": "unit"
+}

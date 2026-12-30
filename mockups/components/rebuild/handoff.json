@@ -1,0 +1,135 @@
+{
+  "name": "Rebuild",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Восстановление RAID",
+    "search": "Rebuild",
+    "markup": "components/rebuild/sample.html",
+    "cssClasses": [
+      "ico",
+      "large",
+      "plain",
+      "scene",
+      "stage",
+      "uBtn",
+      "uLine",
+      "uMeter",
+      "uStack"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Rebuild'",
+    "handoff": "components/rebuild/handoff.json"
+  },
+  "example": "Восстановление RAID",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Процент",
+    "шкала",
+    "скорость"
+  ],
+  "classes": [
+    "ico",
+    "large",
+    "plain",
+    "scene",
+    "stage",
+    "uBtn",
+    "uLine",
+    "uMeter",
+    "uStack"
+  ],
+  "cssInline": [
+    "--hi"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-act": "rebuild"
+      },
+      "text": "Продолжить"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "rebuild"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Процент",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "шкала",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "скорость",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Запустите ход операции в макете",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "По достижении 100 % индикатор останавливается"
+  ],
+  "focus": [
+    "У объекта есть имя, номер и состояние. Выбор доступен клавиатурой, опасный статус сопровождается текстом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

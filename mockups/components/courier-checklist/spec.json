@@ -1,0 +1,173 @@
+{
+  "id": "courier-checklist",
+  "name": "CourierChecklist",
+  "title": "Проверка комплекта · Курьерская доставка",
+  "preview": "index.html#enterprise/light/item-CourierChecklist",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-courier",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Отметьте записи и проследите за прогрессом · Курьерская доставка",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "ProgressRing",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "ProgressRing"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Курьерская доставка · Заказ 508 · Заказ 321 · Заказ 880 · Плечо · 11 км · Передать",
+    "preset": "quality",
+    "label": "Плечо",
+    "options": [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Отметьте записи и проследите за прогрессом · Курьерская доставка",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Отметьте записи и проследите за прогрессом · Курьерская доставка",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/courier-checklist/sample.html",
+    "handoff": "components/courier-checklist/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ProgressRing": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quality"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "quality",
+    "Плечо",
+    [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ]
+  ],
+  "domain": {
+    "code": "Courier",
+    "type": "delivery",
+    "name": "Курьерская доставка",
+    "ic": "truck",
+    "names": [
+      "Заказ 508",
+      "Заказ 321",
+      "Заказ 880"
+    ],
+    "stages": [
+      "Пункт",
+      "В пути",
+      "Вручено"
+    ],
+    "measure": "Плечо",
+    "unit": "км",
+    "base": 11,
+    "verb": "Передать"
+  },
+  "relatedScenario": "CourierScene",
+  "compositionFamily": "quality"
+}

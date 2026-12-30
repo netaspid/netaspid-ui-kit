@@ -1,0 +1,173 @@
+{
+  "id": "account-checklist",
+  "name": "AccountChecklist",
+  "title": "Проверка комплекта · Банковские продукты",
+  "preview": "index.html#enterprise/light/item-AccountChecklist",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-account",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Отметьте записи и проследите за прогрессом · Банковские продукты",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "ProgressRing",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "ProgressRing"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Банковские продукты · Расходы · Покупки · Сервисы · Лимит · 60 тыс. ₽ · Применить",
+    "preset": "quality",
+    "label": "Лимит",
+    "options": [
+      "Расходы",
+      "Покупки",
+      "Сервисы"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Отметьте записи и проследите за прогрессом · Банковские продукты",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Отметьте записи и проследите за прогрессом · Банковские продукты",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/account-checklist/sample.html",
+    "handoff": "components/account-checklist/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ProgressRing": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quality"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "quality",
+    "Лимит",
+    [
+      "Расходы",
+      "Покупки",
+      "Сервисы"
+    ]
+  ],
+  "domain": {
+    "code": "Account",
+    "type": "quota",
+    "name": "Банковские продукты",
+    "ic": "card",
+    "names": [
+      "Расходы",
+      "Покупки",
+      "Сервисы"
+    ],
+    "stages": [
+      "Запрос",
+      "Проверка",
+      "Задано"
+    ],
+    "measure": "Лимит",
+    "unit": "тыс. ₽",
+    "base": 60,
+    "verb": "Применить"
+  },
+  "relatedScenario": "AccountScene",
+  "compositionFamily": "quality"
+}

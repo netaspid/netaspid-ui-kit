@@ -1,0 +1,198 @@
+{
+  "id": "home-dashboard",
+  "name": "HomeDashboard",
+  "title": "Домашняя панель",
+  "preview": "index.html#enterprise/light/item-HomeDashboard",
+  "scope": "product",
+  "status": "proposed",
+  "group": "templates",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Откройте весь экран и проверьте его блоки · Моя квартира",
+  "parts": [
+    "Основа",
+    "IconButton",
+    "Status",
+    "Состояние и результат",
+    "HomeModes",
+    "Dimmer",
+    "HumidityGauge"
+  ],
+  "uses": [
+    "IconButton",
+    "Status",
+    "HomeModes",
+    "Dimmer",
+    "HumidityGauge"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Вечер дома · Моя квартира",
+    "preset": "gallery",
+    "label": "Мой дом",
+    "options": [
+      "heater",
+      "lamp",
+      "curtains"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект на схеме и сопоставьте подпись · Мой дом",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите объект на схеме и сопоставьте подпись · Мой дом",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/home-dashboard/sample.html",
+    "handoff": "components/home-dashboard/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "HomeModes": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Dimmer": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "HumidityGauge": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "gallery"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "gallery",
+    "Мой дом",
+    [
+      "heater",
+      "lamp",
+      "curtains"
+    ]
+  ],
+  "stateTransitions": [
+    {
+      "path": "idle → preview → committed",
+      "guard": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Вечер дома · Моя квартира",
+      "action": "Откройте весь экран и проверьте его блоки · Моя квартира",
+      "expect": "Вводить значения в пределах шкалы. Шаг не должен создавать дробную погрешность. Сохранить число при смене темы."
+    }
+  ],
+  "screen": {
+    "head": "Моя квартира",
+    "icon": "home",
+    "slots": [
+      "HomeModes",
+      "Dimmer",
+      "HumidityGauge"
+    ],
+    "sub": "Вечер дома"
+  }
+}

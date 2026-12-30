@@ -1,0 +1,288 @@
+{
+  "id": "number-input",
+  "name": "NumberInput",
+  "version": "0.3.0",
+  "title": "Числовое поле",
+  "group": "forms",
+  "preview": "index.html#enterprise/light/item-NumberInput",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Измените значение с шагом 1",
+  "parts": [
+    "Кнопки шага",
+    "число",
+    "единица"
+  ],
+  "parameters": {
+    "example": "Ёмкость 64 ГиБ",
+    "type": "integer",
+    "min": 1,
+    "max": 1024,
+    "step": 1,
+    "unit": "ГиБ"
+  },
+  "states": {
+    "sample": "Ёмкость 64 ГиБ",
+    "boundary": "Границы от 1 до 1024",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Измените значение с шагом 1"
+  },
+  "interaction": [
+    "Измените значение с шагом 1",
+    "Границы от 1 до 1024"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Подпись постоянно видима. Значение, подсказку и ошибку отображать раздельно.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-NumberInput · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.accent",
+    "color.on-accent",
+    "motion.normal",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Границы от 1 до 1024",
+  "acceptance": [
+    "При открытии карточки «Числовое поле» воспроизводится пример «Ёмкость 64 ГиБ».",
+    "Границы от 1 до 1024",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Ёмкость 64 ГиБ",
+    "search": "NumberInput",
+    "markup": "components/number-input/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "ghost",
+      "ico",
+      "large",
+      "numberRow",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uRow"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'NumberInput'",
+    "handoff": "components/number-input/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "VirtualTable"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Кнопки шага",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "число",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "единица",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Кнопки шага": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "число": [
+      "color.text",
+      "typography.data"
+    ],
+    "единица": [
+      "color.text",
+      "typography.data"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "dec"
+    },
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "number"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "number"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "inc"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Измените значение с шагом 1",
+      "guard": "Границы от 1 до 1024"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-NumberInput",
+      "markup": "components/number-input/sample.html",
+      "density": "regular",
+      "title": "Ёмкость 64 ГиБ"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "dec",
+        "aria-label": "Уменьшить",
+        "title": "Уменьшить"
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "number",
+        "aria-label": "Ёмкость",
+        "data-ctrl": "number",
+        "min": "1",
+        "max": "1024",
+        "value": "64"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "inc",
+        "aria-label": "Увеличить",
+        "title": "Увеличить"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Ёмкость 64 ГиБ",
+      "action": "Измените значение с шагом 1",
+      "check": "Границы от 1 до 1024"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Кнопки шага, число, единица"
+    }
+  ],
+  "uses": [
+    "Input",
+    "IconButton"
+  ]
+}

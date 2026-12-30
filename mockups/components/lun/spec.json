@@ -1,0 +1,199 @@
+{
+  "id": "lun",
+  "name": "LUN",
+  "version": "0.3.0",
+  "title": "Логический диск",
+  "group": "infrastructure",
+  "preview": "index.html#enterprise/light/item-LUN",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Показывает назначение тома хосту",
+  "parts": [
+    "Идентификатор",
+    "том",
+    "хост"
+  ],
+  "parameters": {
+    "example": "LUN 04"
+  },
+  "states": {
+    "sample": "LUN 04",
+    "boundary": "Номер LUN указан отдельно"
+  },
+  "interaction": [
+    "Показывает назначение тома хосту",
+    "Номер LUN указан отдельно"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-LUN · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Номер LUN указан отдельно",
+  "acceptance": [
+    "При открытии карточки «Логический диск» воспроизводится пример «LUN 04».",
+    "Номер LUN указан отдельно",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "LUN 04",
+    "search": "LUN",
+    "markup": "components/lun/sample.html",
+    "cssClasses": [
+      "fine",
+      "hardware",
+      "hardwareIcon",
+      "ico",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'LUN'",
+    "handoff": "components/lun/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Идентификатор",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "том",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "хост",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Идентификатор": [
+      "color.text",
+      "typography.body"
+    ],
+    "том": [
+      "color.text",
+      "typography.body"
+    ],
+    "хост": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Показывает назначение тома хосту",
+      "guard": "Номер LUN указан отдельно"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-LUN",
+      "markup": "components/lun/sample.html",
+      "density": "regular",
+      "title": "LUN 04"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "LUN 04",
+      "action": "Показывает назначение тома хосту",
+      "check": "Номер LUN указан отдельно"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Идентификатор, том, хост"
+    }
+  ]
+}

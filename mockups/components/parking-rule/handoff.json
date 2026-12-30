@@ -1,0 +1,198 @@
+{
+  "name": "ParkingRule",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/parking-rule/sample.html",
+    "handoff": "components/parking-rule/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "example": "Парковки · Этаж 1 · Секция 3 · Улица · Места · 87 шт. · Принять",
+  "uses": [
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "both3",
+    "field3",
+    "ico",
+    "in3",
+    "kind-filter",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "operator3",
+    "pill3",
+    "scene",
+    "sig3",
+    "stage",
+    "unit3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 3,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "k",
+        "data-opts3": "[\"Не меньше\",\"Не больше\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Условие · Не меньше",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "≥ Не меньше"
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "data-val3": "sum",
+        "type": "number",
+        "aria-label": "Места",
+        "value": "87",
+        "min": "0",
+        "max": "9999999",
+        "step": "1"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "k"
+    },
+    {
+      "trigger": "input/change",
+      "control": 1,
+      "command": "sum"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "FilterCondition",
+      "order": 2,
+      "source": "components/filter-condition/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "OperatorSelect",
+      "order": 3,
+      "source": "components/operator-select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "UnitInput",
+      "order": 4,
+      "source": "components/unit-input/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Настройте численное условие и изучите результат · Парковки",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Parking",
+    "type": "watch",
+    "name": "Парковки",
+    "ic": "parking",
+    "names": [
+      "Этаж 1",
+      "Секция 3",
+      "Улица"
+    ],
+    "stages": [
+      "Доступно",
+      "Внимание",
+      "Проверено"
+    ],
+    "measure": "Места",
+    "unit": "шт.",
+    "base": 87,
+    "verb": "Принять"
+  }
+}

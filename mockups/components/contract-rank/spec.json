@@ -1,0 +1,173 @@
+{
+  "id": "contract-rank",
+  "name": "ContractRank",
+  "title": "Ранжирование · Договоры",
+  "preview": "index.html#enterprise/light/item-ContractRank",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-contract",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Поменяйте направление сортировки · Договоры",
+  "parts": [
+    "Основа",
+    "Progress",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Progress",
+    "IconButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Договоры · Аренда · Подряд · Поставка · Объём · 18 стр. · Согласовать",
+    "preset": "rank",
+    "label": "Объём",
+    "options": [
+      "Аренда",
+      "Подряд",
+      "Поставка"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Поменяйте направление сортировки · Договоры",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Поменяйте направление сортировки · Договоры",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/contract-rank/sample.html",
+    "handoff": "components/contract-rank/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Progress": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "rank"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "rank",
+    "Объём",
+    [
+      "Аренда",
+      "Подряд",
+      "Поставка"
+    ]
+  ],
+  "domain": {
+    "code": "Contract",
+    "type": "review",
+    "name": "Договоры",
+    "ic": "sign",
+    "names": [
+      "Аренда",
+      "Подряд",
+      "Поставка"
+    ],
+    "stages": [
+      "Проект",
+      "Сверка",
+      "Принято"
+    ],
+    "measure": "Объём",
+    "unit": "стр.",
+    "base": 18,
+    "verb": "Согласовать"
+  },
+  "relatedScenario": "ContractScene",
+  "compositionFamily": "rank"
+}

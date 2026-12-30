@@ -1,0 +1,107 @@
+{
+  "name": "Pie",
+  "kind": "visual",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Типы дисков",
+    "search": "Pie",
+    "markup": "components/pie/sample.html",
+    "cssClasses": [
+      "large",
+      "rLegend",
+      "ringBox",
+      "scene",
+      "stage",
+      "uGraph"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "charts(Pie)",
+    "handoff": "components/pie/handoff.json"
+  },
+  "example": "Типы дисков",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Сектора",
+    "легенда"
+  ],
+  "classes": [
+    "large",
+    "rLegend",
+    "ringBox",
+    "scene",
+    "stage",
+    "uGraph"
+  ],
+  "cssInline": [
+    "--lineA",
+    "--lineB",
+    "--lineC"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.border",
+    "color.muted",
+    "typography.data",
+    "typography.caption"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [],
+  "dispatch": [],
+  "slots": [
+    {
+      "name": "Сектора",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "легенда",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.muted",
+        "typography.caption"
+      ]
+    }
+  ],
+  "model": "display",
+  "transition": "default → content changed",
+  "checks": [
+    "Сравните доли трёх типов",
+    "Поддержать локализацию и увеличение шрифта. Информационным элементам не назначать произвольное действие.",
+    "Сумма долей равна 100 %"
+  ],
+  "focus": [
+    "Статический образец. Текстовая подпись обязательна, декоративный рисунок пропускается при обходе клавишей Tab."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

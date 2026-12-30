@@ -1,0 +1,238 @@
+{
+  "id": "expense-scene",
+  "name": "ExpenseScene",
+  "title": "Проверка расходов",
+  "preview": "index.html#enterprise/light/item-ExpenseScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "ExpenseDiffViewer",
+    "ExpenseTriStateCheckbox",
+    "ExpenseMentions",
+    "ExpenseConfirmButton",
+    "ExpenseRichTextToolbar",
+    "ExpensePersonPicker",
+    "ExpenseIdentity",
+    "ExpenseJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "ExpenseDiffViewer",
+    "ExpenseTriStateCheckbox",
+    "ExpenseMentions",
+    "ExpenseConfirmButton",
+    "ExpenseRichTextToolbar",
+    "ExpensePersonPicker",
+    "ExpenseIdentity",
+    "ExpenseJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Авансовые отчёты · Проезд · Отель · Обучение · Расход · 8600 ₽ · Принять",
+    "preset": "review",
+    "label": "Авансовые отчёты",
+    "options": [
+      "Проезд",
+      "Отель",
+      "Обучение"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+    "Пока остались замечания, согласование недоступно"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Пока остались замечания, согласование недоступно",
+  "acceptance": [
+    "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Пока остались замечания, согласование недоступно"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/expense-scene/sample.html",
+    "initialState": "components/expense-scene/fixture.json",
+    "handoff": "components/expense-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "ExpenseDiffViewer": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseTriStateCheckbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseMentions": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseConfirmButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseRichTextToolbar": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpensePersonPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ExpenseJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "review"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Expense",
+    "type": "review",
+    "name": "Авансовые отчёты",
+    "ic": "receipt",
+    "names": [
+      "Проезд",
+      "Отель",
+      "Обучение"
+    ],
+    "stages": [
+      "Подано",
+      "Сверка",
+      "Принято"
+    ],
+    "measure": "Расход",
+    "unit": "₽",
+    "base": 8600,
+    "verb": "Принять"
+  },
+  "icon": "receipt",
+  "stateTransitions": [
+    {
+      "path": "incomplete → checked → approved → undo",
+      "guard": "Проверять все три пункта у текущей записи. Не принимать изменения второй раз."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Авансовые отчёты · Проезд · Отель · Обучение · Расход · 8600 ₽ · Принять",
+      "action": "Выберите объект, выполните действие «Принять» и проверьте запись в истории",
+      "expect": "Проверять все три пункта у текущей записи. Не принимать изменения второй раз."
+    }
+  ]
+}

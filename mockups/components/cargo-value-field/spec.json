@@ -1,0 +1,173 @@
+{
+  "id": "cargo-value-field",
+  "name": "CargoValueField",
+  "title": "Отклонение от базы · Грузоперевозки",
+  "preview": "index.html#enterprise/light/item-CargoValueField",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-cargo",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Задайте значение и сравните с исходным · Грузоперевозки",
+  "parts": [
+    "Основа",
+    "UnitInput",
+    "NumericDelta",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "UnitInput",
+    "NumericDelta"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Грузоперевозки · Контейнер А · Тара 55 · Паллета 8 · Вес · 680 кг · Отправить",
+    "preset": "unit",
+    "label": "Вес",
+    "options": [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Задайте значение и сравните с исходным · Грузоперевозки",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Задайте значение и сравните с исходным · Грузоперевозки",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/cargo-value-field/sample.html",
+    "handoff": "components/cargo-value-field/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "NumericDelta": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "unit"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "unit",
+    "Вес",
+    [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ]
+  ],
+  "domain": {
+    "code": "Cargo",
+    "type": "delivery",
+    "name": "Грузоперевозки",
+    "ic": "parcel",
+    "names": [
+      "Контейнер А",
+      "Тара 55",
+      "Паллета 8"
+    ],
+    "stages": [
+      "Погрузка",
+      "Транзит",
+      "Выгрузка"
+    ],
+    "measure": "Вес",
+    "unit": "кг",
+    "base": 680,
+    "verb": "Отправить"
+  },
+  "relatedScenario": "CargoScene",
+  "compositionFamily": "unit"
+}

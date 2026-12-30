@@ -1,0 +1,325 @@
+{
+  "name": "CheckoutFlow",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Кабель DAC · оформление",
+    "search": "CheckoutFlow",
+    "markup": "components/checkout-flow/sample.html",
+    "cssClasses": [
+      "apart",
+      "figD",
+      "formD",
+      "ico",
+      "labBox",
+      "labRow",
+      "labSplit",
+      "labStack",
+      "labTabs",
+      "plain",
+      "ruleL",
+      "uBtn",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/checkout-flow/fixture.json",
+    "dependencies": [
+      "components/product-card/spec.json",
+      "components/variant-picker/spec.json",
+      "components/item-stepper/spec.json",
+      "components/promo-code/spec.json",
+      "components/delivery-choice/spec.json",
+      "components/pickup-point/spec.json",
+      "components/order-summary/spec.json",
+      "components/order-tracker/spec.json",
+      "components/storefront/spec.json"
+    ],
+    "handoff": "components/checkout-flow/handoff.json"
+  },
+  "example": "Кабель DAC · оформление",
+  "uses": [
+    "ProductCard",
+    "VariantPicker",
+    "ItemStepper",
+    "PromoCode",
+    "DeliveryChoice",
+    "PickupPoint",
+    "OrderSummary",
+    "OrderTracker",
+    "Storefront"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Позиции",
+    "количество",
+    "доставка",
+    "код",
+    "сводка",
+    "статус"
+  ],
+  "classes": [
+    "apart",
+    "figD",
+    "formD",
+    "ico",
+    "labBox",
+    "labRow",
+    "labSplit",
+    "labStack",
+    "labTabs",
+    "plain",
+    "ruleL",
+    "uBtn",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "sku:0"
+      },
+      "text": "1 м"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "sku:1"
+      },
+      "text": "2 м"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "sku:2",
+        "disabled": true
+      },
+      "text": "3 м · нет"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "decr",
+        "disabled": true
+      },
+      "text": "Убрать"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "incr"
+      },
+      "text": "Добавить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "delivery:0"
+      },
+      "text": "Самовывоз"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "delivery:1"
+      },
+      "text": "Курьер"
+    },
+    {
+      "element": "form",
+      "attributes": {
+        "id": "codeD"
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "placeholder": "DEMO10",
+        "aria-label": "Введите код",
+        "required": true,
+        "maxlength": "24"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {},
+      "text": "Применить"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-lab": "order"
+      },
+      "text": "Создать тестовый заказ"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "sku:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "sku:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "sku:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "decr"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "incr"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "delivery:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "delivery:1"
+    },
+    {
+      "trigger": "submit",
+      "control": 7,
+      "command": "form"
+    },
+    {
+      "trigger": "input/change",
+      "control": 8,
+      "command": "input"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "button"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "order"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Позиции",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "количество",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "доставка",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "код",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "сводка",
+      "order": 5,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "статус",
+      "order": 6,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "story",
+  "transition": "initial → interaction → result → reset",
+  "checks": [
+    "Выберите вариант, проверьте скидку DEMO10 и проследите тестовый заказ",
+    "После смены доставки скидка остаётся привязана к товарам",
+    "После смены доставки скидка остаётся привязана к товарам"
+  ],
+  "focus": [
+    "У вариантов без остатка есть явная подпись. Кнопки изменения количества отключаются по границам."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

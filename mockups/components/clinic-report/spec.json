@@ -1,0 +1,181 @@
+{
+  "id": "clinic-report",
+  "name": "ClinicReport",
+  "title": "Выгрузка полей · Запись в клинику",
+  "preview": "index.html#enterprise/light/item-ClinicReport",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-clinic",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите поле и скачайте локальный JSON · Запись в клинику",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Status",
+    "Button",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Status",
+    "Button"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Запись в клинику · Приём · Диагностика · Консультация · Длительность · 30 мин · Записать",
+    "preset": "report",
+    "label": "Длительность",
+    "options": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите поле и скачайте локальный JSON · Запись в клинику",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите поле и скачайте локальный JSON · Запись в клинику",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/clinic-report/sample.html",
+    "handoff": "components/clinic-report/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "report"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "report",
+    "Длительность",
+    [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ]
+  ],
+  "domain": {
+    "code": "Clinic",
+    "type": "slots",
+    "name": "Запись в клинику",
+    "ic": "clinic",
+    "names": [
+      "Приём",
+      "Диагностика",
+      "Консультация"
+    ],
+    "stages": [
+      "Заявка",
+      "Подтверждено",
+      "Назначено"
+    ],
+    "measure": "Длительность",
+    "unit": "мин",
+    "base": 30,
+    "verb": "Записать"
+  },
+  "relatedScenario": "ClinicScene",
+  "compositionFamily": "report"
+}

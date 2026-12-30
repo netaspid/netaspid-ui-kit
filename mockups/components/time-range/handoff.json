@@ -1,0 +1,239 @@
+{
+  "name": "TimeRange",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "15 минут, 1 час, 6 часов",
+    "search": "TimeRange",
+    "markup": "components/time-range/sample.html",
+    "cssClasses": [
+      "brush",
+      "chartBox",
+      "fine",
+      "guide",
+      "interactivePlot",
+      "large",
+      "plot",
+      "probeRead",
+      "rDot",
+      "scene",
+      "stage",
+      "uGraph",
+      "uLegend",
+      "uLine",
+      "uLink",
+      "uSeg",
+      "wDot"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "dataGuide": "guide/CHARTS.md",
+    "lookup": "case 'TimeRange'",
+    "handoff": "components/time-range/handoff.json"
+  },
+  "example": "15 минут, 1 час, 6 часов",
+  "uses": [
+    "RangePicker"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Период",
+    "ряд",
+    "отметки времени"
+  ],
+  "classes": [
+    "brush",
+    "chartBox",
+    "fine",
+    "guide",
+    "interactivePlot",
+    "large",
+    "plot",
+    "probeRead",
+    "rDot",
+    "scene",
+    "stage",
+    "uGraph",
+    "uLegend",
+    "uLine",
+    "uLink",
+    "uSeg",
+    "wDot"
+  ],
+  "cssInline": [
+    "--lineA",
+    "--lineB"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.border",
+    "color.accent",
+    "color.tint",
+    "shadow.md"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "period",
+        "data-index": "0",
+        "aria-pressed": "false"
+      },
+      "text": "15 мин"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "period",
+        "data-index": "1",
+        "aria-pressed": "true"
+      },
+      "text": "1 час"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "period",
+        "data-index": "2",
+        "aria-pressed": "false"
+      },
+      "text": "6 часов"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "series",
+        "data-series": "a",
+        "aria-pressed": "true"
+      },
+      "text": "Чтение"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "series",
+        "data-series": "b",
+        "aria-pressed": "true"
+      },
+      "text": "Запись"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "hidden": true,
+        "data-act": "unzoom"
+      },
+      "text": "Сброс"
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0",
+        "role": "group",
+        "aria-label": "TimeRange · стрелки перемещают курсор, плюс увеличивает масштаб",
+        "data-plot": "TimeRange"
+      },
+      "text": "13:00 13:30 14:00"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "period"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "period"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "period"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "series"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "series"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "unzoom"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "TimeRange"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Период",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "ряд",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "отметки времени",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Смените горизонт графика",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Временные метки обновляются"
+  ],
+  "focus": [
+    "Для перетаскивания есть кнопки или стрелки. Проверять Tab, Shift+Tab, Enter и выход по Escape из диалога."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

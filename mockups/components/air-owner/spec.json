@@ -1,0 +1,177 @@
+{
+  "id": "air-owner",
+  "name": "AirOwner",
+  "title": "Назначение исполнителя · Качество воздуха",
+  "preview": "index.html#enterprise/light/item-AirOwner",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-air",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите объект и ответственного · Качество воздуха",
+  "parts": [
+    "Основа",
+    "Select",
+    "PersonPicker",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "PersonPicker"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Качество воздуха · Парк · Центр · Площадь · Индекс · 54 ед. · Отметить",
+    "preset": "assign",
+    "label": "Индекс",
+    "options": [
+      "Парк",
+      "Центр",
+      "Площадь"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите объект и ответственного · Качество воздуха",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите объект и ответственного · Качество воздуха",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/air-owner/sample.html",
+    "handoff": "components/air-owner/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "PersonPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "assign"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "assign",
+    "Индекс",
+    [
+      "Парк",
+      "Центр",
+      "Площадь"
+    ]
+  ],
+  "domain": {
+    "code": "Air",
+    "type": "watch",
+    "name": "Качество воздуха",
+    "ic": "wind",
+    "names": [
+      "Парк",
+      "Центр",
+      "Площадь"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Индекс",
+    "unit": "ед.",
+    "base": 54,
+    "verb": "Отметить"
+  },
+  "relatedScenario": "AirScene",
+  "compositionFamily": "assign"
+}

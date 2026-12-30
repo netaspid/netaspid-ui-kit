@@ -1,0 +1,179 @@
+{
+  "id": "dataset-diff-viewer",
+  "name": "DatasetDiffViewer",
+  "title": "Разница · Разметка данных",
+  "preview": "index.html#enterprise/light/item-DatasetDiffViewer",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-dataset",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите запись и настройте элемент «Разница» · Разметка данных",
+  "parts": [
+    "Основа",
+    "Select",
+    "DiffViewer",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "DiffViewer"
+  ],
+  "appearsIn": [
+    "DatasetScene"
+  ],
+  "parameters": {
+    "example": "Разметка данных · Изображения · Тексты · Аудио · Примеры · 1800 шт. · Принять",
+    "preset": "special0",
+    "label": "Примеры",
+    "options": [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите запись и настройте элемент «Разница» · Разметка данных",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите запись и настройте элемент «Разница» · Разметка данных",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/dataset-diff-viewer/sample.html",
+    "handoff": "components/dataset-diff-viewer/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "DiffViewer": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "special0"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "special0",
+    "Примеры",
+    [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ]
+  ],
+  "domain": {
+    "code": "Dataset",
+    "type": "review",
+    "name": "Разметка данных",
+    "ic": "layers",
+    "names": [
+      "Изображения",
+      "Тексты",
+      "Аудио"
+    ],
+    "stages": [
+      "Сырьё",
+      "Разметка",
+      "Принято"
+    ],
+    "measure": "Примеры",
+    "unit": "шт.",
+    "base": 1800,
+    "verb": "Принять"
+  },
+  "relatedScenario": "DatasetScene",
+  "compositionFamily": "review/special0"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "fulfill-rule",
+  "name": "FulfillRule",
+  "title": "Условие выборки · Склад и комплектация",
+  "preview": "index.html#enterprise/light/item-FulfillRule",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-fulfill",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Настройте численное условие и изучите результат · Склад и комплектация",
+  "parts": [
+    "Основа",
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "FilterCondition",
+    "OperatorSelect",
+    "UnitInput"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Склад и комплектация · Партия 2 · Комплект 8 · Короб 03 · Остаток · 46 шт. · Обработать",
+    "preset": "filter",
+    "label": "Остаток",
+    "options": [
+      "Партия 2",
+      "Комплект 8",
+      "Короб 03"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Настройте численное условие и изучите результат · Склад и комплектация",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Настройте численное условие и изучите результат · Склад и комплектация",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/fulfill-rule/sample.html",
+    "handoff": "components/fulfill-rule/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "FilterCondition": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "OperatorSelect": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UnitInput": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "filter"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "filter",
+    "Остаток",
+    [
+      "Партия 2",
+      "Комплект 8",
+      "Короб 03"
+    ]
+  ],
+  "domain": {
+    "code": "Fulfill",
+    "type": "delivery",
+    "name": "Склад и комплектация",
+    "ic": "warehouse",
+    "names": [
+      "Партия 2",
+      "Комплект 8",
+      "Короб 03"
+    ],
+    "stages": [
+      "Отбор",
+      "Сборка",
+      "Отгрузка"
+    ],
+    "measure": "Остаток",
+    "unit": "шт.",
+    "base": 46,
+    "verb": "Обработать"
+  },
+  "relatedScenario": "FulfillScene",
+  "compositionFamily": "filter"
+}

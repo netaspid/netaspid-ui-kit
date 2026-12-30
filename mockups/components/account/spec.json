@@ -1,0 +1,234 @@
+{
+  "id": "account",
+  "name": "Account",
+  "version": "0.3.0",
+  "title": "Личный кабинет",
+  "group": "templates",
+  "preview": "index.html#enterprise/light/item-Account",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Измените имя и состояние уведомлений",
+  "parts": [
+    "Профиль",
+    "поля",
+    "уведомления"
+  ],
+  "parameters": {
+    "example": "Профиль оператора"
+  },
+  "states": {
+    "sample": "Профиль оператора",
+    "boundary": "Данные сбрасываются после перезагрузки",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Измените имя и состояние уведомлений"
+  },
+  "interaction": [
+    "Измените имя и состояние уведомлений",
+    "Данные сбрасываются после перезагрузки"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Миниатюра страницы на демонстрационных данных. Отдельная компоновка нужна при проектировании полноценного экрана.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Account · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.muted",
+    "typography.h3",
+    "shared.breakpoints"
+  ],
+  "keyboardAndA11y": [
+    "Подписи, порядок обхода и индикатор фокуса наследуются от вложенных элементов."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Данные сбрасываются после перезагрузки",
+  "acceptance": [
+    "При открытии карточки «Личный кабинет» воспроизводится пример «Профиль оператора».",
+    "Данные сбрасываются после перезагрузки",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Профиль оператора",
+    "search": "Account",
+    "markup": "components/account/sample.html",
+    "cssClasses": [
+      "avatar",
+      "large",
+      "scene",
+      "stage",
+      "switch",
+      "uLine",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Account'",
+    "handoff": "components/account/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Профиль",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "поля",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "уведомления",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Профиль": [
+      "color.text",
+      "typography.body"
+    ],
+    "поля": [
+      "color.text",
+      "typography.body"
+    ],
+    "уведомления": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "change",
+      "control": "input",
+      "value": "checkbox"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Измените имя и состояние уведомлений",
+      "guard": "Данные сбрасываются после перезагрузки"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Account",
+      "markup": "components/account/sample.html",
+      "density": "regular",
+      "title": "Профиль оператора"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "aria-label": "Имя оператора",
+        "value": "Мария К."
+      }
+    },
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "checkbox",
+        "checked": true,
+        "role": "switch"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Профиль оператора",
+      "action": "Измените имя и состояние уведомлений",
+      "check": "Данные сбрасываются после перезагрузки"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Профиль, поля, уведомления"
+    }
+  ]
+}

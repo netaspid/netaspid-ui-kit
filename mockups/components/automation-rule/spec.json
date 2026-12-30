@@ -1,0 +1,247 @@
+{
+  "id": "automation-rule",
+  "name": "AutomationRule",
+  "version": "0.3.0",
+  "title": "Правило автоматизации",
+  "group": "home",
+  "preview": "index.html#enterprise/light/item-AutomationRule",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Настроить реакцию на событие",
+  "parts": [
+    "Условие",
+    "действие",
+    "активность"
+  ],
+  "parameters": {
+    "example": "После заката включить свет",
+    "fields": {
+      "trigger": "string | object",
+      "conditions": "Array",
+      "actions": "Array",
+      "enabled": "boolean"
+    }
+  },
+  "states": {
+    "sample": "После заката включить свет",
+    "boundary": "Выключенное правило не исполняется",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Настроить реакцию на событие"
+  },
+  "interaction": [
+    "Настроить реакцию на событие",
+    "Выключенное правило не исполняется"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/domains.css",
+    "reproduce": "index.html#enterprise/light/item-AutomationRule · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Выключенное правило не исполняется",
+  "acceptance": [
+    "На первом экране видно «Правило автоматизации». Пример — После заката включить свет",
+    "Настроить реакцию на событие",
+    "Выключенное правило не исполняется"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "После заката включить свет",
+    "search": "AutomationRule",
+    "markup": "components/automation-rule/sample.html",
+    "cssClasses": [
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "patternL",
+      "scene",
+      "stage",
+      "switch",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/automation-rule/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "flow",
+  "relatedScenario": "SmartHome",
+  "slots": [
+    {
+      "index": 1,
+      "label": "Условие",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "действие",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "активность",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Условие": [
+      "color.text",
+      "typography.body"
+    ],
+    "действие": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "активность": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "change",
+      "control": "input",
+      "value": "checkbox"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Настроить реакцию на событие",
+      "guard": "Выключенное правило не исполняется"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-AutomationRule",
+      "markup": "components/automation-rule/sample.html",
+      "density": "regular",
+      "title": "После заката включить свет"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "checkbox",
+        "checked": true,
+        "role": "switch"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "После заката включить свет",
+      "action": "Настроить реакцию на событие",
+      "check": "Выключенное правило не исполняется"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Условие, действие, активность"
+    }
+  ]
+}

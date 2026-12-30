@@ -1,0 +1,165 @@
+{
+  "name": "Taskbar",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/domains.js",
+    "stylesheet": "source/domains.css",
+    "fixture": "Файлы и монитор",
+    "search": "Taskbar",
+    "markup": "components/taskbar/sample.html",
+    "cssClasses": [
+      "domainD",
+      "ico",
+      "labRow",
+      "large",
+      "localD",
+      "patternL",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/taskbar/handoff.json"
+  },
+  "example": "Файлы и монитор",
+  "uses": [
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Пуск",
+    "приложения",
+    "статус"
+  ],
+  "classes": [
+    "domainD",
+    "ico",
+    "labRow",
+    "large",
+    "localD",
+    "patternL",
+    "scene",
+    "stage"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "typography.label"
+  ],
+  "svgCount": 4,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "0",
+        "aria-pressed": "true",
+        "aria-label": "Файлы"
+      },
+      "text": "Файлы"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "1",
+        "aria-pressed": "false",
+        "aria-label": "Нагрузка"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-local": "2",
+        "aria-pressed": "false",
+        "aria-label": "События"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Пуск",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "приложения",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "статус",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.success",
+        "color.warning",
+        "color.danger",
+        "typography.label"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Активировать окно по значку",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Повторный выбор не создаёт дубликат процесса"
+  ],
+  "focus": [
+    "Tab переводит фокус к элементам управления. Enter активирует действие, стрелки меняют шкалу или значение списка. Доступное имя включает объект действия."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

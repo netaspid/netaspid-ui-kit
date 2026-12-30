@@ -1,0 +1,241 @@
+{
+  "id": "confirmation",
+  "name": "Confirmation",
+  "version": "0.3.0",
+  "title": "Подтверждение",
+  "group": "feedback",
+  "preview": "index.html#enterprise/light/item-Confirmation",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Сравните отмену и подтверждение в макете",
+  "parts": [
+    "Описание",
+    "безопасное действие",
+    "подтверждение"
+  ],
+  "parameters": {
+    "example": "Отключить правило"
+  },
+  "states": {
+    "sample": "Отключить правило",
+    "boundary": "Нет реальных изменений инфраструктуры",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Сравните отмену и подтверждение в макете"
+  },
+  "interaction": [
+    "Сравните отмену и подтверждение в макете",
+    "Нет реальных изменений инфраструктуры"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Явно показывать результат действия. Не выводить ошибку только цветом.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Confirmation · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.info",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "shadow.lg",
+    "color.muted",
+    "typography.caption",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Статус объявляется без переноса фокуса. Модальное окно изолирует клавиатуру и закрывается по Escape."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Нет реальных изменений инфраструктуры",
+  "acceptance": [
+    "При открытии карточки «Подтверждение» воспроизводится пример «Отключить правило».",
+    "Нет реальных изменений инфраструктуры",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Отключить правило",
+    "search": "Confirmation",
+    "markup": "components/confirmation/sample.html",
+    "cssClasses": [
+      "danger",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "uBtn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Confirmation'",
+    "handoff": "components/confirmation/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "ObjectExplorer",
+    "AccessMatrix"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Описание",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "безопасное действие",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "подтверждение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Описание": [
+      "color.muted",
+      "typography.caption"
+    ],
+    "безопасное действие": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "подтверждение": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "confirm"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Сравните отмену и подтверждение в макете",
+      "guard": "Нет реальных изменений инфраструктуры"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Confirmation",
+      "markup": "components/confirmation/sample.html",
+      "density": "regular",
+      "title": "Отключить правило"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "confirm"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Отключить правило",
+      "action": "Сравните отмену и подтверждение в макете",
+      "check": "Нет реальных изменений инфраструктуры"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Описание, безопасное действие, подтверждение"
+    }
+  ],
+  "uses": [
+    "Modal"
+  ]
+}

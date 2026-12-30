@@ -1,0 +1,238 @@
+{
+  "id": "repair-scene",
+  "name": "RepairScene",
+  "title": "Приёмка в мастерской",
+  "preview": "index.html#enterprise/light/item-RepairScene",
+  "scope": "product",
+  "status": "proposed",
+  "group": "scenarios",
+  "kind": "composition",
+  "version": "0.3.0",
+  "intent": "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+  "parts": [
+    "Основа",
+    "RepairStageRail",
+    "RepairKanbanLane",
+    "RepairResourceTimeline",
+    "RepairPriorityPicker",
+    "RepairAvatarGroup",
+    "RepairFormStepper",
+    "RepairIdentity",
+    "RepairJournal",
+    "UndoRedo",
+    "История и отмена"
+  ],
+  "uses": [
+    "RepairStageRail",
+    "RepairKanbanLane",
+    "RepairResourceTimeline",
+    "RepairPriorityPicker",
+    "RepairAvatarGroup",
+    "RepairFormStepper",
+    "RepairIdentity",
+    "RepairJournal",
+    "UndoRedo"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Ремонт техники · Ноутбук · Планшет · Монитор · Трудозатраты · 4 ч · Передать",
+    "preset": "flow",
+    "label": "Ремонт техники",
+    "options": [
+      "Ноутбук",
+      "Планшет",
+      "Монитор"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+    "Перенос затрагивает только выбранную запись"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Перенос затрагивает только выбранную запись",
+  "acceptance": [
+    "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+    "Сверить результат с sample.html при сбросе",
+    "Перенос затрагивает только выбранную запись"
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/repair-scene/sample.html",
+    "initialState": "components/repair-scene/fixture.json",
+    "handoff": "components/repair-scene/handoff.json",
+    "dependencies": [
+      "source/records.js",
+      "source/studio.js",
+      "source/scenarios.js"
+    ],
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "scene3 / apply3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "RepairStageRail": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairKanbanLane": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairResourceTimeline": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairPriorityPicker": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairAvatarGroup": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairFormStepper": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairIdentity": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "RepairJournal": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "UndoRedo": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "История и отмена": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "flow"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "story": {
+    "code": "Repair",
+    "type": "flow",
+    "name": "Ремонт техники",
+    "ic": "maintenance",
+    "names": [
+      "Ноутбук",
+      "Планшет",
+      "Монитор"
+    ],
+    "stages": [
+      "Осмотр",
+      "Ремонт",
+      "Выдача"
+    ],
+    "measure": "Трудозатраты",
+    "unit": "ч",
+    "base": 4,
+    "verb": "Передать"
+  },
+  "icon": "maintenance",
+  "stateTransitions": [
+    {
+      "path": "planned → active → done → undo",
+      "guard": "Изменить этап выбранного объекта. Для последнего этапа отключить переход дальше."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Ремонт техники · Ноутбук · Планшет · Монитор · Трудозатраты · 4 ч · Передать",
+      "action": "Выберите объект, выполните действие «Передать» и проверьте запись в истории",
+      "expect": "Изменить этап выбранного объекта. Для последнего этапа отключить переход дальше."
+    }
+  ]
+}

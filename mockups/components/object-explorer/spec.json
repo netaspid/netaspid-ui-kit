@@ -1,0 +1,513 @@
+{
+  "id": "object-explorer",
+  "name": "ObjectExplorer",
+  "version": "0.3.0",
+  "title": "Инспектор объектов",
+  "group": "scenarios",
+  "preview": "index.html#enterprise/light/item-ObjectExplorer",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Выберите строку и создайте том в пределах доступного объёма",
+  "parts": [
+    "Реестр пулов",
+    "сводные показатели",
+    "действия",
+    "связанные тома",
+    "нагрузка",
+    "сравнение"
+  ],
+  "parameters": {
+    "example": "6 пулов · NVMe-01",
+    "fields": {
+      "poolId": "string",
+      "records": "Pool[]",
+      "view": "View",
+      "selected": "string[]",
+      "volumeSizeTiB": "number"
+    }
+  },
+  "states": {
+    "sample": "6 пулов · NVMe-01",
+    "boundary": "При превышении лимита объём и число томов не изменяются",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Выберите строку и создайте том в пределах доступного объёма"
+  },
+  "interaction": [
+    "Выберите строку и создайте том в пределах доступного объёма",
+    "Пул выбирается по ID. В сводке раздельно показаны данные и резерв. Вкладка томов получает новую запись только после проверки имени и объёма. Повторный выбор возвращает изменения."
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-ObjectExplorer · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Ctrl или ⌘ добавляет к сравнению, Shift выбирает интервал. Доступна отдельная отметка каждой строки."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "edgeCases": "При превышении лимита объём и число томов не изменяются",
+  "acceptance": [
+    "6 пулов · NVMe-01",
+    "Выберите строку и создайте том в пределах доступного объёма",
+    "При превышении лимита объём и число томов не изменяются",
+    "Пул выбирается по ID. В сводке раздельно показаны данные и резерв. Вкладка томов получает новую запись только после проверки имени и объёма. Повторный выбор возвращает изменения."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "6 пулов · NVMe-01",
+    "search": "ObjectExplorer",
+    "markup": "components/object-explorer/sample.html",
+    "cssClasses": [
+      "apart",
+      "good",
+      "ico",
+      "labBox",
+      "labRow",
+      "labScroll",
+      "labSplit",
+      "labTabs",
+      "labTape",
+      "markL",
+      "neutral",
+      "pickL",
+      "poolFill",
+      "ruleL",
+      "statCell",
+      "statList",
+      "tableBox",
+      "uBtn",
+      "uLegend",
+      "uLine",
+      "uMeter",
+      "uchip",
+      "warn"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/object-explorer/fixture.json",
+    "dependencies": [
+      "components/data-grid/spec.json",
+      "components/metric-token/spec.json",
+      "components/capacity-segments/spec.json",
+      "components/compare-table/spec.json",
+      "components/property-grid/spec.json",
+      "components/activity-feed/spec.json",
+      "components/time-series/spec.json",
+      "components/confirmation/spec.json"
+    ],
+    "handoff": "components/object-explorer/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "pool",
+  "uses": [
+    "DataGrid",
+    "MetricToken",
+    "CapacitySegments",
+    "CompareTable",
+    "PropertyGrid",
+    "ActivityFeed",
+    "TimeSeries",
+    "Confirmation"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Реестр пулов",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "сводные показатели",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "действия",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "связанные тома",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 5,
+      "label": "нагрузка",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 6,
+      "label": "сравнение",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Реестр пулов": [
+      "color.text",
+      "typography.body"
+    ],
+    "сводные показатели": [
+      "color.text",
+      "typography.data"
+    ],
+    "действия": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "связанные тома": [
+      "color.text",
+      "typography.body"
+    ],
+    "нагрузка": [
+      "color.text",
+      "typography.body"
+    ],
+    "сравнение": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "view"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "mark"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "pick"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "newvol"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "tab"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Выберите строку и создайте том в пределах доступного объёма",
+      "guard": "При превышении лимита объём и число томов не изменяются"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    },
+    {
+      "start": "NVMe-01, free=24, volumes=2",
+      "event": "commitvol(1)",
+      "result": "free=23, volumes=3, view=Тома"
+    },
+    {
+      "start": "free=24",
+      "event": "commitvol(25)",
+      "result": "validation error, unchanged"
+    },
+    {
+      "start": "locked",
+      "event": "newvol",
+      "result": "disabled"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-ObjectExplorer",
+      "markup": "components/object-explorer/sample.html",
+      "density": "regular",
+      "title": "6 пулов · NVMe-01"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "view:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "view:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить NVMe-01",
+        "aria-pressed": "true",
+        "data-lab": "mark:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "pick:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить Flash-02",
+        "aria-pressed": "true",
+        "data-lab": "mark:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить Archive-A",
+        "aria-pressed": "false",
+        "data-lab": "mark:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить Backup-B",
+        "aria-pressed": "false",
+        "data-lab": "mark:3"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:3"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить ERP-east",
+        "aria-pressed": "false",
+        "data-lab": "mark:4"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:4"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-label": "Сравнить Media",
+        "aria-pressed": "false",
+        "data-lab": "mark:5"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "pick:5"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "newvol"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "true",
+        "data-lab": "tab:0"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:1"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:2"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:3"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "aria-pressed": "false",
+        "data-lab": "tab:4"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "6 пулов · NVMe-01",
+      "action": "Выберите строку и создайте том в пределах доступного объёма",
+      "check": "При превышении лимита объём и число томов не изменяются"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Реестр пулов, сводные показатели, действия, связанные тома, нагрузка, сравнение"
+    }
+  ]
+}

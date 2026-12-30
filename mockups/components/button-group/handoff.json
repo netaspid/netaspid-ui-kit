@@ -1,0 +1,164 @@
+{
+  "name": "ButtonGroup",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "День, Неделя, Месяц",
+    "search": "ButtonGroup",
+    "markup": "components/button-group/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uSeg"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'ButtonGroup'",
+    "handoff": "components/button-group/handoff.json"
+  },
+  "example": "День, Неделя, Месяц",
+  "uses": [
+    "Button"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Общий контур",
+    "кнопки",
+    "активный сегмент"
+  ],
+  "classes": [
+    "large",
+    "scene",
+    "stage",
+    "uSeg"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.on-accent",
+    "color.hover",
+    "color.pressed",
+    "color.tint",
+    "radius.md",
+    "motion",
+    "shared.sizes",
+    "motion.normal"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "sel",
+        "data-index": "0",
+        "aria-pressed": "false"
+      },
+      "text": "День"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "sel",
+        "data-index": "1",
+        "aria-pressed": "true"
+      },
+      "text": "Неделя"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "data-act": "sel",
+        "data-index": "2",
+        "aria-pressed": "false"
+      },
+      "text": "Месяц"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "click/keyboard",
+      "control": 0,
+      "command": "sel"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "sel"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "sel"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Общий контур",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "кнопки",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    },
+    {
+      "name": "активный сегмент",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.on-accent",
+        "color.focus",
+        "radius.md",
+        "motion.normal"
+      ]
+    }
+  ],
+  "model": "action",
+  "transition": "default → focused → pressed → result",
+  "checks": [
+    "Выберите один период",
+    "Нажатие должно приводить к одному изменению. При повторном действии не терять фокус и не менять соседнюю запись.",
+    "Активен ровно один сегмент"
+  ],
+  "focus": [
+    "Tab до интерактивного элемента. Кнопки поддерживают Enter и пробел, ссылки — Enter."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

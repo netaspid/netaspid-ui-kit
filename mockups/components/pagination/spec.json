@@ -1,0 +1,257 @@
+{
+  "id": "pagination",
+  "name": "Pagination",
+  "version": "0.3.0",
+  "title": "Пагинация",
+  "group": "navigation",
+  "preview": "index.html#enterprise/light/item-Pagination",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Переключите страницы",
+  "parts": [
+    "Номера страниц",
+    "активная страница"
+  ],
+  "parameters": {
+    "example": "1–5"
+  },
+  "states": {
+    "sample": "1–5",
+    "boundary": "Невозможно уйти за последнюю страницу",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Переключите страницы"
+  },
+  "interaction": [
+    "Переключите страницы",
+    "Невозможно уйти за последнюю страницу"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сохранять текущий раздел при изменении оформления.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Pagination · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Невозможно уйти за последнюю страницу",
+  "acceptance": [
+    "При открытии карточки «Пагинация» воспроизводится пример «1–5».",
+    "Невозможно уйти за последнюю страницу",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "1–5",
+    "search": "Pagination",
+    "markup": "components/pagination/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uSeg"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Pagination'",
+    "handoff": "components/pagination/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "DataGrid"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Номера страниц",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "активная страница",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Номера страниц": [
+      "color.text",
+      "typography.body"
+    ],
+    "активная страница": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "sel"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Переключите страницы",
+      "guard": "Невозможно уйти за последнюю страницу"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Pagination",
+      "markup": "components/pagination/sample.html",
+      "density": "regular",
+      "title": "1–5"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "sel",
+        "data-index": "0",
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "sel",
+        "data-index": "1",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "sel",
+        "data-index": "2",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "sel",
+        "data-index": "3",
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "data-act": "sel",
+        "data-index": "4",
+        "aria-pressed": "false"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "1–5",
+      "action": "Переключите страницы",
+      "check": "Невозможно уйти за последнюю страницу"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Номера страниц, активная страница"
+    }
+  ],
+  "uses": [
+    "IconButton"
+  ]
+}

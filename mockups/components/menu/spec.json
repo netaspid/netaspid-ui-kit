@@ -1,0 +1,236 @@
+{
+  "id": "menu",
+  "name": "Menu",
+  "version": "0.3.0",
+  "title": "Меню действий",
+  "group": "navigation",
+  "preview": "index.html#enterprise/light/item-Menu",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Выберите действие из меню",
+  "parts": [
+    "Триггер",
+    "список",
+    "пункты"
+  ],
+  "parameters": {
+    "example": "Изменить, Копировать, Архив"
+  },
+  "states": {
+    "sample": "Изменить, Копировать, Архив",
+    "boundary": "Выбор закрывает список",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Выберите действие из меню"
+  },
+  "interaction": [
+    "Выберите действие из меню",
+    "Выбор закрывает список"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Сохранять текущий раздел при изменении оформления.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-Menu · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.tint",
+    "color.muted",
+    "color.border"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Enter для выбора, Escape для выхода из временного слоя. Текущее значение выделяется и программно."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Выбор закрывает список",
+  "acceptance": [
+    "При открытии карточки «Меню действий» воспроизводится пример «Изменить, Копировать, Архив».",
+    "Выбор закрывает список",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Изменить, Копировать, Архив",
+    "search": "Menu",
+    "markup": "components/menu/sample.html",
+    "cssClasses": [
+      "ghost",
+      "ico",
+      "large",
+      "scene",
+      "stage",
+      "tiny",
+      "uBtn",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Menu'",
+    "handoff": "components/menu/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "SplitButton",
+    "ContextMenu",
+    "CommandPalette"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Триггер",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "список",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "пункты",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Триггер": [
+      "color.text",
+      "typography.body"
+    ],
+    "список": [
+      "color.text",
+      "typography.body"
+    ],
+    "пункты": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-act]",
+      "key": "more"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Выберите действие из меню",
+      "guard": "Выбор закрывает список"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-Menu",
+      "markup": "components/menu/sample.html",
+      "density": "regular",
+      "title": "Изменить, Копировать, Архив"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-act": "more",
+        "aria-label": "Открыть меню",
+        "title": "Открыть меню"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Изменить, Копировать, Архив",
+      "action": "Выберите действие из меню",
+      "check": "Выбор закрывает список"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Триггер, список, пункты"
+    }
+  ],
+  "uses": [
+    "Icon"
+  ]
+}

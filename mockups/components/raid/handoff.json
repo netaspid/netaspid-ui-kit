@@ -1,0 +1,131 @@
+{
+  "name": "RAID",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "6 дисков по 4 ТБ",
+    "search": "RAID",
+    "markup": "components/raid/sample.html",
+    "cssClasses": [
+      "aux",
+      "ico",
+      "large",
+      "picker",
+      "raidRow",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'RAID'",
+    "handoff": "components/raid/handoff.json"
+  },
+  "example": "6 дисков по 4 ТБ",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Уровень",
+    "набор дисков",
+    "ёмкость"
+  ],
+  "classes": [
+    "aux",
+    "ico",
+    "large",
+    "picker",
+    "raidRow",
+    "scene",
+    "stage",
+    "uLine"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "svgCount": 7,
+  "controlsAtStart": [
+    {
+      "element": "select",
+      "attributes": {
+        "aria-label": "Уровень RAID",
+        "data-ctrl": "raid"
+      },
+      "text": "RAID 5 RAID 6 RAID 10"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "raid"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Уровень",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "набор дисков",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "ёмкость",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Выберите RAID 5, 6 или 10",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Показана расчётная ёмкость без служебных расходов"
+  ],
+  "focus": [
+    "У объекта есть имя, номер и состояние. Выбор доступен клавиатурой, опасный статус сопровождается текстом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

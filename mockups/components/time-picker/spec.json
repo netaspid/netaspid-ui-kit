@@ -1,0 +1,228 @@
+{
+  "id": "time-picker",
+  "name": "TimePicker",
+  "version": "0.3.0",
+  "title": "Время",
+  "group": "forms",
+  "preview": "index.html#enterprise/light/item-TimePicker",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Укажите время выполнения",
+  "parts": [
+    "Часы",
+    "минуты",
+    "подпись"
+  ],
+  "parameters": {
+    "example": "14:30"
+  },
+  "states": {
+    "sample": "14:30",
+    "boundary": "Действуют границы суток",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Укажите время выполнения"
+  },
+  "interaction": [
+    "Укажите время выполнения",
+    "Действуют границы суток"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Подпись постоянно видима. Значение, подсказку и ошибку отображать раздельно.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-TimePicker · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md",
+    "color.muted",
+    "typography.caption"
+  ],
+  "keyboardAndA11y": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Действуют границы суток",
+  "acceptance": [
+    "При открытии карточки «Время» воспроизводится пример «14:30».",
+    "Действуют границы суток",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "14:30",
+    "search": "TimePicker",
+    "markup": "components/time-picker/sample.html",
+    "cssClasses": [
+      "formLbl",
+      "large",
+      "scene",
+      "stage"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'TimePicker'",
+    "handoff": "components/time-picker/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Часы",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "минуты",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "подпись",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Часы": [
+      "color.text",
+      "typography.body"
+    ],
+    "минуты": [
+      "color.text",
+      "typography.body"
+    ],
+    "подпись": [
+      "color.muted",
+      "typography.caption"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "change",
+      "control": "input",
+      "value": "time"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Укажите время выполнения",
+      "guard": "Действуют границы суток"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-TimePicker",
+      "markup": "components/time-picker/sample.html",
+      "density": "regular",
+      "title": "14:30"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "time",
+        "value": "14:30"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "14:30",
+      "action": "Укажите время выполнения",
+      "check": "Действуют границы суток"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Часы, минуты, подпись"
+    }
+  ],
+  "uses": [
+    "Field"
+  ]
+}

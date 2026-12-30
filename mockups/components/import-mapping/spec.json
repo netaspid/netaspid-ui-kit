@@ -1,0 +1,159 @@
+{
+  "id": "import-mapping",
+  "name": "ImportMapping",
+  "title": "Сопоставление полей",
+  "preview": "index.html#enterprise/light/item-ImportMapping",
+  "scope": "product",
+  "status": "proposed",
+  "group": "data",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "intent": "Сопоставьте столбцы импорта со схемой",
+  "parts": [
+    "Основа",
+    "Select",
+    "Button",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "Button"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Проекты · Поставки · Договоры · Курсы",
+    "preset": "ImportMapping",
+    "label": "Проекты",
+    "options": [
+      "Поставки",
+      "Договоры",
+      "Курсы"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Сопоставьте столбцы импорта со схемой",
+    "Одно поле нельзя назначить дважды"
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Одно поле нельзя назначить дважды",
+  "acceptance": [
+    "Сопоставьте столбцы импорта со схемой",
+    "Сверить результат с sample.html при сбросе",
+    "Одно поле нельзя назначить дважды"
+  ],
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/import-mapping/sample.html",
+    "handoff": "components/import-mapping/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "ImportMapping"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "stateTransitions": [
+    {
+      "path": "loaded → filtered / sorted / selected → inspected → updated",
+      "guard": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Проекты · Поставки · Договоры · Курсы",
+      "action": "Сопоставьте столбцы импорта со схемой",
+      "expect": "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных."
+    }
+  ]
+}

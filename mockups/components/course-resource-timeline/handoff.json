@@ -1,0 +1,297 @@
+{
+  "name": "CourseResourceTimeline",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/course-resource-timeline/sample.html",
+    "handoff": "components/course-resource-timeline/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "example": "Онлайн-обучение · Дизайн · Аналитика · Языки · Группа · 12 чел. · Зачислить",
+  "uses": [
+    "Select",
+    "ResourceTimeline"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "ResourceTimeline",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bare3",
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-special3",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "solid3",
+    "sq3",
+    "stage",
+    "steps3",
+    "sub3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 5,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Дизайн\",\"Аналитика\",\"Языки\"]",
+        "data-notes3": "[\"COU–407 · Набор\",\"COU–408 · Проверка\",\"COU–409 · Запись\"]",
+        "data-sel3": "0",
+        "aria-label": "Онлайн-обучение · Дизайн",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Дизайн COU–407 · Набор"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "1 09"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "2 10"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "3 12"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:3",
+        "aria-pressed": "false"
+      },
+      "text": "4 14"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:4",
+        "aria-pressed": "false"
+      },
+      "text": "5 16"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:5",
+        "aria-pressed": "false"
+      },
+      "text": "6 18"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:-1",
+        "aria-label": "Назад",
+        "title": "Назад",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1"
+      },
+      "text": "Дальше"
+    },
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-CourseScene"
+      },
+      "text": "Сценарий"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "i:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "i:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "i:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "i:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "i:1"
+    },
+    {
+      "trigger": "navigation",
+      "control": 9,
+      "command": "#enterprise/light/item-CourseScene"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ResourceTimeline",
+      "order": 3,
+      "source": "components/resource-timeline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите запись и настройте элемент «Линия времени» · Онлайн-обучение",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Course",
+    "type": "slots",
+    "name": "Онлайн-обучение",
+    "ic": "education",
+    "names": [
+      "Дизайн",
+      "Аналитика",
+      "Языки"
+    ],
+    "stages": [
+      "Набор",
+      "Проверка",
+      "Запись"
+    ],
+    "measure": "Группа",
+    "unit": "чел.",
+    "base": 12,
+    "verb": "Зачислить"
+  }
+}

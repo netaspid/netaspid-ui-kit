@@ -1,0 +1,142 @@
+{
+  "name": "Account",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Профиль оператора",
+    "search": "Account",
+    "markup": "components/account/sample.html",
+    "cssClasses": [
+      "avatar",
+      "large",
+      "scene",
+      "stage",
+      "switch",
+      "uLine",
+      "uToggle"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'Account'",
+    "handoff": "components/account/handoff.json"
+  },
+  "example": "Профиль оператора",
+  "uses": [],
+  "role": "design-proposal",
+  "parts": [
+    "Профиль",
+    "поля",
+    "уведомления"
+  ],
+  "classes": [
+    "avatar",
+    "large",
+    "scene",
+    "stage",
+    "switch",
+    "uLine",
+    "uToggle"
+  ],
+  "cssInline": [
+    "--lineA"
+  ],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.link",
+    "color.muted",
+    "typography.h3",
+    "shared.breakpoints"
+  ],
+  "svgCount": 0,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "aria-label": "Имя оператора",
+        "value": "Мария К."
+      }
+    },
+    {
+      "element": "input",
+      "attributes": {
+        "type": "checkbox",
+        "checked": true,
+        "role": "switch"
+      }
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "input"
+    },
+    {
+      "trigger": "input/change",
+      "control": 1,
+      "command": "checkbox"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Профиль",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "поля",
+      "order": 2,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "уведомления",
+      "order": 3,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "input",
+  "transition": "pristine → editing → valid / invalid",
+  "checks": [
+    "Измените имя и состояние уведомлений",
+    "Показывать связанную ошибку, сохранять введённое после неуспеха, не отправлять данные автоматически.",
+    "Данные сбрасываются после перезагрузки"
+  ],
+  "focus": [
+    "Подписи, порядок обхода и индикатор фокуса наследуются от вложенных элементов."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "id": "access-matrix",
+  "name": "AccessMatrix",
+  "version": "0.3.0",
+  "title": "Права и наследование",
+  "group": "scenarios",
+  "preview": "index.html#enterprise/light/item-AccessMatrix",
+  "kind": "composition",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Измените решение и проверьте список отличий до применения",
+  "parts": [
+    "Роли",
+    "действия",
+    "наследование",
+    "черновик",
+    "разница"
+  ],
+  "parameters": {
+    "example": "4 роли × 5 действий",
+    "fields": {
+      "roles": "Role[]",
+      "actions": "string[]",
+      "policy": "Decision[][]",
+      "baseline": "Decision[][]"
+    }
+  },
+  "states": {
+    "sample": "4 роли × 5 действий",
+    "boundary": "Заблокированная роль остаётся доступной для чтения",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Измените решение и проверьте список отличий до применения"
+  },
+  "interaction": [
+    "Измените решение и проверьте список отличий до применения",
+    "Каждый клик циклически переключает решения. Унаследованное право показывает итог. Применение заменяет только локальную исходную матрицу. Сброс отменяет черновик."
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-AccessMatrix · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data",
+    "color.accent",
+    "color.on-accent",
+    "radius.md",
+    "motion.normal"
+  ],
+  "keyboardAndA11y": [
+    "Доступное имя включает роль, действие и результат. Управление клавишами Tab и Space."
+  ],
+  "responsive": [
+    "При ширине области до 820 px перейти на одну колонку и сохранить выбранный ID. Таблицы прокручиваются внутри фрагмента.",
+    "На узком экране сохранить порядок выбора, деталей и действий. Для перетаскивания дать кнопки."
+  ],
+  "edgeCases": "Заблокированная роль остаётся доступной для чтения",
+  "acceptance": [
+    "4 роли × 5 действий",
+    "Измените решение и проверьте список отличий до применения",
+    "Заблокированная роль остаётся доступной для чтения",
+    "Каждый клик циклически переключает решения. Унаследованное право показывает итог. Применение заменяет только локальную исходную матрицу. Сброс отменяет черновик."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "4 роли × 5 действий",
+    "search": "AccessMatrix",
+    "markup": "components/access-matrix/sample.html",
+    "cssClasses": [
+      "apart",
+      "bad",
+      "good",
+      "grantL",
+      "ico",
+      "labBox",
+      "labRow",
+      "labScroll",
+      "neutral",
+      "no",
+      "plain",
+      "tableBox",
+      "uBtn",
+      "uchip",
+      "yes"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "initialState": "components/access-matrix/fixture.json",
+    "dependencies": [
+      "components/permission-cell/spec.json",
+      "components/change-set/spec.json",
+      "components/data-grid/spec.json",
+      "components/confirmation/spec.json"
+    ],
+    "handoff": "components/access-matrix/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [],
+  "icon": "shield",
+  "uses": [
+    "PermissionCell",
+    "ChangeSet",
+    "DataGrid",
+    "Confirmation"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Роли",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "действия",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "наследование",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "черновик",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 5,
+      "label": "разница",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Роли": [
+      "color.text",
+      "typography.body"
+    ],
+    "действия": [
+      "color.accent",
+      "color.on-accent",
+      "color.focus",
+      "radius.md",
+      "motion.normal"
+    ],
+    "наследование": [
+      "color.text",
+      "typography.body"
+    ],
+    "черновик": [
+      "color.text",
+      "typography.body"
+    ],
+    "разница": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "right"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "cancel"
+    },
+    {
+      "event": "activate",
+      "selector": "[data-lab]",
+      "key": "apply"
+    }
+  ],
+  "variants": {
+    "presentation": "composition"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Измените решение и проверьте список отличий до применения",
+      "guard": "Заблокированная роль остаётся доступной для чтения"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-AccessMatrix",
+      "markup": "components/access-matrix/sample.html",
+      "density": "regular",
+      "title": "4 роли × 5 действий"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:0",
+        "aria-label": "Гость, Просмотр, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:1",
+        "aria-label": "Аналитик, Просмотр, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:2",
+        "aria-label": "Оператор, Просмотр, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:3",
+        "disabled": true,
+        "aria-label": "Владелец, Просмотр, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:4",
+        "aria-label": "Гость, Отчёты, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:5",
+        "aria-label": "Аналитик, Отчёты, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:6",
+        "aria-label": "Оператор, Отчёты, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:7",
+        "disabled": true,
+        "aria-label": "Владелец, Отчёты, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:8",
+        "aria-label": "Гость, Выгрузка, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:9",
+        "aria-label": "Аналитик, Выгрузка, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:10",
+        "aria-label": "Оператор, Выгрузка, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:11",
+        "disabled": true,
+        "aria-label": "Владелец, Выгрузка, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:12",
+        "aria-label": "Гость, Изменение, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:13",
+        "aria-label": "Аналитик, Изменение, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:14",
+        "aria-label": "Оператор, Изменение, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:15",
+        "disabled": true,
+        "aria-label": "Владелец, Изменение, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:16",
+        "aria-label": "Гость, Удаление, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:17",
+        "aria-label": "Аналитик, Удаление, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:18",
+        "aria-label": "Оператор, Удаление, По роли, нет"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "right:19",
+        "disabled": true,
+        "aria-label": "Владелец, Удаление, По роли, да"
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "cancel",
+        "disabled": true
+      }
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "type": "button",
+        "data-lab": "apply",
+        "disabled": true
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "4 роли × 5 действий",
+      "action": "Измените решение и проверьте список отличий до применения",
+      "check": "Заблокированная роль остаётся доступной для чтения"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Роли, действия, наследование, черновик, разница"
+    }
+  ]
+}

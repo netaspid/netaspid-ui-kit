@@ -1,0 +1,283 @@
+{
+  "id": "change-set",
+  "name": "ChangeSet",
+  "version": "0.3.0",
+  "title": "Предпросмотр правок",
+  "group": "patterns",
+  "preview": "index.html#enterprise/light/item-ChangeSet",
+  "kind": "visual",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Посмотреть затронутые поля перед применением",
+  "parts": [
+    "Параметр",
+    "было",
+    "стало",
+    "число правок"
+  ],
+  "parameters": {
+    "example": "Реплики · 2 → 3",
+    "fields": {
+      "base": "Record",
+      "draft": "Record",
+      "revision": "string"
+    }
+  },
+  "states": {
+    "sample": "Реплики · 2 → 3",
+    "boundary": "При возврате исходного значения поле исчезает из разницы",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Посмотреть затронутые поля перед применением"
+  },
+  "interaction": [
+    "Посмотреть затронутые поля перед применением",
+    "При возврате исходного значения поле исчезает из разницы"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Демонстрационные данные локальны. Привязка только по устойчивому ID, статус независим от имени.",
+    "visualSource": "source/scenarios.css",
+    "reproduce": "index.html#enterprise/light/item-ChangeSet · 1440 × 900 при 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.warning",
+    "color.danger",
+    "color.success",
+    "color.tint",
+    "typography.data"
+  ],
+  "keyboardAndA11y": [
+    "У значений есть текстовые подписи и единицы. Визуальный фрагмент не перехватывает фокус."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "При возврате исходного значения поле исчезает из разницы",
+  "acceptance": [
+    "Реплики · 2 → 3",
+    "Посмотреть затронутые поля перед применением",
+    "При возврате исходного значения поле исчезает из разницы"
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/scenarios.js",
+    "stylesheet": "source/scenarios.css",
+    "fixture": "Реплики · 2 → 3",
+    "search": "ChangeSet",
+    "markup": "components/change-set/sample.html",
+    "cssClasses": [
+      "apart",
+      "labRow",
+      "large",
+      "neutral",
+      "patternL",
+      "scene",
+      "stage",
+      "uLine",
+      "uchip"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "handoff": "components/change-set/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "AccessMatrix",
+    "RowDiff",
+    "ClinicChanges",
+    "MeetChanges",
+    "HotelChanges",
+    "GarageChanges",
+    "SalonChanges",
+    "TableChanges",
+    "StudioChanges",
+    "CourseChanges",
+    "SportChanges",
+    "VenueChanges",
+    "CourierChanges",
+    "CargoChanges",
+    "RailChanges",
+    "FleetChanges",
+    "MealChanges",
+    "FulfillChanges",
+    "ReturnsChanges",
+    "FieldChanges",
+    "MoveChanges",
+    "PortChanges",
+    "RecruitChanges",
+    "OnboardChanges",
+    "EstateChanges",
+    "SupportChanges",
+    "WorkshopChanges",
+    "RepairChanges",
+    "PrintChanges",
+    "ContentChanges",
+    "DevChanges",
+    "MunicipalChanges",
+    "PolicyChanges",
+    "ContractChanges",
+    "ExpenseChanges",
+    "GrantChanges",
+    "PitchChanges",
+    "LocaleChanges",
+    "AuthorChanges",
+    "MuseumChanges",
+    "DatasetChanges",
+    "DesignChanges",
+    "BudgetChanges",
+    "AccountChanges",
+    "MediaChanges",
+    "CloudChanges",
+    "LicenseChanges",
+    "SupplyChanges",
+    "LibraryChanges",
+    "RentalChanges",
+    "FundChanges",
+    "SprintChanges",
+    "AirChanges",
+    "GridChanges",
+    "AgroChanges",
+    "WaterChanges",
+    "StreamChanges",
+    "BuildChanges",
+    "TowerChanges",
+    "ParkingChanges",
+    "SolarChanges",
+    "RobotChanges"
+  ],
+  "icon": "diff",
+  "uses": [],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Параметр",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "было",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 3,
+      "label": "стало",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 4,
+      "label": "число правок",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Параметр": [
+      "color.text",
+      "typography.body"
+    ],
+    "было": [
+      "color.text",
+      "typography.body"
+    ],
+    "стало": [
+      "color.text",
+      "typography.body"
+    ],
+    "число правок": [
+      "color.text",
+      "typography.data"
+    ]
+  },
+  "statePriority": [
+    "data-unavailable",
+    "warning",
+    "default"
+  ],
+  "focusIndependent": false,
+  "events": [],
+  "variants": {
+    "presentation": "visual"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "render",
+      "result": "Посмотреть затронутые поля перед применением",
+      "guard": "При возврате исходного значения поле исчезает из разницы"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-ChangeSet",
+      "markup": "components/change-set/sample.html",
+      "density": "regular",
+      "title": "Реплики · 2 → 3"
+    }
+  ],
+  "controlsAtStart": [],
+  "testCases": [
+    {
+      "given": "Реплики · 2 → 3",
+      "action": "Посмотреть затронутые поля перед применением",
+      "check": "При возврате исходного значения поле исчезает из разницы"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Параметр, было, стало, число правок"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "meet-booking",
+  "name": "MeetBooking",
+  "title": "Отложенная операция · Переговорные",
+  "preview": "index.html#enterprise/light/item-MeetBooking",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-meet",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите время и запланируйте действие · Переговорные",
+  "parts": [
+    "Основа",
+    "Select",
+    "TimeSlots",
+    "ToggleButton",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "TimeSlots",
+    "ToggleButton"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Переговорные · Сфера · Зал 2 · Кабинет 7 · Вместимость · 8 чел. · Забронировать",
+    "preset": "plan",
+    "label": "Вместимость",
+    "options": [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Выберите время и запланируйте действие · Переговорные",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Выберите время и запланируйте действие · Переговорные",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/meet-booking/sample.html",
+    "handoff": "components/meet-booking/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "TimeSlots": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ToggleButton": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "plan"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "plan",
+    "Вместимость",
+    [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ]
+  ],
+  "domain": {
+    "code": "Meet",
+    "type": "slots",
+    "name": "Переговорные",
+    "ic": "users",
+    "names": [
+      "Сфера",
+      "Зал 2",
+      "Кабинет 7"
+    ],
+    "stages": [
+      "Свободно",
+      "В резерве",
+      "Забронировано"
+    ],
+    "measure": "Вместимость",
+    "unit": "чел.",
+    "base": 8,
+    "verb": "Забронировать"
+  },
+  "relatedScenario": "MeetScene",
+  "compositionFamily": "plan"
+}

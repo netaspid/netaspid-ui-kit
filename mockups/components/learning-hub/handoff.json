@@ -1,0 +1,395 @@
+{
+  "name": "LearningHub",
+  "kind": "composition",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/studio.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/learning-hub/sample.html",
+    "handoff": "components/learning-hub/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "screenLayout3 / control3"
+  },
+  "example": "Второй семестр · Продолжить обучение",
+  "uses": [
+    "Sparkline",
+    "SegmentedControl",
+    "StepProgress",
+    "TimeSlots",
+    "TopicChips"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Sparkline",
+    "SegmentedControl",
+    "Состояние и результат",
+    "StepProgress",
+    "TimeSlots",
+    "TopicChips"
+  ],
+  "classes": [
+    "big3",
+    "both3",
+    "bt3",
+    "field3",
+    "fullScreen3",
+    "ico",
+    "kind-multi",
+    "kind-picker",
+    "kind-sheet",
+    "kind-steps",
+    "kit3",
+    "label3",
+    "lane3",
+    "large",
+    "layout3",
+    "meter3",
+    "mini3",
+    "module3",
+    "mut3",
+    "pill3",
+    "scene",
+    "screen3",
+    "sig3",
+    "solid3",
+    "sq3",
+    "stage",
+    "steps3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 7,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Инженерия\",\"Дизайн\",\"Управление\"]",
+        "data-notes3": "[]",
+        "data-sel3": "0",
+        "aria-label": "Мои курсы · Инженерия",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Инженерия"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "1 Подготовка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "2 Сборка"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "3 Сохранение"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:-1",
+        "aria-label": "Назад",
+        "title": "Назад",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1"
+      },
+      "text": "Дальше"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "10:00"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "10:30"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "11:00"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:3",
+        "aria-pressed": "false"
+      },
+      "text": "13:00"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:4",
+        "aria-pressed": "false"
+      },
+      "text": "14:30"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:5",
+        "aria-pressed": "false"
+      },
+      "text": "15:30"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:0",
+        "aria-pressed": "true"
+      },
+      "text": "Наука"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:1",
+        "aria-pressed": "false"
+      },
+      "text": "Города"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "set:2",
+        "aria-pressed": "false"
+      },
+      "text": "Дизайн"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "i:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 8,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 9,
+      "command": "i:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 10,
+      "command": "i:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 11,
+      "command": "i:5"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 12,
+      "command": "set:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 13,
+      "command": "set:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 14,
+      "command": "set:2"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "order": 2,
+      "source": "components/sparkline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "order": 3,
+      "source": "components/segmented-control/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "StepProgress",
+      "order": 5,
+      "source": "components/step-progress/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "TimeSlots",
+      "order": 6,
+      "source": "components/time-slots/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "TopicChips",
+      "order": 7,
+      "source": "components/topic-chips/spec.json",
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Откройте весь экран и проверьте его блоки · Продолжить обучение",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

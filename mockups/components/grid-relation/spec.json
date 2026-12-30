@@ -1,0 +1,185 @@
+{
+  "id": "grid-relation",
+  "name": "GridRelation",
+  "title": "Связанный объект · Электросеть",
+  "preview": "index.html#enterprise/light/item-GridRelation",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-grid",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Перейдите по цепочке объектов · Электросеть",
+  "parts": [
+    "Основа",
+    "Select",
+    "IconLabel",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "IconLabel",
+    "Status"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Электросеть · Секция А · Линия 8 · Блок 4 · Нагрузка · 146 кВт · Отметить",
+    "preset": "relation",
+    "label": "Нагрузка",
+    "options": [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Перейдите по цепочке объектов · Электросеть",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Перейдите по цепочке объектов · Электросеть",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/grid-relation/sample.html",
+    "handoff": "components/grid-relation/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconLabel": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "relation"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "relation",
+    "Нагрузка",
+    [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ]
+  ],
+  "domain": {
+    "code": "Grid",
+    "type": "watch",
+    "name": "Электросеть",
+    "ic": "energy",
+    "names": [
+      "Секция А",
+      "Линия 8",
+      "Блок 4"
+    ],
+    "stages": [
+      "Штатно",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Нагрузка",
+    "unit": "кВт",
+    "base": 146,
+    "verb": "Отметить"
+  },
+  "relatedScenario": "GridScene",
+  "compositionFamily": "relation"
+}

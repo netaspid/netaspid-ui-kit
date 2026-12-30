@@ -1,0 +1,48 @@
+{
+  "id": "",
+  "version": "",
+  "title": "",
+  "status": "draft",
+  "scope": "product",
+  "intent": "",
+  "preview": "",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "sizes": [],
+    "density": [],
+    "exclusions": []
+  },
+  "parts": [],
+  "parameters": {},
+  "slots": [],
+  "variants": [],
+  "statePriority": [],
+  "states": {},
+  "stateTransitions": [],
+  "metrics": {},
+  "tokens": [],
+  "bindingsPerPart": {},
+  "interaction": [],
+  "keyboardAndA11y": [],
+  "responsive": [],
+  "edgeCases": [],
+  "events": [],
+  "localization": [],
+  "examples": [],
+  "acceptance": [],
+  "source": {},
+  "openDecisions": []
+}

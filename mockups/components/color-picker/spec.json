@@ -1,0 +1,220 @@
+{
+  "id": "color-picker",
+  "name": "ColorPicker",
+  "version": "0.3.0",
+  "title": "Выбор цвета",
+  "group": "forms",
+  "preview": "index.html#enterprise/light/item-ColorPicker",
+  "kind": "interactive",
+  "scope": "product",
+  "status": "proposed",
+  "intent": "Выберите цвет для образца",
+  "parts": [
+    "Цветовой образец",
+    "код HEX"
+  ],
+  "parameters": {
+    "example": "Акцент темы"
+  },
+  "states": {
+    "sample": "Акцент темы",
+    "boundary": "Изменение не перезаписывает палитру",
+    "focus": "Кольцо color.focus 2 px с отступом 2 px",
+    "action": "Выберите цвет для образца"
+  },
+  "interaction": [
+    "Выберите цвет для образца",
+    "Изменение не перезаписывает палитру"
+  ],
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json",
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeNote": "Целевой размер однострочного управления. Высота композиции определяется содержимым. В каталоге плотность подставляет S, M или L."
+  },
+  "metrics": {
+    "density": "shared.density",
+    "sizes": "shared.sizes",
+    "sizingRule": "Подпись постоянно видима. Значение, подсказку и ошибку отображать раздельно.",
+    "visualSource": "source/components.css",
+    "reproduce": "index.html#enterprise/light/item-ColorPicker · открыть при ширине 1440 px, масштаб 100 %",
+    "rowHeightsPx": {
+      "compact": 32,
+      "regular": 40,
+      "relaxed": 48
+    },
+    "inlineGapPx": {
+      "compact": 8,
+      "regular": 12,
+      "relaxed": 16
+    }
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.outline",
+    "color.danger",
+    "typography.label",
+    "radius.md"
+  ],
+  "keyboardAndA11y": [
+    "Нативная семантика соответствующего поля. Tab переводит фокус, пробел меняет флажок, стрелки управляют выбором и числом."
+  ],
+  "responsive": [
+    "В узкой ячейке использовать перенос подписи. Для широкой таблицы разрешена прокрутка внутри области.",
+    "На сенсорном экране разделять зоны касания. Минимальный размер цели макета продукта указан в shared.hitArea."
+  ],
+  "edgeCases": "Изменение не перезаписывает палитру",
+  "acceptance": [
+    "При открытии карточки «Выбор цвета» воспроизводится пример «Акцент темы».",
+    "Изменение не перезаписывает палитру",
+    "После переключения стиля и темы доступны те же смысловые части."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "reference": "source/catalog.js",
+    "stylesheet": "source/components.css",
+    "fixture": "Акцент темы",
+    "search": "ColorPicker",
+    "markup": "components/color-picker/sample.html",
+    "cssClasses": [
+      "large",
+      "scene",
+      "stage",
+      "uLine"
+    ],
+    "styleLayers": [
+      "source/layout.css",
+      "source/components.css",
+      "source/scenarios.css",
+      "source/domains.css"
+    ],
+    "lookup": "case 'ColorPicker'",
+    "handoff": "components/color-picker/handoff.json"
+  },
+  "openDecisions": [
+    "Публичный API и реализация в библиотеке определяются после согласования визуального макета."
+  ],
+  "appearsIn": [
+    "PanelEditor"
+  ],
+  "slots": [
+    {
+      "index": 1,
+      "label": "Цветовой образец",
+      "role": "visual-region",
+      "reference": "sample.html"
+    },
+    {
+      "index": 2,
+      "label": "код HEX",
+      "role": "visual-region",
+      "reference": "sample.html"
+    }
+  ],
+  "bindingsPerPart": {
+    "Цветовой образец": [
+      "color.text",
+      "typography.body"
+    ],
+    "код HEX": [
+      "color.text",
+      "typography.body"
+    ]
+  },
+  "statePriority": [
+    "disabled",
+    "busy",
+    "invalid",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "events": [
+    {
+      "event": "input/change",
+      "selector": "[data-ctrl]",
+      "key": "color"
+    },
+    {
+      "event": "change",
+      "control": "input",
+      "value": "color"
+    }
+  ],
+  "variants": {
+    "presentation": "interactive"
+  },
+  "stateTransitions": [
+    {
+      "start": "default",
+      "event": "user input",
+      "result": "Выберите цвет для образца",
+      "guard": "Изменение не перезаписывает палитру"
+    },
+    {
+      "start": "changed",
+      "event": "reset example",
+      "result": "initial fixture"
+    }
+  ],
+  "localization": [
+    "ru-RU · исходные тексты в sample.html. Сохранять единицы у чисел и моноширинные идентификаторы без перевода.",
+    "Проверить длинный русский текст, английский вариант, отсутствие значения и масштаб текста 200 %."
+  ],
+  "examples": [
+    {
+      "route": "index.html#enterprise/light/item-ColorPicker",
+      "markup": "components/color-picker/sample.html",
+      "density": "regular",
+      "title": "Акцент темы"
+    }
+  ],
+  "controlsAtStart": [
+    {
+      "tag": "input",
+      "attrs": {
+        "type": "color",
+        "value": "#145BFA",
+        "data-ctrl": "color"
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "given": "Акцент темы",
+      "action": "Выберите цвет для образца",
+      "check": "Изменение не перезаписывает палитру"
+    },
+    {
+      "given": "Enterprise Light",
+      "action": "Переключить тему на OLED и ширину на 390 px",
+      "check": "Читаемы подписи и доступны значимые части — Цветовой образец, код HEX"
+    }
+  ]
+}

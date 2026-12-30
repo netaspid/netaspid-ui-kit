@@ -1,0 +1,173 @@
+{
+  "id": "pitch-checklist",
+  "name": "PitchChecklist",
+  "title": "Проверка комплекта · Рекламное агентство",
+  "preview": "index.html#enterprise/light/item-PitchChecklist",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-pitch",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Отметьте записи и проследите за прогрессом · Рекламное агентство",
+  "parts": [
+    "Основа",
+    "Checkbox",
+    "ProgressRing",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Checkbox",
+    "ProgressRing"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Рекламное агентство · Кампания · Креатив · Анонс · Охват · 48 тыс. · Принять",
+    "preset": "quality",
+    "label": "Охват",
+    "options": [
+      "Кампания",
+      "Креатив",
+      "Анонс"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Отметьте записи и проследите за прогрессом · Рекламное агентство",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Отметьте записи и проследите за прогрессом · Рекламное агентство",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/pitch-checklist/sample.html",
+    "handoff": "components/pitch-checklist/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Checkbox": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "ProgressRing": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "quality"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "quality",
+    "Охват",
+    [
+      "Кампания",
+      "Креатив",
+      "Анонс"
+    ]
+  ],
+  "domain": {
+    "code": "Pitch",
+    "type": "review",
+    "name": "Рекламное агентство",
+    "ic": "landing",
+    "names": [
+      "Кампания",
+      "Креатив",
+      "Анонс"
+    ],
+    "stages": [
+      "Идея",
+      "Заказчик",
+      "Готово"
+    ],
+    "measure": "Охват",
+    "unit": "тыс.",
+    "base": 48,
+    "verb": "Принять"
+  },
+  "relatedScenario": "PitchScene",
+  "compositionFamily": "quality"
+}

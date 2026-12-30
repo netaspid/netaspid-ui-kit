@@ -1,0 +1,283 @@
+{
+  "name": "OnboardResourceTimeline",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/onboard-resource-timeline/sample.html",
+    "handoff": "components/onboard-resource-timeline/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3 / special3"
+  },
+  "example": "Адаптация сотрудников · Отдел ИТ · Продажи · Операции · Участники · 14 чел. · Продолжить",
+  "uses": [
+    "Select",
+    "ResourceTimeline"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "Select",
+    "ResourceTimeline",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "bare3",
+    "both3",
+    "bt3",
+    "field3",
+    "ico",
+    "kind-special2",
+    "kit3",
+    "label3",
+    "large",
+    "leadmark3",
+    "mut3",
+    "pill3",
+    "rich3",
+    "scene",
+    "sig3",
+    "solid3",
+    "sq3",
+    "stage",
+    "steps3",
+    "sub3",
+    "vgroup3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 5,
+  "controlsAtStart": [
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-field3": "i",
+        "data-opts3": "[\"Отдел ИТ\",\"Продажи\",\"Операции\"]",
+        "data-notes3": "[\"ONB–407 · Доступ\",\"ONB–408 · Введение\",\"ONB–409 · Готово\"]",
+        "data-sel3": "0",
+        "aria-label": "Адаптация сотрудников · Отдел ИТ",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false"
+      },
+      "text": "Отдел ИТ ONB–407 · Доступ"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:0",
+        "aria-pressed": "true"
+      },
+      "text": "1 Пн"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1",
+        "aria-pressed": "false"
+      },
+      "text": "2 Вт"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:2",
+        "aria-pressed": "false"
+      },
+      "text": "3 Ср"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:3",
+        "aria-pressed": "false"
+      },
+      "text": "4 Чт"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:4",
+        "aria-pressed": "false"
+      },
+      "text": "5 Пт"
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:-1",
+        "aria-label": "Назад",
+        "title": "Назад",
+        "disabled": true
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "i:1"
+      },
+      "text": "Дальше"
+    },
+    {
+      "element": "a",
+      "attributes": {
+        "href": "#enterprise/light/item-OnboardScene"
+      },
+      "text": "Сценарий"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "fieldpick",
+      "control": 0,
+      "command": "i"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "i:0"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "i:1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 3,
+      "command": "i:2"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 4,
+      "command": "i:3"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 5,
+      "command": "i:4"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 6,
+      "command": "i:-1"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 7,
+      "command": "i:1"
+    },
+    {
+      "trigger": "navigation",
+      "control": 8,
+      "command": "#enterprise/light/item-OnboardScene"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "Select",
+      "order": 2,
+      "source": "components/select/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "ResourceTimeline",
+      "order": 3,
+      "source": "components/resource-timeline/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "query",
+  "transition": "idle → expanded → filtered → selected",
+  "checks": [
+    "Выберите запись и настройте элемент «Сроки» · Адаптация сотрудников",
+    "Пустой поиск оставляет меню открытым. Escape сохраняет прошлое значение. После выбора вернуть фокус инициатору.",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "focus": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ],
+  "context": {
+    "code": "Onboard",
+    "type": "flow",
+    "name": "Адаптация сотрудников",
+    "ic": "users",
+    "names": [
+      "Отдел ИТ",
+      "Продажи",
+      "Операции"
+    ],
+    "stages": [
+      "Доступ",
+      "Введение",
+      "Готово"
+    ],
+    "measure": "Участники",
+    "unit": "чел.",
+    "base": 14,
+    "verb": "Продолжить"
+  }
+}

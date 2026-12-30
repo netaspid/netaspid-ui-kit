@@ -1,0 +1,81 @@
+{
+  "id": "elevation",
+  "version": "0.3.0",
+  "title": "Уровень тени",
+  "scope": "viewer",
+  "status": "proposed",
+  "intent": "В одном масштабе можно сопоставить четыре уровня тени.",
+  "preview": "index.html#enterprise/light/shadow",
+  "matrix": {
+    "styles": [
+      "enterprise",
+      "minimal",
+      "material",
+      "soft",
+      "premium"
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "oled",
+      "paper"
+    ],
+    "binding": "tokens/{style}/{theme}.json"
+  },
+  "parts": [
+    "Подложка canvas",
+    "Поднятая поверхность raised",
+    "Копируемое CSS-значение",
+    "Выбор уровня"
+  ],
+  "parameters": {
+    "values": [
+      "none",
+      "sm",
+      "md",
+      "lg"
+    ],
+    "default": "md",
+    "sampleHeight": 93,
+    "maxWidth": 168,
+    "roles": {
+      "sm": "Карточка",
+      "md": "Меню или подсказка",
+      "lg": "Диалог"
+    }
+  },
+  "states": {
+    "none": "Без тени",
+    "sm": "Лёгкая",
+    "md": "Средняя",
+    "lg": "Глубокая"
+  },
+  "interaction": [
+    "Сегмент меняет box-shadow на одном образце.",
+    "Кнопка CSS копирует только значение."
+  ],
+  "keyboardAndA11y": [
+    "Кнопки в именованной группе, у выбора aria-pressed. Стрелки, Home и End меняют уровень."
+  ],
+  "responsive": [
+    "Три колонки выше 900 px, две до 900 px включительно, одна до 585 px включительно."
+  ],
+  "tokens": [
+    "shadow",
+    "color.raised",
+    "color.canvas",
+    "radius.lg"
+  ],
+  "acceptance": [
+    "Ни одно значение не теряет второй или третий слой.",
+    "None убирает тень.",
+    "Soft UI содержит встречный свет."
+  ],
+  "source": {
+    "html": "index.html",
+    "variables": "css/{style}/{theme}.css",
+    "assets": "icons/",
+    "commonRules": "guide/FOUNDATIONS.md"
+  },
+  "edgeCases": "Длинные строки и 200% масштаба проверять по qa/ACCEPTANCE.md. У образца нет сетевых данных, загрузки и роли доступа."
+}

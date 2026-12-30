@@ -1,0 +1,170 @@
+{
+  "name": "VirtualTable",
+  "kind": "interactive",
+  "version": "0.3.0",
+  "source": {
+    "reference": "source/records.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/virtual-table/sample.html",
+    "handoff": "components/virtual-table/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "collection3 / runRec3"
+  },
+  "example": "Проекты · Поставки · Договоры · Курсы",
+  "uses": [
+    "NumberInput",
+    "IconButton"
+  ],
+  "role": "design-proposal",
+  "parts": [
+    "Основа",
+    "NumberInput",
+    "IconButton",
+    "Состояние и результат"
+  ],
+  "classes": [
+    "amt3",
+    "both3",
+    "bt3",
+    "ico",
+    "lane3",
+    "large",
+    "mut3",
+    "pill3",
+    "rec3",
+    "scene",
+    "sq3",
+    "stage",
+    "vgroup3",
+    "virt3",
+    "virtInner3"
+  ],
+  "cssInline": [],
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "svgCount": 1,
+  "controlsAtStart": [
+    {
+      "element": "input",
+      "attributes": {
+        "data-jump3": true,
+        "value": "1",
+        "type": "number",
+        "min": "1",
+        "max": "10000",
+        "aria-label": "Номер записи"
+      }
+    },
+    {
+      "element": "button",
+      "attributes": {
+        "type": "button",
+        "data-ra": "jump",
+        "aria-label": "К номеру",
+        "title": "К номеру"
+      }
+    },
+    {
+      "element": "div",
+      "attributes": {
+        "tabindex": "0"
+      },
+      "text": "#1 Обновление сайта Разработка 186 000 ₽"
+    }
+  ],
+  "dispatch": [
+    {
+      "trigger": "input/change",
+      "control": 0,
+      "command": "True"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 1,
+      "command": "jump"
+    },
+    {
+      "trigger": "click/keyboard",
+      "control": 2,
+      "command": "div"
+    }
+  ],
+  "slots": [
+    {
+      "name": "Основа",
+      "order": 1,
+      "source": null,
+      "tokens": [
+        "color.text",
+        "color.surface",
+        "color.focus",
+        "typography.body"
+      ]
+    },
+    {
+      "name": "NumberInput",
+      "order": 2,
+      "source": "components/number-input/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "order": 3,
+      "source": "components/icon-button/spec.json",
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    },
+    {
+      "name": "Состояние и результат",
+      "order": 4,
+      "source": null,
+      "tokens": [
+        "color.accent",
+        "color.outline",
+        "radius.md",
+        "color.muted"
+      ]
+    }
+  ],
+  "model": "records",
+  "transition": "loaded → filtered / sorted / selected → inspected → updated",
+  "checks": [
+    "Прокрутите 10 000 записей, перейдите к номеру",
+    "Связь строк по id. При редактировании Enter фиксирует, Esc отменяет. Сортировка не должна менять принадлежность данных.",
+    "Номер 10 000 открывает конец списка"
+  ],
+  "focus": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "measurements": "tokens/shared.json",
+  "themeExamples": [
+    "enterprise/graphite",
+    "minimal/light",
+    "material/oled",
+    "premium/paper",
+    "soft/light"
+  ]
+}

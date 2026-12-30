@@ -1,0 +1,181 @@
+{
+  "id": "rental-report",
+  "name": "RentalReport",
+  "title": "Выгрузка полей · Прокат оборудования",
+  "preview": "index.html#enterprise/light/item-RentalReport",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-rental",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Выберите поле и скачайте локальный JSON · Прокат оборудования",
+  "parts": [
+    "Основа",
+    "SegmentedControl",
+    "Status",
+    "Button",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "SegmentedControl",
+    "Status",
+    "Button"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Прокат оборудования · Камера · Штатив · Свет · Комплекты · 24 шт. · Выдать",
+    "preset": "report",
+    "label": "Комплекты",
+    "options": [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ],
+  "interaction": [
+    "Выберите поле и скачайте локальный JSON · Прокат оборудования",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "Tab и Shift+Tab перемещают фокус. Кнопки доступны по Space и Enter.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста.",
+  "acceptance": [
+    "Выберите поле и скачайте локальный JSON · Прокат оборудования",
+    "Сверить результат с sample.html при сбросе",
+    "Обработайте узкий контейнер, длинные значения и повторное действие без потери контекста."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/rental-report/sample.html",
+    "handoff": "components/rental-report/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "SegmentedControl": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Button": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset"
+  ],
+  "variants": [
+    "report"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "report",
+    "Комплекты",
+    [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ]
+  ],
+  "domain": {
+    "code": "Rental",
+    "type": "quota",
+    "name": "Прокат оборудования",
+    "ic": "virtual",
+    "names": [
+      "Камера",
+      "Штатив",
+      "Свет"
+    ],
+    "stages": [
+      "План",
+      "Бронь",
+      "Выдано"
+    ],
+    "measure": "Комплекты",
+    "unit": "шт.",
+    "base": 24,
+    "verb": "Выдать"
+  },
+  "relatedScenario": "RentalScene",
+  "compositionFamily": "report"
+}

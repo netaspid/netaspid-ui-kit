@@ -1,0 +1,185 @@
+{
+  "id": "robot-relation",
+  "name": "RobotRelation",
+  "title": "Связанный объект · Робототехника",
+  "preview": "index.html#enterprise/light/item-RobotRelation",
+  "scope": "product",
+  "status": "proposed",
+  "group": "app-robot",
+  "kind": "recipe",
+  "version": "0.3.0",
+  "intent": "Перейдите по цепочке объектов · Робототехника",
+  "parts": [
+    "Основа",
+    "Select",
+    "IconLabel",
+    "Status",
+    "Состояние и результат"
+  ],
+  "uses": [
+    "Select",
+    "IconLabel",
+    "Status"
+  ],
+  "appearsIn": [],
+  "parameters": {
+    "example": "Робототехника · Захват · Конвейер · Привод · Цикл · 34 с · Принять",
+    "preset": "relation",
+    "label": "Цикл",
+    "options": [
+      "Захват",
+      "Конвейер",
+      "Привод"
+    ]
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "expanded",
+    "filtered",
+    "empty"
+  ],
+  "interaction": [
+    "Перейдите по цепочке объектов · Робототехника",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "matrix": {
+    "combinations": 20,
+    "sizes": [
+      "2XS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "density": [
+      "compact",
+      "regular",
+      "relaxed"
+    ]
+  },
+  "metrics": {
+    "minimumControl": 32,
+    "gap": [
+      8,
+      12
+    ],
+    "touchTarget": 44
+  },
+  "tokens": [
+    "color.text",
+    "color.surface",
+    "color.focus",
+    "typography.body",
+    "color.accent",
+    "color.outline",
+    "radius.md",
+    "color.muted"
+  ],
+  "keyboardAndA11y": [
+    "↑ и ↓ перемещают фокус в списке. Enter выбирает, Esc закрывает.",
+    "Для состояния нужен текстовый или программный эквивалент."
+  ],
+  "responsive": [
+    "Ширина по контейнеру. Сначала переносить группы действий. Число и единицу сохранять вместе.",
+    "На узком экране разрешить локальную прокрутку таблицы."
+  ],
+  "edgeCases": "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле.",
+  "acceptance": [
+    "Перейдите по цепочке объектов · Робототехника",
+    "Сверить результат с sample.html при сбросе",
+    "При пустом поиске покажите отсутствие совпадений. Esc возвращает фокус в поле."
+  ],
+  "source": {
+    "reference": "source/atlas.js",
+    "stylesheet": "source/studio.css",
+    "markup": "components/robot-relation/sample.html",
+    "handoff": "components/robot-relation/handoff.json",
+    "variables": "css/{style}/{theme}.css",
+    "html": "index.html",
+    "symbol": "compose3 / runDomain3"
+  },
+  "bindingsPerPart": {
+    "Основа": [
+      "color.text",
+      "color.surface",
+      "color.focus",
+      "typography.body"
+    ],
+    "Select": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "IconLabel": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Status": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ],
+    "Состояние и результат": [
+      "color.accent",
+      "color.outline",
+      "radius.md",
+      "color.muted"
+    ]
+  },
+  "events": [
+    "activate",
+    "reset",
+    "fieldpick"
+  ],
+  "variants": [
+    "relation"
+  ],
+  "statePriority": [
+    "disabled",
+    "active",
+    "hover",
+    "default"
+  ],
+  "focusIndependent": true,
+  "recipe": [
+    "relation",
+    "Цикл",
+    [
+      "Захват",
+      "Конвейер",
+      "Привод"
+    ]
+  ],
+  "domain": {
+    "code": "Robot",
+    "type": "watch",
+    "name": "Робототехника",
+    "ic": "robot",
+    "names": [
+      "Захват",
+      "Конвейер",
+      "Привод"
+    ],
+    "stages": [
+      "Норма",
+      "Сигнал",
+      "Проверено"
+    ],
+    "measure": "Цикл",
+    "unit": "с",
+    "base": 34,
+    "verb": "Принять"
+  },
+  "relatedScenario": "RobotScene",
+  "compositionFamily": "relation"
+}
