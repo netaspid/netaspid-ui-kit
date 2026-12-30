@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const TableThreshold = createDomainPattern({"name": "TableThreshold", "group": "app-table", "title": "Проверка порога · Ресторан", "preset": "limit"})
+export const TableThreshold = createDomainPattern({"name": "TableThreshold", "group": "app-table", "title": "Threshold check · Restaurant", "preset": "limit"})

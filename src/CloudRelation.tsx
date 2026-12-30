@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CloudRelation = createDomainPattern({"name": "CloudRelation", "group": "app-cloud", "title": "Связанный объект · Облачные ресурсы", "preset": "relation"})
+export const CloudRelation = createDomainPattern({"name": "CloudRelation", "group": "app-cloud", "title": "Related item · Cloud resources", "preset": "relation"})

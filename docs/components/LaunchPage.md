@@ -1,12 +1,11 @@
 # LaunchPage
 
-**Продуктовый лендинг**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Product landing** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { LaunchPage } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <LaunchPage
@@ -16,18 +15,18 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Начальные поля сценария — `plan: number`, `cycle: number`, `submitted: boolean`.
+The initial scenario state includes `plan: number`, `cycle: number`, `submitted: boolean`.
 
-После подтверждения формы `onChange` получает `email: string`, выбранный тариф `plan` и период `cycle`. Поле `submitted` отмечает заполненную форму. Передачу заявки выполняет приложение.
+After form confirmation, `onChange` receives `email: string`, the selected plan in `plan` and the billing period in `cycle`. The `submitted` flag marks completion. The application sends the request.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `pricing`, `cycle:0`, `plan:0`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `pricing`, `cycle:0`, `plan:0`.

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const BudgetRule = createDomainPattern({"name": "BudgetRule", "group": "app-budget", "title": "Условие выборки · Планирование бюджета", "preset": "filter"})
+export const BudgetRule = createDomainPattern({"name": "BudgetRule", "group": "app-budget", "title": "Selection rule · Budget planning", "preset": "filter"})

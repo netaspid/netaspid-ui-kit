@@ -1,3 +1,4 @@
+import { useLocale } from './LocaleProvider'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { IconButton, type IconButtonProps } from './IconButton'
 import { Icon, type IconName } from './Icon'
@@ -16,6 +17,7 @@ export interface MenuProps {
 }
 
 export function Menu({ items, onSelect, trigger }: MenuProps) {
+  const { translate: t } = useLocale()
   const id = useId()
   const button = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
@@ -63,7 +65,7 @@ export function Menu({ items, onSelect, trigger }: MenuProps) {
     <>
       <IconButton
         icon="more"
-        aria-label="Открыть меню"
+        aria-label={t('Open menu')}
         {...trigger}
         ref={button}
         aria-haspopup="menu"
@@ -84,7 +86,7 @@ export function Menu({ items, onSelect, trigger }: MenuProps) {
         }}
       />
       <div id={id} role="menu" ref={menu} className="ns-menu" popover="auto"
-        aria-label={trigger?.['aria-label'] ?? 'Действия'}
+        aria-label={trigger?.['aria-label'] ?? t('Actions')}
         onToggle={event => setOpen(event.currentTarget.matches(':popover-open'))}
         onKeyDown={move}
         onBlur={event => {

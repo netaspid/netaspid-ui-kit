@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CourseShare = createDomainPattern({"name": "CourseShare", "group": "app-course", "title": "Структура показателя · Онлайн-обучение", "preset": "split"})
+export const CourseShare = createDomainPattern({"name": "CourseShare", "group": "app-course", "title": "Metric breakdown · Online learning", "preset": "split"})

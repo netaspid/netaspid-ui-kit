@@ -1,96 +1,37 @@
 # netaspid-ui-kit
 
-Библиотека интерфейсов для React 19 с типами TypeScript, 768 иконками и 2 579 компонентами. В [справочнике](docs/README.md) для каждого компонента есть пример TSX, параметры и описание результата.
+[![npm](https://img.shields.io/npm/v/netaspid-ui-kit?logo=npm)](https://www.npmjs.com/package/netaspid-ui-kit)
+[![Release](https://img.shields.io/github/v/release/netaspid/netaspid-ui-kit?logo=github)](https://github.com/netaspid/netaspid-ui-kit/releases)
+[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/types-included-3178c6?logo=typescript&logoColor=white)](src/index.ts)
+[![MIT](https://img.shields.io/github/license/netaspid/netaspid-ui-kit)](LICENSE)
 
-## Установка
+2,579 React components and 768 icons for forms, dashboards and data-heavy applications. Includes TypeScript declarations, five visual styles and four themes.
 
-В проекте на React 19 установите архив нужной версии из [GitHub Releases](https://github.com/netaspid/netaspid-ui-kit/releases).
+## Install
 
 ```sh
-npm install https://github.com/netaspid/netaspid-ui-kit/releases/download/v0.1.0/netaspid-ui-kit-0.1.0.tgz
+npm install netaspid-ui-kit
 ```
 
-Чтобы попробовать экспериментальную версию, выберите выпуск с пометкой **Pre-release** и передайте ссылку на его файл `.tgz` в `npm install`. Чтобы вернуться к стабильной, повторите команду выше. Сохраните изменения `package.json` и `package-lock.json` в приложении.
+Use `npm install --save-exact netaspid-ui-kit@latest` for the current stable release. Use `@next` when a preview has been published, or specify an exact version.
 
-Для локальной установки выполните в каталоге библиотеки `npm ci` и `npm pack`, затем в приложении выполните `npm install /путь/к/netaspid-ui-kit-0.1.0.tgz`.
-
-## Подключение
-
-Импортируйте стили один раз в точке входа приложения. Используйте именованные экспорты в компонентах.
+## Use
 
 ```tsx
-import { Button, Input } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
+import { Button, LocaleProvider } from 'netaspid-ui-kit'
 
-export function SearchForm({ onSearch }: { onSearch: (query: string) => void }) {
+export function App() {
   return (
-    <form onSubmit={event => {
-      event.preventDefault()
-      onSearch(String(new FormData(event.currentTarget).get('query') ?? ''))
-    }}>
-      <Input name="query" label="Поиск" required />
-      <Button type="submit">Найти</Button>
-    </form>
+    <LocaleProvider locale="en">
+      <main data-style="minimal" data-theme="light">
+        <Button type="submit">Save changes</Button>
+      </main>
+    </LocaleProvider>
   )
 }
 ```
 
-## Оформление
+Browser bundlers include the stylesheet automatically. English is the default. Set the locale and supply a message dictionary once around the application.
 
-На общем контейнере задайте `data-style` и `data-theme`. Плотность наследуется от ближайшего контейнера с атрибутом `data-density`.
-
-- Стили — `enterprise`, `minimal`, `material`, `soft`, `premium`.
-- Темы — `light`, `graphite`, `oled`, `paper`.
-- Плотность — `compact`, `regular`, `relaxed`.
-
-По умолчанию используются `enterprise`, `light` и `regular`.
-
-## Данные и события
-
-- [Button](docs/Button.md) и [Select](docs/components/Select.md) используют свойства и события React.
-- [DataGrid](docs/components/DataGrid.md) принимает записи с уникальными идентификаторами в `rows`. [TimeSeries](docs/components/TimeSeries.md) принимает два числовых ряда в `series`.
-- [AccountBooking](docs/components/AccountBooking.md) и другие отраслевые композиции требуют `profile`. Для сохранения выбора между рендерами передавайте стабильные ссылки на массивы и объекты.
-- [CheckoutFlow](docs/components/CheckoutFlow.md) принимает настройки скидки в `promotion`. Приложение обрабатывает команду `order` и отвечает за передачу заказа и оплату.
-
-Составные компоненты с типом `PatternProps` создают содержимое внутри Shadow DOM в браузере. На сервере они возвращают пустой контейнер. Конкретный набор свойств указан в справочнике. `onChange` передаёт снимок локального состояния типа `Record<string, unknown>`. Для переходов и экспорта подключите обработчики `onNavigate` и `onExport`.
-
-## Выпуск версий
-
-Оба вида релизов собираются из `master`. На чистой рабочей копии с сохранёнными изменениями выберите **одну** команду.
-
-| Выпуск | Команда | Пример результата |
-| --- | --- | --- |
-| Исправление для стабильной версии | `npm version patch` | `0.1.0 → 0.1.1` |
-| Первый эксперимент следующей минорной версии | `npm version preminor --preid=next` | `0.1.0 → 0.2.0-next.0` |
-| Следующий эксперимент | `npm version prerelease --preid=next` | `0.2.0-next.0 → 0.2.0-next.1` |
-| Стабильная версия после эксперимента | `npm version minor` | `0.2.0-next.1 → 0.2.0` |
-
-`npm version` обновит версию, создаст коммит и тег. Отправьте текущую ветку и только тег этого выпуска. GitHub Actions соберёт архив и приложит его к GitHub Release.
-
-```sh
-git push --atomic origin master "v$(node -p "require('./package.json').version")"
-```
-
-### Публикация в npm
-
-Владелец пакета может дополнительно опубликовать тот же архив в npm. Войдите через `npm login`, скачайте файл из соответствующего GitHub Release и выберите команду по версии.
-
-```sh
-# Стабильный выпуск
-npm publish ./netaspid-ui-kit-0.1.0.tgz --access public --tag latest
-
-# Пример для предварительного выпуска
-npm publish ./netaspid-ui-kit-0.2.0-next.0.tgz --access public --tag next
-```
-
-После публикации соответствующих версий в npm приложение может переключаться между ними или установить конкретную версию.
-
-```sh
-npm install --save-exact netaspid-ui-kit@next
-npm install --save-exact netaspid-ui-kit@latest
-npm install --save-exact netaspid-ui-kit@0.1.0
-```
-
-## Лицензия
-
-Код библиотеки распространяется по [MIT](LICENSE). Для шрифтов действуют отдельные лицензии [IBM Plex Sans](src/assets/fonts/ibm-plex-sans/OFL.txt) и [Montserrat](src/assets/fonts/montserrat/OFL.txt).
+[Component reference](docs/README.md) · [Localization](docs/localization.md) · [Publishing](.github/PUBLISHING.md)

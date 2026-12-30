@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CargoPriorityPicker = createDomainPattern({"name": "CargoPriorityPicker", "group": "app-cargo", "title": "Срочность · Грузоперевозки", "preset": "special3"})
+export const CargoPriorityPicker = createDomainPattern({"name": "CargoPriorityPicker", "group": "app-cargo", "title": "Urgentness · Transportation", "preset": "special3"})

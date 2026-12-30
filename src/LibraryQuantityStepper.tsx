@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const LibraryQuantityStepper = createDomainPattern({"name": "LibraryQuantityStepper", "group": "app-library", "title": "Размер пакета · Библиотека", "preset": "special0"})
+export const LibraryQuantityStepper = createDomainPattern({"name": "LibraryQuantityStepper", "group": "app-library", "title": "Package size · Library", "preset": "special0"})

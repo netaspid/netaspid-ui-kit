@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const PasswordMeter = createPattern({"name": "PasswordMeter", "group": "forms", "title": "Шкала заполнения пароля", "preset": "strength"})
+export const PasswordMeter = createPattern({"name": "PasswordMeter", "group": "forms", "title": "Password filling scale", "preset": "strength"})

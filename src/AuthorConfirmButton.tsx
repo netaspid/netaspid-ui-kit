@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const AuthorConfirmButton = createDomainPattern({"name": "AuthorConfirmButton", "group": "app-author", "title": "Подтверждение · Издательство", "preset": "special3"})
+export const AuthorConfirmButton = createDomainPattern({"name": "AuthorConfirmButton", "group": "app-author", "title": "Confirmation · Publisher", "preset": "special3"})

@@ -1,14 +1,13 @@
 # Progress
 
-`ProgressProps` требует `label: string` и `value: number`. `max?: number` по умолчанию равен 100.
+Supply a label and numeric value. The maximum defaults to 100. The native progress element and percentage label display a fraction clamped to 0–1. A nonpositive maximum displays zero.
 
-Результат — элемент `progress` и округлённый процент. Доля ограничена диапазоном от 0 до 1. При `max <= 0` отображается 0 %. Собственных событий нет.
+[Props and types](../../src/Progress.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Progress } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Progress label="Загрузка" value={3} max={4} />
+export const example = <Progress label="Loading" value={3} max={4} />
 ```

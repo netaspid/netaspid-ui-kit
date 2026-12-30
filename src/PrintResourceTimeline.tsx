@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PrintResourceTimeline = createDomainPattern({"name": "PrintResourceTimeline", "group": "app-print", "title": "Сроки · Типография", "preset": "special2"})
+export const PrintResourceTimeline = createDomainPattern({"name": "PrintResourceTimeline", "group": "app-print", "title": "Deadline · Printing", "preset": "special2"})

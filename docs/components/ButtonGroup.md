@@ -1,16 +1,15 @@
 # ButtonGroup
 
-`ButtonGroupProps` требует `label: string` и `options: readonly ButtonGroupOption[]`. У каждого варианта есть `value`, `label` и необязательный `disabled`. Дополнительно доступны `size?: ButtonSize`, `value?: string`, `defaultValue?: string`.
+Provide a label and options with a key, label and optional disabled state. One option is active at a time. Use `value` or `defaultValue` to select it, or let the group choose the first enabled option. The optional size controls all buttons. Mouse and keyboard selection call `onChange(value)`.
 
-Результат — группа с одним активным вариантом. По умолчанию выбран первый доступный. `onChange?(value: string)` получает новый ключ при выборе мышью или клавиатурой.
+[Props and types](../../src/ButtonGroup.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { ButtonGroup } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <ButtonGroup label="Период" options={[
-  { value: 'day', label: 'День' }, { value: 'week', label: 'Неделя' },
+export const example = <ButtonGroup label="Period" options={[
+  { value: 'day', label: 'Day' }, { value: 'week', label: 'Week' },
 ]} onChange={value => console.log(value)} />
 ```

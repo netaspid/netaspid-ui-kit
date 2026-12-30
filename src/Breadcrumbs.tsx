@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const Breadcrumbs = createPattern({"name": "Breadcrumbs", "group": "navigation", "title": "Цепочка навигации"})
+export const Breadcrumbs = createPattern({"name": "Breadcrumbs", "group": "navigation", "title": "Navigation chain"})

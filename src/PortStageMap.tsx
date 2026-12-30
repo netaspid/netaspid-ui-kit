@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PortStageMap = createDomainPattern({"name": "PortStageMap", "group": "app-port", "title": "Матрица переходов · Морская логистика", "preset": "matrix"})
+export const PortStageMap = createDomainPattern({"name": "PortStageMap", "group": "app-port", "title": "Transition matrix · Maritime logistics", "preset": "matrix"})

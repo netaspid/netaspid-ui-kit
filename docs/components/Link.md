@@ -1,14 +1,13 @@
 # Link
 
-`LinkProps` требует `href: string`, принимает `icon?: ReactNode` и стандартные атрибуты ссылки. Передайте текст через `children`.
+Supply an href, children and optionally a leading decorative icon. Standard anchor attributes and click events are supported. The browser handles navigation.
 
-Результат — ссылка `a` с декоративной иконкой перед текстом. `onClick` получает событие React для `HTMLAnchorElement`. Переход выполняет браузер.
+[Props and types](../../src/Link.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Link } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Link href="/settings">Настройки</Link>
+export const example = <Link href="/settings">Settings</Link>
 ```

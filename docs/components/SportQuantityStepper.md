@@ -1,24 +1,23 @@
 # SportQuantityStepper
 
-**Места · Спортивные клубы**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Places · Sports clubs** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { SportQuantityStepper, type DomainProfile } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 const profile: DomainProfile = {
   code: "Sport",
   type: "slots",
-  name: "Спортивные клубы",
+  name: "Sports clubs",
   ic: "activity",
-  names: ["Корт 1","Корт 2","Манеж"],
-  stages: ["Свободно","Подбор","Бронь"],
-  measure: "Тренировка",
-  unit: "мин",
+  names: ["Court 1","Court 2","Manege"],
+  stages: ["Available","Selection","Booking"],
+  measure: "Training",
+  unit: "min",
   base: 45,
-  verb: "Записаться",
+  verb: "Sign up",
 }
 
 export const example = (
@@ -31,22 +30,22 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-**Обязательный** `profile: DomainProfile`. Укажите код, название, тип процесса, иконку, три объекта в `names` и три этапа в `stages`. `measure`, `unit` и `base` задают показатель, единицу и базовую величину. `verb` задаёт подпись действия. В примере перечислены все поля.
+**Required** `profile: DomainProfile`. Supply the code, name, process type, icon, three items in `names` and three stages in `stages`. The `measure`, `unit` and `base` fields define the metric, unit and baseline. The `verb` field labels the action.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Индекс объекта хранится в `i`. Выбор и ввод во вложенном элементе отражаются в `inner`, включая его `i`, `k`, `set`, `vals` и `options`.
+`i` stores the item index. The nested control records selection and input in `inner`, including `i`, `k`, `set`, `vals` and `options`.
 
-Начальный снимок содержит `i: 0` и `k: 0` для индексов, `q: 1` для количества, `x: false` для переключения, `set: [0]` для выбора, `vals: {}` для ввода и `items: null`. Набор изменяемых полей зависит от действия.
+The initial snapshot includes indices `i: 0` and `k: 0`, quantity `q: 1`, toggle `x: false`, selection `set: [0]`, input values `vals: {}` and `items: null`. Each action updates its own fields.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `dec`, `inc`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `dec`, `inc`.
 
-`onNavigate?(target: string)` получает адрес внутренней ссылки без знака #, например `item-SportScene`. Переход выполняет приложение.
+`onNavigate?(target: string)` receives an internal link target without the leading hash, such as `item-SportScene`. The application handles navigation.

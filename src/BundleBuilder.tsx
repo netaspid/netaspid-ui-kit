@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const BundleBuilder = createPattern({"name": "BundleBuilder", "group": "shop", "title": "Комплект", "preset": "multi"})
+export const BundleBuilder = createPattern({"name": "BundleBuilder", "group": "shop", "title": "Set", "preset": "multi"})

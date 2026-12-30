@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const ResourcePlanner = createPattern({"name": "ResourcePlanner", "group": "scenarios", "title": "Бронирование ресурсов"})
+export const ResourcePlanner = createPattern({"name": "ResourcePlanner", "group": "scenarios", "title": "Resource bookings"})

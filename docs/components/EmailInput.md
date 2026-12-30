@@ -1,34 +1,33 @@
 # EmailInput
 
-**Адрес почты**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Postal address** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { EmailInput } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <EmailInput
-    label={"Получатель"}
+    label={"Recipient"}
     onAction={command => console.log(command)}
     onChange={state => console.log(state)}
   />
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-`label?: string` задаёт подпись. По умолчанию «Получатель».
+`label?: string` sets the label. The default is “Recipient”.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Начальный снимок содержит `i: 0` и `k: 0` для индексов, `q: 1` для количества, `x: false` для переключения, `set: [0]` для выбора, `vals: {}` для ввода и `items: null`. Набор изменяемых полей зависит от действия.
+The initial snapshot includes indices `i: 0` and `k: 0`, quantity `q: 1`, toggle `x: false`, selection `set: [0]`, input values `vals: {}` and `items: null`. Each action updates its own fields.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `validate`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `validate`.

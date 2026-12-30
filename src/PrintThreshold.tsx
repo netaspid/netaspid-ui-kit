@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PrintThreshold = createDomainPattern({"name": "PrintThreshold", "group": "app-print", "title": "Проверка порога · Типография", "preset": "limit"})
+export const PrintThreshold = createDomainPattern({"name": "PrintThreshold", "group": "app-print", "title": "Threshold check · Printing", "preset": "limit"})

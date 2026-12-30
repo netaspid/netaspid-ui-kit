@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const SalesTarget = createPattern({"name": "SalesTarget", "group": "crm", "title": "Квота продаж", "preset": "ring"})
+export const SalesTarget = createPattern({"name": "SalesTarget", "group": "crm", "title": "Sales quota", "preset": "ring"})

@@ -1,14 +1,13 @@
 # Search
 
-`SearchProps` принимает свойства Input, кроме `type` и `icon`. Обязателен `label: string`.
+A labeled Input with a search icon and native search type. Read the text from `event.target.value` in the change handler to filter application data.
 
-Результат — поле поиска с иконкой. `onChange` получает событие HTML-поля. Используйте `event.target.value` для фильтрации в приложении.
+[Props and types](../../src/Search.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Search } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Search label="Поиск" onChange={event => console.log(event.target.value)} />
+export const example = <Search label="Search" onChange={event => console.log(event.target.value)} />
 ```

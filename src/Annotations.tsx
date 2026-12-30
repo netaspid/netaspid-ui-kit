@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const Annotations = createPattern({"name": "Annotations", "group": "charts", "title": "Аннотации"})
+export const Annotations = createPattern({"name": "Annotations", "group": "charts", "title": "Annotations"})

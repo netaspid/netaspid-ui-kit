@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const GrantStageFacet = createDomainPattern({"name": "GrantStageFacet", "group": "app-grant", "title": "Отбор по этапу · Гранты", "preset": "facet"})
+export const GrantStageFacet = createDomainPattern({"name": "GrantStageFacet", "group": "app-grant", "title": "Stage filter · Grants", "preset": "facet"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const GridAnomalyMap = createDomainPattern({"name": "GridAnomalyMap", "group": "app-grid", "title": "Карта событий · Электросеть", "preset": "special0"})
+export const GridAnomalyMap = createDomainPattern({"name": "GridAnomalyMap", "group": "app-grid", "title": "Map of events · The power grid", "preset": "special0"})

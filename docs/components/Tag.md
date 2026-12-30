@@ -1,14 +1,13 @@
 # Tag
 
-`TagProps` требует `children: string` и `onRemove: () => void`. Поддерживает свойства Button, кроме `variant`, `icon` и `onClick`.
+A removable tag with a text label and a required `onRemove()` handler. Remove the item from the parent collection in the handler. Supports Button props except variant, icon and onClick.
 
-Результат — метка с кнопкой удаления. Нажатие вызывает `onRemove()` без аргументов. Удалите метку из списка в родительском компоненте.
+[Props and types](../../src/Tag.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Tag } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Tag onRemove={() => console.log('Удалить метку')}>Сервер</Tag>
+export const example = <Tag onRemove={() => console.log('Delete the tag')}>Server</Tag>
 ```

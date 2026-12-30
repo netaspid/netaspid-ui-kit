@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const ResizablePane = createPattern({"name": "ResizablePane", "group": "advanced", "title": "Изменяемые панели"})
+export const ResizablePane = createPattern({"name": "ResizablePane", "group": "advanced", "title": "Variable panels"})

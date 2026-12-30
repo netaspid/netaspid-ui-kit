@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const LocalePersonPicker = createDomainPattern({"name": "LocalePersonPicker", "group": "app-locale", "title": "Эксперт · Переводы", "preset": "special5"})
+export const LocalePersonPicker = createDomainPattern({"name": "LocalePersonPicker", "group": "app-locale", "title": "Expert · Translations", "preset": "special5"})

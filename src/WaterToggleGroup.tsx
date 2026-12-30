@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const WaterToggleGroup = createDomainPattern({"name": "WaterToggleGroup", "group": "app-water", "title": "Каналы · Водоснабжение", "preset": "special4"})
+export const WaterToggleGroup = createDomainPattern({"name": "WaterToggleGroup", "group": "app-water", "title": "Channels · Water supply", "preset": "special4"})

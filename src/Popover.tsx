@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const Popover = createPattern({"name": "Popover", "group": "feedback", "title": "Всплывающий блок"})
+export const Popover = createPattern({"name": "Popover", "group": "feedback", "title": "Pop-up"})

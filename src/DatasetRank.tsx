@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const DatasetRank = createDomainPattern({"name": "DatasetRank", "group": "app-dataset", "title": "Ранжирование · Разметка данных", "preset": "rank"})
+export const DatasetRank = createDomainPattern({"name": "DatasetRank", "group": "app-dataset", "title": "Ranking · Data markup", "preset": "rank"})

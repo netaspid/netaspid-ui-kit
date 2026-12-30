@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SupportLookup = createDomainPattern({"name": "SupportLookup", "group": "app-support", "title": "Поиск объекта · Поддержка", "preset": "finder"})
+export const SupportLookup = createDomainPattern({"name": "SupportLookup", "group": "app-support", "title": "Item lookup · Support", "preset": "finder"})

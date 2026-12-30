@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PitchOwner = createDomainPattern({"name": "PitchOwner", "group": "app-pitch", "title": "Назначение исполнителя · Рекламное агентство", "preset": "assign"})
+export const PitchOwner = createDomainPattern({"name": "PitchOwner", "group": "app-pitch", "title": "Assignee selection · Advertising agency", "preset": "assign"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SportCalendarGrid = createDomainPattern({"name": "SportCalendarGrid", "group": "app-sport", "title": "Календарь · Спортивные клубы", "preset": "special1"})
+export const SportCalendarGrid = createDomainPattern({"name": "SportCalendarGrid", "group": "app-sport", "title": "Calendar · Sports clubs", "preset": "special1"})

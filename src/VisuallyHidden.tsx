@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const VisuallyHidden = createPattern({"name": "VisuallyHidden", "group": "basic", "title": "Доступная подпись", "preset": "a11y"})
+export const VisuallyHidden = createPattern({"name": "VisuallyHidden", "group": "basic", "title": "Available signature", "preset": "a11y"})

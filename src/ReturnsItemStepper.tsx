@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ReturnsItemStepper = createDomainPattern({"name": "ReturnsItemStepper", "group": "app-returns", "title": "Количество мест · Обратная логистика", "preset": "special5"})
+export const ReturnsItemStepper = createDomainPattern({"name": "ReturnsItemStepper", "group": "app-returns", "title": "Number of seats · Reverse logistics", "preset": "special5"})

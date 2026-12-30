@@ -1,14 +1,13 @@
 # Spinner
 
-`SpinnerProps` требует `label: string`. Размер индикатора `size?: number` по умолчанию равен 20 px.
+A loading indicator with a required accessible label and status role. The optional size defaults to 20 pixels.
 
-Результат — индикатор с подписью и ролью `status`. Собственных событий нет.
+[Props and types](../../src/Spinner.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Spinner } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Spinner label="Подключение" size={24} />
+export const example = <Spinner label="Usage" size={24} />
 ```

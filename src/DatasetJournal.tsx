@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const DatasetJournal = createDomainPattern({"name": "DatasetJournal", "group": "app-dataset", "title": "Журнал маршрута · Разметка данных", "preset": "log"})
+export const DatasetJournal = createDomainPattern({"name": "DatasetJournal", "group": "app-dataset", "title": "Route history · Data markup", "preset": "log"})

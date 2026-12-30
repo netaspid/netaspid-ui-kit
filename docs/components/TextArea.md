@@ -1,15 +1,14 @@
 # TextArea
 
-`TextAreaProps` требует `label: string`. Принимает `error?: ReactNode` и атрибуты `textarea`, включая `rows`, `maxLength`, `value` и `defaultValue`.
+A labeled multiline input with native textarea attributes such as rows, maxLength, value and defaultValue. Accepts an error message. Setting maxLength displays a character counter. Read the entered text from `event.target.value`.
 
-Результат — многострочное поле. При заданном `maxLength` отображается счётчик символов. `onChange` получает `React.ChangeEvent<HTMLTextAreaElement>` с текстом в `event.target.value`.
+[Props and types](../../src/TextArea.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { TextArea } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <TextArea label="Описание" rows={3} maxLength={120}
+export const example = <TextArea label="Description" rows={3} maxLength={120}
   onChange={event => console.log(event.target.value)} />
 ```

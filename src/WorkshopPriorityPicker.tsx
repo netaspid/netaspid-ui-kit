@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const WorkshopPriorityPicker = createDomainPattern({"name": "WorkshopPriorityPicker", "group": "app-workshop", "title": "Приоритет · Производство", "preset": "special3"})
+export const WorkshopPriorityPicker = createDomainPattern({"name": "WorkshopPriorityPicker", "group": "app-workshop", "title": "Priority · Production", "preset": "special3"})

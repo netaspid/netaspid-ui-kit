@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const OnboardProjection = createDomainPattern({"name": "OnboardProjection", "group": "app-onboard", "title": "Расчёт на период · Адаптация сотрудников", "preset": "forecast"})
+export const OnboardProjection = createDomainPattern({"name": "OnboardProjection", "group": "app-onboard", "title": "Period forecast · Staff adaptation", "preset": "forecast"})

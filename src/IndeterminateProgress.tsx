@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const IndeterminateProgress = createPattern({"name": "IndeterminateProgress", "group": "feedback", "title": "Неопределённая длительность", "preset": "busy"})
+export const IndeterminateProgress = createPattern({"name": "IndeterminateProgress", "group": "feedback", "title": "Indefinite duration", "preset": "busy"})

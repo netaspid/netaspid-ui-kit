@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const CableTrace = createPattern({"name": "CableTrace", "group": "infrastructure", "title": "Трасса кабеля", "preset": "path"})
+export const CableTrace = createPattern({"name": "CableTrace", "group": "infrastructure", "title": "Cable route", "preset": "path"})

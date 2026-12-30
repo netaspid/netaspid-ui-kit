@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const AccountStatusAction = createDomainPattern({"name": "AccountStatusAction", "group": "app-account", "title": "Действие со статусом · Банковские продукты", "preset": "action"})
+export const AccountStatusAction = createDomainPattern({"name": "AccountStatusAction", "group": "app-account", "title": "Status action · Banking", "preset": "action"})

@@ -1,14 +1,13 @@
 # Skeleton
 
-`SkeletonProps` принимает `lines?: number` (3), `avatar?: boolean` (true) и `label?: string` («Загрузка»).
+A loading placeholder with the status role. Defaults to three lines, a visible avatar placeholder and the accessible label “Loading”. Replace the placeholder when content is ready.
 
-Результат — заглушка с ролью `status`. Замените её содержимым после загрузки данных. Собственных событий нет.
+[Props and types](../../src/Skeleton.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Skeleton } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Skeleton lines={2} avatar={false} label="Загрузка списка" />
+export const example = <Skeleton lines={2} avatar={false} label="Downloading the list" />
 ```

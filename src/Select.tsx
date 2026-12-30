@@ -1,3 +1,4 @@
+import { useLocale } from './LocaleProvider'
 import { useId, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { OptionList } from './OptionList'
@@ -19,8 +20,10 @@ export interface ChoiceFieldProps extends Omit<SelectProps, 'value' | 'defaultVa
   multiple?: boolean
 }
 
-export function ChoiceField({ options, label, placeholder = 'Выберите вариант', disabled,
+export function ChoiceField({ options, label, placeholder: customPlaceholder, disabled,
   selected, onSelect, multiple }: ChoiceFieldProps) {
+  const { translate: t } = useLocale()
+  const placeholder = customPlaceholder ?? t('Choose an option')
   const panelId = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -83,8 +86,8 @@ export function ChoiceField({ options, label, placeholder = 'Выберите в
             else option?.focus()
           }
         }}>
-        <input ref={input} type="search" className="ns-input" aria-label="Фильтр вариантов"
-          placeholder="Найти вариант" value={query} onChange={event => setQuery(event.target.value)} />
+        <input ref={input} type="search" className="ns-input" aria-label={t('Filter options')}
+          placeholder={t('Find an option')} value={query} onChange={event => setQuery(event.target.value)} />
         <OptionList options={visible} label={label} selected={selected} multiple={multiple}
           onSelect={value => { onSelect(value); close() }} />
       </div>

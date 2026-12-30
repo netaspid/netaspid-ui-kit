@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const WorkshopStageRail = createDomainPattern({"name": "WorkshopStageRail", "group": "app-workshop", "title": "Переход · Производство", "preset": "special0"})
+export const WorkshopStageRail = createDomainPattern({"name": "WorkshopStageRail", "group": "app-workshop", "title": "Transition · Production", "preset": "special0"})

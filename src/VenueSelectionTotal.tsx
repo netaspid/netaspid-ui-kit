@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const VenueSelectionTotal = createDomainPattern({"name": "VenueSelectionTotal", "group": "app-venue", "title": "Итог выборки · Билеты и события", "preset": "sum"})
+export const VenueSelectionTotal = createDomainPattern({"name": "VenueSelectionTotal", "group": "app-venue", "title": "Selection total · Tickets and events", "preset": "sum"})

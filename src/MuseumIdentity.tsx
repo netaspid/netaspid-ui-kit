@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const MuseumIdentity = createDomainPattern({"name": "MuseumIdentity", "group": "app-museum", "title": "Карточка объекта · Музейные фонды", "preset": "identity"})
+export const MuseumIdentity = createDomainPattern({"name": "MuseumIdentity", "group": "app-museum", "title": "Item details · Museum funds", "preset": "identity"})

@@ -1,12 +1,11 @@
 # PromoCode
 
-**Промокод**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Promo code** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { PromoCode } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <PromoCode
@@ -16,14 +15,14 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-`promotion?: { code: string, percent: number }` задаёт промокод длиной до 24 символов и скидку от 0 до 100 %. Сравнение учитывает текст без пробелов по краям и без различия регистра. Без настройки код не применяется.
+`promotion?: { code: string, percent: number }` sets a code of up to 24 characters and a discount from 0 to 100 percent. Matching ignores case and leading or trailing whitespace.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-После отправки формы `onChange` получает `promo: boolean` и `bad: boolean`. Скидка отображается рядом с полем ввода.
+On submission, `onChange` receives `promo: boolean` and `bad: boolean`. The discount appears next to the input.

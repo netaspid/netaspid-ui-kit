@@ -1,15 +1,14 @@
 # FileUpload
 
-`FileUploadProps` требует `label: string`. Принимает атрибуты HTML-поля, кроме `type` и `value`. Укажите `accept` для типов файлов и `multiple` для выбора нескольких файлов.
+A labeled native file input. Use `accept` to restrict the file types offered by the picker and `multiple` to allow multiple files. The component shows the selected filenames. Read `event.target.files` in the change handler and handle uploads in the application.
 
-Результат — поле выбора с именами файлов. `onChange` получает событие HTML-поля, `event.target.files` содержит `FileList | null`. Передачу на сервер выполняет приложение.
+[Props and types](../../src/FileUpload.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { FileUpload } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <FileUpload label="Выбрать файлы" multiple accept="image/*"
+export const example = <FileUpload label="Select files" multiple accept="image/*"
   onChange={event => console.log(Array.from(event.target.files ?? []))} />
 ```

@@ -1,14 +1,13 @@
 # Divider
 
-`DividerProps` принимает `children?: ReactNode` для подписи.
+A separator that accepts an optional React child as its label.
 
-Результат — разделитель с ролью `separator`. Собственных событий нет.
+[Props and types](../../src/Divider.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Divider } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Divider>или</Divider>
+export const example = <Divider>or</Divider>
 ```

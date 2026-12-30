@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const BrandLockup = createPattern({"name": "BrandLockup", "group": "web", "title": "Знак продукта", "preset": "glyph"})
+export const BrandLockup = createPattern({"name": "BrandLockup", "group": "web", "title": "Product mark", "preset": "glyph"})

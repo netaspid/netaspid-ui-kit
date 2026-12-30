@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ReturnsRelation = createDomainPattern({"name": "ReturnsRelation", "group": "app-returns", "title": "Связанный объект · Обратная логистика", "preset": "relation"})
+export const ReturnsRelation = createDomainPattern({"name": "ReturnsRelation", "group": "app-returns", "title": "Related item · Reverse logistics", "preset": "relation"})

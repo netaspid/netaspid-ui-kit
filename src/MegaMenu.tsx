@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const MegaMenu = createPattern({"name": "MegaMenu", "group": "web", "title": "Мегаменю"})
+export const MegaMenu = createPattern({"name": "MegaMenu", "group": "web", "title": "Megamenu"})

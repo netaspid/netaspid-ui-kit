@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const CurrencyInput = createPattern({"name": "CurrencyInput", "group": "forms", "title": "Денежное поле", "preset": "unit"})
+export const CurrencyInput = createPattern({"name": "CurrencyInput", "group": "forms", "title": "The money field", "preset": "unit"})

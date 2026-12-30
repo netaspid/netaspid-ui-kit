@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const TableStageMap = createDomainPattern({"name": "TableStageMap", "group": "app-table", "title": "Матрица переходов · Ресторан", "preset": "matrix"})
+export const TableStageMap = createDomainPattern({"name": "TableStageMap", "group": "app-table", "title": "Transition matrix · Restaurant", "preset": "matrix"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const GridJournal = createDomainPattern({"name": "GridJournal", "group": "app-grid", "title": "Журнал маршрута · Электросеть", "preset": "log"})
+export const GridJournal = createDomainPattern({"name": "GridJournal", "group": "app-grid", "title": "Route history · The power grid", "preset": "log"})

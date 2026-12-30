@@ -1,14 +1,13 @@
 # Switch
 
-`SwitchProps` требует `label: string` и принимает атрибуты HTML-поля, кроме `type` и `children`. Начальное состояние задаёт `defaultChecked`, управляемое — `checked`.
+A labeled checkbox with the switch role. Use `defaultChecked` for the initial value or `checked` for a controlled switch. Read the new state from `event.target.checked`.
 
-Результат — переключатель с ролью `switch`. `onChange` получает событие HTML-поля, новое состояние доступно в `event.target.checked`.
+[Props and types](../../src/Switch.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Switch } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Switch label="Автосохранение" defaultChecked onChange={event => console.log(event.target.checked)} />
+export const example = <Switch label="Autopreservation" defaultChecked onChange={event => console.log(event.target.checked)} />
 ```

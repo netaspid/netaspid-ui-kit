@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PortSignal = createDomainPattern({"name": "PortSignal", "group": "app-port", "title": "Аналитическая панель · Морская логистика", "preset": "trend"})
+export const PortSignal = createDomainPattern({"name": "PortSignal", "group": "app-port", "title": "Analytics dashboard · Maritime logistics", "preset": "trend"})

@@ -1,14 +1,13 @@
 # Chip
 
-`ChipProps` принимает свойства Button с фиксированным оформлением `secondary`, `selected?: boolean` и `defaultSelected?: boolean` (false).
+A toggle button using the secondary Button style. Use `selected` or `defaultSelected` (false by default). Activation updates `aria-pressed` and calls `onSelectedChange(selected)`. Calling `preventDefault()` in `onClick` cancels the toggle.
 
-Результат — кнопка с `aria-pressed`. После нажатия `onSelectedChange?(selected: boolean)` получает новое состояние. Вызов `event.preventDefault()` в `onClick` отменяет переключение.
+[Props and types](../../src/Chip.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Chip } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Chip onSelectedChange={enabled => console.log(enabled)}>Избранное</Chip>
+export const example = <Chip onSelectedChange={enabled => console.log(enabled)}>Chosen</Chip>
 ```

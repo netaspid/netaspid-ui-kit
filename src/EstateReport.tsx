@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const EstateReport = createDomainPattern({"name": "EstateReport", "group": "app-estate", "title": "Выгрузка полей · Недвижимость", "preset": "report"})
+export const EstateReport = createDomainPattern({"name": "EstateReport", "group": "app-estate", "title": "Field export · Real estate", "preset": "report"})

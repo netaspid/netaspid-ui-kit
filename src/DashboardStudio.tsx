@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const DashboardStudio = createPattern({"name": "DashboardStudio", "group": "scenarios", "title": "Конструктор дашборда"})
+export const DashboardStudio = createPattern({"name": "DashboardStudio", "group": "scenarios", "title": "Dashboard designer"})

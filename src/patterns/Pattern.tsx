@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { useLocale } from '../LocaleProvider'
 import { mountPattern } from './runtime'
 import type { IconName } from '../Icon'
 
@@ -51,6 +52,15 @@ export interface PatternDefinition {
 
 export function createPattern(definition: PatternDefinition) {
   function Pattern({ label, options, profile, initialState, series, rows, promotion, ...callbacks }: PatternProps) {
+    const locale = useLocale()
+    const localization = useRef(locale)
+    const refresh = useRef<(() => void) | null>(null)
+    useLayoutEffect(() => {
+      if (localization.current !== locale) {
+        localization.current = locale
+        refresh.current?.()
+      }
+    }, [locale])
     const host = useRef<HTMLDivElement>(null)
     const events = useRef(callbacks)
     events.current = callbacks
@@ -71,8 +81,15 @@ export function createPattern(definition: PatternDefinition) {
           { label, options, profile, initialState: state, series, rows, promotion },
           events,
           appearance,
+          localization.current,
         )
       let instance = mount()
+      const remount = () => {
+        const state = instance.readState()
+        instance.dispose()
+        instance = mount(state)
+      }
+      refresh.current = remount
       const observer = new MutationObserver(() => {
         const next = {
           style: context?.dataset.style ?? 'enterprise',
@@ -85,10 +102,8 @@ export function createPattern(definition: PatternDefinition) {
           next.density === appearance.density
         )
           return
-        const state = instance.readState()
-        instance.dispose()
         Object.assign(appearance, next)
-        instance = mount(state)
+        remount()
       })
       if (context)
         observer.observe(context, {
@@ -98,11 +113,12 @@ export function createPattern(definition: PatternDefinition) {
       if (density && density !== context)
         observer.observe(density, { attributes: true, attributeFilter: ['data-density'] })
       return () => {
+        refresh.current = null
         observer.disconnect()
         instance.dispose()
       }
     }, [label, options, profile, initialState, series, rows, promotion])
-    return <div ref={host} className="ns-pattern" />
+    return <div ref={host} lang={locale.locale} className="ns-pattern" />
   }
   Pattern.displayName = definition.name
   return Pattern

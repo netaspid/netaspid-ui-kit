@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const ReviewComposer = createPattern({"name": "ReviewComposer", "group": "shop", "title": "Оценка заказа", "preset": "rate"})
+export const ReviewComposer = createPattern({"name": "ReviewComposer", "group": "shop", "title": "Order evaluation", "preset": "rate"})

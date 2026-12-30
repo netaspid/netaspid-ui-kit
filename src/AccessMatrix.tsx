@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const AccessMatrix = createPattern({"name": "AccessMatrix", "group": "scenarios", "title": "Права и наследование"})
+export const AccessMatrix = createPattern({"name": "AccessMatrix", "group": "scenarios", "title": "Rights and inheritance"})

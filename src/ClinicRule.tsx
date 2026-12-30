@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ClinicRule = createDomainPattern({"name": "ClinicRule", "group": "app-clinic", "title": "Условие выборки · Запись в клинику", "preset": "filter"})
+export const ClinicRule = createDomainPattern({"name": "ClinicRule", "group": "app-clinic", "title": "Selection rule · Enrollment in the clinic", "preset": "filter"})

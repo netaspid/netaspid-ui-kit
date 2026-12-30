@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ReturnsSignal = createDomainPattern({"name": "ReturnsSignal", "group": "app-returns", "title": "Аналитическая панель · Обратная логистика", "preset": "trend"})
+export const ReturnsSignal = createDomainPattern({"name": "ReturnsSignal", "group": "app-returns", "title": "Analytics dashboard · Reverse logistics", "preset": "trend"})

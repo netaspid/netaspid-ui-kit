@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const SignInPage = createPattern({"name": "SignInPage", "group": "templates", "title": "Вход в приложение", "preset": "wizard"})
+export const SignInPage = createPattern({"name": "SignInPage", "group": "templates", "title": "Entrance to the annex", "preset": "wizard"})

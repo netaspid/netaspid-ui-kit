@@ -1,15 +1,14 @@
 # SplitButton
 
-`SplitButtonProps` расширяет свойства Button. Обязательны `menuLabel: string`, `items: readonly MenuItem[]` и `onSelect: (value: string) => void`. Пункты имеют те же поля, что в Menu.
+Combines a primary action and a menu trigger. Provide Button props, a menu label, items and `onSelect(value)`. The primary action calls `onClick(event)`, while menu selection reports an item key. Loading disables the menu trigger.
 
-Результат — основная кнопка и кнопка меню. `onClick` получает событие основной кнопки, `onSelect` получает ключ пункта меню. Во время загрузки меню отключено.
+[Props and types](../../src/SplitButton.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { SplitButton } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <SplitButton menuLabel="Формат" items={[{ value: 'csv', label: 'CSV' }]}
-  onClick={() => console.log('pdf')} onSelect={format => console.log(format)}>Скачать PDF</SplitButton>
+export const example = <SplitButton menuLabel="Format" items={[{ value: 'csv', label: 'CSV' }]}
+  onClick={() => console.log('pdf')} onSelect={format => console.log(format)}>Download PDF</SplitButton>
 ```

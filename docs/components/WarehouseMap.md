@@ -1,12 +1,11 @@
 # WarehouseMap
 
-**Адресное хранение**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Address storage** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { WarehouseMap } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <WarehouseMap
@@ -16,16 +15,16 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Начальные поля сценария — `id: number`, `view: number`, `qty: array`, `picked: number`.
+The initial scenario state includes `id: number`, `view: number`, `qty: array`, `picked: number`.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `view:0`, `select:0`, `take`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `view:0`, `select:0`, `take`.

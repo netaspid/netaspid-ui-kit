@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const FieldItemStepper = createDomainPattern({"name": "FieldItemStepper", "group": "app-field", "title": "Количество мест · Выездной сервис", "preset": "special5"})
+export const FieldItemStepper = createDomainPattern({"name": "FieldItemStepper", "group": "app-field", "title": "Number of seats · On-site service", "preset": "special5"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const LicenseStageFacet = createDomainPattern({"name": "LicenseStageFacet", "group": "app-license", "title": "Отбор по этапу · Подписки и лицензии", "preset": "facet"})
+export const LicenseStageFacet = createDomainPattern({"name": "LicenseStageFacet", "group": "app-license", "title": "Stage filter · Subscriptions and licences", "preset": "facet"})

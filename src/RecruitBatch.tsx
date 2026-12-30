@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const RecruitBatch = createDomainPattern({"name": "RecruitBatch", "group": "app-recruit", "title": "Групповая операция · Подбор персонала", "preset": "bulk"})
+export const RecruitBatch = createDomainPattern({"name": "RecruitBatch", "group": "app-recruit", "title": "Batch operation · Staff selection", "preset": "bulk"})

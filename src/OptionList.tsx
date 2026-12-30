@@ -1,3 +1,4 @@
+import { useLocale } from './LocaleProvider'
 import { useId, useState, type KeyboardEvent } from 'react'
 import { SelectOption, type SelectOptionData } from './SelectOption'
 
@@ -10,6 +11,7 @@ export interface OptionListProps {
 }
 
 export function OptionList({ options, label, selected = [], multiple, onSelect }: OptionListProps) {
+  const { translate: t } = useLocale()
   const id = useId()
   const [focus, setFocus] = useState<string>()
   const enabled = options.filter(option => !option.disabled)
@@ -37,7 +39,7 @@ export function OptionList({ options, label, selected = [], multiple, onSelect }
             onSelect(value)
           }} />
       ))}
-      {!options.length && <span role="status">Совпадений нет</span>}
+      {!options.length && <span role="status">{t('No matches')}</span>}
     </div>
   )
 }

@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const Waffle = createPattern({"name": "Waffle", "group": "charts", "title": "Клеточная доля", "preset": "waffle"})
+export const Waffle = createPattern({"name": "Waffle", "group": "charts", "title": "Cellular lobe", "preset": "waffle"})

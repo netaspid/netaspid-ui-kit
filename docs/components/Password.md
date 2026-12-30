@@ -1,14 +1,13 @@
 # Password
 
-`PasswordProps` принимает свойства Input, кроме `type` и `action`. Обязателен `label: string`. По умолчанию пароль скрыт.
+A labeled Input with a visibility toggle. The password starts hidden. Toggling visibility preserves the text. Read `event.target.value` in the input change handler. The component supplies its own input type and action.
 
-Результат — поле с кнопкой показа пароля. `onChange` получает событие HTML-поля с текущим текстом в `event.target.value`. Переключение видимости сохраняет введённый текст.
+[Props and types](../../src/Password.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Password } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Password label="Пароль" name="password" autoComplete="current-password" />
+export const example = <Password label="Password" name="password" autoComplete="current-password" />
 ```

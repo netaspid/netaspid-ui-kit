@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SupportRule = createDomainPattern({"name": "SupportRule", "group": "app-support", "title": "Условие выборки · Поддержка", "preset": "filter"})
+export const SupportRule = createDomainPattern({"name": "SupportRule", "group": "app-support", "title": "Selection rule · Support", "preset": "filter"})

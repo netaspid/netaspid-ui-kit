@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const StudioPair = createDomainPattern({"name": "StudioPair", "group": "app-studio", "title": "Сравнение двух записей · Фотостудии", "preset": "compare"})
+export const StudioPair = createDomainPattern({"name": "StudioPair", "group": "app-studio", "title": "Record comparison · Photo studios", "preset": "compare"})

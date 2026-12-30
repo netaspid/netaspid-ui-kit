@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const DevResourceTimeline = createDomainPattern({"name": "DevResourceTimeline", "group": "app-dev", "title": "Сроки · Разработка ПО", "preset": "special2"})
+export const DevResourceTimeline = createDomainPattern({"name": "DevResourceTimeline", "group": "app-dev", "title": "Deadline · Development of software", "preset": "special2"})

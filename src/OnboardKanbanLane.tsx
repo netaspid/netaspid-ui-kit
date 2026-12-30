@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const OnboardKanbanLane = createDomainPattern({"name": "OnboardKanbanLane", "group": "app-onboard", "title": "Очередь · Адаптация сотрудников", "preset": "special1"})
+export const OnboardKanbanLane = createDomainPattern({"name": "OnboardKanbanLane", "group": "app-onboard", "title": "Queue · Staff adaptation", "preset": "special1"})

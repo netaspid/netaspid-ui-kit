@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ParkingToggleGroup = createDomainPattern({"name": "ParkingToggleGroup", "group": "app-parking", "title": "Каналы · Парковки", "preset": "special4"})
+export const ParkingToggleGroup = createDomainPattern({"name": "ParkingToggleGroup", "group": "app-parking", "title": "Channels · Parking", "preset": "special4"})

@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const MultiFacet = createPattern({"name": "MultiFacet", "group": "patterns", "title": "Группы фильтров"})
+export const MultiFacet = createPattern({"name": "MultiFacet", "group": "patterns", "title": "Filter groups"})

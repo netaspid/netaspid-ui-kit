@@ -1,35 +1,35 @@
 {
   "themes": {
-    "light": "Светлая",
-    "graphite": "Графит",
+    "light": "Light",
+    "graphite": "Graphite",
     "oled": "OLED",
-    "paper": "Бумага"
+    "paper": "Paper"
   },
   "styles": {
     "enterprise": {
       "name": "Enterprise",
-      "desc": "Строгая геометрия для систем управления и мониторинга.",
-      "accent": "Электрический синий"
+      "desc": "Strict geometry for control and monitoring systems.",
+      "accent": "Electric blue"
     },
     "minimal": {
       "name": "Minimal",
-      "desc": "Тонкие линии и монохромная палитра для рабочих инструментов.",
-      "accent": "Монохром"
+      "desc": "Thin lines and monochrome palette for working tools.",
+      "accent": "Monochrome"
     },
     "material": {
       "name": "Material",
-      "desc": "Контрастные роли цвета и выразительные формы для приложений.",
-      "accent": "Фиолетовый"
+      "desc": "Contrast roles of color and expressive forms for applications.",
+      "accent": "Purple"
     },
     "soft": {
       "name": "Soft UI",
-      "desc": "Мягкий свет и объёмные поверхности для дашбордов и кабинетов.",
-      "accent": "Индиго"
+      "desc": "Soft light and volumetric surfaces for dashboards and cabinets.",
+      "accent": "Indigo"
     },
     "premium": {
       "name": "Premium",
-      "desc": "Глубокий индиго и плавные углы для цифровых продуктов.",
-      "accent": "Глубокий индиго"
+      "desc": "Deep indigo and smooth corners for digital products.",
+      "accent": "Deep indigo"
     }
   }
 }

@@ -1,10 +1,9 @@
 # Button
 
-Кнопка для действия или отправки формы. Импортируйте стили один раз в точке входа приложения. Для работы нужны React 19 и TypeScript с поддержкой JSX, если вы используете типы.
+A native button for actions and form submission.
 
 ```tsx
 import { Button, type ButtonProps } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 type SaveButtonProps = {
   saving: boolean
@@ -14,35 +13,29 @@ type SaveButtonProps = {
 export function SaveButton({ saving, onSave }: SaveButtonProps) {
   return (
     <Button loading={saving} onClick={onSave}>
-      Сохранить
+      Save
     </Button>
   )
 }
 ```
 
-## Входные параметры
+## Props
 
-Все свойства необязательны. Компонент принимает стандартные атрибуты HTML-кнопки, включая `name`, `value`, `form`, `className`, `aria-*` и `ref`.
+Button accepts standard button attributes and a ref to the HTMLButtonElement. All props are optional.
 
-| Свойство | Тип | По умолчанию | Поведение |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Видимая подпись. Для кнопки без текста задайте `aria-label`. |
-| `variant` | `ButtonVariant` | `primary` | `primary`, `secondary`, `ghost` или `danger`. |
-| `size` | `ButtonSize` | По плотности | `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` соответствуют высотам 20, 24, 32, 40, 48, 56, 64 пикселя. |
-| `type` | `button` / `submit` / `reset` | `button` | Для отправки формы явно задайте `type="submit"`. |
-| `icon` | `ReactNode` | — | Декоративная иконка. Во время загрузки её заменяет индикатор. |
-| `iconPosition` | `leading` / `trailing` | `leading` | Расположение иконки или индикатора относительно текста. |
-| `loading` | `boolean` | `false` | Сохраняет фокус, устанавливает `aria-busy` и `aria-disabled`, блокирует повторные нажатия. |
-| `disabled` | `boolean` | `false` | Отключает кнопку средствами браузера. При одновременном `loading` приоритет у `disabled`. |
+| Prop | Default | Behavior |
+| --- | --- | --- |
+| `children` | — | Visible label. Provide an accessible name for an icon-only action. |
+| `variant` | `primary` | Also accepts secondary, ghost and danger. |
+| `size` | Inherited from density | 2xs, xs, sm, md, lg, xl and 2xl correspond to heights of 20, 24, 32, 40, 48, 56 and 64 pixels. |
+| `type` | `button` | Use submit to submit a form or reset to reset it. |
+| `icon` | — | Decorative React node, replaced by an indicator while loading. |
+| `iconPosition` | `leading` | Places the icon or loading indicator before or after the text. |
+| `loading` | false | Preserves focus, sets aria-busy and aria-disabled, and suppresses repeat activation. |
+| `disabled` | false | Applies native disabled behavior and takes precedence over loading. |
 
-## Результат и события
+## Events and appearance
 
-- Результат рендеринга — HTML-элемент `button`. Через `ref` доступен `HTMLButtonElement`.
-- `onClick(event)` получает `React.MouseEvent<HTMLButtonElement>` при активации мышью или клавиатурой. При `loading` или `disabled` обработчик пропускается.
-- Состоянием загрузки управляет приложение. Установите `loading` на время операции и сбросьте после её завершения.
+Mouse or keyboard activation calls `onClick(event)` with a React button event. Loading and disabled buttons suppress the callback. The application controls the loading state.
 
-## Оформление
-
-Атрибуты контейнера `data-style` и `data-theme` задают стиль и тему. По умолчанию используется `enterprise` с темой `light`. Доступны стили `enterprise`, `minimal`, `material`, `soft`, `premium` и темы `light`, `graphite`, `oled`, `paper`.
-
-При отсутствии `size` плотность `data-density` выбирает размер `sm` для `compact`, `md` для `regular` и `lg` для `relaxed`.
+Set `data-style` and `data-theme` on a common ancestor. Styles include enterprise (default), minimal, material, soft and premium. Themes include light (default), graphite, oled and paper. When size is omitted, compact, regular and relaxed densities select sm, md and lg respectively.

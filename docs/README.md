@@ -1,92 +1,92 @@
-# Справочник компонентов
+# Component reference
 
-Каждая страница содержит пример TSX, параметры и результат рендеринга. Для интерактивных компонентов описаны обработчики событий.
+Each page includes a TSX example, props, rendered output and applicable event handlers.
 
-[Подключение библиотеки](../README.md)
+[Installation](../README.md)
 
-## Разделы
+## Sections
 
-- [Базовые компоненты и формы](#базовые-компоненты-и-формы) · 39
-- [Навигация](#навигация) · 37
-- [Данные](#данные) · 37
-- [Формы](#формы) · 58
-- [Основные](#основные) · 52
-- [Уведомления](#уведомления) · 30
-- [Графики](#графики) · 75
-- [СХД и сеть](#схд-и-сеть) · 45
-- [Составные](#составные) · 60
-- [Инструменты](#инструменты) · 39
-- [Шаблоны](#шаблоны) · 18
-- [Сценарии](#сценарии) · 79
-- [ОС](#ос) · 30
+- [Controls and form fields](#controls-and-form-fields) · 39
+- [Navigation](#navigation) · 37
+- [Data](#data) · 37
+- [Forms](#forms) · 58
+- [Essentials](#essentials) · 52
+- [Notifications](#notifications) · 30
+- [Charts](#charts) · 75
+- [Storage and networking](#storage-and-networking) · 45
+- [Composite components](#composite-components) · 60
+- [Tools](#tools) · 39
+- [Templates](#templates) · 18
+- [Scenarios](#scenarios) · 79
+- [Operating system](#operating-system) · 30
 - [CRM](#crm) · 30
-- [Мониторинг](#мониторинг) · 30
-- [Сайты](#сайты) · 30
-- [Лендинги](#лендинги) · 30
-- [Умный дом](#умный-дом) · 30
-- [Интернет-магазин](#интернет-магазин) · 30
-- [Композиции Запись в клинику](#композиции-запись-в-клинику) · 30
-- [Композиции Переговорные](#композиции-переговорные) · 30
-- [Композиции Гостиницы](#композиции-гостиницы) · 30
-- [Композиции Автосервис](#композиции-автосервис) · 30
-- [Композиции Салоны и услуги](#композиции-салоны-и-услуги) · 30
-- [Композиции Ресторан](#композиции-ресторан) · 30
-- [Композиции Фотостудии](#композиции-фотостудии) · 30
-- [Композиции Онлайн-обучение](#композиции-онлайн-обучение) · 30
-- [Композиции Спортивные клубы](#композиции-спортивные-клубы) · 30
-- [Композиции Билеты и события](#композиции-билеты-и-события) · 30
-- [Композиции Курьерская доставка](#композиции-курьерская-доставка) · 30
-- [Композиции Грузоперевозки](#композиции-грузоперевозки) · 30
-- [Композиции Железная дорога](#композиции-железная-дорога) · 30
-- [Композиции Управление парком](#композиции-управление-парком) · 30
-- [Композиции Доставка еды](#композиции-доставка-еды) · 30
-- [Композиции Склад и комплектация](#композиции-склад-и-комплектация) · 30
-- [Композиции Обратная логистика](#композиции-обратная-логистика) · 30
-- [Композиции Выездной сервис](#композиции-выездной-сервис) · 30
-- [Композиции Переезды](#композиции-переезды) · 30
-- [Композиции Морская логистика](#композиции-морская-логистика) · 30
-- [Композиции Подбор персонала](#композиции-подбор-персонала) · 30
-- [Композиции Адаптация сотрудников](#композиции-адаптация-сотрудников) · 30
-- [Композиции Недвижимость](#композиции-недвижимость) · 30
-- [Композиции Поддержка](#композиции-поддержка) · 30
-- [Композиции Производство](#композиции-производство) · 30
-- [Композиции Ремонт техники](#композиции-ремонт-техники) · 30
-- [Композиции Типография](#композиции-типография) · 30
-- [Композиции Редакция](#композиции-редакция) · 30
-- [Композиции Разработка ПО](#композиции-разработка-по) · 30
-- [Композиции Городские сервисы](#композиции-городские-сервисы) · 30
-- [Композиции Страхование](#композиции-страхование) · 30
-- [Композиции Договоры](#композиции-договоры) · 30
-- [Композиции Авансовые отчёты](#композиции-авансовые-отчёты) · 30
-- [Композиции Гранты](#композиции-гранты) · 30
-- [Композиции Рекламное агентство](#композиции-рекламное-агентство) · 30
-- [Композиции Переводы](#композиции-переводы) · 30
-- [Композиции Издательство](#композиции-издательство) · 30
-- [Композиции Музейные фонды](#композиции-музейные-фонды) · 30
-- [Композиции Разметка данных](#композиции-разметка-данных) · 30
-- [Композиции Проектирование](#композиции-проектирование) · 30
-- [Композиции Планирование бюджета](#композиции-планирование-бюджета) · 30
-- [Композиции Банковские продукты](#композиции-банковские-продукты) · 30
-- [Композиции Медиапланирование](#композиции-медиапланирование) · 30
-- [Композиции Облачные ресурсы](#композиции-облачные-ресурсы) · 30
-- [Композиции Подписки и лицензии](#композиции-подписки-и-лицензии) · 30
-- [Композиции Закупки](#композиции-закупки) · 30
-- [Композиции Библиотека](#композиции-библиотека) · 30
-- [Композиции Прокат оборудования](#композиции-прокат-оборудования) · 30
-- [Композиции Благотворительность](#композиции-благотворительность) · 30
-- [Композиции Ресурсы команды](#композиции-ресурсы-команды) · 30
-- [Композиции Качество воздуха](#композиции-качество-воздуха) · 30
-- [Композиции Электросеть](#композиции-электросеть) · 30
-- [Композиции Теплицы](#композиции-теплицы) · 30
-- [Композиции Водоснабжение](#композиции-водоснабжение) · 30
-- [Композиции Стриминг](#композиции-стриминг) · 30
-- [Композиции Сборочные системы](#композиции-сборочные-системы) · 30
-- [Композиции Телеком](#композиции-телеком) · 30
-- [Композиции Парковки](#композиции-парковки) · 30
-- [Композиции Солнечная энергия](#композиции-солнечная-энергия) · 30
-- [Композиции Робототехника](#композиции-робототехника) · 30
+- [Monitoring](#monitoring) · 30
+- [Sites](#sites) · 30
+- [Landing pages](#landing-pages) · 30
+- [Smart home](#smart-home) · 30
+- [Online store](#online-store) · 30
+- [Clinic appointments](#clinic-appointments) · 30
+- [Meeting rooms](#meeting-rooms) · 30
+- [Hotels](#hotels) · 30
+- [Auto repair](#auto-repair) · 30
+- [Salon services](#salon-services) · 30
+- [Restaurants](#restaurants) · 30
+- [Photography studios](#photography-studios) · 30
+- [Online learning](#online-learning) · 30
+- [Sports clubs](#sports-clubs) · 30
+- [Ticketing and events](#ticketing-and-events) · 30
+- [Courier delivery](#courier-delivery) · 30
+- [Freight](#freight) · 30
+- [Rail transport](#rail-transport) · 30
+- [Fleet management](#fleet-management) · 30
+- [Meal delivery](#meal-delivery) · 30
+- [Warehousing and fulfillment](#warehousing-and-fulfillment) · 30
+- [Reverse logistics](#reverse-logistics) · 30
+- [Field service](#field-service) · 30
+- [Moving services](#moving-services) · 30
+- [Maritime logistics](#maritime-logistics) · 30
+- [Recruiting](#recruiting) · 30
+- [Employee onboarding](#employee-onboarding) · 30
+- [Real estate](#real-estate) · 30
+- [Customer support](#customer-support) · 30
+- [Manufacturing](#manufacturing) · 30
+- [Equipment repair](#equipment-repair) · 30
+- [Printing](#printing) · 30
+- [Editorial work](#editorial-work) · 30
+- [Software development](#software-development) · 30
+- [Municipal services](#municipal-services) · 30
+- [Insurance](#insurance) · 30
+- [Contracts](#contracts) · 30
+- [Expense reports](#expense-reports) · 30
+- [Grants](#grants) · 30
+- [Advertising agencies](#advertising-agencies) · 30
+- [Translation services](#translation-services) · 30
+- [Publishing](#publishing) · 30
+- [Museum collections](#museum-collections) · 30
+- [Data labeling](#data-labeling) · 30
+- [Design](#design) · 30
+- [Budget planning](#budget-planning) · 30
+- [Banking](#banking) · 30
+- [Media planning](#media-planning) · 30
+- [Cloud resources](#cloud-resources) · 30
+- [Subscriptions and licenses](#subscriptions-and-licenses) · 30
+- [Procurement](#procurement) · 30
+- [Libraries](#libraries) · 30
+- [Equipment rental](#equipment-rental) · 30
+- [Charities](#charities) · 30
+- [Team resources](#team-resources) · 30
+- [Air quality](#air-quality) · 30
+- [Power grids](#power-grids) · 30
+- [Greenhouses](#greenhouses) · 30
+- [Water supply](#water-supply) · 30
+- [Streaming](#streaming) · 30
+- [Build systems](#build-systems) · 30
+- [Telecommunications](#telecommunications) · 30
+- [Parking](#parking) · 30
+- [Solar energy](#solar-energy) · 30
+- [Robotics](#robotics) · 30
 
-## Базовые компоненты и формы
+## Controls and form fields
 
 - [Autocomplete](components/Autocomplete.md)
 - [Avatar](components/Avatar.md)
@@ -128,7 +128,7 @@
 - [Tooltip](components/Tooltip.md)
 - [Validation](components/Validation.md)
 
-## Навигация
+## Navigation
 
 - [AnchorLinks](components/AnchorLinks.md)
 - [AppShell](components/AppShell.md)
@@ -168,7 +168,7 @@
 - [ViewSwitcher](components/ViewSwitcher.md)
 - [WizardRail](components/WizardRail.md)
 
-## Данные
+## Data
 
 - [AuditTrail](components/AuditTrail.md)
 - [BulkActions](components/BulkActions.md)
@@ -208,7 +208,7 @@
 - [TreeGrid](components/TreeGrid.md)
 - [VirtualTable](components/VirtualTable.md)
 
-## Формы
+## Forms
 
 - [AddressInput](components/AddressInput.md)
 - [CalendarGrid](components/CalendarGrid.md)
@@ -269,7 +269,7 @@
 - [WeekdayPicker](components/WeekdayPicker.md)
 - [YearPicker](components/YearPicker.md)
 
-## Основные
+## Essentials
 
 - [ActionRail](components/ActionRail.md)
 - [ActionTile](components/ActionTile.md)
@@ -324,7 +324,7 @@
 - [UnitMark](components/UnitMark.md)
 - [VisuallyHidden](components/VisuallyHidden.md)
 
-## Уведомления
+## Notifications
 
 - [AccessDenied](components/AccessDenied.md)
 - [ActionSheet](components/ActionSheet.md)
@@ -357,7 +357,7 @@
 - [UnsavedChanges](components/UnsavedChanges.md)
 - [UploadProgress](components/UploadProgress.md)
 
-## Графики
+## Charts
 
 - [Annotations](components/Annotations.md)
 - [Area](components/Area.md)
@@ -435,7 +435,7 @@
 - [Waterfall](components/Waterfall.md)
 - [WinLoss](components/WinLoss.md)
 
-## СХД и сеть
+## Storage and networking
 
 - [BackupWindow](components/BackupWindow.md)
 - [BatteryRuntime](components/BatteryRuntime.md)
@@ -483,7 +483,7 @@
 - [VlanPicker](components/VlanPicker.md)
 - [Volume](components/Volume.md)
 
-## Составные
+## Composite components
 
 - [ActivityFeed](components/ActivityFeed.md)
 - [ApprovalCard](components/ApprovalCard.md)
@@ -546,7 +546,7 @@
 - [Waitlist](components/Waitlist.md)
 - [WorkloadGauge](components/WorkloadGauge.md)
 
-## Инструменты
+## Tools
 
 - [CodeEditor](components/CodeEditor.md)
 - [CommentPin](components/CommentPin.md)
@@ -588,7 +588,7 @@
 - [WorkspaceSwitcher](components/WorkspaceSwitcher.md)
 - [ZoomControl](components/ZoomControl.md)
 
-## Шаблоны
+## Templates
 
 - [Account](components/Account.md)
 - [AdminConsole](components/AdminConsole.md)
@@ -609,7 +609,7 @@
 - [TeamDashboard](components/TeamDashboard.md)
 - [WelcomePage](components/WelcomePage.md)
 
-## Сценарии
+## Scenarios
 
 - [AccessMatrix](components/AccessMatrix.md)
 - [AccountScene](components/AccountScene.md)
@@ -691,7 +691,7 @@
 - [WorkshopScene](components/WorkshopScene.md)
 - [WorkspaceStudio](components/WorkspaceStudio.md)
 
-## ОС
+## Operating system
 
 - [AppLauncher](components/AppLauncher.md)
 - [AppPermissions](components/AppPermissions.md)
@@ -757,7 +757,7 @@
 - [TerritoryMap](components/TerritoryMap.md)
 - [TouchpointLog](components/TouchpointLog.md)
 
-## Мониторинг
+## Monitoring
 
 - [AlertInbox](components/AlertInbox.md)
 - [AlertRouting](components/AlertRouting.md)
@@ -790,7 +790,7 @@
 - [UptimeTarget](components/UptimeTarget.md)
 - [WatchList](components/WatchList.md)
 
-## Сайты
+## Sites
 
 - [ArticleCard](components/ArticleCard.md)
 - [ArticleCover](components/ArticleCover.md)
@@ -823,7 +823,7 @@
 - [TopicChips](components/TopicChips.md)
 - [VideoPoster](components/VideoPoster.md)
 
-## Лендинги
+## Landing pages
 
 - [AudienceTabs](components/AudienceTabs.md)
 - [BeforeAfter](components/BeforeAfter.md)
@@ -856,7 +856,7 @@
 - [TrustMarkers](components/TrustMarkers.md)
 - [ValueProps](components/ValueProps.md)
 
-## Умный дом
+## Smart home
 
 - [AirQuality](components/AirQuality.md)
 - [AutomationChain](components/AutomationChain.md)
@@ -889,7 +889,7 @@
 - [WaterUsage](components/WaterUsage.md)
 - [WhiteBalance](components/WhiteBalance.md)
 
-## Интернет-магазин
+## Online store
 
 - [AddToBasket](components/AddToBasket.md)
 - [BundleBuilder](components/BundleBuilder.md)
@@ -922,7 +922,7 @@
 - [VariantPicker](components/VariantPicker.md)
 - [WishlistButton](components/WishlistButton.md)
 
-## Композиции Запись в клинику
+## Clinic appointments
 
 - [ClinicBatch](components/ClinicBatch.md)
 - [ClinicBooking](components/ClinicBooking.md)
@@ -955,7 +955,7 @@
 - [ClinicValueField](components/ClinicValueField.md)
 - [ClinicWeekdayPicker](components/ClinicWeekdayPicker.md)
 
-## Композиции Переговорные
+## Meeting rooms
 
 - [MeetBatch](components/MeetBatch.md)
 - [MeetBooking](components/MeetBooking.md)
@@ -988,7 +988,7 @@
 - [MeetValueField](components/MeetValueField.md)
 - [MeetWeekdayPicker](components/MeetWeekdayPicker.md)
 
-## Композиции Гостиницы
+## Hotels
 
 - [HotelBatch](components/HotelBatch.md)
 - [HotelBooking](components/HotelBooking.md)
@@ -1021,7 +1021,7 @@
 - [HotelValueField](components/HotelValueField.md)
 - [HotelWeekdayPicker](components/HotelWeekdayPicker.md)
 
-## Композиции Автосервис
+## Auto repair
 
 - [GarageBatch](components/GarageBatch.md)
 - [GarageBooking](components/GarageBooking.md)
@@ -1054,7 +1054,7 @@
 - [GarageValueField](components/GarageValueField.md)
 - [GarageWeekdayPicker](components/GarageWeekdayPicker.md)
 
-## Композиции Салоны и услуги
+## Salon services
 
 - [SalonBatch](components/SalonBatch.md)
 - [SalonBooking](components/SalonBooking.md)
@@ -1087,7 +1087,7 @@
 - [SalonValueField](components/SalonValueField.md)
 - [SalonWeekdayPicker](components/SalonWeekdayPicker.md)
 
-## Композиции Ресторан
+## Restaurants
 
 - [TableBatch](components/TableBatch.md)
 - [TableBooking](components/TableBooking.md)
@@ -1120,7 +1120,7 @@
 - [TableValueField](components/TableValueField.md)
 - [TableWeekdayPicker](components/TableWeekdayPicker.md)
 
-## Композиции Фотостудии
+## Photography studios
 
 - [StudioBatch](components/StudioBatch.md)
 - [StudioBooking](components/StudioBooking.md)
@@ -1153,7 +1153,7 @@
 - [StudioValueField](components/StudioValueField.md)
 - [StudioWeekdayPicker](components/StudioWeekdayPicker.md)
 
-## Композиции Онлайн-обучение
+## Online learning
 
 - [CourseBatch](components/CourseBatch.md)
 - [CourseBooking](components/CourseBooking.md)
@@ -1186,7 +1186,7 @@
 - [CourseValueField](components/CourseValueField.md)
 - [CourseWeekdayPicker](components/CourseWeekdayPicker.md)
 
-## Композиции Спортивные клубы
+## Sports clubs
 
 - [SportBatch](components/SportBatch.md)
 - [SportBooking](components/SportBooking.md)
@@ -1219,7 +1219,7 @@
 - [SportValueField](components/SportValueField.md)
 - [SportWeekdayPicker](components/SportWeekdayPicker.md)
 
-## Композиции Билеты и события
+## Ticketing and events
 
 - [VenueBatch](components/VenueBatch.md)
 - [VenueBooking](components/VenueBooking.md)
@@ -1252,7 +1252,7 @@
 - [VenueValueField](components/VenueValueField.md)
 - [VenueWeekdayPicker](components/VenueWeekdayPicker.md)
 
-## Композиции Курьерская доставка
+## Courier delivery
 
 - [CourierBatch](components/CourierBatch.md)
 - [CourierBooking](components/CourierBooking.md)
@@ -1285,7 +1285,7 @@
 - [CourierTransfer](components/CourierTransfer.md)
 - [CourierValueField](components/CourierValueField.md)
 
-## Композиции Грузоперевозки
+## Freight
 
 - [CargoBatch](components/CargoBatch.md)
 - [CargoBooking](components/CargoBooking.md)
@@ -1318,7 +1318,7 @@
 - [CargoTransfer](components/CargoTransfer.md)
 - [CargoValueField](components/CargoValueField.md)
 
-## Композиции Железная дорога
+## Rail transport
 
 - [RailBatch](components/RailBatch.md)
 - [RailBooking](components/RailBooking.md)
@@ -1351,7 +1351,7 @@
 - [RailTransfer](components/RailTransfer.md)
 - [RailValueField](components/RailValueField.md)
 
-## Композиции Управление парком
+## Fleet management
 
 - [FleetBatch](components/FleetBatch.md)
 - [FleetBooking](components/FleetBooking.md)
@@ -1384,7 +1384,7 @@
 - [FleetTransfer](components/FleetTransfer.md)
 - [FleetValueField](components/FleetValueField.md)
 
-## Композиции Доставка еды
+## Meal delivery
 
 - [MealBatch](components/MealBatch.md)
 - [MealBooking](components/MealBooking.md)
@@ -1417,7 +1417,7 @@
 - [MealTransfer](components/MealTransfer.md)
 - [MealValueField](components/MealValueField.md)
 
-## Композиции Склад и комплектация
+## Warehousing and fulfillment
 
 - [FulfillBatch](components/FulfillBatch.md)
 - [FulfillBooking](components/FulfillBooking.md)
@@ -1450,7 +1450,7 @@
 - [FulfillTransfer](components/FulfillTransfer.md)
 - [FulfillValueField](components/FulfillValueField.md)
 
-## Композиции Обратная логистика
+## Reverse logistics
 
 - [ReturnsBatch](components/ReturnsBatch.md)
 - [ReturnsBooking](components/ReturnsBooking.md)
@@ -1483,7 +1483,7 @@
 - [ReturnsTransfer](components/ReturnsTransfer.md)
 - [ReturnsValueField](components/ReturnsValueField.md)
 
-## Композиции Выездной сервис
+## Field service
 
 - [FieldBatch](components/FieldBatch.md)
 - [FieldBooking](components/FieldBooking.md)
@@ -1516,7 +1516,7 @@
 - [FieldTransfer](components/FieldTransfer.md)
 - [FieldValueField](components/FieldValueField.md)
 
-## Композиции Переезды
+## Moving services
 
 - [MoveBatch](components/MoveBatch.md)
 - [MoveBooking](components/MoveBooking.md)
@@ -1549,7 +1549,7 @@
 - [MoveTransfer](components/MoveTransfer.md)
 - [MoveValueField](components/MoveValueField.md)
 
-## Композиции Морская логистика
+## Maritime logistics
 
 - [PortBatch](components/PortBatch.md)
 - [PortBooking](components/PortBooking.md)
@@ -1582,7 +1582,7 @@
 - [PortTransfer](components/PortTransfer.md)
 - [PortValueField](components/PortValueField.md)
 
-## Композиции Подбор персонала
+## Recruiting
 
 - [RecruitAvatarGroup](components/RecruitAvatarGroup.md)
 - [RecruitBatch](components/RecruitBatch.md)
@@ -1615,7 +1615,7 @@
 - [RecruitTransfer](components/RecruitTransfer.md)
 - [RecruitValueField](components/RecruitValueField.md)
 
-## Композиции Адаптация сотрудников
+## Employee onboarding
 
 - [OnboardAvatarGroup](components/OnboardAvatarGroup.md)
 - [OnboardBatch](components/OnboardBatch.md)
@@ -1648,7 +1648,7 @@
 - [OnboardTransfer](components/OnboardTransfer.md)
 - [OnboardValueField](components/OnboardValueField.md)
 
-## Композиции Недвижимость
+## Real estate
 
 - [EstateAvatarGroup](components/EstateAvatarGroup.md)
 - [EstateBatch](components/EstateBatch.md)
@@ -1681,7 +1681,7 @@
 - [EstateTransfer](components/EstateTransfer.md)
 - [EstateValueField](components/EstateValueField.md)
 
-## Композиции Поддержка
+## Customer support
 
 - [SupportAvatarGroup](components/SupportAvatarGroup.md)
 - [SupportBatch](components/SupportBatch.md)
@@ -1714,7 +1714,7 @@
 - [SupportTransfer](components/SupportTransfer.md)
 - [SupportValueField](components/SupportValueField.md)
 
-## Композиции Производство
+## Manufacturing
 
 - [WorkshopAvatarGroup](components/WorkshopAvatarGroup.md)
 - [WorkshopBatch](components/WorkshopBatch.md)
@@ -1747,7 +1747,7 @@
 - [WorkshopTransfer](components/WorkshopTransfer.md)
 - [WorkshopValueField](components/WorkshopValueField.md)
 
-## Композиции Ремонт техники
+## Equipment repair
 
 - [RepairAvatarGroup](components/RepairAvatarGroup.md)
 - [RepairBatch](components/RepairBatch.md)
@@ -1780,7 +1780,7 @@
 - [RepairTransfer](components/RepairTransfer.md)
 - [RepairValueField](components/RepairValueField.md)
 
-## Композиции Типография
+## Printing
 
 - [PrintAvatarGroup](components/PrintAvatarGroup.md)
 - [PrintBatch](components/PrintBatch.md)
@@ -1813,7 +1813,7 @@
 - [PrintTransfer](components/PrintTransfer.md)
 - [PrintValueField](components/PrintValueField.md)
 
-## Композиции Редакция
+## Editorial work
 
 - [ContentAvatarGroup](components/ContentAvatarGroup.md)
 - [ContentBatch](components/ContentBatch.md)
@@ -1846,7 +1846,7 @@
 - [ContentTransfer](components/ContentTransfer.md)
 - [ContentValueField](components/ContentValueField.md)
 
-## Композиции Разработка ПО
+## Software development
 
 - [DevAvatarGroup](components/DevAvatarGroup.md)
 - [DevBatch](components/DevBatch.md)
@@ -1879,7 +1879,7 @@
 - [DevTransfer](components/DevTransfer.md)
 - [DevValueField](components/DevValueField.md)
 
-## Композиции Городские сервисы
+## Municipal services
 
 - [MunicipalAvatarGroup](components/MunicipalAvatarGroup.md)
 - [MunicipalBatch](components/MunicipalBatch.md)
@@ -1912,7 +1912,7 @@
 - [MunicipalTransfer](components/MunicipalTransfer.md)
 - [MunicipalValueField](components/MunicipalValueField.md)
 
-## Композиции Страхование
+## Insurance
 
 - [PolicyBatch](components/PolicyBatch.md)
 - [PolicyBooking](components/PolicyBooking.md)
@@ -1945,7 +1945,7 @@
 - [PolicyTriStateCheckbox](components/PolicyTriStateCheckbox.md)
 - [PolicyValueField](components/PolicyValueField.md)
 
-## Композиции Договоры
+## Contracts
 
 - [ContractBatch](components/ContractBatch.md)
 - [ContractBooking](components/ContractBooking.md)
@@ -1978,7 +1978,7 @@
 - [ContractTriStateCheckbox](components/ContractTriStateCheckbox.md)
 - [ContractValueField](components/ContractValueField.md)
 
-## Композиции Авансовые отчёты
+## Expense reports
 
 - [ExpenseBatch](components/ExpenseBatch.md)
 - [ExpenseBooking](components/ExpenseBooking.md)
@@ -2011,7 +2011,7 @@
 - [ExpenseTriStateCheckbox](components/ExpenseTriStateCheckbox.md)
 - [ExpenseValueField](components/ExpenseValueField.md)
 
-## Композиции Гранты
+## Grants
 
 - [GrantBatch](components/GrantBatch.md)
 - [GrantBooking](components/GrantBooking.md)
@@ -2044,7 +2044,7 @@
 - [GrantTriStateCheckbox](components/GrantTriStateCheckbox.md)
 - [GrantValueField](components/GrantValueField.md)
 
-## Композиции Рекламное агентство
+## Advertising agencies
 
 - [PitchBatch](components/PitchBatch.md)
 - [PitchBooking](components/PitchBooking.md)
@@ -2077,7 +2077,7 @@
 - [PitchTriStateCheckbox](components/PitchTriStateCheckbox.md)
 - [PitchValueField](components/PitchValueField.md)
 
-## Композиции Переводы
+## Translation services
 
 - [LocaleBatch](components/LocaleBatch.md)
 - [LocaleBooking](components/LocaleBooking.md)
@@ -2110,7 +2110,7 @@
 - [LocaleTriStateCheckbox](components/LocaleTriStateCheckbox.md)
 - [LocaleValueField](components/LocaleValueField.md)
 
-## Композиции Издательство
+## Publishing
 
 - [AuthorBatch](components/AuthorBatch.md)
 - [AuthorBooking](components/AuthorBooking.md)
@@ -2143,7 +2143,7 @@
 - [AuthorTriStateCheckbox](components/AuthorTriStateCheckbox.md)
 - [AuthorValueField](components/AuthorValueField.md)
 
-## Композиции Музейные фонды
+## Museum collections
 
 - [MuseumBatch](components/MuseumBatch.md)
 - [MuseumBooking](components/MuseumBooking.md)
@@ -2176,7 +2176,7 @@
 - [MuseumTriStateCheckbox](components/MuseumTriStateCheckbox.md)
 - [MuseumValueField](components/MuseumValueField.md)
 
-## Композиции Разметка данных
+## Data labeling
 
 - [DatasetBatch](components/DatasetBatch.md)
 - [DatasetBooking](components/DatasetBooking.md)
@@ -2209,7 +2209,7 @@
 - [DatasetTriStateCheckbox](components/DatasetTriStateCheckbox.md)
 - [DatasetValueField](components/DatasetValueField.md)
 
-## Композиции Проектирование
+## Design
 
 - [DesignBatch](components/DesignBatch.md)
 - [DesignBooking](components/DesignBooking.md)
@@ -2242,7 +2242,7 @@
 - [DesignTriStateCheckbox](components/DesignTriStateCheckbox.md)
 - [DesignValueField](components/DesignValueField.md)
 
-## Композиции Планирование бюджета
+## Budget planning
 
 - [BudgetBatch](components/BudgetBatch.md)
 - [BudgetBooking](components/BudgetBooking.md)
@@ -2275,7 +2275,7 @@
 - [BudgetTransfer](components/BudgetTransfer.md)
 - [BudgetValueField](components/BudgetValueField.md)
 
-## Композиции Банковские продукты
+## Banking
 
 - [AccountBatch](components/AccountBatch.md)
 - [AccountBooking](components/AccountBooking.md)
@@ -2308,7 +2308,7 @@
 - [AccountTransfer](components/AccountTransfer.md)
 - [AccountValueField](components/AccountValueField.md)
 
-## Композиции Медиапланирование
+## Media planning
 
 - [MediaBatch](components/MediaBatch.md)
 - [MediaBooking](components/MediaBooking.md)
@@ -2341,7 +2341,7 @@
 - [MediaTransfer](components/MediaTransfer.md)
 - [MediaValueField](components/MediaValueField.md)
 
-## Композиции Облачные ресурсы
+## Cloud resources
 
 - [CloudBatch](components/CloudBatch.md)
 - [CloudBooking](components/CloudBooking.md)
@@ -2374,7 +2374,7 @@
 - [CloudTransfer](components/CloudTransfer.md)
 - [CloudValueField](components/CloudValueField.md)
 
-## Композиции Подписки и лицензии
+## Subscriptions and licenses
 
 - [LicenseBatch](components/LicenseBatch.md)
 - [LicenseBooking](components/LicenseBooking.md)
@@ -2407,7 +2407,7 @@
 - [LicenseTransfer](components/LicenseTransfer.md)
 - [LicenseValueField](components/LicenseValueField.md)
 
-## Композиции Закупки
+## Procurement
 
 - [SupplyBatch](components/SupplyBatch.md)
 - [SupplyBooking](components/SupplyBooking.md)
@@ -2440,7 +2440,7 @@
 - [SupplyTransfer](components/SupplyTransfer.md)
 - [SupplyValueField](components/SupplyValueField.md)
 
-## Композиции Библиотека
+## Libraries
 
 - [LibraryBatch](components/LibraryBatch.md)
 - [LibraryBooking](components/LibraryBooking.md)
@@ -2473,7 +2473,7 @@
 - [LibraryTransfer](components/LibraryTransfer.md)
 - [LibraryValueField](components/LibraryValueField.md)
 
-## Композиции Прокат оборудования
+## Equipment rental
 
 - [RentalBatch](components/RentalBatch.md)
 - [RentalBooking](components/RentalBooking.md)
@@ -2506,7 +2506,7 @@
 - [RentalTransfer](components/RentalTransfer.md)
 - [RentalValueField](components/RentalValueField.md)
 
-## Композиции Благотворительность
+## Charities
 
 - [FundBatch](components/FundBatch.md)
 - [FundBooking](components/FundBooking.md)
@@ -2539,7 +2539,7 @@
 - [FundTransfer](components/FundTransfer.md)
 - [FundValueField](components/FundValueField.md)
 
-## Композиции Ресурсы команды
+## Team resources
 
 - [SprintBatch](components/SprintBatch.md)
 - [SprintBooking](components/SprintBooking.md)
@@ -2572,7 +2572,7 @@
 - [SprintTransfer](components/SprintTransfer.md)
 - [SprintValueField](components/SprintValueField.md)
 
-## Композиции Качество воздуха
+## Air quality
 
 - [AirAnomalyMap](components/AirAnomalyMap.md)
 - [AirBatch](components/AirBatch.md)
@@ -2605,7 +2605,7 @@
 - [AirTransfer](components/AirTransfer.md)
 - [AirValueField](components/AirValueField.md)
 
-## Композиции Электросеть
+## Power grids
 
 - [GridAnomalyMap](components/GridAnomalyMap.md)
 - [GridBatch](components/GridBatch.md)
@@ -2638,7 +2638,7 @@
 - [GridTransfer](components/GridTransfer.md)
 - [GridValueField](components/GridValueField.md)
 
-## Композиции Теплицы
+## Greenhouses
 
 - [AgroAnomalyMap](components/AgroAnomalyMap.md)
 - [AgroBatch](components/AgroBatch.md)
@@ -2671,7 +2671,7 @@
 - [AgroTransfer](components/AgroTransfer.md)
 - [AgroValueField](components/AgroValueField.md)
 
-## Композиции Водоснабжение
+## Water supply
 
 - [WaterAnomalyMap](components/WaterAnomalyMap.md)
 - [WaterBatch](components/WaterBatch.md)
@@ -2704,7 +2704,7 @@
 - [WaterTransfer](components/WaterTransfer.md)
 - [WaterValueField](components/WaterValueField.md)
 
-## Композиции Стриминг
+## Streaming
 
 - [StreamAnomalyMap](components/StreamAnomalyMap.md)
 - [StreamBatch](components/StreamBatch.md)
@@ -2737,7 +2737,7 @@
 - [StreamTransfer](components/StreamTransfer.md)
 - [StreamValueField](components/StreamValueField.md)
 
-## Композиции Сборочные системы
+## Build systems
 
 - [BuildAnomalyMap](components/BuildAnomalyMap.md)
 - [BuildBatch](components/BuildBatch.md)
@@ -2770,7 +2770,7 @@
 - [BuildTransfer](components/BuildTransfer.md)
 - [BuildValueField](components/BuildValueField.md)
 
-## Композиции Телеком
+## Telecommunications
 
 - [TowerAnomalyMap](components/TowerAnomalyMap.md)
 - [TowerBatch](components/TowerBatch.md)
@@ -2803,7 +2803,7 @@
 - [TowerTransfer](components/TowerTransfer.md)
 - [TowerValueField](components/TowerValueField.md)
 
-## Композиции Парковки
+## Parking
 
 - [ParkingAnomalyMap](components/ParkingAnomalyMap.md)
 - [ParkingBatch](components/ParkingBatch.md)
@@ -2836,7 +2836,7 @@
 - [ParkingTransfer](components/ParkingTransfer.md)
 - [ParkingValueField](components/ParkingValueField.md)
 
-## Композиции Солнечная энергия
+## Solar energy
 
 - [SolarAnomalyMap](components/SolarAnomalyMap.md)
 - [SolarBatch](components/SolarBatch.md)
@@ -2869,7 +2869,7 @@
 - [SolarTransfer](components/SolarTransfer.md)
 - [SolarValueField](components/SolarValueField.md)
 
-## Композиции Робототехника
+## Robotics
 
 - [RobotAnomalyMap](components/RobotAnomalyMap.md)
 - [RobotBatch](components/RobotBatch.md)

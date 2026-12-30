@@ -1,14 +1,13 @@
 # TimePicker
 
-`TimePickerProps` принимает свойства Input, кроме `type`. Обязателен `label: string`. Используйте `HH:mm` или `HH:mm:ss` для значений времени. `step` задаётся в секундах.
+A labeled native time input with Input props. Use `HH:mm` or `HH:mm:ss` for time values and seconds for step. Read the time or an empty string from `event.target.value`.
 
-Результат — нативное поле времени. `onChange` получает событие HTML-поля, `event.target.value` содержит время или пустую строку.
+[Props and types](../../src/TimePicker.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { TimePicker } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <TimePicker label="Время" defaultValue="09:30" onChange={event => console.log(event.target.value)} />
+export const example = <TimePicker label="Time" defaultValue="09:30" onChange={event => console.log(event.target.value)} />
 ```

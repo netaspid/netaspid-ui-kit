@@ -1,22 +1,21 @@
 # RatingBreakdown
 
-**Рейтинг и отзывы**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Ratings and reviews** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { RatingBreakdown } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = <RatingBreakdown />
 ```
 
-## Входные параметры
+## Props
 
-Можно передать обработчики событий.
+Use the optional handlers to respond to interactions.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Состояние интерфейса хранится в DOM. `onChange` возвращает пустой объект по умолчанию, даже если на экране изменилось значение.
+This component stores its state in the DOM. By default, `onChange` returns an empty object even when the displayed value changes.

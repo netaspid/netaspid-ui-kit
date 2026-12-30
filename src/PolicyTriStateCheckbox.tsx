@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PolicyTriStateCheckbox = createDomainPattern({"name": "PolicyTriStateCheckbox", "group": "app-policy", "title": "Проверка · Страхование", "preset": "special1"})
+export const PolicyTriStateCheckbox = createDomainPattern({"name": "PolicyTriStateCheckbox", "group": "app-policy", "title": "Review · Insurance", "preset": "special1"})

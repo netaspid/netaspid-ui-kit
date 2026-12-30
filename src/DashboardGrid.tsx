@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const DashboardGrid = createPattern({"name": "DashboardGrid", "group": "advanced", "title": "Конструктор панелей"})
+export const DashboardGrid = createPattern({"name": "DashboardGrid", "group": "advanced", "title": "Panel designer"})

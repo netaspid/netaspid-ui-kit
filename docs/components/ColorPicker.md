@@ -1,14 +1,13 @@
 # ColorPicker
 
-`ColorPickerProps` требует `label: string`. Доступны `value?: string`, `defaultValue?: string` (#145BFA) и атрибуты HTML-поля, кроме `type`. Используйте формат `#RRGGBB`.
+Supply a label and a color in `#RRGGBB` format using `value` or `defaultValue`. The default is `#145BFA`. The native color input displays the uppercase code. Read the selected color from `event.target.value` in the change handler.
 
-Результат — поле цвета с кодом в верхнем регистре. `onChange` получает событие HTML-поля, `event.target.value` содержит код цвета.
+[Props and types](../../src/ColorPicker.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { ColorPicker } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <ColorPicker label="Акцент" defaultValue="#145BFA" onChange={event => console.log(event.target.value)} />
+export const example = <ColorPicker label="Accent" defaultValue="#145BFA" onChange={event => console.log(event.target.value)} />
 ```

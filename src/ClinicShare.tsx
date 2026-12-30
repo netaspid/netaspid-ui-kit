@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ClinicShare = createDomainPattern({"name": "ClinicShare", "group": "app-clinic", "title": "Структура показателя · Запись в клинику", "preset": "split"})
+export const ClinicShare = createDomainPattern({"name": "ClinicShare", "group": "app-clinic", "title": "Metric breakdown · Enrollment in the clinic", "preset": "split"})

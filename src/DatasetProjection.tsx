@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const DatasetProjection = createDomainPattern({"name": "DatasetProjection", "group": "app-dataset", "title": "Расчёт на период · Разметка данных", "preset": "forecast"})
+export const DatasetProjection = createDomainPattern({"name": "DatasetProjection", "group": "app-dataset", "title": "Period forecast · Data markup", "preset": "forecast"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const RailBooking = createDomainPattern({"name": "RailBooking", "group": "app-rail", "title": "Отложенная операция · Железная дорога", "preset": "plan"})
+export const RailBooking = createDomainPattern({"name": "RailBooking", "group": "app-rail", "title": "Scheduled action · The railway", "preset": "plan"})

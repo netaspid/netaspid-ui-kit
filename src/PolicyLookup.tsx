@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PolicyLookup = createDomainPattern({"name": "PolicyLookup", "group": "app-policy", "title": "Поиск объекта · Страхование", "preset": "finder"})
+export const PolicyLookup = createDomainPattern({"name": "PolicyLookup", "group": "app-policy", "title": "Item lookup · Insurance", "preset": "finder"})

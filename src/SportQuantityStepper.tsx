@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SportQuantityStepper = createDomainPattern({"name": "SportQuantityStepper", "group": "app-sport", "title": "Места · Спортивные клубы", "preset": "special5"})
+export const SportQuantityStepper = createDomainPattern({"name": "SportQuantityStepper", "group": "app-sport", "title": "Places · Sports clubs", "preset": "special5"})

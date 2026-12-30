@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const RatioBox = createPattern({"name": "RatioBox", "group": "basic", "title": "Контейнер пропорций", "preset": "aspect"})
+export const RatioBox = createPattern({"name": "RatioBox", "group": "basic", "title": "Container of proportions", "preset": "aspect"})

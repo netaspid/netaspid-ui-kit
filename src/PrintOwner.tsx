@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const PrintOwner = createDomainPattern({"name": "PrintOwner", "group": "app-print", "title": "Назначение исполнителя · Типография", "preset": "assign"})
+export const PrintOwner = createDomainPattern({"name": "PrintOwner", "group": "app-print", "title": "Assignee selection · Printing", "preset": "assign"})

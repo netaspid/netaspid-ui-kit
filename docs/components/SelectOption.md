@@ -1,16 +1,15 @@
 # SelectOption
 
-`SelectOptionProps` требует `value: string` и `label: string`. Дополнительно доступны `description?: string`, `icon?: IconName`, `disabled?: boolean`, `selected?: boolean`, `active?: boolean` и `id?: string`.
+Supply a value and label, with an optional description, icon, ID and disabled state. The selected flag controls the selection mark and the active flag controls tab focus. Choosing an enabled option calls `onSelect(value)`.
 
-Результат — вариант с ролью `option`. `selected` задаёт отметку выбора, `active` управляет доступностью через Tab. `onSelect?(value: string)` получает ключ при выборе.
+[Props and types](../../src/SelectOption.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { SelectOption } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <div role="listbox" aria-label="Период">
-  <SelectOption value="day" label="День" onSelect={value => console.log(value)} />
+export const example = <div role="listbox" aria-label="Period">
+  <SelectOption value="day" label="Day" onSelect={value => console.log(value)} />
 </div>
 ```

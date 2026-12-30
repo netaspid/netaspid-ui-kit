@@ -1,14 +1,13 @@
 # Input
 
-`InputProps` требует `label: string`. Поддерживает атрибуты HTML-поля, кроме `size` и `children`, а также `hint`, `error`, `icon`, `action` типа `ReactNode`. Без `id` создаётся уникальный идентификатор.
+A labeled text input with optional hint, error, leading icon and action. An error takes precedence over the hint. A missing ID is generated automatically. Standard input attributes are supported except size and children. Read the entered text from `event.target.value`.
 
-Результат — поле с подписью, иконкой и действием. Ошибка заменяет подсказку. `onChange` получает `React.ChangeEvent<HTMLInputElement>`. Читайте введённый текст в `event.target.value`.
+[Props and types](../../src/Input.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Input } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Input label="Пул" hint="Укажите имя" onChange={event => console.log(event.target.value)} />
+export const example = <Input label="Pool" hint="Give me a name" onChange={event => console.log(event.target.value)} />
 ```

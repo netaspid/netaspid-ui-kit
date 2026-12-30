@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const LibraryValueField = createDomainPattern({"name": "LibraryValueField", "group": "app-library", "title": "Отклонение от базы · Библиотека", "preset": "unit"})
+export const LibraryValueField = createDomainPattern({"name": "LibraryValueField", "group": "app-library", "title": "Baseline deviation · Library", "preset": "unit"})

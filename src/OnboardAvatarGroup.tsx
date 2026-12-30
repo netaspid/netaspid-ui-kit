@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const OnboardAvatarGroup = createDomainPattern({"name": "OnboardAvatarGroup", "group": "app-onboard", "title": "Команда · Адаптация сотрудников", "preset": "special4"})
+export const OnboardAvatarGroup = createDomainPattern({"name": "OnboardAvatarGroup", "group": "app-onboard", "title": "Team · Staff adaptation", "preset": "special4"})

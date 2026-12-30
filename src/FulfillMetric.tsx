@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const FulfillMetric = createDomainPattern({"name": "FulfillMetric", "group": "app-fulfill", "title": "Индикатор за период · Склад и комплектация", "preset": "metric"})
+export const FulfillMetric = createDomainPattern({"name": "FulfillMetric", "group": "app-fulfill", "title": "Period indicator · Warehouse and equipment", "preset": "metric"})

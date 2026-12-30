@@ -1,15 +1,14 @@
 # DatePicker
 
-`DatePickerProps` принимает свойства Input, кроме `type`. Обязателен `label: string`. Для `value`, `defaultValue`, `min` и `max` используйте формат `YYYY-MM-DD`.
+A native date input with the Input props and a required label. Use `YYYY-MM-DD` for value, default value and limits. The change event provides the date or an empty string in `event.target.value`.
 
-Результат — нативное поле даты. `onChange` получает событие HTML-поля, `event.target.value` содержит строку даты или пустую строку.
+[Props and types](../../src/DatePicker.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { DatePicker } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <DatePicker label="Начало" defaultValue="2026-12-30"
+export const example = <DatePicker label="Start" defaultValue="2026-12-30"
   onChange={event => console.log(event.target.value)} />
 ```

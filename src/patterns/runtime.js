@@ -45,17 +45,23 @@ const safeProfile = (profile) => ({
   stages: profile.stages.map(esc),
 })
 
-export function mountPattern(root, definition, props, events, appearance) {
+export function mountPattern(root, definition, props, events, appearance, localization) {
+  const { locale, translate } = localization
+  const msg = (english) => esc(translate(english))
   const name = definition.name
   const { groups } = metadata
   const products = Object.create(metadata.products)
   const descriptor = { ...products[name], ...definition }
+  descriptor.title = msg(descriptor.title)
+  if (descriptor.screen) {
+    descriptor.screen = { ...descriptor.screen, head: msg(descriptor.screen.head), sub: msg(descriptor.screen.sub) }
+  }
   if (definition.preset) {
     const [, label, options] = descriptor.recipe ?? []
     descriptor.recipe = [
       definition.preset,
-      esc(props.label ?? label ?? definition.title),
-      (props.options ?? options ?? []).map(esc),
+      props.label === undefined ? msg(label ?? definition.title) : esc(props.label),
+      props.options ? props.options.map(esc) : (options ?? []).map(msg),
     ]
   }
   if (props.profile) {
@@ -113,8 +119,8 @@ export function mountPattern(root, definition, props, events, appearance) {
   const clip = (text) =>
     navigator.clipboard
       ?.writeText(text)
-      .then(() => notify('Скопировано'))
-      .catch(() => notify('Не удалось скопировать', false))
+      .then(() => notify(msg("Copied")))
+      .catch(() => notify(msg("Copy failed"), false))
   const emptySeries = Array(33).fill(0)
   const fixedRead = props.series?.read ?? emptySeries
   const fixedWrite = props.series?.write ?? emptySeries
@@ -162,7 +168,7 @@ export function mountPattern(root, definition, props, events, appearance) {
   const chip = (txt, style = 'good', i = '') =>
     `<span class="uchip ${style}">${i ? icon(i) : '<i></i>'}${txt}</span>`
   const txt = (a, b) => `<div class="uLine"><span>${a}</span><b>${b}</b></div>`
-  const pickOpt = (a, vals, def = vals[0], lbl = 'Выбор') =>
+  const pickOpt = (a, vals, def = vals[0], lbl = msg("Selection")) =>
     `<label class="picker"><select aria-label="${lbl}" data-ctrl="${a}">${drawAll(vals, (v) => `<option ${def === v ? 'selected' : ''}>${v}</option>`)}</select>${icon('chevron-down')}</label>`
   const seg = (a, vals, def = 0) =>
     `<div class="uSeg" role="group" aria-label="${esc(vals.join(', '))}">${drawAll(vals, (v, i) => `<button data-act="${a}" data-index="${i}" aria-pressed="${i === def}">${v}</button>`)}</div>`
@@ -177,14 +183,14 @@ export function mountPattern(root, definition, props, events, appearance) {
   function openDialog(head, content, slide = false) {
     if (popup.open) popup.close()
     popup.className = slide ? 'uiSide' : 'uiModal'
-    popup.innerHTML = `<div class="between"><h2 id="modalHeading">${head}</h2>${ib('dismiss', 'close', 'Закрыть')}</div><div class="popcontent">${content}</div><div id="popstatus" role="status"></div>`
+    popup.innerHTML = `<div class="between"><h2 id="modalHeading">${head}</h2>${ib('dismiss', 'close', msg("Close"))}</div><div class="popcontent">${content}</div><div id="popstatus" role="status"></div>`
     popup.showModal()
     popup.querySelector('input:not([type="hidden"])')?.focus()
   }
   function command(term = '') {
     openDialog(
-      'Поиск по UI Kit',
-      `<input type="search" class="control" id="cmdText" placeholder="Компонент или иконка" aria-label="Поиск по UI Kit" value="${esc(term)}"><div id="cmdList"></div>`,
+      msg("Search UI Kit"),
+      `<input type="search" class="control" id="cmdText" placeholder="${msg("Component or icon")}" aria-label="${msg("Search")} UI Kit" value="${esc(term)}"><div id="cmdList"></div>`,
     )
     cmdResults(term)
   }
@@ -201,8 +207,8 @@ export function mountPattern(root, definition, props, events, appearance) {
       ) +
         drawAll(
           igs,
-          (n) => `<button data-act="glyph" data-glyph="${n}">${icon(n)}${n} <small>Иконка</small></button>`,
-        ) || '<span class="small">Ничего не найдено</span>'
+          (n) => `<button data-act="glyph" data-glyph="${n}">${icon(n)}${n} <small>${msg("Icon")}</small></button>`,
+        ) || `<span class="small">${msg("Nothing found")}</span>`
   }
   const colors = ['var(--lineA)', 'var(--lineB)', 'var(--lineC)', 'var(--lineD)', 'var(--warnP)']
   const xy = (x, y) => x.toFixed(2) + ',' + y.toFixed(2)
@@ -262,7 +268,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       out +=
         pathD('M' + x + ' 8V100', 'var(--lineD)', 1.5, 'none', 'stroke-dasharray="4 3"') +
         cir(x, fy(fixedRead[16]), 4, colors[3]) +
-        words('Снимок', Math.max(33, Math.min(x, 283)), 14, 'middle', colors[3])
+        words(msg("Picture"), Math.max(33, Math.min(x, 283)), 14, 'middle', colors[3])
     }
     if (!short)
       out += drawAll([start, (start + end) / 2, end], (v, i) => {
@@ -286,16 +292,16 @@ export function mountPattern(root, definition, props, events, appearance) {
     short,
   })
   function plot(n, opts) {
-    return `<div class="plot" tabindex="0" role="group" aria-label="${n} · стрелки перемещают курсор, плюс увеличивает масштаб" data-plot="${n}" data-opt="${esc(JSON.stringify(opts))}">${trendSVG(n, opts)}<span class="probeRead" hidden></span></div>`
+    return `<div class="plot" tabindex="0" role="group" aria-label="${n} · ${msg("arrows move cursor")}, ${msg("plus it increases the scale")}" data-plot="${n}" data-opt="${esc(JSON.stringify(opts))}">${trendSVG(n, opts)}<span class="probeRead" hidden></span></div>`
   }
   function lineWidget(n, large) {
-    const unit = n === 'Area' ? 'МБ/с' : 'тыс. IOPS',
+    const unit = n === 'Area' ? msg("MB/s") : msg("k. IOPS"),
       dual = ['TimeSeries', 'Legend', 'Crosshair', 'TimeBrush', 'AnalyticsDashboard', 'TimeRange'].includes(n)
     const toggles = dual
-      ? `<div class="uLegend">${['Чтение', 'Запись'].map((m, i) => `<button data-act="series" data-series="${i ? 'b' : 'a'}" aria-pressed="true"><i style="background:${colors[i]}"></i>${m}</button>`).join('')}</div>`
+      ? `<div class="uLegend">${[msg("Reading"), msg("Recording")].map((m, i) => `<button data-act="series" data-series="${i ? 'b' : 'a'}" aria-pressed="true"><i style="background:${colors[i]}"></i>${m}</button>`).join('')}</div>`
       : `<span class="fine">${unit}</span>`
-    const title = `<div class="uLine">${toggles}${dual ? `<span class="fine">${unit}</span>` : ''}<button hidden class="uLink" data-act="unzoom">Сброс</button></div>`
-    return `<div class="chartBox">${title}${plot(n, trendOpts(n, dual ? 'both' : 'a'))}${n === 'Thresholds' ? `<input aria-label="Порог" type="range" min="10" max="90" value="72" data-ctrl="threshold">` : ''}${large || n === 'TimeBrush' ? `<div class="plotNote">Выделите интервал для увеличения · двойной клик для сброса</div>` : ''}</div>`
+    const title = `<div class="uLine">${toggles}${dual ? `<span class="fine">${unit}</span>` : ''}<button hidden class="uLink" data-act="unzoom">${msg("Reset")}</button></div>`
+    return `<div class="chartBox">${title}${plot(n, trendOpts(n, dual ? 'both' : 'a'))}${n === 'Thresholds' ? `<input aria-label="${msg("Thread")}" type="range" min="10" max="90" value="72" data-ctrl="threshold">` : ''}${large || n === 'TimeBrush' ? `<div class="plotNote">${msg("Set aside an interval to increase")} · ${msg("double-click")}</div>` : ''}</div>`
   }
   function ring(donut) {
     const vals = donut ? [66, 18, 12] : [50, 32, 18],
@@ -307,8 +313,8 @@ export function mountPattern(root, definition, props, events, appearance) {
       portion += w
       return `<circle cx="62" cy="62" r="${donut ? 49 : 28}" fill="none" stroke="${colors[i]}" stroke-width="${donut ? 15 : 56}" pathLength="100" stroke-dasharray="${w - (donut ? 0.76 : 0.22)} 100" stroke-dashoffset="${off}" transform="rotate(-90 62 62)"/>`
     })
-    if (donut) body += words('96', 62, 64, 'middle', 'var(--fg)', 26) + words('ТБ', 62, 83)
-    const names = donut ? ['Данные', 'Резерв', 'Свободно'] : ['NVMe', 'SSD', 'HDD']
+    if (donut) body += words('96', 62, 64, 'middle', 'var(--fg)', 26) + words(msg("TB"), 62, 83)
+    const names = donut ? [msg("Data"), msg("Reserve"), msg("Available")] : ['NVMe', 'SSD', 'HDD']
     return `<div class="ringBox">${svgGraph(body, names.map((name, i) => name + ' ' + vals[i]).join(', '), 124, 124)}<div class="rLegend">${drawAll(names, (k, i) => `<div><i style="background:${colors[i]}"></i><span>${k}</span><b>${vals[i]}${donut ? '' : '%'}</b></div>`)}</div></div>`
   }
   function gauge(v) {
@@ -324,7 +330,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         words(v + ' %', 106, 95, 'middle', 'var(--fg)', 31) +
         words('0', 30, 125) +
         words('100', 182, 125),
-      'Загрузка ' + v + ' %',
+      `${msg("Loading")} ` + v + ' %',
       132,
       212,
       'gaugePic',
@@ -344,17 +350,17 @@ export function mountPattern(root, definition, props, events, appearance) {
       return lineWidget(n, large)
     if (n === 'Pie' || n === 'Donut') return ring(n === 'Donut')
     if (n === 'Gauge')
-      return `<div class="gaugeWrap"><div data-result>${gauge(72)}</div><input data-ctrl="gauge" type="range" value="72" aria-label="Загрузка в процентах"></div>`
+      return `<div class="gaugeWrap"><div data-result>${gauge(72)}</div><input data-ctrl="gauge" type="range" value="72" aria-label="${msg("Percentage loading")}"></div>`
     if (n === 'BarGauge')
       return (
         '<div class="uStack">' +
-        drawAll([72, 55, 83], (v, i) => txt('Узел 0' + (i + 1), v + ' %') + bar(v, colors[i])) +
+        drawAll([72, 55, 83], (v, i) => txt(msg("Node 0") + (i + 1), v + ' %') + bar(v, colors[i])) +
         '</div>'
       )
     if (n === 'Stat')
-      return `<div class="statBox"><small>Производительность</small><strong>98 421 <small>IOPS</small></strong>${chip('+12,4 %', 'good', 'trend-up')}</div>`
+      return `<div class="statBox"><small>${msg("Productivity")}</small><strong>98 421 <small>IOPS</small></strong>${chip('+12,4 %', 'good', 'trend-up')}</div>`
     if (n === 'Sparkline')
-      return `<div class="uStack">${txt('Задержка', '0,42 мс')}${trendSVG(n, { short: true, series: 'a' })}</div>`
+      return `<div class="uStack">${txt(msg("Delay"), msg("0,42 ms"))}${trendSVG(n, { short: true, series: 'a' })}</div>`
     if (n === 'StackedBar' || n === 'GroupedBar' || n === 'Histogram') {
       const hist = n === 'Histogram',
         stack = n === 'StackedBar'
@@ -362,10 +368,10 @@ export function mountPattern(root, definition, props, events, appearance) {
       if (hist) {
         g +=
           drawAll([4, 8, 13, 22, 44, 72, 93, 77, 65, 41, 33, 27, 12, 8, 4, 3], (v, i) =>
-            rect(8 + 19 * i, 102 - v, 18.3, v, A, 1, v + ' наблюдений'),
+            rect(8 + 19 * i, 102 - v, 18.3, v, A, 1, v + ` ${msg("observation")}`),
           ) +
           words('0', 8, 122) +
-          words('Задержка, мс', 160, 122) +
+          words(msg("Delay, ms"), 160, 122) +
           words('8', 312, 122)
       } else {
         g += drawAll(range(8), (i) => {
@@ -378,7 +384,7 @@ export function mountPattern(root, definition, props, events, appearance) {
             words(i + 1, x + 13, 121)
           )
         })
-        cap = legend(stack ? ['Чтение', 'Запись'] : ['Узел A', 'Узел B'])
+        cap = legend(stack ? [msg("Reading"), msg("Recording")] : [msg("Node A"), msg("Node B")])
       }
     } else if (n === 'Heatmap') {
       g +=
@@ -395,7 +401,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                 15,
                 `color-mix(in srgb,var(--lineA) ${v}%,var(--paper))`,
                 2,
-                `Диск ${i + 1} · ${v} %`,
+                `${msg("Disc")} ${i + 1} · ${v} %`,
               )
             }),
         ) +
@@ -414,7 +420,7 @@ export function mountPattern(root, definition, props, events, appearance) {
             colors[i % 3],
           )
         }) +
-        words('Нагрузка, %', 160, 124)
+        words(msg("The load, %"), 160, 124)
     } else if (n === 'BoxPlot' || n === 'Candlestick') {
       g =
         baseGrid() +
@@ -430,11 +436,11 @@ export function mountPattern(root, definition, props, events, appearance) {
             (b
               ? pathD(`M${x - 19} ${y + h * 0.55}h38`, 'var(--paper)', 2) +
                 pathD(`M${x - 9} ${y - 9}h18m-18 ${h + 20}h18`, col) +
-                words('Пул ' + (i + 1), x, 123)
+                words(`${msg("Pool")} ` + (i + 1), x, 123)
               : '')
           )
         })
-      if (n === 'Candlestick') g += words('Время', 160, 123)
+      if (n === 'Candlestick') g += words(msg("Time"), 160, 123)
     } else if (n === 'Waterfall') {
       let running = 0
       g +=
@@ -447,14 +453,14 @@ export function mountPattern(root, definition, props, events, appearance) {
             words((i && i < 5 && v > 0 ? '+' : '') + v, 26 + 52 * i, top - 5) +
             (i < 5 ? pathD(`M${45 + i * 52} ${100 - running}h14`, sc, 1) : '')
           )
-        }) + words('Ёмкость, ТБ', 160, 123)
+        }) + words(msg("Capacity, TB"), 160, 123)
     } else if (n === 'Treemap') {
       g = drawAll(
         [
-          [0, 0, 158, 124, '50 ТБ'],
-          [161, 0, 159, 61, '25 ТБ'],
-          [161, 64, 94, 60, '15 ТБ'],
-          [258, 64, 62, 60, '10 ТБ'],
+          [0, 0, 158, 124, msg("50 TB")],
+          [161, 0, 159, 61, msg("25 TB")],
+          [161, 64, 94, 60, msg("15 TB")],
+          [258, 64, 62, 60, msg("10 TB")],
         ],
         ([x, y, w, h, l], i) =>
           rect(x, y, w, h, colors[i], 4) +
@@ -489,8 +495,8 @@ export function mountPattern(root, definition, props, events, appearance) {
         ) +
         words('13:00', 25, 125, 'start') +
         words('14:00', 310, 125, 'end')
-      cap = legend(['Штатно', 'Пауза', 'Отказ'], [B, W, R])
-    } else throw Error('Нет графика ' + n)
+      cap = legend([msg("Staffed"), msg("Pause"), msg("Refusal")], [B, W, R])
+    } else throw Error(`${msg("No schedule")} ` + n)
     return `<div class="chartBox">${svgGraph(g, products[n].title)}${cap}</div>`
   }
   function repaintPlot(el, props = {}) {
@@ -606,54 +612,54 @@ export function mountPattern(root, definition, props, events, appearance) {
   })
 
   function enclosure() {
-    return `<div class="shelfView">${txt('JBOD-01', chip('24 слота', 'neutral'))}<div class="rackPlate"><div class="rackSlots">${drawAll(range(24), (i) => `<button data-act="slot" data-slot="${i + 1}" title="Слот ${i + 1}" aria-label="Слот ${i + 1}" aria-pressed="${i === 7}" class="${i > 21 ? 'vacant' : i === 7 ? 'warm' : i === 16 ? 'lost' : ''}"><i></i></button>`)}</div></div><div class="uLine"><span data-slotlabel>Слот 08 · SSD</span><span data-slotstat>${chip('Внимание', 'warn')}</span></div></div>`
+    return `<div class="shelfView">${txt('JBOD-01', chip(msg("24 slot"), 'neutral'))}<div class="rackPlate"><div class="rackSlots">${drawAll(range(24), (i) => `<button data-act="slot" data-slot="${i + 1}" title="${msg("Slot")} ${i + 1}" aria-label="${msg("Slot")} ${i + 1}" aria-pressed="${i === 7}" class="${i > 21 ? 'vacant' : i === 7 ? 'warm' : i === 16 ? 'lost' : ''}"><i></i></button>`)}</div></div><div class="uLine"><span data-slotlabel>${msg("Slot")} 08 · SSD</span><span data-slotstat>${chip(msg("Attention"), 'warn')}</span></div></div>`
   }
   const nodeBox = (i, s) => `<span class="nodeBox">${icon(i)}${s}</span>`
   function topo(missing = false) {
-    return `<div class="topo">${nodeBox('server', 'Хост')}<div class="fork"><span>${nodeBox('controller', 'A')}</span><span class="${missing ? 'broken' : ''}">${nodeBox('controller', 'B')}</span></div>${nodeBox('enclosure', 'JBOD')}</div>`
+    return `<div class="topo">${nodeBox('server', msg("Host"))}<div class="fork"><span>${nodeBox('controller', 'A')}</span><span class="${missing ? 'broken' : ''}">${nodeBox('controller', 'B')}</span></div>${nodeBox('enclosure', 'JBOD')}</div>`
   }
   function hardware(n) {
     const stat = (ic, label, main, foot) =>
       `<div class="hardware"><div class="hardwareIcon">${icon(ic)}</div><div><div class="fine">${label}</div><b>${main}</b><div class="fine">${foot}</div></div></div>`
     switch (n) {
       case 'Drive':
-        return stat('nvme', 'Слот 03 · В сети', 'NVMe · 3,84 ТБ', '34 °C · Износ 7 %')
+        return stat('nvme', msg("Slot 03 · Online"), msg("NVMe · 3,84 TB"), msg("34 °C · Depreciation 7 %"))
       case 'Enclosure':
         return enclosure()
       case 'Controller':
-        return `<div class="ctrlPair">${drawAll(['A', 'B'], (v, i) => `<div>${icon('controller')}<b>Узел ${v}</b><small>${i ? 'Резерв' : 'Ведущий'}</small>${bar(i ? 27 : 69, i ? colors[1] : colors[0])}<small>CPU · ${i ? 27 : 69}%</small></div>`)}</div>`
+        return `<div class="ctrlPair">${drawAll(['A', 'B'], (v, i) => `<div>${icon('controller')}<b>${msg("Node")} ${v}</b><small>${i ? msg("Reserve") : msg("Leading")}</small>${bar(i ? 27 : 69, i ? colors[1] : colors[0])}<small>CPU · ${i ? 27 : 69}%</small></div>`)}</div>`
       case 'Port':
-        return `<div class="portBox">${drawAll(range(6), (i) => `<button data-act="port" data-port="${i + 1}" aria-pressed="${!i}">${icon('fibre')}<span>${i + 1}</span></button>`)}</div><div data-result>FC 01 · 32 Гбит/с</div>`
+        return `<div class="portBox">${drawAll(range(6), (i) => `<button data-act="port" data-port="${i + 1}" aria-pressed="${!i}">${icon('fibre')}<span>${i + 1}</span></button>`)}</div><div data-result>FC 01 · 32 ${msg("Gbit")}/${msg("s")}</div>`
       case 'NetworkLink':
-        return `<div class="connection">${nodeBox('server', 'Узел A')}<span>25 Гбит/с</span>${nodeBox('switch', 'SW-1')}</div>`
+        return `<div class="connection">${nodeBox('server', msg("Node A"))}<span>25 ${msg("Gbit")}/${msg("s")}</span>${nodeBox('switch', 'SW-1')}</div>`
       case 'Multipath':
-        return `<div data-result>${topo()}</div>${toggle('Потеря пути B', false, 'switch', 'data-ctrl="mp"')}<span class="fine" data-mp>Доступны 2 пути</span>`
+        return `<div data-result>${topo()}</div>${toggle(msg("Disconnect path B"), false, 'switch', 'data-ctrl="mp"')}<span class="fine" data-mp>${msg("Available")} 2 ${msg("path")}</span>`
       case 'RAID':
-        return `<div class="uLine"><b>6 × 4 ТБ</b>${pickOpt('raid', ['RAID 5', 'RAID 6', 'RAID 10'], 'RAID 6', 'Уровень RAID')}</div><div data-result>${raidInfo(2)}</div>`
+        return `<div class="uLine"><b>6 × 4 ${msg("TB")}</b>${pickOpt('raid', ['RAID 5', 'RAID 6', 'RAID 10'], 'RAID 6', msg("Level RAID"))}</div><div data-result>${raidInfo(2)}</div>`
       case 'StoragePool':
-        return `<div class="uStack">${txt('NVMe-01', chip('В сети'))}<div class="metricNum">66 <small>/ 96 ТБ</small></div>${bar(68.75)}${txt('Свободно', '30 ТБ')}</div>`
+        return `<div class="uStack">${txt('NVMe-01', chip(msg("Online")))}<div class="metricNum">66 <small>/ 96 ${msg("TB")}</small></div>${bar(68.75)}${txt(msg("Available"), msg("30 TB"))}</div>`
       case 'LUN':
-        return stat('lun', 'LUN 04', 'db-01 · 2 ТБ', 'Хост esx-04 · RW')
+        return stat('lun', 'LUN 04', msg("db-01 · 2 TB"), msg("Host esx-04 · RW"))
       case 'Volume':
-        return stat('volume', 'Том данных', 'db-01 · 2 ТБ', 'Тонкое выделение · RAID 6')
+        return stat('volume', msg("Tom’s data"), msg("db-01 · 2 TB"), msg("Fine excretion · RAID 6"))
       case 'Snapshot':
-        return `<details open class="tree"><summary>${icon('volume')}db-01</summary><div>${icon('snapshot')}Сегодня · 12:00</div><div>${icon('snapshot')}Вчера · 23:00</div></details>`
+        return `<details open class="tree"><summary>${icon('volume')}db-01</summary><div>${icon('snapshot')}${msg("Today")} · 12:00</div><div>${icon('snapshot')}${msg("Yesterday")} · 23:00</div></details>`
       case 'Topology':
         return topo()
       case 'Replication':
-        return `<div class="connection">${nodeBox('storage', 'DC-1')}<span data-result>${icon('replica')}42 мс</span>${nodeBox('storage', 'DC-2')}</div>${btn('pauseReplica', 'Пауза', 'pause', 'plain')}`
+        return `<div class="connection">${nodeBox('storage', 'DC-1')}<span data-result>${icon('replica')}42 ${msg("ms")}</span>${nodeBox('storage', 'DC-2')}</div>${btn('pauseReplica', msg("Pause"), 'pause', 'plain')}`
       case 'Rebuild': {
         const progress = Math.max(0, Math.min(100, Number(initial.progress ?? 68)))
         const complete = progress === 100
         const disabled = complete || initial.running ? 'disabled' : ''
-        return `<div class="uStack">${txt('RAID 6 · 320 МБ/с', '<span data-result>' + progress + ' %</span>')}${bar(progress)}${btn('rebuild', complete ? 'Завершено' : 'Продолжить', 'play', 'plain', disabled)}</div>`
+        return `<div class="uStack">${txt(msg("RAID 6 · 320 MB/s"), '<span data-result>' + progress + ' %</span>')}${bar(progress)}${btn('rebuild', complete ? msg("Completed") : msg("Continue"), 'play', 'plain', disabled)}</div>`
       }
       case 'Health':
-        return `<details class="tree"><summary>${chip('1 предупреждение', 'warn', 'warning')}</summary><p>Полка 01 · Слот 08</p><p>Температура диска 61 °C</p></details>${txt('Контроллеры', '2 из 2')}${txt('Пути', '4 из 4')}`
+        return `<details class="tree"><summary>${chip(msg("1 warning"), 'warn', 'warning')}</summary><p>${msg("Shelf")} 01 · ${msg("Slot")} 08</p><p>${msg("Disc temperature")} 61 °C</p></details>${txt(msg("Controllers"), msg("2 from 2"))}${txt(msg("Ways"), msg("4 from 4"))}`
     }
   }
   function raidInfo(parity) {
-    return `<div class="raidRow">${drawAll(range(6), (i) => `<span class="${i >= 6 - parity ? 'aux' : ''}">${icon('disk')}</span>`)}</div>${txt('Расчётная ёмкость', (6 - parity) * 4 + ' ТБ')}`
+    return `<div class="raidRow">${drawAll(range(6), (i) => `<span class="${i >= 6 - parity ? 'aux' : ''}">${icon('disk')}</span>`)}</div>${txt(msg("Design capacity"), (6 - parity) * 4 + ` ${msg("TB")}`)}`
   }
   const volumes = [
     ['db-01', 12],
@@ -664,11 +670,11 @@ export function mountPattern(root, definition, props, events, appearance) {
   const diskList = ['NVMe-01', 'NVMe-02', 'SSD-03', 'HDD-04']
   const utable = (heads, rows) => `<div class="uTable">${table(heads, rows)}</div>`
   const listRows = (rs) =>
-    rs.map(([x, v]) => txt(x, v + ' ТБ')).join('') || '<span class="fine">Совпадений нет</span>'
+    rs.map(([x, v]) => txt(x, v + ` ${msg("TB")}`)).join('') || `<span class="fine">${msg("No matches")}</span>`
   function dataGrid(k = 0, sign = 1) {
-    const sorted = [...volumes].sort((a, b) => sign * (k ? a[1] - b[1] : a[0].localeCompare(b[0])))
+    const sorted = [...volumes].sort((a, b) => sign * (k ? a[1] - b[1] : a[0].localeCompare(b[0], locale)))
     return utable(
-      ['Имя', 'ТБ'].map(
+      [msg("Name"), msg("TB")].map(
         (m, i) =>
           `<button data-act="sort" data-col="${i}" data-dir="${k === i ? sign : 0}">${m}${k === i ? (sign > 0 ? ' ↑' : ' ↓') : ''}</button>`,
       ),
@@ -684,52 +690,52 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (group === 'infrastructure') return hardware(n)
     if (group === 'data') {
       const state = stateOf3(n)
-      if (!state.rows.length) return '<div class="empty3" role="status">Нет записей</div>'
+      if (!state.rows.length) return `<div class="empty3" role="status">${msg("No records")}</div>`
       return showRec3(state, n, large)
     }
     if (group === 'advanced' || group === 'templates') return complexWidget(n, large)
     switch (n) {
       case 'AppShell':
-        return `<div class="miniShell"><b>${icon('drive')} Система 01</b>${seg('shell', ['Хранилище', 'Сеть'])}<small data-result>3 пула · 24 диска</small></div>`
+        return `<div class="miniShell"><b>${icon('drive')} ${msg("Storage system")} 01</b>${seg('shell', [msg("Warehouse"), msg("Network")])}<small data-result>3 ${msg("pool")} · 24 ${msg("disk")}</small></div>`
       case 'Sidebar':
-        return `<div class="inlineMenu">${['Пулы', 'Диски', 'Снимки'].map((v, i) => btn('sideitem', v, ['pool', 'disk', 'snapshot'][i], 'ghost', `aria-pressed="${!i}"`)).join('')}</div>`
+        return `<div class="inlineMenu">${[msg("Pools"), msg("Discs"), msg("Pictures")].map((v, i) => btn('sideitem', v, ['pool', 'disk', 'snapshot'][i], 'ghost', `aria-pressed="${!i}"`)).join('')}</div>`
       case 'TopBar':
-        return `<div class="miniTop">${icon('components')}<b>Кластер 01</b>${ib('events', 'bell', 'Оповещения')}</div>`
+        return `<div class="miniTop">${icon('components')}<b>${msg("Cluster")} 01</b>${ib('events', 'bell', msg("Alerts"))}</div>`
       case 'Tabs':
-        return `<div class="uTabs">${seg('tabitem', ['Обзор', 'Метрики', 'События'])}<span data-result>Доступно 12 ТБ</span></div>`
+        return `<div class="uTabs">${seg('tabitem', [msg("Review"), msg("Metrics"), msg("Events")])}<span data-result>${msg("Available")} 12 ${msg("TB")}</span></div>`
       case 'Breadcrumbs':
-        return `<div class="uRow crumbs">${btn('crumb', 'СХД', '', 'ghost')}${icon('chevron-right')}${btn('crumb', 'Пулы', '', 'ghost')}${icon('chevron-right')}NH-01</div>`
+        return `<div class="uRow crumbs">${btn('crumb', msg("Storage"), '', 'ghost')}${icon('chevron-right')}${btn('crumb', msg("Pools"), '', 'ghost')}${icon('chevron-right')}NH-01</div>`
       case 'ContextMenu':
-        return `<div class="uLine">Том 01${ib('more', 'more', 'Открыть меню')}</div>`
+        return `<div class="uLine">${msg("Volume")} 01${ib('more', 'more', msg("Open menu"))}</div>`
       case 'Pagination':
         return seg('sel', ['1', '2', '3', '4', '5'])
       case 'Stepper':
-        return seg('sel', ['1. Пул', '2. Диски', '3. Итог'])
+        return seg('sel', [msg("1. Pool"), msg("2. Discs"), msg("3. Outcome")])
       case 'CommandPalette':
-        return btn('command', 'Поиск · Ctrl K', 'command', 'plain')
+        return btn('command', msg("Search · Ctrl K"), 'command', 'plain')
       case 'TreeNavigation':
-        return `<details class="tree" open><summary>${icon('network')}Кластер</summary><details><summary>${icon('enclosure')}Полка 01</summary><p>NVMe-01</p><p>NVMe-02</p></details></details>`
+        return `<details class="tree" open><summary>${icon('network')}${msg("Cluster")}</summary><details><summary>${icon('enclosure')}${msg("Shelf")} 01</summary><p>NVMe-01</p><p>NVMe-02</p></details></details>`
       case 'Toast':
-        return btn('toast', 'Сохранить', 'save')
+        return btn('toast', msg("Save"), 'save')
       case 'Banner':
-        return `<div class="notice">${icon('info')}Плановые работы в 20:00 ${ib('hideBanner', 'close', 'Закрыть')}</div>`
+        return `<div class="notice">${icon('info')}${msg("Planned work in")} 20:00 ${ib('hideBanner', 'close', msg("Close"))}</div>`
       case 'Alert':
-        return `<div class="notice warn">${icon('warning')}Пул заполнен на 92 %</div>`
+        return `<div class="notice warn">${icon('warning')}${msg("Pool’s full")} 92 %</div>`
       case 'Modal':
-        return btn('modal', 'Создать том', 'plus')
+        return btn('modal', msg("Create a tom"), 'plus')
       case 'Confirmation':
-        return btn('confirm', 'Отключить правило', 'power', 'danger')
+        return btn('confirm', msg("Turn off the rule"), 'power', 'danger')
       case 'Popover':
-        return `<details class="tree"><summary>Свойства узла А</summary>${txt('Адрес', '10.0.0.11') + txt('Версия', '2.1.0')}</details>`
+        return `<details class="tree"><summary>${msg("Properties of Node A")}</summary>${txt(msg("Address"), '10.0.0.11') + txt(msg("Version"), '2.1.0')}</details>`
       case 'Drawer':
-        return btn('drawer', 'Параметры тома', 'panel', 'plain')
+        return btn('drawer', msg("Volume parameters"), 'panel', 'plain')
       case 'ErrorState':
       case 'OfflineState':
-        return `<div class="uCenter">${icon(n === 'ErrorState' ? 'error' : 'offline')}<b>${n === 'ErrorState' ? 'Не удалось прочитать данные' : 'Нет связи'}</b><small>Обновлено в 14:02</small>${btn('retry', 'Повторить', 'refresh', 'plain')}</div>`
+        return `<div class="uCenter">${icon(n === 'ErrorState' ? 'error' : 'offline')}<b>${n === 'ErrorState' ? msg("Could not read the data") : msg("No, no")}</b><small>${msg("Updated in")} 14:02</small>${btn('retry', msg("Repeat"), 'refresh', 'plain')}</div>`
       case 'LoadingState':
-        return btn('create', 'Получить данные', 'refresh', 'plain')
+        return btn('create', msg("Get the data"), 'refresh', 'plain')
     }
-    throw Error('Неизвестный компонент ' + n)
+    throw Error(`${msg("Unknown component")} ` + n)
   }
 
   function virtualRows(el) {
@@ -737,10 +743,10 @@ export function mountPattern(root, definition, props, events, appearance) {
       rows = el.querySelector('.virtualRows')
     rows.style.transform = 'translateY(' + top * 30 + 'px)'
     rows.innerHTML = drawAll(range(12), (i) =>
-      txt('vol-' + String(top + i + 1).padStart(5, '0'), ((top + i) % 32) + 1 + ' ТБ'),
+      txt('vol-' + String(top + i + 1).padStart(5, '0'), ((top + i) % 32) + 1 + ` ${msg("TB")}`),
     )
     el.closest('.scene').querySelector('[data-result]').textContent =
-      'Строка ' + (Math.floor(el.scrollTop / 30) + 1)
+      `${msg("Line")} ` + (Math.floor(el.scrollTop / 30) + 1)
   }
   function initializeControls() {
     scope.dataset.density = density
@@ -753,19 +759,19 @@ export function mountPattern(root, definition, props, events, appearance) {
   }
   function panels(id) {
     const small = id === 'DragDrop'
-    return `<div class="tileOrganizer ${small ? 'listOrg' : ''}">${drawAll(small ? ['Метрики', 'События', 'Журнал'] : ['IOPS', 'Ёмкость', 'Задержка', 'CPU'], (name, i) => `<div draggable="true" class="movable"><div class="uLine"><span>${icon('grip')}${name}</span><div class="uRow">${!small ? ib('width', 'expand', 'Изменить ширину') : ''}${ib('movefirst', 'swap', 'Переместить выше')}</div></div>${small ? '' : `<strong>${['98 421', '66 ТБ', '0,42 мс', '72 %'][i]}</strong>${bar([84, 68, 31, 72][i], colors[i])}`}</div>`)}</div>`
+    return `<div class="tileOrganizer ${small ? 'listOrg' : ''}">${drawAll(small ? [msg("Metrics"), msg("Events"), msg("Journal")] : ['IOPS', msg("Capacity"), msg("Delay"), 'CPU'], (name, i) => `<div draggable="true" class="movable"><div class="uLine"><span>${icon('grip')}${name}</span><div class="uRow">${!small ? ib('width', 'expand', msg("Change the width")) : ''}${ib('movefirst', 'swap', msg("Move it higher"))}</div></div>${small ? '' : `<strong>${['98 421', msg("66 TB"), msg("0,42 ms"), '72 %'][i]}</strong>${bar([84, 68, 31, 72][i], colors[i])}`}</div>`)}</div>`
   }
-  function editSample(type = 'Линия', col = c.accent) {
-    return type === 'Линия'
+  function editSample(type = msg("Line"), col = c.accent) {
+    return type === msg("Line")
       ? trendSVG('Editor', { series: 'a', accent: col, short: true })
       : svgGraph(
           drawAll(fixedRead.slice(0, 16), (v, i) => rect(2 + i * 20, 72 - v * 0.7, 15, v * 0.7, col)),
-          'Панель',
+          msg("Panel"),
           74,
         )
   }
   function dualPlot(n) {
-    return `<div class="chartBox"><div class="uLine">Чтение · тыс. IOPS <button data-act="unzoom" class="uLink" hidden>Сброс</button></div>${plot(n, trendOpts(n, 'a', true))}<div class="fine">Запись · тыс. IOPS</div>${plot(n, trendOpts(n, 'b', true))}</div>`
+    return `<div class="chartBox"><div class="uLine">${msg("Reading")} · ${msg("k")}. IOPS <button data-act="unzoom" class="uLink" hidden>${msg("Reset")}</button></div>${plot(n, trendOpts(n, 'a', true))}<div class="fine">${msg("Recording")} · ${msg("k")}. IOPS</div>${plot(n, trendOpts(n, 'b', true))}</div>`
   }
   function complexWidget(n, large) {
     switch (n) {
@@ -773,47 +779,47 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'DragDrop':
         return panels(n)
       case 'PanelEditor':
-        return `<div class="uRow panelOpts"><input aria-label="Заголовок" data-ctrl="panel" value="Нагрузка">${pickOpt('panel', ['Линия', 'Столбцы'], 'Линия', 'Вид графика')}<input type="color" aria-label="Цвет графика" data-ctrl="panel" value="${c.accent}"></div><b data-panelname>Нагрузка</b><div data-result>${editSample()}</div>`
+        return `<div class="uRow panelOpts"><input aria-label="${msg("Heading")}" data-ctrl="panel" value="${msg("The load")}">${pickOpt('panel', [msg("Line"), msg("Columns")], msg("Line"), msg("Type of graph"))}<input type="color" aria-label="${msg("Color of graphics")}" data-ctrl="panel" value="${c.accent}"></div><b data-panelname>${msg("The load")}</b><div data-result>${editSample()}</div>`
       case 'TimeRange':
-        return seg('period', ['15 мин', '1 час', '6 часов'], 1) + lineWidget(n, false)
+        return seg('period', [msg("15 min"), msg("1 hour"), msg("6 hours")], 1) + lineWidget(n, false)
       case 'SharedCursor':
         return dualPlot(n)
       case 'WorkspaceSwitcher':
         return (
-          seg('role', ['Инженер', 'Оператор']) +
-          `<div data-result>${txt('Активные пути', '8 / 8') + txt('Диски', '24')}</div>`
+          seg('role', [msg("Engineer"), msg("Operator")]) +
+          `<div data-result>${txt(msg("Active pathways"), '8 / 8') + txt(msg("Discs"), '24')}</div>`
         )
       case 'ResizablePane':
-        return `<div class="splitUI"><span>Список</span><button aria-label="Разделитель" role="separator" aria-orientation="vertical" aria-valuenow="45" aria-valuemin="20" aria-valuemax="80" data-resize>${icon('grip')}</button><span>Детали</span></div>`
+        return `<div class="splitUI"><span>${msg("List")}</span><button aria-label="${msg("Separator")}" role="separator" aria-orientation="vertical" aria-valuenow="45" aria-valuemin="20" aria-valuemax="80" data-resize>${icon('grip')}</button><span>${msg("Details")}</span></div>`
       case 'UndoRedo':
-        return `<div class="uLine" data-count="1" data-total="1">${ib('historyBack', 'undo', 'Отменить', 'disabled')}<b data-result>Панели · 1</b>${ib('historyForward', 'redo', 'Повторить', 'disabled')}</div>${btn('historyAdd', 'Добавить панель', 'plus', 'plain')}`
+        return `<div class="uLine" data-count="1" data-total="1">${ib('historyBack', 'undo', msg("Cancel"), 'disabled')}<b data-result>${msg("Panels")} · 1</b>${ib('historyForward', 'redo', msg("Repeat"), 'disabled')}</div>${btn('historyAdd', msg("Add a panel"), 'plus', 'plain')}`
       case 'ShortcutEditor':
-        return `<label class="formLbl">Сочетание для поиска<input data-shortcut value="Ctrl + K" readonly></label><small>Установите фокус и нажмите клавиши</small>`
+        return `<label class="formLbl">${msg("Combination to search")}<input data-shortcut value="Ctrl + K" readonly></label><small>${msg("Set the focus and press the keys")}</small>`
       case 'ThemeEditor':
-        return `<div class="uLine">Акцент<input type="color" value="${c.accent}" data-ctrl="sample" aria-label="Акцент"></div><label class="uLine">Радиус<input data-ctrl="sample" type="range" min="0" max="24" value="${t.radius.md}"></label><div class="colorSample" style="background:var(--hi);color:var(--hiOn)" data-result>Образец</div>`
+        return `<div class="uLine">${msg("Accent")}<input type="color" value="${c.accent}" data-ctrl="sample" aria-label="${msg("Accent")}"></div><label class="uLine">${msg("Radius")}<input data-ctrl="sample" type="range" min="0" max="24" value="${t.radius.md}"></label><div class="colorSample" style="background:var(--hi);color:var(--hiOn)" data-result>${msg("Sample")}</div>`
       case 'PreferencesIO':
-        return `<div class="uLine">${brand.name} · ${themes[T]}</div><div class="uRow">${btn('prefSave', 'Скачать', 'download', 'plain')}<label class="uBtn plain inputFile">${icon('upload')}Импорт<input type="file" accept=".json" data-ctrl="prefs"></label></div>`
+        return `<div class="uLine">${brand.name} · ${msg(themes[T])}</div><div class="uRow">${btn('prefSave', msg("Download"), 'download', 'plain')}<label class="uBtn plain inputFile">${icon('upload')}${msg("Import")}<input type="file" accept=".json" data-ctrl="prefs"></label></div>`
       case 'Terminal':
-        return `<div class="cmdBox"><div data-result>help / status / clear</div><label>› <input spellcheck="false" aria-label="Локальная команда" data-terminal autocomplete="off"></label></div>`
+        return `<div class="cmdBox"><div data-result>help / status / clear</div><label>› <input spellcheck="false" aria-label="${msg("Local team")}" data-terminal autocomplete="off"></label></div>`
       case 'Wizard':
         return `<div class="walk" data-step="0">${stepUI(0)}</div>`
       case 'StorageConsole':
-        return txt('NVMe-01', '66 из 96 ТБ') + bar(68.75) + enclosure()
+        return txt('NVMe-01', msg("66 from 96 TB")) + bar(68.75) + enclosure()
       case 'MonitoringWall':
-        return txt('Кластер 01', chip('Подключён')) + dualPlot(n)
+        return txt(msg("Cluster 01"), chip(msg("Connected"))) + dualPlot(n)
       case 'AnalyticsDashboard':
-        return txt('Пиковая нагрузка', '100 тыс. IOPS') + lineWidget(n, false)
+        return txt(msg("Peak load"), msg("100 k. IOPS")) + lineWidget(n, false)
       case 'AdminConsole':
-        return ['Администратор', 'Инженер', 'Оператор'].map((l, i) => toggle(l, i !== 2)).join('')
+        return [msg("Administrator"), msg("Engineer"), msg("Operator")].map((l, i) => toggle(l, i !== 2)).join('')
       case 'ProductSite':
-        return `<div class="productCard"><div><b>Хранилище<br>для бизнеса</b><a href="${linkTo('item-StorageConsole')}" class="uBtn">Открыть консоль</a></div><div>${base.art}</div></div>`
+        return `<div class="productCard"><div><b>${msg("Warehouse")}<br>${msg("business")}</b><a href="${linkTo('item-StorageConsole')}" class="uBtn">${msg("Open the console")}</a></div><div>${base.art}</div></div>`
       case 'Account':
-        return `<div class="uLine"><span class="avatar" style="--av:var(--lineA)">МК</span><input aria-label="Имя оператора" value="Мария К."></div>${toggle('Уведомления')}`
+        return `<div class="uLine"><span class="avatar" style="--av:var(--lineA)">${msg("ICK")}</span><input aria-label="${msg("Name of operator")}" value="${msg("Maria K")}."></div>${toggle(msg("Notifications"))}`
     }
     throw Error(n)
   }
   function stepUI(i, values) {
-    return `<div class="uStack">${txt('Шаг ' + (i + 1) + ' / 3', ['Имя пула', 'Диски', 'Проверка'][i])}${bar(((i + 1) * 100) / 3)}${[`<input value="${esc(values?.pool || 'pool-01')}" aria-label="Имя пула">`, pickOpt('drives', ['4 диска', '6 дисков'], values?.drives || '4 диска', 'Диски'), `<span>${esc(values?.pool || 'pool-01')} · ${values?.drives || '4 диска'}</span>`][i]}<div class="uRow">${i ? btn('step-back', 'Назад', '', 'plain') : ''}${btn('step-next', i === 2 ? 'Создать' : 'Далее')}</div></div>`
+    return `<div class="uStack">${txt(`${msg("Step")} ` + (i + 1) + ' / 3', [msg("Pula’s name"), msg("Discs"), msg("Review")][i])}${bar(((i + 1) * 100) / 3)}${[`<input value="${esc(values?.pool || 'pool-01')}" aria-label="${msg("Pula’s name")}">`, pickOpt('drives', [msg("4 disk"), msg("6 disk")], values?.drives || msg("4 disk"), msg("Discs")), `<span>${esc(values?.pool || 'pool-01')} · ${values?.drives || msg("4 disk")}</span>`][i]}<div class="uRow">${i ? btn('step-back', msg("Get back"), '', 'plain') : ''}${btn('step-next', i === 2 ? msg("Create") : msg("Next"))}</div></div>`
   }
   function swapPick(el) {
     const others = el.parentElement.querySelectorAll('[aria-pressed]')
@@ -837,16 +843,16 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'mp':
         res.innerHTML = topo(el.checked)
-        root('[data-mp]').textContent = el.checked ? 'Путь B недоступен · путь A активен' : 'Доступны 2 пути'
+        root('[data-mp]').textContent = el.checked ? msg("Pathway B non-available · path A active") : msg("Available 2 path")
         break
       case 'dates': {
         const [a, b] = [...box.querySelectorAll('input')].map((e) => e.value)
-        res.textContent = !a || !b ? 'Укажите обе даты' : b < a ? 'Конец раньше начала' : 'Период выбран'
+        res.textContent = !a || !b ? msg("Enter both dates") : b < a ? msg("End date precedes start date") : msg("Date range selected")
         res.classList.toggle('badText', b < a)
         break
       }
       case 'disk-search':
-        res.textContent = diskList.filter((n) => searchMatch(n, v)).join(' · ') || 'Нет совпадений'
+        res.textContent = diskList.filter((n) => searchMatch(n, v)).join(' · ') || msg("No match")
         break
       case 'textarea':
         res.textContent = v.length + ' / 120'
@@ -867,7 +873,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         let count = box.querySelectorAll('input:checked').length
         const b = root('[data-act=bulkTag]')
         b.disabled = !count
-        b.innerHTML = icon('tag') + 'Назначить метку · ' + count
+        b.innerHTML = icon('tag') + `${msg("Assign a tag")} · ` + count
         break
       }
       case 'progress':
@@ -881,11 +887,11 @@ export function mountPattern(root, definition, props, events, appearance) {
         res.textContent = v.toUpperCase()
         break
       case 'file':
-        res.textContent = el.files[0]?.name || 'Выберите файл'
+        res.textContent = el.files[0]?.name || msg("Select a file")
         break
       case 'valid': {
         let ok = /^[A-Za-z0-9-]{3,24}$/.test(v)
-        res.textContent = ok ? 'Имя подходит' : '3–24 символа · латиница, цифры и дефис'
+        res.textContent = ok ? msg("Name fits") : msg("3–24 symbol · latin, hyphens")
         res.classList.toggle('badText', !ok)
         el.setAttribute('aria-invalid', !ok)
         break
@@ -905,7 +911,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'log':
         box
           .querySelectorAll('.logBox p')
-          .forEach((l) => (l.hidden = v !== 'Все' && !l.textContent.includes(v)))
+          .forEach((l) => (l.hidden = v !== msg("All") && !l.textContent.includes(v)))
         break
       case 'gauge':
         res.innerHTML = gauge(+v)
@@ -943,10 +949,10 @@ export function mountPattern(root, definition, props, events, appearance) {
                 throw Error()
               density = obj.density
               go(obj.style, obj.theme)
-              notify('Профиль применён')
+              notify(msg("Profile applied"))
             })
-            .catch(() => notify('Не удалось прочитать профиль', false))
-        else notify('Выберите небольшой JSON профиля', false)
+            .catch(() => notify(msg("I couldn’t read the profile"), false))
+        else notify(msg("Choose a small one JSON profile"), false)
         break
     }
   }
@@ -1026,9 +1032,9 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
   })
   function actionMenu(n) {
-    const labels = n === 'SplitButton' ? ['Из шаблона', 'Клонировать'] : ['Изменить', 'Копировать', 'В архив']
+    const labels = n === 'SplitButton' ? [msg("From the template"), msg("Clone")] : [msg("Change"), msg("Copy"), msg("Archives")]
     openDialog(
-      n === 'SplitButton' ? 'Создать' : 'Действия с томом',
+      n === 'SplitButton' ? msg("Create") : msg("Acting with the Tom"),
       labels.map((v) => btn('menuCmd', v, '', 'plain')).join(''),
     )
   }
@@ -1067,15 +1073,15 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'create': {
         el.disabled = true
         el.setAttribute('aria-busy', 'true')
-        el.innerHTML = '<i class="uSpin"></i>Ожидание'
+        el.innerHTML = `<i class="uSpin"></i>${msg("Waiting")}`
         break
       }
       case 'cancel':
         clearWidget(d)
-        notify('Действие отменено')
+        notify(msg("Action cancelled"))
         break
       case 'refresh':
-        notify('Обновлено')
+        notify(msg("Updated"))
         break
       case 'copyName':
         clip('db-01')
@@ -1085,7 +1091,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'menuCmd':
         popup.close()
-        if (el.textContent === 'Копировать') clip('db-01')
+        if (el.textContent === msg("Copy")) clip('db-01')
         else notify(el.textContent)
         break
       case 'delTag':
@@ -1093,13 +1099,13 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'read':
         el.innerHTML = icon('bell')
-        el.setAttribute('aria-label', 'Нет новых событий')
-        notify('Нет непрочитанных событий')
+        el.setAttribute('aria-label', msg("No new developments"))
+        notify(msg("No unread events"))
         break
       case 'profile':
         openDialog(
-          ['Алексей Ильин', 'Мария Коваль', 'Денис Серов'][el.dataset.profile],
-          txt('Роль', ['Администратор', 'Инженер', 'Оператор'][el.dataset.profile]),
+          [msg("Alexey Ilyin"), msg("Maria Koval"), msg("Denis Serov")][el.dataset.profile],
+          txt(msg("Role"), [msg("Administrator"), msg("Engineer"), msg("Operator")][el.dataset.profile]),
         )
         break
       case 'reveal': {
@@ -1107,7 +1113,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         let b = inp.type === 'password'
         inp.type = b ? 'text' : 'password'
         el.innerHTML = icon(b ? 'eye-off' : 'contrast')
-        el.setAttribute('aria-label', b ? 'Скрыть пароль' : 'Показать пароль')
+        el.setAttribute('aria-label', b ? msg("Hide password") : msg("Show password"))
         break
       }
       case 'inc':
@@ -1123,17 +1129,17 @@ export function mountPattern(root, definition, props, events, appearance) {
         res.innerHTML =
           a === 'role'
             ? i
-              ? txt('Активные задачи', '3') + txt('Запросы', '12')
-              : txt('Активные пути', '8 / 8') + txt('Диски', '24')
+              ? txt(msg("Active challenges"), '3') + txt(msg("Requests"), '12')
+              : txt(msg("Active pathways"), '8 / 8') + txt(msg("Discs"), '24')
             : a === 'shell'
-              ? ['3 пула · 24 диска', '4 порта · 25 Гбит/с'][i]
-              : ['Доступно 12 ТБ', '98 421 IOPS', '14:32 · Завершён снимок'][i]
+              ? [msg("3 pool · 24 disk"), msg("4 port · 25 Gbit/s")][i]
+              : [msg("Available 12 TB"), '98 421 IOPS', msg("14:32 · Snapshot complete")][i]
         break
       case 'events':
-        openDialog('Уведомления', showList('Timeline'))
+        openDialog(msg("Notifications"), showList('Timeline'))
         break
       case 'crumb':
-        el.parentNode.innerHTML = el.textContent + ' ' + ib('replay', 'refresh', 'Вернуться')
+        el.parentNode.innerHTML = el.textContent + ' ' + ib('replay', 'refresh', msg("Go back"))
         break
       case 'command':
         command()
@@ -1145,11 +1151,11 @@ export function mountPattern(root, definition, props, events, appearance) {
         const area = el.parentNode
         area.dataset.before = res.textContent
         area.innerHTML =
-          '<input aria-label="Новое имя" maxlength="24" value="' +
+          `<input aria-label="${msg("A new name")}" maxlength="24" value="` +
           esc(res.textContent) +
           '">' +
-          ib('saveName', 'check', 'Сохранить') +
-          ib('undoName', 'close', 'Отменить')
+          ib('saveName', 'check', msg("Save")) +
+          ib('undoName', 'close', msg("Cancel"))
         area.querySelector('input').select()
         break
       }
@@ -1170,63 +1176,63 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'empty':
       case 'retry':
-        d.querySelector('.scene').innerHTML = chip('В сети') + listRows(volumes.slice(0, 2))
+        d.querySelector('.scene').innerHTML = chip(msg("Online")) + listRows(volumes.slice(0, 2))
         break
       case 'toast':
-        notify('Настройки обновлены')
+        notify(msg("Settings updated"))
         break
       case 'hideBanner':
-        d.querySelector('.scene').innerHTML = btn('replay', 'Показать баннер', 'refresh', 'plain')
+        d.querySelector('.scene').innerHTML = btn('replay', msg("Show a banner"), 'refresh', 'plain')
         break
       case 'modal':
         openDialog(
-          'Новый том',
-          '<label class="formLbl">Имя тома<input required value="db-02"></label><div class="uRow">' +
-            btn('dismiss', 'Отмена', '', 'plain') +
-            btn('approve', 'Создать') +
+          msg("New volume"),
+          `<label class="formLbl">${msg("Tom’s name")}<input required value="db-02"></label><div class="uRow">` +
+            btn('dismiss', msg("Cancel"), '', 'plain') +
+            btn('approve', msg("Create")) +
             '</div>',
         )
         break
       case 'confirm':
         openDialog(
-          'Отключить правило?',
-          '<p>Подтвердите изменение.</p><div class="uRow">' +
-            btn('dismiss', 'Отмена', '', 'plain') +
-            btn('approve', 'Отключить', '', 'danger') +
+          msg("Turn off the rule?"),
+          `<p>${msg("Confirm the change")}.</p><div class="uRow">` +
+            btn('dismiss', msg("Cancel"), '', 'plain') +
+            btn('approve', msg("Turn it off"), '', 'danger') +
             '</div>',
         )
         break
       case 'approve':
         popup.close()
-        notify('Действие подтверждено')
+        notify(msg("Action confirmed"))
         break
       case 'drawer':
-        openDialog('Том db-01', hardware('Volume') + showList('Details'), true)
+        openDialog(msg("Volume db-01"), hardware('Volume') + showList('Details'), true)
         break
       case 'slot': {
         const k = +el.dataset.slot
         swapPick(el)
         inside('[data-slotlabel]').textContent =
-          'Слот ' + String(k).padStart(2, '0') + (k > 22 ? '' : ' · SSD')
+          `${msg("Slot")} ` + String(k).padStart(2, '0') + (k > 22 ? '' : ' · SSD')
         inside('[data-slotstat]').innerHTML =
           k > 22
-            ? chip('Пусто', 'neutral')
+            ? chip(msg("Empty"), 'neutral')
             : k === 8
-              ? chip('Внимание', 'warn')
+              ? chip(msg("Attention"), 'warn')
               : k === 17
-                ? chip('Ошибка', 'bad')
-                : chip('Исправен')
+                ? chip(msg("Mistake"), 'bad')
+                : chip(msg("Fixed"))
         break
       }
       case 'port':
         swapPick(el)
         res.textContent =
-          'FC 0' + el.dataset.port + ' · ' + (el.dataset.port === '5' ? 'Нет связи' : '32 Гбит/с')
+          'FC 0' + el.dataset.port + ' · ' + (el.dataset.port === '5' ? msg("No, no") : msg("32 Gbit/s"))
         break
       case 'pauseReplica': {
         const off = flip()
-        res.innerHTML = off ? 'Пауза' : icon('replica') + '42 мс'
-        el.innerHTML = off ? icon('play') + 'Продолжить' : icon('pause') + 'Пауза'
+        res.innerHTML = off ? msg("Pause") : icon('replica') + msg("42 ms")
+        el.innerHTML = off ? icon('play') + msg("Continue") : icon('pause') + msg("Pause")
         break
       }
       case 'rebuild': {
@@ -1272,7 +1278,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           v = +node.dataset.count + (a === 'historyBack' ? -1 : 1)
         if (a === 'historyAdd') node.dataset.total = v
         node.dataset.count = v
-        res.textContent = 'Панели · ' + v
+        res.textContent = `${msg("Panels")} · ` + v
         inside('[data-act=historyBack]').disabled = v === 1
         inside('[data-act=historyForward]').disabled = v === +node.dataset.total
         break
@@ -1288,7 +1294,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         if (step === 1) walk.dataset.drives = inside('select').value
         let j = step + (a === 'step-back' ? -1 : 1)
         if (j > 2) {
-          notify('Настройки пула готовы')
+          notify(msg("Pool settings ready"))
           clearWidget(d)
         } else {
           walk.dataset.step = j
@@ -1346,10 +1352,10 @@ export function mountPattern(root, definition, props, events, appearance) {
         cmd === 'clear'
           ? ''
           : cmd === 'help'
-            ? 'status · сведения о кластере / clear · очистить'
+            ? msg("status · clustering / clear · cleanse")
             : cmd === 'status'
-              ? 'Кластер · 2/2 узла · online'
-              : 'Неизвестная команда · help'
+              ? msg("Cluster · 2/2 node · online")
+              : msg("Unknown team · help")
       x.value = ''
     }
     if (x.closest('[data-id=InlineEdit]') && x.matches('input') && ['Escape', 'Enter'].includes(e.key))
@@ -1370,7 +1376,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
   })
 
-  // Составные компоненты и предметные сценарии. Данные не покидают браузер.
+  // Composite components and domain scenarios use local browser data.
   const cell = (label, val, hint = '', ic = '') =>
     `<div class="statCell"><span>${ic ? icon(ic) : ''}${label}</span><strong>${val}</strong>${hint ? `<small>${hint}</small>` : ''}</div>`
   const num2 = (i) => String(i).padStart(2, '0')
@@ -1392,24 +1398,24 @@ export function mountPattern(root, definition, props, events, appearance) {
     )}`
   const volumeTape = (a, b, c) =>
     tape([
-      ['Данные', a, colors[0]],
-      ['Резерв', b, colors[1]],
-      ['Свободно', c, 'var(--lineC)'],
+      [msg("Data"), a, colors[0]],
+      [msg("Reserve"), b, colors[1]],
+      [msg("Available"), c, 'var(--lineC)'],
     ])
   const pathSet = (a, b) =>
     ['A', 'B']
       .map((l, k) =>
         lineL(
-          rowL(icon('server'), 'Узел ' + l, icon('right'), icon('sas')),
-          [a, b][k] ? chip('12 Гбит/с') : chip('Нет пути', 'bad', 'path-off'),
+          rowL(icon('server'), `${msg("Node")} ` + l, icon('right'), icon('sas')),
+          [a, b][k] ? chip(msg("12 Gbit/s")) : chip(msg("No way"), 'bad', 'path-off'),
         ),
       )
       .join('')
   const sensorsL = () =>
     statL(
-      cell('Питание', '2 / 2', 'БП A + B', 'psu'),
-      cell('Обдув', '4 / 4', '4 120 об/мин', 'fan'),
-      cell('Вход', '23 °C', 'В норме', 'temperature'),
+      cell(msg("Nutrition"), '2 / 2', msg("PSU A + B"), 'psu'),
+      cell(msg("Blowing"), '4 / 4', msg("4 120 on/min"), 'fan'),
+      cell(msg("Entrance"), '23 °C', msg("Normal"), 'temperature'),
     )
   const ticketL = (k, name, person, time, urgent) =>
     `<div class="ticketL">${lineL('<small>T-' + k + '</small>', chip(time, urgent ? 'warn' : 'neutral', 'timer'))}<b>${name}</b>${rowL(icon('user'), person)}</div>`
@@ -1419,62 +1425,62 @@ export function mountPattern(root, definition, props, events, appearance) {
     const samples = {
       MetricToken: () =>
         statL(
-          cell('Задержка p99', '0,82 мс', '−0,14 мс за час', 'activity'),
-          cell('Пиковая', '1,12 мс', '13:25', 'trend-up'),
+          cell(msg("Delay p99"), msg("0,82 ms"), msg("−0,14 half-hour"), 'activity'),
+          cell(msg("Peaky"), msg("1,12 ms"), '13:25', 'trend-up'),
         ),
-      CapacitySegments: () => lineL('<b>Занято 70 %</b>', '80 ТиБ') + volumeTape(48, 8, 24),
+      CapacitySegments: () => lineL(`<b>${msg("Busy")} 70 %</b>`, msg("80 TiB")) + volumeTape(48, 8, 24),
       PathMatrix: () => pathSet(true, false),
       SensorBank: sensorsL,
       SlotMatrix: () =>
         `<div class="miniCells">${drawAll(range(18), (i) => `<span class="${[1, 9, 10, 12].includes(i) ? 'vacant' : ''}">${'ABC'[Math.floor(i / 6)] + ((i % 6) + 1)}</span>`)}</div>` +
-        legend(['Занято', 'Пусто'], [colors[0], 'var(--line)']),
+        legend([msg("Busy"), msg("Empty")], [colors[0], 'var(--line)']),
       CompareTable: () =>
         utable(
           ['', 'NVMe-A', 'SSD-B', 'Δ'],
           [
-            ['ТиБ', '48', '32', '+16'],
-            ['Томов', '9', '6', '+3'],
-            ['Дисков', '12', '12', '0'],
+            [msg("TiB"), '48', '32', '+16'],
+            [msg("Tomov"), '9', '6', '+3'],
+            [msg("Discs"), '12', '12', '0'],
           ],
         ),
-      PropertyGrid: () => txt('Контроллер', 'B') + txt('Серийный №', 'KTA-204-17') + txt('FC', '32 Гбит/с'),
+      PropertyGrid: () => txt(msg("Controller"), 'B') + txt(msg("Serial №"), 'KTA-204-17') + txt('FC', msg("32 Gbit/s")),
       RelationMap: () =>
         rowL(icon('pool'), '01', icon('right'), icon('volume'), '02', icon('right'), icon('server'), 'DB'),
       EventRibbon: () =>
         lineL('09:00', '15:00') +
         tape([
-          ['Норма, ч', 4, colors[1]],
-          ['Сбой, ч', 1, 'var(--warnP)'],
-          ['Нет данных, ч', 1, 'var(--line)'],
+          [msg("Norma, h"), 4, colors[1]],
+          [msg("Failure, h"), 1, 'var(--warnP)'],
+          [msg("No data, h"), 1, 'var(--line)'],
         ]),
       ActivityFeed: () =>
-        txt('13:47 · Игорь', 'На проверку') +
-        txt('12:33 · Анна', 'В работе') +
-        txt('12:04 · Игорь', 'Создано'),
+        txt(msg("13:47 · Igor"), msg("Check it out")) +
+        txt(msg("12:33 · Anna"), msg("At work")) +
+        txt(msg("12:04 · Igor"), msg("Created")),
       ChangeSet: () =>
-        lineL('<b>Изменения</b>', chip('2 поля', 'neutral')) +
-        txt('Реплики', '2 → 3') +
-        txt('Лимит', '4 → 8 ТБ'),
-      PermissionCell: () => txt('Аналитик', chip('Чтение', 'good', 'check')) + txt('Отчёты', 'Из группы'),
-      QueueCard: () => ticketL(182, 'Проверка доставки', 'Анна', 'Осталось 2 ч', true),
-      BookingLane: () => txt('Переговорная 02', '10–12 ч') + monthsL([1, 2]),
+        lineL(`<b>${msg("Changes in changes")}</b>`, chip(msg("2 field"), 'neutral')) +
+        txt(msg("Remarks"), '2 → 3') +
+        txt(msg("Limit"), msg("4 → 8 TB")),
+      PermissionCell: () => txt(msg("Analyst"), chip(msg("Reading"), 'good', 'check')) + txt(msg("Reports"), msg("From the group")),
+      QueueCard: () => ticketL(182, msg("Delivery check"), msg("Anna"), msg("It’s left 2 h"), true),
+      BookingLane: () => txt(msg("Negotiating 02"), msg("10–12 h")) + monthsL([1, 2]),
       StepGraph: () =>
-        rowL(chip('Сборка'), icon('right'), chip('Тест', 'bad'), icon('right'), chip('Выпуск', 'neutral')),
+        rowL(chip(msg("Assembly")), icon('right'), chip(msg("Test"), 'bad'), icon('right'), chip(msg("Release"), 'neutral')),
       ProductPrice: () =>
-        txt('Кабель DAC', '12 шт.') +
+        txt(msg("Cable DAC"), msg("12 pcs.")) +
         rowL('<strong>2 400 ₽</strong>', '<s>2 900 ₽</s>', chip('−17 %', 'good')),
       ItemStepper: () =>
-        `<div class="labRow" data-qty="3">${act('step:-1', '', 'minus', 'plain tiny', false, 'aria-label="Уменьшить"')}<output>3 из 8 шт.</output>${act('step:1', '', 'plus', 'plain tiny', false, 'aria-label="Увеличить"')}</div>`,
+        `<div class="labRow" data-qty="3">${act('step:-1', '', 'minus', 'plain tiny', false, `aria-label="${msg("Decrease")}"`)}<output>3 ${msg("from")} 8 ${msg("pcs")}.</output>${act('step:1', '', 'plus', 'plain tiny', false, `aria-label="${msg("Increase")}"`)}</div>`,
       ApprovalCard: () =>
-        txt('Проверка редактором', '1 / 2') +
+        txt(msg("Editorial review"), '1 / 2') +
         bar(50) +
-        lineL(chip('Игорь', 'good', 'check'), chip('Анна', 'warn', 'clock')),
+        lineL(chip(msg("Igor"), 'good', 'check'), chip(msg("Anna"), 'warn', 'clock')),
       ReviewThread: () =>
-        '<div class="labQuote">Срок доставки</div>' +
-        txt('Анна', '12:03') +
-        'Уточните, считаются ли выходные.',
+        `<div class="labQuote">${msg("Duration of delivery")}</div>` +
+        txt(msg("Anna"), '12:03') +
+        msg("Clarify, are the weekends considered?."),
       MultiFacet: () =>
-        txt('Регион', 'Центр · 12') + txt('Склад', 'Восток · 4') + txt('В наличии', chip('3 позиции')),
+        txt(msg("Region"), msg("Centre · 12")) + txt(msg("Warehouse"), msg("East · 4")) + txt(msg("Available"), chip(msg("3 position"))),
     }
     return '<div class="patternL">' + samples[n]() + '</div>'
   }
@@ -1512,7 +1518,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (!s) return
     if (a === 'restore') {
       labs[n] = n === 'WorkspaceStudio' ? profileDefault() : factories[n]()
-      notify('Исходные данные восстановлены')
+      notify(msg("Source data restored"))
     } else if (labActions[n](s, a, v, w, e) === false) return
     refreshLab(key)
   }
@@ -1523,7 +1529,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       const row = b.parentNode,
         v = +row.dataset.qty + Number(b.dataset.lab.split(':')[1])
       row.dataset.qty = v
-      row.querySelector('output').textContent = v + ' из 8 шт.'
+      row.querySelector('output').textContent = v + ` ${msg("from")} 8 ${msg("pcs")}.`
       row.firstElementChild.disabled = !v
       row.lastElementChild.disabled = v === 8
       return
@@ -1550,7 +1556,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           ['data-' + i, half],
           ['db-' + i, used - half],
         ],
-        event: ['Сверка данных завершена', 'Проверка ёмкости'],
+        event: [msg("Data reconciliation completed"), msg("Capacity check")],
         disks: [12, 10, 16, 2, 6, 8][i],
         locked: i === 3,
       }
@@ -1558,41 +1564,41 @@ export function mountPattern(root, definition, props, events, appearance) {
   })
   const poolStatus = (p) =>
     p.locked
-      ? chip('Чтение', 'warn', 'lock')
+      ? chip(msg("Reading"), 'warn', 'lock')
       : freeL(p) / p.total < 0.15
-        ? chip('Мало места', 'warn')
-        : chip('Доступен')
+        ? chip(msg("Little space"), 'warn')
+        : chip(msg("Available"))
   function poolDetail(s) {
     const p = s.pools[s.id],
       free = freeL(p)
     const pages = [
       () =>
-        `${lineL('<b>Распределение ёмкости</b>', p.total + ' ТиБ')}${volumeTape(p.data, p.res, free)}<div class="ruleL"></div>${txt('Тип защиты', 'RAID ' + p.raid)}${txt('Последнее событие', p.event[0])}`,
+        `${lineL(`<b>${msg("Capacity distribution")}</b>`, p.total + ` ${msg("TiB")}`)}${volumeTape(p.data, p.res, free)}<div class="ruleL"></div>${txt(msg("Type of protection"), 'RAID ' + p.raid)}${txt(msg("The latest"), p.event[0])}`,
       () =>
         listL(
-          ['Том', 'Размер', 'Размещение'],
-          p.vols.map(([name, size]) => [esc(name), size + ' ТиБ', 'Thick']),
+          [msg("Volume"), msg("Size"), msg("Placement")],
+          p.vols.map(([name, size]) => [esc(name), size + ` ${msg("TiB")}`, 'Thick']),
         ),
       () =>
         `<div class="stage bare" data-id="TimeSeries"><div class="scene">${lineWidget('TimeSeries', true)}</div></div>`,
       () => drawAll(p.event, (t, k) => txt('#' + num2(p.event.length - k), esc(t))),
       () =>
         txt('ID', 'P-' + num2(s.id + 1)) +
-        txt('Владелец', s.id % 2 ? 'Узел B' : 'Узел A') +
-        txt('Защита', 'RAID ' + p.raid) +
-        txt('Всего', p.total + ' ТиБ') +
-        txt('Режим', p.locked ? 'Чтение' : 'Чтение и запись'),
+        txt(msg("Owner"), s.id % 2 ? msg("Node B") : msg("Node A")) +
+        txt(msg("Protection"), 'RAID ' + p.raid) +
+        txt(msg("Totally"), p.total + ` ${msg("TiB")}`) +
+        txt(msg("Regime"), p.locked ? msg("Reading") : msg("Reading and writing")),
     ]
     return boxL(
       p.name,
       statL(
-        cell('Занято', Math.round((100 * (p.data + p.res)) / p.total) + ' %', 'С резервом'),
-        cell('Свободно', free + ' ТиБ', 'Доступно'),
-        cell('Диски', p.disks, 'RAID ' + p.raid),
-        cell('Тома', p.vols.length, 'Thick'),
+        cell(msg("Busy"), Math.round((100 * (p.data + p.res)) / p.total) + ' %', msg("With a reserve")),
+        cell(msg("Available"), free + ` ${msg("TiB")}`, msg("Available")),
+        cell(msg("Discs"), p.disks, 'RAID ' + p.raid),
+        cell(msg("Tom"), p.vols.length, 'Thick'),
       ) +
-        lineL(poolStatus(p), act('newvol', 'Создать том', 'plus', '', p.locked || !free)) +
-        tabsL('tab', ['Сводка', 'Тома', 'IOPS', 'События', 'Свойства'], s.tab) +
+        lineL(poolStatus(p), act('newvol', msg("Create a tom"), 'plus', '', p.locked || !free)) +
+        tabsL('tab', [msg("Summary"), msg("Tom"), 'IOPS', msg("Events"), msg("Properties")], s.tab) +
         pages[s.tab](),
       chip('P-' + num2(s.id + 1), 'neutral', 'pool'),
     )
@@ -1604,25 +1610,25 @@ export function mountPattern(root, definition, props, events, appearance) {
         icon(s.checks.includes(i) ? 'check' : 'plus'),
         s.checks.includes(i),
         'markL',
-        'aria-label="Сравнить ' + p.name + '"',
+        `aria-label="${msg("Comparison")} ` + p.name + '"',
       ),
       pressL('pick:' + i, p.name, s.id === i, 'pickL'),
       poolStatus(p),
-      `<div class="poolFill">${bar((100 * freeL(p)) / p.total)}${freeL(p)} ТиБ</div>`,
+      `<div class="poolFill">${bar((100 * freeL(p)) / p.total)}${freeL(p)} ${msg("TiB")}</div>`,
     ])
     let comp = s.checks.map((i) => s.pools[i])
     const compare =
       comp.length > 1
         ? listL(
-            ['Параметр', ...comp.map((p) => p.name)],
+            [msg("Parameter"), ...comp.map((p) => p.name)],
             [
-              'Объём, ТиБ',
-              'Данные, ТиБ',
-              'Свободно, ТиБ',
-              'Разница с первым, ТиБ',
-              'Защита',
-              'Диски',
-              'Тома',
+              msg("Volume, TiB"),
+              msg("Data, TiB"),
+              msg("Available, TiB"),
+              msg("Difference with the first, TiB"),
+              msg("Protection"),
+              msg("Discs"),
+              msg("Tom"),
             ].map((m, i) => [
               m,
               ...comp.map(
@@ -1639,18 +1645,18 @@ export function mountPattern(root, definition, props, events, appearance) {
               ),
             ]),
           )
-        : 'Отметьте минимум два пула кнопками в первом столбце.'
+        : msg("Mark at least two pools with buttons in the first column.")
     const list = boxL(
-      'Пулы · 6',
-      listL(['<span title="Сравнение">±</span>', 'Пул', 'Состояние', 'Свободно'], records),
-      chip('Выбрано ' + s.checks.length, 'neutral'),
+      msg("Pools · 6"),
+      listL([`<span title="${msg("Comparison")}">±</span>`, msg("Pool"), msg("Status"), msg("Available")], records),
+      chip(`${msg("Selected")} ` + s.checks.length, 'neutral'),
     )
     return (
       lineL(
-        tabsL('view', ['Рядом', 'В столбец', 'Сравнение'], s.view),
-        '<small>Ctrl / Shift · множественный выбор</small>',
+        tabsL('view', [msg("Nearby"), msg("In the column"), msg("Comparison")], s.view),
+        `<small>Ctrl / Shift · ${msg("multiple-choice")}</small>`,
       ) +
-      `<div class="${!s.view ? 'labSplit' : 'labStack'}">${list}${s.view === 2 ? boxL('Сравнение пулов', compare) : poolDetail(s)}</div>`
+      `<div class="${!s.view ? 'labSplit' : 'labStack'}">${list}${s.view === 2 ? boxL(msg("Pool comparison"), compare) : poolDetail(s)}</div>`
     )
   }
   labActions.ObjectExplorer = (s, a, v, w, e) => {
@@ -1666,8 +1672,8 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
     if (a === 'newvol') {
       openDialog(
-        'Новый том · ' + p.name,
-        `<div class="labStack"><label>Имя тома<input id="volName" value="vol-${num2(p.vols.length + 1)}" maxlength="32"></label><label>Размер, ТиБ<input id="volSize" type="number" min="1" max="${freeL(p)}" value="1"></label>${txt('Свободно', freeL(p) + ' ТиБ')}${act('commitvol', 'Создать', 'plus', '')}</div>`,
+        `${msg("New volume")} · ` + p.name,
+        `<div class="labStack"><label>${msg("Tom’s name")}<input id="volName" value="vol-${num2(p.vols.length + 1)}" maxlength="32"></label><label>${msg("Size")}, ${msg("TiB")}<input id="volSize" type="number" min="1" max="${freeL(p)}" value="1"></label>${txt(msg("Available"), freeL(p) + ` ${msg("TiB")}`)}${act('commitvol', msg("Create"), 'plus', '')}</div>`,
       )
       return false
     }
@@ -1675,7 +1681,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       const name = q('#volName').value.trim(),
         sz = +q('#volSize').value
       if (
-        !/^[a-zа-яё0-9._-]{1,32}$/i.test(name) ||
+        !/^[a-z\u0430-\u044f\u04510-9._-]{1,32}$/i.test(name) ||
         p.vols.some((v) => v[0].toLowerCase() === name.toLowerCase()) ||
         !Number.isInteger(sz) ||
         sz < 1 ||
@@ -1683,23 +1689,23 @@ export function mountPattern(root, definition, props, events, appearance) {
         p.locked
       ) {
         q('#popstatus').textContent =
-          'Укажите уникальное имя без пробелов и целый размер от 1 до ' + freeL(p) + ' ТиБ'
+          `${msg("Specify a unique name without spaces and the entire size of")} 1 ${msg("to")} ` + freeL(p) + ` ${msg("TiB")}`
         return false
       }
       p.vols.push([name, sz])
       p.data += sz
-      p.event.unshift('Создан том ' + name + ' · ' + sz + ' ТиБ')
+      p.event.unshift(`${msg("Created to")} ` + name + ' · ' + sz + ` ${msg("TiB")}`)
       popup.close()
       s.tab = 1
-      notify('Том добавлен')
+      notify(msg("Tom added"))
     }
   }
 
   const slotColors = ['var(--goodP)', 'var(--warnP)', 'var(--badP)', 'var(--muted)', 'var(--muted)'],
-    slotLabels = ['Исправен', 'Потерян путь', 'Отказ', 'Нет данных', 'Пусто']
+    slotLabels = [msg("Fixed"), msg("Lost a way"), msg("Refusal"), msg("No data"), msg("Empty")]
   const healthL = (s, i) => (i >= 22 ? 4 : i === 20 ? 3 : i === 16 ? 2 : s.lost.includes(i) ? 1 : 0)
   const tL = (i) => (i === 16 ? 53 : i >= 22 || i === 20 ? null : 27 + ((i * 11) % 16))
-  const slotName = (i) => 'Слот ' + num2(i + 1)
+  const slotName = (i) => `${msg("Slot")} ` + num2(i + 1)
   const badgeL = (h) =>
     chip(
       slotLabels[h],
@@ -1712,7 +1718,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       temp = tL(i),
       led = s.led.includes(i),
       hot = s.view === 2
-    return `<button type="button" class="slotL h${h} ${hot ? 'thermal' : ''} ${led ? 'led' : ''}" aria-label="${slotName(i)} · ${slotLabels[h]}${led ? ' · поиск' : ''}" data-lab="slot:${i}" aria-pressed="${s.id === i}" style="--state:${slotColors[h]};--heat:${temp ? (temp > 46 ? 'var(--badP)' : temp > 37 ? 'var(--warnP)' : '#2099bc') : 'var(--muted)'}"><span>${num2(i + 1)}</span>${hot ? '<b>' + (temp ? temp + '°' : '—') + '</b>' : h === 4 ? '—' : h === 3 ? '?' : `<i></i><em></em><em></em><em></em><small>${h === 2 ? '×' : h === 1 ? '!' : '••'}</small>`}</button>`
+    return `<button type="button" class="slotL h${h} ${hot ? 'thermal' : ''} ${led ? 'led' : ''}" aria-label="${slotName(i)} · ${slotLabels[h]}${led ? ` · ${msg("search")}` : ''}" data-lab="slot:${i}" aria-pressed="${s.id === i}" style="--state:${slotColors[h]};--heat:${temp ? (temp > 46 ? 'var(--badP)' : temp > 37 ? 'var(--warnP)' : '#2099bc') : 'var(--muted)'}"><span>${num2(i + 1)}</span>${hot ? '<b>' + (temp ? temp + '°' : '—') + '</b>' : h === 4 ? '—' : h === 3 ? '?' : `<i></i><em></em><em></em><em></em><small>${h === 2 ? '×' : h === 1 ? '!' : '••'}</small>`}</button>`
   }
   renderers.EquipmentMap = (s) => {
     const i = s.id,
@@ -1730,8 +1736,8 @@ export function mountPattern(root, definition, props, events, appearance) {
       ? physical
       : listL(
           s.view === 1
-            ? ['Отсек', 'Состояние', 'Тип', 'Нагрев', 'Поиск']
-            : ['Отсек', 'Узел A', 'Узел B', 'Итог'],
+            ? [msg("Bedroom"), msg("Status"), msg("Type"), msg("Heating"), msg("Search")]
+            : [msg("Bedroom"), msg("Node A"), msg("Node B"), msg("Outcome")],
           visible.map((k) => {
             const st = healthL(s, k),
               label = pressL('slot:' + k, slotName(k), s.id === k, 'pickL'),
@@ -1742,40 +1748,40 @@ export function mountPattern(root, definition, props, events, appearance) {
                   badgeL(st),
                   st < 3 ? 'SAS SSD' : '—',
                   tL(k) ? tL(k) + ' °C' : '—',
-                  s.led.includes(k) ? 'Вкл.' : '—',
+                  s.led.includes(k) ? msg("On.") : '—',
                 ]
               : [
                   label,
-                  st > 2 ? empty : st < 2 ? chip('Активен') : chip('Отказ', 'bad'),
-                  st > 2 ? empty : st === 0 ? chip('Активен') : chip('Нет пути', 'bad'),
+                  st > 2 ? empty : st < 2 ? chip(msg("Active")) : chip(msg("Refusal"), 'bad'),
+                  st > 2 ? empty : st === 0 ? chip(msg("Active")) : chip(msg("No way"), 'bad'),
                   badgeL(st),
                 ]
           }),
         )
     const side = boxL(
       slotName(i),
-      lineL(badgeL(h), led ? chip('Поиск', 'neutral', 'crosshair') : '') +
+      lineL(badgeL(h), led ? chip(msg("Search"), 'neutral', 'crosshair') : '') +
         (h < 3
-          ? txt('Носитель', 'SAS SSD · 3,84 ТБ') +
-            txt('Серийный №', 'S24-D' + num2(i + 1)) +
-            txt('Температура', temp + ' °C') +
+          ? txt(msg("Carrier"), msg("SAS SSD · 3,84 TB")) +
+            txt(msg("Serial №"), 'S24-D' + num2(i + 1)) +
+            txt(msg("Temperature"), temp + ' °C') +
             '<div class="ruleL"></div>' +
             pathSet(h < 2, h === 0)
           : h === 3
-            ? 'Опрос не завершён. Наличие диска неизвестно.'
-            : 'В отсеке нет носителя.') +
+            ? msg("Poll incomplete. The presence of the disc is unknown.")
+            : msg("There’s no carrier in the compartment.")) +
         rowL(
-          act('led', led ? 'Убрать подсветку' : 'Подсветить', 'crosshair', '', h > 2),
-          act('path', h === 1 ? 'Вернуть путь B' : 'Отключить путь B', 'multipath', 'plain', h > 1),
+          act('led', led ? msg("Remove the backlight") : msg("Light up"), 'crosshair', '', h > 2),
+          act('path', h === 1 ? msg("Back the way B") : msg("Turn off the path B"), 'multipath', 'plain', h > 1),
         ),
       icon('ssd'),
     )
     return (
       lineL(
-        tabsL('view', ['Панель', 'Таблица', 'Температура', 'Пути'], s.view),
-        tabsL('filter', ['Все', 'Проблемы', 'Поиск'], s.filter),
+        tabsL('view', [msg("Panel"), msg("Table"), msg("Temperature"), msg("Ways")], s.view),
+        tabsL('filter', [msg("All"), msg("Problems"), msg("Search")], s.filter),
       ) +
-      `<div class="labSplit wideL">${boxL('Полка S-24', view + (none ? 'По этому фильтру нет отсеков.' : !matches(i) ? 'Выбранный слот вне фильтра. Выбор сохранён.' : '') + rowL(...slotLabels.map((a, i) => badgeL(i))) + sensorsL(), '<small>2U · 24 отсека · SAS 12G</small>')}${side}</div>`
+      `<div class="labSplit wideL">${boxL(msg("Shelf S-24"), view + (none ? msg("There are no compartments on this filter.") : !matches(i) ? msg("Selected slot outside the filter. Selection saved.") : '') + rowL(...slotLabels.map((a, i) => badgeL(i))) + sensorsL(), `<small>2U · 24 ${msg("compartment")} · SAS 12G</small>`)}${side}</div>`
     )
   }
   labActions.EquipmentMap = (s, a, v) => {
@@ -1792,14 +1798,14 @@ export function mountPattern(root, definition, props, events, appearance) {
     const qty = s.qty[s.id],
       total = s.qty.reduce((a, b) => a + b),
       blocked = s.id === 9
-    const map = `<div class="stockL">${drawAll(s.qty, (q, i) => pressL('select:' + i, `<span>${addr(i)}</span><strong>${i === 9 ? icon('lock') : s.view ? Math.round((q / 12) * 100) + ' %' : q + ' шт.'}</strong>${bar((q / 12) * 100, i === 9 ? 'var(--warnP)' : 'var(--hi)')}`, i === s.id, q ? '' : 'vacant'))}</div>`
+    const map = `<div class="stockL">${drawAll(s.qty, (q, i) => pressL('select:' + i, `<span>${addr(i)}</span><strong>${i === 9 ? icon('lock') : s.view ? Math.round((q / 12) * 100) + ' %' : q + ` ${msg("pcs")}.`}</strong>${bar((q / 12) * 100, i === 9 ? 'var(--warnP)' : 'var(--hi)')}`, i === s.id, q ? '' : 'vacant'))}</div>`
     return (
       statL(
-        cell('Остаток', total + ' шт.', '24 ячейки', 'warehouse'),
-        cell('Свободно', 288 - total + ' мест', 'Включая блокировки'),
-        cell('В подборе', s.picked + ' шт.', 'Волна 08', 'parcel'),
+        cell(msg("Residue"), total + ` ${msg("pcs")}.`, msg("24 cell"), 'warehouse'),
+        cell(msg("Available"), 288 - total + ` ${msg("place")}`, msg("Including lockdowns")),
+        cell(msg("In the rebound"), s.picked + ` ${msg("pcs")}.`, msg("Wave 08"), 'parcel'),
       ) +
-      `<div class="labSplit wideL">${boxL('Сектор A', map, tabsL('view', ['Остаток', 'Загрузка'], s.view))}${boxL('Ячейка ' + addr(s.id), statL(cell('Остаток', qty + ' / 12', 'шт.')) + bar((qty / 12) * 100) + txt('Статус', blocked ? chip('Блокировка', 'warn') : qty ? chip('Доступна') : chip('Пусто', 'neutral')) + act('take', 'В подбор · 1 шт.', 'plus', '', !qty || blocked))}</div>`
+      `<div class="labSplit wideL">${boxL(msg("Sector A"), map, tabsL('view', [msg("Residue"), msg("Loading")], s.view))}${boxL(`${msg("Cell")} ` + addr(s.id), statL(cell(msg("Residue"), qty + ' / 12', msg("pcs."))) + bar((qty / 12) * 100) + txt(msg("Status"), blocked ? chip(msg("Lockdown"), 'warn') : qty ? chip(msg("Available")) : chip(msg("Empty"), 'neutral')) + act('take', msg("Recruitment · 1 pcs."), 'plus', '', !qty || blocked))}</div>`
     )
   }
   labActions.WarehouseMap = (s, a, v) => {
@@ -1810,12 +1816,12 @@ export function mountPattern(root, definition, props, events, appearance) {
     else s.id = +v
   }
   const boardTasks = [
-    'Проверить накладную',
-    'Согласовать поставку',
-    'Подключить филиал',
-    'Проверить задержку',
-    'Подготовить отчёт',
-    'Заказать расходники',
+    msg("Check the invoice"),
+    msg("Agree on delivery"),
+    msg("Connect the branch"),
+    msg("Check the delay"),
+    msg("Prepare a report"),
+    msg("Order consumables"),
   ]
   const historyL = () => ({ past: [], future: [] }),
     snapL = (v) => JSON.parse(JSON.stringify(v))
@@ -1835,32 +1841,32 @@ export function mountPattern(root, definition, props, events, appearance) {
   }
   const controlsL = (s) =>
     rowL(
-      act('undo', 'Отменить', 'undo', 'plain', !s.past.length),
-      act('redo', 'Повторить', 'redo', 'plain', !s.future.length),
+      act('undo', msg("Cancel"), 'undo', 'plain', !s.past.length),
+      act('redo', msg("Repeat"), 'redo', 'plain', !s.future.length),
     )
   factories.ServiceBoard = () => ({ ...historyL(), values: [0, 0, 1, 1, 2, 2] })
-  const taskState = ['Очередь', 'В работе', 'Решено']
+  const taskState = [msg("Queue"), msg("At work"), msg("Resolved")]
   renderers.ServiceBoard = (s) =>
-    lineL(controlsL(s), '<small>Перетащите карточку или нажмите стрелку</small>') +
+    lineL(controlsL(s), `<small>${msg("Drag the card or press the arrow")}</small>`) +
     `<div class="lanesL">${drawAll(taskState, (title, i) => {
       const ids = range(6).filter((k) => s.values[k] === i)
-      return `<section class="queueL" data-dest="${i}">${lineL('<h3>' + title + '</h3>', chip(ids.length + (i === 1 ? ' из 3' : ''), i === 1 && ids.length === 3 ? 'warn' : 'neutral'))}${drawAll(ids, (k) => `<article draggable="true" data-move="${k}">${ticketL(182 + k, boardTasks[k], ['Анна', 'Игорь', 'Ольга'][k % 3], i === 2 ? 'Готово' : k + 1 + ' ч', !k && i !== 2)}${lineL(act('move:' + k + ':' + (i - 1), '', 'left', 'plain tiny', !i, 'aria-label="Вернуть T-' + (182 + k) + '"'), icon('grip'), act('move:' + k + ':' + (i + 1), '', 'right', 'plain tiny', i === 2, 'aria-label="Далее T-' + (182 + k) + '"'))}</article>`)}${!ids.length ? '<small>Перенесите сюда заявку</small>' : ''}</section>`
+      return `<section class="queueL" data-dest="${i}">${lineL('<h3>' + title + '</h3>', chip(ids.length + (i === 1 ? ` ${msg("from")} 3` : ''), i === 1 && ids.length === 3 ? 'warn' : 'neutral'))}${drawAll(ids, (k) => `<article draggable="true" data-move="${k}">${ticketL(182 + k, boardTasks[k], [msg("Anna"), msg("Igor"), msg("Olga")][k % 3], i === 2 ? msg("Done") : k + 1 + ` ${msg("h")}`, !k && i !== 2)}${lineL(act('move:' + k + ':' + (i - 1), '', 'left', 'plain tiny', !i, `aria-label="${msg("Return")} T-` + (182 + k) + '"'), icon('grip'), act('move:' + k + ':' + (i + 1), '', 'right', 'plain tiny', i === 2, `aria-label="${msg("Next")} T-` + (182 + k) + '"'))}</article>`)}${!ids.length ? `<small>${msg("Move your application here")}</small>` : ''}</section>`
     })}</div>` +
     txt(
-      'Последнее изменение',
-      s.past.length ? boardTasks[s.past.at(-1).findIndex((v, i) => v !== s.values[i])] : 'Исходная очередь',
+      msg("Last change"),
+      s.past.length ? boardTasks[s.past.at(-1).findIndex((v, i) => v !== s.values[i])] : msg("The starting line"),
     )
   labActions.ServiceBoard = (s, a, v, w) => {
     if (a === 'move') {
       if (+w < 0 || +w > 2 || s.values[+v] === +w) return false
       if (+w === 1 && s.values.filter((x) => x === 1).length >= 3) {
-        notify('Лимит достигнут. Завершите одно из активных обращений.', false)
+        notify(msg("Limit reached. Complete one of the active appeals."), false)
         return false
       }
       mutateL(s, (values) => (values[+v] = +w))
     } else travelL(s, a)
   }
-  const roomsL = ['Орион', 'Сфера', 'Атлас', 'Маяк']
+  const roomsL = [msg("Orion"), msg("Sphere"), msg("Atlas"), msg("Lighthouse")]
   factories.ResourcePlanner = () => ({
     room: 0,
     time: 3,
@@ -1878,15 +1884,15 @@ export function mountPattern(root, definition, props, events, appearance) {
   const clashL = (s) => s.time + s.len > 9 || range(s.len).some((i) => occupiedL(s, s.room, s.time + i))
   renderers.ResourcePlanner = (s) =>
     boxL(
-      'Рабочий день · 09:00 – 18:00',
+      msg("Working day · 09:00 – 18:00"),
       listL(
-        ['Зал', ...range(9).map((i) => num2(i + 9) + ':00')],
+        [msg("Hall"), ...range(9).map((i) => num2(i + 9) + ':00')],
         roomsL.map((r, j) => [
           r,
           ...range(9).map((h) =>
             pressL(
               'start:' + j + ':' + h,
-              occupiedL(s, j, h) ? 'Занято' : 'Своб.',
+              occupiedL(s, j, h) ? msg("Busy") : msg("Freebies."),
               s.room === j && h >= s.time && h < s.time + s.len,
               'bookingL ' + (occupiedL(s, j, h) ? 'busy' : ''),
               'aria-label="' +
@@ -1894,30 +1900,30 @@ export function mountPattern(root, definition, props, events, appearance) {
                 ' · ' +
                 num2(h + 9) +
                 ':00 · ' +
-                (occupiedL(s, j, h) ? 'Занято' : 'Свободно') +
+                (occupiedL(s, j, h) ? msg("Busy") : msg("Available")) +
                 '"',
             ),
           ),
         ]),
       ),
-      tabsL('len', ['1 ч', '2 ч', '3 ч'], s.len - 1),
+      tabsL('len', [msg("1 h"), msg("2 h"), msg("3 h")], s.len - 1),
     ) +
     boxL(
       roomsL[s.room],
       lineL(
         rowL(
           num2(s.time + 9) + ':00 — ' + num2(s.time + 9 + s.len) + ':00',
-          clashL(s) ? chip(s.time + s.len > 9 ? 'После 18:00' : 'Пересечение', 'bad') : chip('Свободно'),
+          clashL(s) ? chip(s.time + s.len > 9 ? msg("After 18:00") : msg("Crossing"), 'bad') : chip(msg("Available")),
         ),
-        act('book', 'Забронировать', 'event', '', clashL(s)),
+        act('book', msg("Book"), 'event', '', clashL(s)),
       ),
     ) +
     boxL(
-      'Мои бронирования',
+      msg("My reservations"),
       s.booked.length
         ? drawAll(s.booked, ([k, h, l]) => txt(roomsL[k], num2(h + 9) + ':00 — ' + num2(h + 9 + l) + ':00'))
-        : 'Пока нет бронирований',
-      act('release', 'Снять последнюю', 'undo', 'plain', !s.booked.length),
+        : msg("No bookings yet"),
+      act('release', msg("Take off the last one"), 'undo', 'plain', !s.booked.length),
     )
   labActions.ResourcePlanner = (s, a, v, w) => {
     if (a === 'start') {
@@ -1928,17 +1934,17 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'book' && !clashL(s)) s.booked.push([s.room, s.time, s.len])
     if (a === 'release') s.booked.pop()
   }
-  const rolesL = ['Гость', 'Аналитик', 'Оператор', 'Владелец'],
-    rightsL = ['Просмотр', 'Отчёты', 'Выгрузка', 'Изменение', 'Удаление'],
-    decisionL = ['По роли', 'Разрешить', 'Запретить']
+  const rolesL = [msg("Guest"), msg("Analyst"), msg("Operator"), msg("Owner")],
+    rightsL = [msg("Viewing"), msg("Reports"), msg("Unloading"), msg("Change of change"), msg("Removal")],
+    decisionL = [msg("In the role"), msg("Permission"), msg("Prohibit")]
   factories.AccessMatrix = () => ({ base: Array(20).fill(0), settled: Array(20).fill(0), version: 1 })
   renderers.AccessMatrix = (s) => {
     const changes = s.base.map((v, i) => (v !== s.settled[i] ? i : -1)).filter((i) => i >= 0)
     return (
       boxL(
-        'Политика доступа · v' + s.version,
+        msg("Access policy · v") + s.version,
         listL(
-          ['Действие', ...rolesL],
+          [msg("Action"), ...rolesL],
           rightsL.map((a, j) => [
             a,
             ...rolesL.map((n, k) => {
@@ -1951,28 +1957,28 @@ export function mountPattern(root, definition, props, events, appearance) {
                 k === 3 ? 'lock' : allowed ? 'check' : 'ban',
                 'grantL ' + (allowed ? 'yes' : 'no') + (changes.includes(i) ? ' dirty' : ''),
                 k === 3,
-                `aria-label="${n}, ${a}, ${decisionL[v]}, ${allowed ? 'да' : 'нет'}"`,
+                `aria-label="${n}, ${a}, ${decisionL[v]}, ${allowed ? msg("yes") : msg("no")}"`,
               )
             }),
           ]),
         ) +
           rowL(
-            chip('Доступ есть', 'good', 'check'),
-            chip('Доступа нет', 'bad', 'ban'),
-            chip('Владелец защищён', 'neutral', 'lock'),
+            chip(msg("Access is available"), 'good', 'check'),
+            chip(msg("No access"), 'bad', 'ban'),
+            chip(msg("The owner is protected"), 'neutral', 'lock'),
           ),
       ) +
       boxL(
-        'Изменения · ' + changes.length,
+        `${msg("Changes in changes")} · ` + changes.length,
         drawAll(changes, (i) =>
           txt(
             rolesL[i % 4] + ' · ' + rightsL[Math.floor(i / 4)],
             decisionL[s.settled[i]] + ' → ' + decisionL[s.base[i]],
           ),
-        ) || 'Черновик совпадает с текущей версией',
+        ) || msg("The draft coincides with the current version"),
         rowL(
-          act('cancel', 'Отменить', '', 'plain', !changes.length),
-          act('apply', 'Применить', 'check', '', !changes.length),
+          act('cancel', msg("Cancel"), '', 'plain', !changes.length),
+          act('apply', msg("Apply"), 'check', '', !changes.length),
         ),
       )
     )
@@ -1983,11 +1989,11 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'apply') {
       s.settled = s.base.slice()
       s.version++
-      notify('Матрица обновлена')
+      notify(msg("Matrix updated"))
     }
   }
 
-  const stagesL = ['Сборка', 'Тесты', 'Анализ', 'Упаковка', 'Выпуск'],
+  const stagesL = [msg("Assembly"), msg("Tests"), msg("Analysis"), msg("Packaging"), msg("Release")],
     depL = [[], [0], [0], [1, 2], [3]]
   factories.PipelineMonitor = () => ({
     id: 1,
@@ -1999,26 +2005,26 @@ export function mountPattern(root, definition, props, events, appearance) {
       ready = (k) => depL[k].every((p) => s.done[p]),
       status = (k) =>
         s.done[k]
-          ? chip('Готово')
+          ? chip(msg("Done"))
           : k === 1
-            ? chip('Ошибка', 'bad')
+            ? chip(msg("Mistake"), 'bad')
             : ready(k)
-              ? chip('К запуску', 'neutral')
-              : chip('Ожидание', 'warn')
+              ? chip(msg("To launch"), 'neutral')
+              : chip(msg("Waiting"), 'warn')
     const node = (k) => pressL('select:' + k, `<b>${stagesL[k]}</b>${status(k)}`, i === k, 'jobL')
     return (
       boxL(
-        'Сборка №184',
+        msg("Assembly №184"),
         `<div class="labScroll"><div class="jobsL">${node(0)}${icon('right')}<div>${node(1)}${node(2)}</div>${icon('right')}${node(3)}${icon('right')}${node(4)}</div></div>` +
           bar(s.done.filter(Boolean).length * 20),
         chip(s.done.filter(Boolean).length + ' / 5', 'neutral'),
       ) +
       boxL(
         stagesL[i],
-        txt('Зависит от', depL[i].map((k) => stagesL[k]).join(', ') || '—') +
-          txt('Попыток', s.attempts[i]) +
-          `<pre class="logL">${['Компиляция завершена · 41 с', s.done[i] ? 'Повторная проверка · 64 из 64 успешно' : '63 из 64 · время ожидания стенда истекло', 'Ошибок нет · 11 с', s.done[i] ? 'Архив собран · 28 МБ' : ready(i) ? 'Проверки пройдены' : 'Не все проверки пройдены', s.done[i] ? 'Версия готова к выпуску' : ready(i) ? 'Архив готов к выпуску' : 'Ожидание упаковки'][i]}</pre>`,
-        act('run', i === 1 ? 'Повторить' : 'Выполнить', 'play', '', !ready(i) || s.done[i]),
+        txt(msg("Depends on"), depL[i].map((k) => stagesL[k]).join(', ') || '—') +
+          txt(msg("Attempts"), s.attempts[i]) +
+          `<pre class="logL">${[msg("Compilation completed · 41 s"), s.done[i] ? msg("Re-checking · 64 from 64 successfully") : msg("63 from 64 · the waiting time for the stand has expired"), msg("No mistakes · 11 s"), s.done[i] ? msg("Archives collected · 28 MB") : ready(i) ? msg("Checks passed") : msg("Not all checks passed"), s.done[i] ? msg("Version ready for release") : ready(i) ? msg("Archive ready for release") : msg("Waiting for packing")][i]}</pre>`,
+        act('run', i === 1 ? msg("Repeat") : msg("Perform"), 'play', '', !ready(i) || s.done[i]),
       )
     )
   }
@@ -2031,14 +2037,14 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
   }
   const paperL = [
-    'Заказы до 15:00 передаются в службу доставки в тот же рабочий день.',
-    'Доставка по городу занимает два дня. Уведомление придёт на указанный номер.',
-    'Если адрес изменился, свяжитесь с диспетчером до передачи груза курьеру.',
+    msg("Orders before 15:00 delivery service on the same working day."),
+    msg("Delivery in the city takes two days. The notification will come to the specified number."),
+    msg("If the address has changed, contact the dispatcher before transferring the cargo to the courier."),
   ]
   factories.DocumentReview = () => ({
     id: 1,
     done: [true, false, false],
-    notes: [['Время согласовано.'], ['Уточните, считаются ли выходные.'], ['Добавьте контакт диспетчера.']],
+    notes: [[msg("Time agreed.")], [msg("Clarify, are the weekends considered?.")], [msg("Add dispatcher contact.")]],
     approved: false,
     drafts: ['', '', ''],
   })
@@ -2048,25 +2054,25 @@ export function mountPattern(root, definition, props, events, appearance) {
     return (
       lineL(
         rowL(
-          chip('Редакция 3', 'neutral', 'article'),
-          s.approved ? chip('Согласовано') : chip('Открыто · ' + count, 'warn'),
+          chip(msg("Editorial 3"), 'neutral', 'article'),
+          s.approved ? chip(msg("Agreed")) : chip(`${msg("Open")} · ` + count, 'warn'),
         ),
-        act('approveL', 'Согласовать', 'approval', '', !!count || s.approved),
+        act('approveL', msg("Agree"), 'approval', '', !!count || s.approved),
       ) +
       `<div class="labSplit">${boxL(
-        'Условия доставки',
+        msg("Conditions of delivery"),
         drawAll(paperL, (p, k) =>
           pressL(
             'section:' + k,
             lineL(
-              '<b>' + ['01. Сборка', '02. Сроки', '03. Адрес'][k] + '</b>',
+              '<b>' + [msg("01. Assembly"), msg("02. Deadline"), msg("03. Address")][k] + '</b>',
               icon(s.done[k] ? 'check' : 'comment'),
             ) + p,
             s.id === k,
             'docL',
           ),
         ),
-      )}${boxL('Обсуждение · ' + (i + 1), drawAll(s.notes[i], (t, j) => `<div class="labQuote"><small>${j ? 'Вы' : 'Анна'}</small><div>${esc(t)}</div></div>`) + `<textarea id="noteL" rows="3" maxlength="400" placeholder="Ответить на замечание" aria-label="Комментарий" ${s.approved ? 'disabled' : ''}>${esc(s.drafts[i])}</textarea>` + rowL(act('resolve', s.done[i] ? 'Переоткрыть' : 'Решено', 'check', 'plain', s.approved), act('post', 'Ответить', 'comment', '', s.approved)), s.done[i] ? chip('Решено') : chip('Открыто', 'warn'))}</div>`
+      )}${boxL(`${msg("Discussion")} · ` + (i + 1), drawAll(s.notes[i], (t, j) => `<div class="labQuote"><small>${j ? msg("You") : msg("Anna")}</small><div>${esc(t)}</div></div>`) + `<textarea id="noteL" rows="3" maxlength="400" placeholder="${msg("Answer the comment")}" aria-label="${msg("Commentary")}" ${s.approved ? 'disabled' : ''}>${esc(s.drafts[i])}</textarea>` + rowL(act('resolve', s.done[i] ? msg("Reopen") : msg("Resolved"), 'check', 'plain', s.approved), act('post', msg("Answer"), 'comment', '', s.approved)), s.done[i] ? chip(msg("Resolved")) : chip(msg("Open"), 'warn'))}</div>`
     )
   }
   labActions.DocumentReview = (s, a, v) => {
@@ -2075,7 +2081,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'post') {
       const str = q('#noteL').value.trim()
       if (!str) {
-        notify('Введите комментарий', false)
+        notify(msg("Enter the comment"), false)
         return false
       }
       s.notes[s.id].push(str)
@@ -2086,30 +2092,30 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'approveL' && s.done.every(Boolean)) s.approved = true
   }
   const goodsL = [
-    ['Кабель DAC', 'cable', 2400, 12, 1],
-    ['Модуль SFP', 'fibre', 4200, 3, 1],
-    ['Накопитель', 'ssd', 7650, 2, 2],
-    ['Кассета 2U', 'drive', 1800, 0, 2],
-    ['Патч-корд', 'port', 480, 25, 1],
-    ['Шасси', 'rack', 15600, 1, 2],
+    [msg("Cable DAC"), 'cable', 2400, 12, 1],
+    [msg("Module SFP"), 'fibre', 4200, 3, 1],
+    [msg("Storage"), 'ssd', 7650, 2, 2],
+    [msg("Tape 2U"), 'drive', 1800, 0, 2],
+    [msg("Patch cord"), 'port', 480, 25, 1],
+    [msg("Chassis"), 'rack', 15600, 1, 2],
   ]
-  const cashL = (v) => v.toLocaleString('ru-RU') + ' ₽'
+  const cashL = (v) => v.toLocaleString(locale) + ' ₽'
   factories.Storefront = () => ({ type: 0, cart: [1, 0, 0, 0, 0, 0] })
   renderers.Storefront = (s) => {
     const total = s.cart.reduce((a, b, i) => a + b * goodsL[i][2], 0)
     const goods = drawAll(goodsL, ([name, ic, price, count, k], i) =>
       s.type && k !== s.type
         ? ''
-        : `<article class="goodsL"><div>${icon(ic)}</div>${lineL('<b>' + name + '</b>', '<small>' + count + ' шт.</small>')}${lineL(cashL(price), act('add:' + i, '', 'plus', 'tiny', count <= s.cart[i], `aria-label="Добавить ${name}"`))}</article>`,
+        : `<article class="goodsL"><div>${icon(ic)}</div>${lineL('<b>' + name + '</b>', '<small>' + count + ` ${msg("pcs")}.</small>`)}${lineL(cashL(price), act('add:' + i, '', 'plus', 'tiny', count <= s.cart[i], `aria-label="${msg("Add")} ${name}"`))}</article>`,
     )
     const cart = drawAll(s.cart, (q, i) =>
       !q
         ? ''
-        : `<div class="labStack">${txt(goodsL[i][0], cashL(q * goodsL[i][2]))}${rowL(act('subtract:' + i, '', 'minus', 'plain tiny', false, `aria-label="Убрать ${goodsL[i][0]}"`), q + ' шт.', act('add:' + i, '', 'plus', 'plain tiny', q >= goodsL[i][3], `aria-label="Ещё ${goodsL[i][0]}"`))}</div>`,
+        : `<div class="labStack">${txt(goodsL[i][0], cashL(q * goodsL[i][2]))}${rowL(act('subtract:' + i, '', 'minus', 'plain tiny', false, `aria-label="${msg("Put it away")} ${goodsL[i][0]}"`), q + ` ${msg("pcs")}.`, act('add:' + i, '', 'plus', 'plain tiny', q >= goodsL[i][3], `aria-label="${msg("More")} ${goodsL[i][0]}"`))}</div>`,
     )
     return (
-      tabsL('type', ['Всё · 6', 'Сеть · 3', 'Хранение · 3'], s.type) +
-      `<div class="labSplit wideL"><div class="goodsGrid">${goods}</div>${boxL('Мой комплект', (cart || 'Выберите товары') + '<div class="ruleL"></div>' + txt('Итого', cashL(total)) + act('download', 'Скачать состав', 'download', '', !total), icon('cart'))}</div>`
+      tabsL('type', [msg("All · 6"), msg("Network · 3"), msg("Storage · 3")], s.type) +
+      `<div class="labSplit wideL"><div class="goodsGrid">${goods}</div>${boxL(msg("My kit"), (cart || msg("Select the goods")) + '<div class="ruleL"></div>' + txt(msg("Totally"), cashL(total)) + act('download', msg("Download the lineup"), 'download', '', !total), icon('cart'))}</div>`
     )
   }
   labActions.Storefront = (s, a, v) => {
@@ -2128,11 +2134,11 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
   }
   const incidentL = [
-    [0, 'Штатная работа', 'Очередь в пределах базовой нагрузки.'],
-    [6, 'Рост задержки', 'Началась фоновая синхронизация.'],
-    [11, 'Превышен порог', 'Задержка выше 80 мс, отмечен пик.'],
-    [18, 'Нагрузка снижена', 'Очередь убывает после переноса задачи.'],
-    [26, 'Восстановление', 'Значения вернулись в обычный диапазон.'],
+    [0, msg("Staffing"), msg("Queue within base load.")],
+    [6, msg("Growth in delay"), msg("Background synchronization has begun.")],
+    [11, msg("Threshold exceeded"), msg("Delay higher 80 ms, peak.")],
+    [18, msg("Weight down"), msg("The queue decreases after transferring the task.")],
+    [26, msg("Reconstruction"), msg("Values returned to normal range.")],
   ]
   const seriesL = [
     12, 13, 16, 14, 13, 14, 33, 45, 46, 61, 73, 91, 103, 95, 98, 91, 93, 89, 72, 65, 58, 50, 45, 38, 33, 30,
@@ -2157,36 +2163,36 @@ export function mountPattern(root, definition, props, events, appearance) {
         words('12:00', 6, 124, 'start') +
         words('12:15', 160, 124) +
         words('12:30', 314, 124, 'end'),
-      'Задержка за 30 минут',
+      msg("Delay for 30 minute"),
     )
     return (
       lineL(
         rowL(
           '<b>INC-142</b>',
-          s.closed ? chip('Закрыт') : s.ack ? chip('Принят', 'neutral') : chip('Открыт', 'warn'),
+          s.closed ? chip(msg("Closed")) : s.ack ? chip(msg("Copy that"), 'neutral') : chip(msg("Open"), 'warn'),
         ),
         rowL(
-          act('ack', 'Принять', 'check', 'plain', s.ack),
-          act('close', 'Закрыть инцидент', 'approval', '', !s.ack || s.closed || k !== 4),
+          act('ack', msg("Accept"), 'check', 'plain', s.ack),
+          act('close', msg("Closing the incident"), 'approval', '', !s.ack || s.closed || k !== 4),
         ),
       ) +
       `<div class="labSplit wideL">${boxL(
-        'Задержка p99',
+        msg("Delay p99"),
         statL(
-          cell('Курсор', momentL(s.point)),
-          cell('Отклик', seriesL[s.point] + ' мс'),
-          cell('Порог', '80 мс'),
+          cell(msg("Courier"), momentL(s.point)),
+          cell(msg("Response"), seriesL[s.point] + ` ${msg("ms")}`),
+          cell(msg("Thread"), msg("80 ms")),
         ) +
           graph +
-          `<input type="range" min="0" max="30" value="${s.point}" data-lab-range aria-label="Минута инцидента">` +
+          `<input type="range" min="0" max="30" value="${s.point}" data-lab-range aria-label="${msg("Minute of incident")}">` +
           tape([
-            ['Норма', 6, colors[1]],
-            ['Рост', 5, colors[2]],
-            ['Пик', 7, 'var(--badP)'],
-            ['Спад', 8, colors[0]],
-            ['Норма', 4, colors[1]],
+            [msg("Norma"), 6, colors[1]],
+            [msg("Growth"), 5, colors[2]],
+            [msg("Peak"), 7, 'var(--badP)'],
+            [msg("Decline"), 8, colors[0]],
+            [msg("Norma"), 4, colors[1]],
           ]),
-      )}${boxL('Ход событий', drawAll(incidentL, ([m, label], j) => pressL('point:' + m, rowL(momentL(m), label), j === k, 'docL')) + `<div class="labQuote">${active[2]}</div><small>Для закрытия примите сигнал и проверьте восстановление.</small>`)}</div>`
+      )}${boxL(msg("Developments"), drawAll(incidentL, ([m, label], j) => pressL('point:' + m, rowL(momentL(m), label), j === k, 'docL')) + `<div class="labQuote">${active[2]}</div><small>${msg("To close, take the signal and check for recovery")}.</small>`)}</div>`
     )
   }
   labActions.IncidentReview = (s, a, v) => {
@@ -2194,7 +2200,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'ack') s.ack = true
     if (a === 'close' && s.ack && s.point >= 26) s.closed = true
   }
-  const panelNamesL = ['Чтение', 'Запись', 'Ёмкость', 'Состояние узлов']
+  const panelNamesL = [msg("Reading"), msg("Recording"), msg("Capacity"), msg("Status of nodes")]
   const panelIconsL = ['line-chart', 'wave', 'donut', 'server']
   factories.DashboardStudio = () => ({
     ...historyL(),
@@ -2222,17 +2228,17 @@ export function mountPattern(root, definition, props, events, appearance) {
             drawAll((k ? fixedWrite : fixedRead).slice(0, 32), (v, i) =>
               rect(2 + i * 10, 74 - v * 0.7, 7, v * 0.7, color),
             ),
-            k ? 'Запись' : 'Чтение',
+            k ? msg("Recording") : msg("Reading"),
             76,
           )
         : plot('SharedCursor', opt)
     if (k === 2)
       return mode
-        ? statL(cell('Данные', '66 ТБ'), cell('Резерв', '18 ТБ'), cell('Доступно', '12 ТБ'))
+        ? statL(cell(msg("Data"), msg("66 TB")), cell(msg("Reserve"), msg("18 TB")), cell(msg("Available"), msg("12 TB")))
         : ring(true)
     return mode
-      ? statL(cell('Доступно', '2 / 2', 'узла'))
-      : ['A', 'B'].map((l, i) => txt('Узел ' + l, chip('Доступен')) + bar(i ? 53 : 74, color)).join('')
+      ? statL(cell(msg("Available"), '2 / 2', msg("node")))
+      : ['A', 'B'].map((l, i) => txt(`${msg("Node")} ` + l, chip(msg("Available"))) + bar(i ? 53 : 74, color)).join('')
   }
   function exportLayoutL(s) {
     return { periodMinutes: [15, 60, 360][s.period], panels: s.values, version: 1 }
@@ -2242,8 +2248,8 @@ export function mountPattern(root, definition, props, events, appearance) {
     return (
       lineL(
         rowL(
-          tabsL('period', ['15 мин', '1 ч', '6 ч'], s.period),
-          act('zoomreset', 'Сброс масштаба', 'zoom-out', 'plain'),
+          tabsL('period', [msg("15 min"), msg("1 h"), msg("6 h")], s.period),
+          act('zoomreset', msg("Scale resetting"), 'zoom-out', 'plain'),
         ),
         rowL(controlsL(s), act('json', 'JSON', 'download', '')),
       ) +
@@ -2252,11 +2258,11 @@ export function mountPattern(root, definition, props, events, appearance) {
           ? ''
           : `<section class="labBox ${p.wide ? 'wide' : ''} ${p.tall ? 'tall' : ''}" data-dest="${i}"><div class="dashHead" draggable="true" data-move="${i}">${rowL(icon('grip'), '<b>' + esc(p.title) + '</b>')}${rowL(
               ...[
-                ['swap', 'Выше'],
-                ['expand', 'Ширина'],
-                ['maximize', 'Высота'],
-                ['sliders', 'Настроить'],
-                ['eye-off', 'Скрыть'],
+                ['swap', msg("Higher")],
+                ['expand', msg("Width")],
+                ['maximize', msg("Height")],
+                ['sliders', msg("Set up")],
+                ['eye-off', msg("Hide")],
               ].map(([ic, t], j) =>
                 act(
                   ['up', 'wide', 'tall', 'edit', 'hide'][j] + ':' + i,
@@ -2267,12 +2273,12 @@ export function mountPattern(root, definition, props, events, appearance) {
                   `title="${t}" aria-label="${t} · ${esc(p.title)}"`,
                 ),
               ),
-            )}</div><div class="dashBody">${viewDashL(s, p)}</div>${lineL('<small>' + ['тыс. IOPS', 'тыс. IOPS', 'Вместимость', 'Загрузка CPU'][p.k] + '</small>', '<small>' + ['15 мин', '1 ч', '6 ч'][s.period] + '</small>')}</section>`,
+            )}</div><div class="dashBody">${viewDashL(s, p)}</div>${lineL('<small>' + [msg("k. IOPS"), msg("k. IOPS"), msg("Capacity"), msg("Loading CPU")][p.k] + '</small>', '<small>' + [msg("15 min"), msg("1 h"), msg("6 h")][s.period] + '</small>')}</section>`,
       )}</div>` +
       (hidden.length
-        ? rowL('Вернуть', ...hidden.map((p) => act('show:' + s.values.indexOf(p), esc(p.title), 'plus')))
+        ? rowL(msg("Return"), ...hidden.map((p) => act('show:' + s.values.indexOf(p), esc(p.title), 'plus')))
         : '') +
-      '<small>Выделите интервал на линии. Двойной щелчок вернёт исходный масштаб. Переносите панели за заголовки.</small>'
+      `<small>${msg("Select the interval on the line")}. ${msg("Double-click will return the original scale")}. ${msg("Transfer panels by headlines")}.</small>`
     )
   }
   labActions.DashboardStudio = (s, a, v, w) => {
@@ -2289,8 +2295,8 @@ export function mountPattern(root, definition, props, events, appearance) {
       return false
     } else if (a === 'edit') {
       openDialog(
-        'Параметры панели',
-        `<div class="labStack"><label>Заголовок<input id="pTitle" value="${esc(p.title)}" maxlength="36"></label><label>Вид<select id="pType">${drawAll(p.k < 2 ? ['Линия', 'Столбцы'] : p.k === 2 ? ['Кольцо', 'Числа'] : ['Список', 'Сводка'], (x, j) => `<option ${p.mode === j ? 'selected' : ''}>${x}</option>`)}</select></label>${p.k === 2 ? '' : `<label>Акцент<input type="color" value="${p.color}" id="pAccent"></label>`}${act('panel:' + i, 'Применить', 'check', '')}</div>`,
+        msg("Panel parameters"),
+        `<div class="labStack"><label>${msg("Heading")}<input id="pTitle" value="${esc(p.title)}" maxlength="36"></label><label>${msg("Species")}<select id="pType">${drawAll(p.k < 2 ? [msg("Line"), msg("Columns")] : p.k === 2 ? [msg("The Ring"), msg("Numbers")] : [msg("List"), msg("Summary")], (x, j) => `<option ${p.mode === j ? 'selected' : ''}>${x}</option>`)}</select></label>${p.k === 2 ? '' : `<label>${msg("Accent")}<input type="color" value="${p.color}" id="pAccent"></label>`}${act('panel:' + i, msg("Apply"), 'check', '')}</div>`,
       )
       return false
     } else if (a === 'panel') {
@@ -2377,15 +2383,15 @@ export function mountPattern(root, definition, props, events, appearance) {
       col = p.locked ? t.accent : p.accent
     return (
       lineL(
-        tabsL('id', ['Оператор', 'Редактор'], s.id),
+        tabsL('id', [msg("Operator"), msg("Editorial")], s.id),
         rowL(
           act('exportp', 'JSON', 'download'),
-          `<label class="uBtn plain inputFile">${icon('upload')}Импорт<input type="file" id="profFile" accept=".json"></label>`,
-          act('savep', 'Сохранить', 'save', ''),
+          `<label class="uBtn plain inputFile">${icon('upload')}${msg("Import")}<input type="file" id="profFile" accept=".json"></label>`,
+          act('savep', msg("Save"), 'save', ''),
         ),
       ) +
-      `<div class="labSplit">${boxL('Настройки', `<div class="profL">${selectL('Стиль', 'style', Object.fromEntries(Object.entries(styles).map(([k, v]) => [k, v.name])), p.style)}${selectL('Тема', 'theme', themes, p.theme)}${selectL('Текст', 'size', pxL([12, 14, 16, 18, 20]), p.size)}${selectL('Радиус', 'radius', pxL([0, 4, 8, 12, 18, 24]), p.radius)}${selectL('Высота', 'height', pxL([20, 24, 32, 40, 48, 56, 64]), p.height)}<label>Акцент<input type="color" value="${col}" data-prof="accent" ${p.locked ? 'disabled' : ''}></label><label>HEX<input data-prof="accent" value="${col}" maxlength="7" ${p.locked ? 'disabled' : ''}></label><label>Поиск<input value="${esc(p.keys)}" data-shortcut id="profKeys" readonly></label></div>` + toggle('Запретить свой акцент', p.locked, 'switch', 'data-prof="locked"') + toggle('Показать метрики', p.detail, 'switch', 'data-prof="detail"'))}
- <div class="previewL" style="background:${t.canvas};color:${t.text};font-size:${p.size}px;font-family:${p.style === 'material' || p.style === 'premium' ? 'var(--mont)' : 'var(--plex)'}"><div style="background:${t.surface};border-radius:${p.radius}px">${lineL('<b>Мои проекты</b>', icon('folder'))}${txt('Быстрый поиск', esc(p.keys))}${p.detail ? txt('Память', '42 %') + bar(42, col) : ''}<div style="border-radius:${p.radius}px;background:${col};color:${ink(col)};height:${p.height}px;line-height:${p.height}px;text-align:center;font-size:${Math.min(p.size, p.height * 0.62)}px">Создать проект</div></div></div></div>`
+      `<div class="labSplit">${boxL(msg("Settings"), `<div class="profL">${selectL(msg("Style"), 'style', Object.fromEntries(Object.entries(styles).map(([k, v]) => [k, v.name])), p.style)}${selectL(msg("Theme"), 'theme', themes, p.theme)}${selectL(msg("Text"), 'size', pxL([12, 14, 16, 18, 20]), p.size)}${selectL(msg("Radius"), 'radius', pxL([0, 4, 8, 12, 18, 24]), p.radius)}${selectL(msg("Height"), 'height', pxL([20, 24, 32, 40, 48, 56, 64]), p.height)}<label>${msg("Accent")}<input type="color" value="${col}" data-prof="accent" ${p.locked ? 'disabled' : ''}></label><label>HEX<input data-prof="accent" value="${col}" maxlength="7" ${p.locked ? 'disabled' : ''}></label><label>${msg("Search")}<input value="${esc(p.keys)}" data-shortcut id="profKeys" readonly></label></div>` + toggle(msg("Banning your accent"), p.locked, 'switch', 'data-prof="locked"') + toggle(msg("Show metrics"), p.detail, 'switch', 'data-prof="detail"'))}
+ <div class="previewL" style="background:${t.canvas};color:${t.text};font-size:${p.size}px;font-family:${p.style === 'material' || p.style === 'premium' ? 'var(--mont)' : 'var(--plex)'}"><div style="background:${t.surface};border-radius:${p.radius}px">${lineL(`<b>${msg("My projects")}</b>`, icon('folder'))}${txt(msg("Quick search"), esc(p.keys))}${p.detail ? txt(msg("Memory"), '42 %') + bar(42, col) : ''}<div style="border-radius:${p.radius}px;background:${col};color:${ink(col)};height:${p.height}px;line-height:${p.height}px;text-align:center;font-size:${Math.min(p.size, p.height * 0.62)}px">${msg("Create a project")}</div></div></div></div>`
     )
   }
   labActions.WorkspaceStudio = (s, a, v) => {
@@ -2402,7 +2408,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       p.items[p.id][k] =
         el.type === 'checkbox' ? el.checked : ['height', 'size', 'radius'].includes(k) ? +el.value : el.value
       if (okProfile(p)) labs.WorkspaceStudio = p
-      else notify('Некорректное значение', false)
+      else notify(msg("Incorrect value"), false)
       refreshLab()
     }
     if (el.id === 'profFile' && el.files[0]) {
@@ -2417,9 +2423,9 @@ export function mountPattern(root, definition, props, events, appearance) {
           ),
         }
         refreshLab()
-        notify('Профили загружены')
+        notify(msg("Profiles uploaded"))
       } catch {
-        notify('Некорректный файл профилей', false)
+        notify(msg("Incorrect profile file"), false)
         el.value = ''
       }
     }
@@ -2523,10 +2529,10 @@ export function mountPattern(root, definition, props, events, appearance) {
   const domainLinks = () =>
     `<div class="domainLinks">${each(groups, (k, g) => (g.scenario ? `<a href="${linkTo('group-' + k)}">${icon(g.icon)}${g.name}</a>` : ''))}</div>`
   const sectorLink = (n) =>
-    `<a class="sectorLink" href="${linkTo('item-' + n)}">${rowL(icon(products[n].icon), '<b>' + products[n].title + '</b>')}${rowL('Открыть сценарий', icon('right'))}</a>`
+    `<a class="sectorLink" href="${linkTo('item-' + n)}">${rowL(icon(products[n].icon), '<b>' + products[n].title + '</b>')}${rowL(msg("Open scenario"), icon('right'))}</a>`
   const labLink = (n, txt, ic = 'right') =>
     `<a class="uBtn" href="${linkTo('item-' + n)}">${txt}${icon(ic)}</a>`
-  const appsD = ['Файлы', 'Нагрузка', 'События'],
+  const appsD = [msg("Files"), msg("The load"), msg("Events")],
     appGlyphs = ['folder', 'cpu', 'bell']
   const funnelD = (labels, counts) =>
     drawAll(
@@ -2535,20 +2541,20 @@ export function mountPattern(root, definition, props, events, appearance) {
         `<div class="funnelD"><small>${labels[i]}</small><div style="width:${Math.max(14, (v * 100) / Math.max(1, ...counts))}%;opacity:${1 - i * 0.1}">${v}</div></div>`,
     )
   const stripD = () =>
-    `<div class="stripD" role="img" aria-label="30 дней. Сбой в день 9, нет данных в день 21">${drawAll(range(30), (i) => `<i title="День ${i + 1} · ${i === 8 ? 'сбой' : i === 20 ? 'нет данных' : 'доступен'}" style="background:${i === 8 ? 'var(--badP)' : i === 20 ? 'var(--line)' : 'var(--goodP)'}"></i>`)}</div>`
+    `<div class="stripD" role="img" aria-label="30 ${msg("days")}. ${msg("Failure on the day")} 9, ${msg("no data per day")} 21">${drawAll(range(30), (i) => `<i title="${msg("Day")} ${i + 1} · ${i === 8 ? msg("failure") : i === 20 ? msg("no data") : msg("available")}" style="background:${i === 8 ? 'var(--badP)' : i === 20 ? 'var(--line)' : 'var(--goodP)'}"></i>`)}</div>`
   const thermometerD = (v) =>
     `<div class="dialD" style="--sweep:${(v - 16) * 22.5}deg"><strong>${v}°</strong></div>`
   const figureD = (ic, txt = '') => `<div class="figD">${icon(ic)}${txt}</div>`
-  const logoD = () => `<b class="brandD">${icon('compass')}Север</b>`
+  const logoD = () => `<b class="brandD">${icon('compass')}${msg("North")}</b>`
   const gainsD = () =>
-    `<div class="gainsD">${drawAll(['shield', 'bolt', 'replica'], (ic, i) => cell(['Доступ', 'Синхронизация', 'Копии'][i], ['По ролям', 'Сразу', '30 дней'][i], '', ic))}</div>`
+    `<div class="gainsD">${drawAll(['shield', 'bolt', 'replica'], (ic, i) => cell([msg("Access"), msg("Synchronization"), msg("Copies")][i], [msg("In roles"), msg("Right away"), msg("30 days")][i], '', ic))}</div>`
   const uptimeD = () =>
-    lineL('Доступность', chip('30 дней', 'neutral')) +
+    lineL(msg("Availability"), chip(msg("30 days"), 'neutral')) +
     stripD() +
-    legend(['В сети', 'Сбой', 'Нет данных'], ['var(--goodP)', 'var(--badP)', 'var(--line)'])
+    legend([msg("Online"), msg("Failure"), msg("No data")], ['var(--goodP)', 'var(--badP)', 'var(--line)'])
   const fixedProcesses = () =>
     utable(
-      ['Процесс', 'PID', 'CPU', 'МБ'],
+      [msg("Process"), 'PID', 'CPU', msg("MB")],
       [
         ['Shell', 124, '2 %', 183],
         ['Index', 805, '17 %', 612],
@@ -2558,13 +2564,13 @@ export function mountPattern(root, definition, props, events, appearance) {
   const sectorPreview = (n) =>
     ({
       DesktopShell: () =>
-        `<div class="deskD mini">${rowL(...appGlyphs.map(icon))}${lineL('Работа', icon('wifi'), '12:45')}</div>`,
-      SalesDesk: () => funnelD(['Заявки', 'КП', 'Договор', 'Сделка'], [48, 26, 14, 6]),
+        `<div class="deskD mini">${rowL(...appGlyphs.map(icon))}${lineL(msg("Work"), icon('wifi'), '12:45')}</div>`,
+      SalesDesk: () => funnelD([msg("Applications"), msg("KP"), msg("Treaty"), msg("Deal")], [48, 26, 14, 6]),
       AlertConsole: () => uptimeD(),
-      KnowledgeSite: () => logoD() + figureD('network', 'Сети без простоев'),
-      LaunchPage: () => `<div class="heroD mini"><b>Облако<br>для команды</b>${base.art}</div>`,
+      KnowledgeSite: () => logoD() + figureD('network', msg("Downtime networks")),
+      LaunchPage: () => `<div class="heroD mini"><b>${msg("The cloud")}<br>${msg("team up")}</b>${base.art}</div>`,
       SmartHome: () => lineL(thermometerD(22), rowL(icon('lamp'), icon('curtains'), icon('socket'))),
-      CheckoutFlow: () => fragment('ProductPrice') + txt('Доставка', '350 ₽'),
+      CheckoutFlow: () => fragment('ProductPrice') + txt(msg("Delivery"), '350 ₽'),
     })[n]()
   const localD = (val, txt, ico = '', active = false, off = false, extra = '') =>
     `<button type="button" class="localD" data-local="${val}" aria-pressed="${active}" ${off ? 'disabled' : ''} ${extra}>${ico ? icon(ico) : ''}${txt}</button>`
@@ -2572,9 +2578,9 @@ export function mountPattern(root, definition, props, events, appearance) {
     rowL(...labels.map((v, k) => localD(k, v, '', k === i, k === disabled)))
   const scaleD = (name, v, suffix = '', min = 0, max = 100, extra = '') =>
     `<label class="scaleD">${name} <output>${v}${suffix}</output><input type="range" min="${min}" max="${max}" value="${v}" data-suffix="${suffix}" ${extra}></label>`
-  const smartStateD = (title, on) => lineL(title, localD(+!on, on ? 'Вкл.' : 'Выкл.', 'power', !!on))
+  const smartStateD = (title, on) => lineL(title, localD(+!on, on ? msg("On.") : msg("Off."), 'power', !!on))
   const faqD = () =>
-    `<details><summary>Как перенести файлы?</summary>Перетащите папку в область загрузки.</details><details><summary>Как пригласить коллег?</summary>Откройте настройки доступа и выберите роль.</details>`
+    `<details><summary>${msg("How to transfer files")}?</summary>${msg("Drag the folder to the loading area")}.</details><details><summary>${msg("How to Invite Colleagues")}?</summary>${msg("Open access settings and select a role")}.</details>`
   const promotion = props.promotion
   const code = promotion?.code.trim() ?? ''
   const percent = promotion?.percent ?? 0
@@ -2583,11 +2589,11 @@ export function mountPattern(root, definition, props, events, appearance) {
   const couponState = { promo: false, bad: false }
   const leadState = { email: '' }
   const couponD = () =>
-    `<form class="formD" data-formd="code"><input aria-label="Промокод" placeholder="Введите код" maxlength="24" required><button class="uBtn plain">Проверить</button><output></output></form>`
+    `<form class="formD" data-formd="code"><input aria-label="${msg("Promo code")}" placeholder="${msg("Enter the code")}" maxlength="24" required><button class="uBtn plain">${msg("Check it out")}</button><output></output></form>`
   const mailD = () =>
-    `<form class="formD" data-formd="mail"><input aria-label="Почта" type="email" placeholder="name@example.org" required><button class="uBtn">Запросить</button><output></output></form>`
-  const monitorListD = ['API · 82 %', 'БД · 210 мс', 'Сборщик · нет данных']
-  const homeRooms = ['Гостиная', 'Кухня', 'Спальня'],
+    `<form class="formD" data-formd="mail"><input aria-label="${msg("Mail")}" type="email" placeholder="name@example.org" required><button class="uBtn">${msg("Request")}</button><output></output></form>`
+  const monitorListD = ['API · 82 %', msg("DB · 210 ms"), msg("Collector · no data")]
+  const homeRooms = [msg("Living room"), msg("Kitchen"), msg("Bedroom")],
     homePics = ['sofa', 'kitchen', 'bed']
   function domainWidget(n, x = null) {
     const v = x ?? 0,
@@ -2596,7 +2602,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     let h = ''
     switch (n) {
       case 'WindowFrame':
-        h = `<div class="windowD">${lineL(rowL(icon('folder'), 'Файлы'), rowL(localD(v === 1 ? 0 : 1, '', 'minus', v === 1, false, 'aria-label="Свернуть"'), localD(v === 2 ? 0 : 2, '', 'maximize', v === 2, false, 'aria-label="Развернуть"')))}${v === 1 ? '' : txt('Проекты', '8 файлов') + (v === 2 ? txt('Архивы', '3 файла') : '')}</div>`
+        h = `<div class="windowD">${lineL(rowL(icon('folder'), msg("Files")), rowL(localD(v === 1 ? 0 : 1, '', 'minus', v === 1, false, `aria-label="${msg("Fold")}"`), localD(v === 2 ? 0 : 2, '', 'maximize', v === 2, false, `aria-label="${msg("Deploy")}"`)))}${v === 1 ? '' : txt(msg("Projects"), msg("8 file")) + (v === 2 ? txt(msg("Archives"), msg("3 file")) : '')}</div>`
         break
       case 'Taskbar':
         h = rowL(
@@ -2616,29 +2622,29 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'AppLauncher':
         h =
-          `<div class="launchD">${drawAll([...appsD, 'Настройки'], (m, i) => localD(i, m, [...appGlyphs, 'settings'][i], v === i))}</div>` +
-          txt('Выбрано', [...appsD, 'Настройки'][v])
+          `<div class="launchD">${drawAll([...appsD, msg("Settings")], (m, i) => localD(i, m, [...appGlyphs, 'settings'][i], v === i))}</div>` +
+          txt(msg("Selected"), [...appsD, msg("Settings")][v])
         break
       case 'SystemTray':
-        h = rowL(chip('Сеть', 'good', 'wifi'), icon('speaker'), icon('battery'), '82 %', '12:45')
+        h = rowL(chip(msg("Network"), 'good', 'wifi'), icon('speaker'), icon('battery'), '82 %', '12:45')
         break
       case 'QuickSettings':
-        h = toggle('Wi-Fi') + scaleD('Яркость', 70, '%')
+        h = toggle('Wi-Fi') + scaleD(msg("Brightness"), 70, '%')
         break
       case 'FileBrowser':
         h =
-          rowL(icon('folder'), 'Проекты', icon('right'), ['Отчёт', 'Сборка', 'Архив'][v]) +
-          choiceD(['Отчёт', 'Сборка', 'Архив'], v) +
-          txt('Размер', ['48 КБ', '3 МБ', '16 МБ'][v])
+          rowL(icon('folder'), msg("Projects"), icon('right'), [msg("Report"), msg("Assembly"), msg("Archive")][v]) +
+          choiceD([msg("Report"), msg("Assembly"), msg("Archive")], v) +
+          txt(msg("Size"), [msg("48 KB"), msg("3 MB"), msg("16 MB")][v])
         break
       case 'ProcessList':
         h = fixedProcesses()
         break
       case 'NotificationCenter':
         h =
-          lineL('Обновление готово', chip(v ? 'Прочитано' : 'Новое', v ? 'neutral' : 'good')) +
-          txt('12:45', 'Установка отложена') +
-          localD(1, 'Прочитать', 'check', !!v, !!v)
+          lineL(msg("Update ready"), chip(v ? msg("Read it") : msg("New"), v ? 'neutral' : 'good')) +
+          txt('12:45', msg("Installation delayed")) +
+          localD(1, msg("Read"), 'check', !!v, !!v)
         break
       case 'SnapLayout':
         h =
@@ -2646,50 +2652,50 @@ export function mountPattern(root, definition, props, events, appearance) {
           choiceD(['½ + ½', '⅔ + ⅓', '⅓ + ⅔'], v)
         break
       case 'DesktopSwitcher':
-        h = choiceD(['Работа', 'Личное'], v) + figureD(v ? 'image' : 'folder', v ? 'Галерея' : 'Документы')
+        h = choiceD([msg("Work"), msg("Personal")], v) + figureD(v ? 'image' : 'folder', v ? msg("Gallery") : msg("Documents"))
         break
       case 'LeadCard':
-        h = lineL(rowL(icon('target-user'), '<b>Олег</b>'), chip('Новый')) + txt('Канал', 'Форма на сайте')
+        h = lineL(rowL(icon('target-user'), `<b>${msg("Oleleg")}</b>`), chip(msg("New"))) + txt(msg("Canal"), msg("Form on the site"))
         break
       case 'ContactCard':
         h =
-          rowL('<span class="avatar" style="--av:var(--hi)">ИВ</span>', 'Ирина Волкова') +
-          txt('Закупки', localD(+!v, v ? 'Скрыть' : 'Почта', 'mail', !!v)) +
+          rowL(`<span class="avatar" style="--av:var(--hi)">${msg("Iv")}</span>`, msg("Irina Volkova")) +
+          txt(msg("Procurement"), localD(+!v, v ? msg("Hide") : msg("Mail"), 'mail', !!v)) +
           (v ? 'irina@example.org' : '')
         break
       case 'CompanyProfile':
         h =
-          rowL(icon('building'), '<b>Кварц</b>', chip('B2B', 'neutral')) +
-          txt('Ответственный', 'Павел') +
-          txt('В работе', '3 сделки')
+          rowL(icon('building'), `<b>${msg("Quartz")}</b>`, chip('B2B', 'neutral')) +
+          txt(msg("Responsible"), msg("Paul")) +
+          txt(msg("At work"), msg("3 deal"))
         break
       case 'DealCard':
-        h = txt('Поставка', chip('КП', 'neutral')) + lineL('<strong>420 000 ₽</strong>', jump('Открыть'))
+        h = txt(msg("Delivery"), chip(msg("KP"), 'neutral')) + lineL('<strong>420 000 ₽</strong>', jump(msg("Open")))
         break
       case 'SalesFunnel':
-        h = funnelD(['Заявки', 'КП', 'Договор', 'Сделка'], [48, 26, 14, 6])
+        h = funnelD([msg("Applications"), msg("KP"), msg("Treaty"), msg("Deal")], [48, 26, 14, 6])
         break
       case 'StageRail':
-        h = choiceD(['Заявка', 'КП', 'Договор'], v) + bar(((v + 1) * 100) / 3)
+        h = choiceD([msg("Request"), msg("KP"), msg("Treaty")], v) + bar(((v + 1) * 100) / 3)
         break
       case 'TouchpointLog':
         h =
-          txt(rowL(icon('call'), '10:00'), 'Обсудили цену') +
-          txt(rowL(icon('mail'), '12:20'), 'КП отправлено')
+          txt(rowL(icon('call'), '10:00'), msg("We discussed the price")) +
+          txt(rowL(icon('mail'), '12:20'), msg("CP sent out"))
         break
       case 'NextAction':
         h =
-          ticketL(306, 'Встреча · завтра в 11:00', 'Анна', v ? 'Готово' : 'План', !v) +
-          localD(+!v, v ? 'Отменить' : 'Завершить', 'check', !!v)
+          ticketL(306, msg("Meeting · tomorrow 11:00"), msg("Anna"), v ? msg("Done") : msg("Plan"), !v) +
+          localD(+!v, v ? msg("Cancel") : msg("Complete"), 'check', !!v)
         break
       case 'LeadScore':
-        h = txt('Интерес', '78 / 100') + bar(78) + rowL(chip('Запрос КП'), chip('Повторный визит', 'neutral'))
+        h = txt(msg("Interest"), '78 / 100') + bar(78) + rowL(chip(msg("Request by the KP")), chip(msg("Repeated visit"), 'neutral'))
         break
       case 'DuplicateReview':
         h =
-          txt('Общая почта', 'a@example.org') +
-          choiceD(['Анна И.', 'Анна Иванова'], v) +
-          txt('Приоритет', 'Запись №' + (v + 1))
+          txt(msg("General mail"), 'a@example.org') +
+          choiceD([msg("Anna And."), msg("Anna Ivanova")], v) +
+          txt(msg("Priority"), msg("Recording №") + (v + 1))
         break
       case 'AlertInbox':
         h = drawAll(monitorListD, (m, k) =>
@@ -2697,26 +2703,26 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
         break
       case 'SloBudget':
-        h = txt('SLO 99,9 %', '30 дней') + bar(65, colors[1]) + txt('Осталось', '28,08 из 43,2 мин')
+        h = txt('SLO 99,9 %', msg("30 days")) + bar(65, colors[1]) + txt(msg("It’s left"), msg("28,08 from 43,2 min"))
         break
       case 'UptimeStrip':
         h = uptimeD()
         break
       case 'ServiceMap':
         h =
-          rowL(chip('Шлюз'), icon('right'), chip('API', 'warn'), icon('right'), chip('БД', 'bad')) +
-          txt('Ответ БД', '210 мс')
+          rowL(chip(msg("Gateway")), icon('right'), chip('API', 'warn'), icon('right'), chip(msg("DB"), 'bad')) +
+          txt(msg("Response BD"), msg("210 ms"))
         break
       case 'TraceWaterfall':
         h = drawAll(
           [
-            ['Запрос', 0, 218],
+            [msg("Request"), 0, 218],
             ['API', 8, 184],
             ['SQL', 22, 110],
-            ['Кеш', 28, 24],
+            [msg("Cache"), 28, 24],
           ],
           ([label, l, d]) =>
-            `<div class="spanD"><span>${label}</span><div><i style="margin-left:${l / 2.18}%;width:${d / 2.18}%"></i></div>${d} мс</div>`,
+            `<div class="spanD"><span>${label}</span><div><i style="margin-left:${l / 2.18}%;width:${d / 2.18}%"></i></div>${d} ${msg("ms")}</div>`,
         )
         break
       case 'MetricQuery':
@@ -2726,95 +2732,95 @@ export function mountPattern(root, definition, props, events, appearance) {
         break
       case 'SilenceRule':
         h =
-          txt('API · 30 мин', chip(v ? 'Пауза' : 'Активно', v ? 'warn' : 'good')) +
-          localD(+!v, v ? 'Возобновить' : 'На паузу', 'bell', !!v)
+          txt(msg("API · 30 min"), chip(v ? msg("Pause") : msg("Actively"), v ? 'warn' : 'good')) +
+          localD(+!v, v ? msg("Resume") : msg("Pause"), 'bell', !!v)
         break
       case 'OnCallRoster':
-        h = txt('09–21 · МСК', 'Анна') + txt('Резерв', 'Михаил') + bar(52)
+        h = txt(msg("09–21 · MSK"), msg("Anna")) + txt(msg("Reserve"), msg("Michael")) + bar(52)
         break
       case 'ThresholdBand':
         h =
-          txt('CPU · 82 %', chip('Высокая', 'warn')) +
+          txt('CPU · 82 %', chip(msg("Tall"), 'warn')) +
           '<div class="bandD">' +
           tape([
-            ['Норма, п.п.', 70, colors[1]],
-            ['Высокая', 20, 'var(--warnP)'],
-            ['Риск', 10, 'var(--badP)'],
+            [msg("Norma, p.p."), 70, colors[1]],
+            [msg("Tall"), 20, 'var(--warnP)'],
+            [msg("Risk"), 10, 'var(--badP)'],
           ]) +
           '</div>' +
-          txt('Пороги', '70 % и 90 %')
+          txt(msg("Threshold"), msg("70 % and 90 %"))
         break
       case 'DataFreshness':
         h =
-          txt('Узел 03', chip('Устарело', 'warn', 'clock')) +
-          txt('Последний замер', '4 мин назад') +
-          txt('Допуск', '1 мин')
+          txt(msg("Node 03"), chip(msg("Obsolete"), 'warn', 'clock')) +
+          txt(msg("Last measurement"), msg("4 minnow")) +
+          txt(msg("Admission"), msg("1 min"))
         break
       case 'SiteHeader':
-        h = lineL(logoD(), jump('Журнал'))
+        h = lineL(logoD(), jump(msg("Journal")))
         break
       case 'MegaMenu':
-        h = localD(+!v, 'Ресурсы', 'menu', !v) + (!v ? rowL(jump('Статьи'), jump('Помощь')) : '')
+        h = localD(+!v, msg("Resources"), 'menu', !v) + (!v ? rowL(jump(msg("Articles")), jump(msg("Assistance"))) : '')
         break
       case 'ArticleCard':
-        h = figureD('network', 'Инженерия · 4 мин') + lineL('<b>Сети без простоев</b>', jump('Читать'))
+        h = figureD('network', msg("Engineering · 4 min")) + lineL(`<b>${msg("Downtime networks")}</b>`, jump(msg("Read")))
         break
       case 'PageContents':
         h =
-          choiceD(['Введение', 'Расчёт', 'Итог'], v) +
-          ['Объём данных', 'Пиковая нагрузка', 'Запас ёмкости'][v]
+          choiceD([msg("Introduction"), msg("Calculation"), msg("Outcome")], v) +
+          [msg("Data volume"), msg("Peak load"), msg("Capacity reserve")][v]
         break
       case 'SiteSearch':
-        h = `<form class="formD" data-formd="search"><input aria-label="Поиск по статьям" placeholder="Сети"><button class="uBtn">Найти</button><output></output></form>`
+        h = `<form class="formD" data-formd="search"><input aria-label="${msg("Search by article")}" placeholder="${msg("Networks")}"><button class="uBtn">${msg("Find it")}</button><output></output></form>`
         break
       case 'LanguageMenu':
-        h = choiceD(['Русский', 'English'], v) + ['Мои проекты', 'My projects'][v]
+        h = choiceD([msg("Russian"), 'English'], v) + [msg("My projects"), 'My projects'][v]
         break
       case 'MediaCarousel':
         h =
           figureD(['image', 'map', 'cloud'][v]) +
-          lineL(localD((v + 2) % 3, 'Назад', 'left'), v + 1 + ' / 3', localD((v + 1) % 3, 'Далее', 'right'))
+          lineL(localD((v + 2) % 3, msg("Get back"), 'left'), v + 1 + ' / 3', localD((v + 1) % 3, msg("Next"), 'right'))
         break
       case 'CookiePreferences':
-        h = toggle('Необходимые', true, 'switch', 'disabled') + toggle('Аналитика', false)
+        h = toggle(msg("Required"), true, 'switch', 'disabled') + toggle(msg("Analytics"), false)
         break
       case 'SiteFooter':
         h =
           lineL(logoD(), '© 2026') +
-          rowL('О журнале', 'Архив', 'Контакты') +
+          rowL(msg("Journal"), msg("Archive"), msg("Contacts")) +
           '<small>hello@example.org</small>'
         break
       case 'ReadingProgress':
-        h = txt('Сети без простоев', '65 %') + bar(65) + '<small>Осталось около 2 мин</small>'
+        h = txt(msg("Downtime networks"), '65 %') + bar(65) + `<small>${msg("It’s still around")} 2 ${msg("min")}</small>`
         break
       case 'HeroSection':
-        h = sectorPreview('LaunchPage') + jump('Выбрать тариф')
+        h = sectorPreview('LaunchPage') + jump(msg("Select a tariff"))
         break
       case 'FeatureGrid':
         h = gainsD()
         break
       case 'BentoFeature':
-        h = `<div class="bentoD">${figureD('cloud') + cell('Доступность', '99,9 %') + cell('Объём', '1 ТБ')}</div>`
+        h = `<div class="bentoD">${figureD('cloud') + cell(msg("Availability"), '99,9 %') + cell(msg("Volume"), msg("1 TB"))}</div>`
         break
       case 'PricingCard':
-        h = txt('Команда', '990 ₽ / мес.') + rowL(chip('10 мест'), chip('1 ТБ', 'neutral')) + jump('К планам')
+        h = txt(msg("Team"), msg("990 ₽ / mo.")) + rowL(chip(msg("10 place")), chip(msg("1 TB"), 'neutral')) + jump(msg("Plans"))
         break
       case 'BillingCycle':
-        h = choiceD(['Месяц', 'Год'], v) + txt(v ? 'Оплата за год' : 'За месяц', v ? '9 900 ₽' : '990 ₽')
+        h = choiceD([msg("A month"), msg("Year")], v) + txt(v ? msg("Payment per year") : msg("A month"), v ? '9 900 ₽' : '990 ₽')
         break
       case 'PlanComparison':
         h = utable(
-          ['Тариф', 'Места', 'Место на диске'],
+          [msg("Tariff"), msg("Places"), msg("Disk space")],
           [
-            ['Базовый', 1, '100 ГБ'],
-            ['Команда', 10, '1 ТБ'],
+            [msg("Basic"), 1, msg("100 GB")],
+            [msg("Team"), 10, msg("1 TB")],
           ],
         )
         break
       case 'Testimonial':
         h =
-          '<div class="labQuote">«Весь проект теперь лежит в одном месте»</div>' +
-          txt('Отзыв', 'Дизайнер')
+          `<div class="labQuote">«${msg("The whole project now lies in one place")}»</div>` +
+          txt(msg("Review"), msg("Designer"))
         break
       case 'FaqList':
         h = faqD()
@@ -2823,81 +2829,81 @@ export function mountPattern(root, definition, props, events, appearance) {
         h = mailD()
         break
       case 'CallToAction':
-        h = '<b>14 дней доступа</b><small>Без банковской карты</small>' + jump('Попробовать')
+        h = `<b>14 ${msg("daylight")}</b><small>${msg("No credit card")}</small>` + jump(msg("Try it"))
         break
       case 'RoomCard':
-        h = statL(cell('Гостиная', '22 °C', 'Включено 2 устройства', 'sofa'))
+        h = statL(cell(msg("Living room"), '22 °C', msg("Included 2 device"), 'sofa'))
         break
       case 'FloorPlan':
         h = `<div class="floorD">${drawAll(homeRooms, (m, i) => localD(i, m, homePics[i], i === v))}</div>`
         break
       case 'LightControl':
-        h = toggle('Торшер', true, 'switch', 'data-torch') + scaleD('Яркость', 64, '%', 1)
+        h = toggle(msg("Torsher"), true, 'switch', 'data-torch') + scaleD(msg("Brightness"), 64, '%', 1)
         break
       case 'Thermostat':
         h =
-          lineL(thermometerD(x ?? 22), '<small>В комнате 21 °C</small>') +
-          scaleD('Цель', x ?? 22, ' °C', 16, 28, 'data-dial')
+          lineL(thermometerD(x ?? 22), `<small>${msg("In the room")} 21 °C</small>`) +
+          scaleD(msg("Purpose"), x ?? 22, ' °C', 16, 28, 'data-dial')
         break
       case 'BlindControl':
-        h = figureD('curtains') + scaleD('Открыто', 50, '%')
+        h = figureD('curtains') + scaleD(msg("Open"), 50, '%')
         break
       case 'OutletTile':
-        h = smartStateD('Розетка', x ?? 1) + txt('Мощность', (x ?? 1) ? '46 Вт' : '0 Вт')
+        h = smartStateD(msg("Rosetta"), x ?? 1) + txt(msg("Power"), (x ?? 1) ? msg("46 Tue") : msg("0 Tue"))
         break
       case 'ClimateSensor':
         h = statL(
-          cell('Воздух', '22 °C', '', 'temperature'),
-          cell('Влага', '48 %', '', 'humidity'),
+          cell(msg("Air"), '22 °C', '', 'temperature'),
+          cell(msg("Moisture"), '48 %', '', 'humidity'),
           cell('CO₂', '610', 'ppm'),
         )
         break
       case 'ScenePreset':
         h =
-          txt('Вечер дома', chip(v ? 'Активна' : 'Готова', v ? 'good' : 'neutral')) +
-          localD(+!v, v ? 'Выйти из сцены' : 'Запустить', 'scene', !!v)
+          txt(msg("Evening at home"), chip(v ? msg("Active") : msg("Ready"), v ? 'good' : 'neutral')) +
+          localD(+!v, v ? msg("Get out of the scene") : msg("Launch it"), 'scene', !!v)
         break
       case 'AutomationRule':
-        h = toggle('После заката') + rowL(icon('graphite'), icon('right'), icon('lamp'), 'Включить свет')
+        h = toggle(msg("After sunset")) + rowL(icon('graphite'), icon('right'), icon('lamp'), msg("Turn on the lights"))
         break
       case 'EnergyMeter':
-        h = txt('За сутки', '8,4 кВт·ч') + editSample('Столбцы')
+        h = txt(msg("One day"), msg("8,4 kW·h")) + editSample(msg("Columns"))
         break
       case 'ProductCard':
-        h = figureD('cable', 'Кабель DAC') + lineL('<b>2 400 ₽</b>', jump('Выбрать'))
+        h = figureD('cable', msg("Cable DAC")) + lineL('<b>2 400 ₽</b>', jump(msg("Select")))
         break
       case 'VariantPicker':
-        h = choiceD(['1 м', '2 м', '3 м · нет'], v, 2) + txt('Цена', cashL(2400 + v * 500))
+        h = choiceD([msg("1 m"), msg("2 m"), msg("3 m · no")], v, 2) + txt(msg("Price"), cashL(2400 + v * 500))
         break
       case 'RatingBreakdown':
         h =
-          txt('4,8 из 5', '50 оценок') +
+          txt(msg("4,8 from 5"), msg("50 scores")) +
           drawAll([42, 6, 2], (v, i) => `<div class="spanD">${5 - i} ★${bar(v * 2)}${v}</div>`)
         break
       case 'WishlistButton':
-        h = localD(+!v, v ? 'В избранном' : 'В избранное', 'heart', !!v) + txt('Товаров', 3 + v)
+        h = localD(+!v, v ? msg("In the elect") : msg("In the elect"), 'heart', !!v) + txt(msg("Goods"), 3 + v)
         break
       case 'MiniCart':
-        h = txt('Кабель × 1', '2 400 ₽') + txt('SFP × 1', '4 200 ₽') + txt('Подытог', '6 600 ₽')
+        h = txt(msg("Cable × 1"), '2 400 ₽') + txt('SFP × 1', '4 200 ₽') + txt(msg("Summing up"), '6 600 ₽')
         break
       case 'PromoCode':
         h = couponD()
         break
       case 'DeliveryChoice':
-        h = choiceD(['Самовывоз', 'Курьер'], v) + txt(v ? 'Завтра' : 'Сегодня', v ? '350 ₽' : 'Бесплатно')
+        h = choiceD([msg("Self-driving"), msg("Courier")], v) + txt(v ? msg("Tomorrow") : msg("Today"), v ? '350 ₽' : msg("Free of charge"))
         break
       case 'PickupPoint':
-        h = figureD('pin-map', 'Пункт №03') + txt('10:00–21:00', '400 м') + '<small>ул. Лесная, 12</small>'
+        h = figureD('pin-map', msg("Item №03")) + txt('10:00–21:00', msg("400 m")) + `<small>${msg("el")}. ${msg("Forest")}, 12</small>`
         break
       case 'OrderSummary':
         h =
-          txt('Товары', '2 400 ₽') +
-          txt('Скидка', '−240 ₽') +
-          txt('Доставка', '350 ₽') +
-          txt('Итого', '2 510 ₽')
+          txt(msg("Goods"), '2 400 ₽') +
+          txt(msg("Discount"), '−240 ₽') +
+          txt(msg("Delivery"), '350 ₽') +
+          txt(msg("Totally"), '2 510 ₽')
         break
       case 'OrderTracker':
-        h = choiceD(['Собран', 'В пути', 'Выдан'], x ?? 1) + bar((((x ?? 1) + 1) * 100) / 3)
+        h = choiceD([msg("Assembled"), msg("On the way"), msg("Issued")], x ?? 1) + bar((((x ?? 1) + 1) * 100) / 3)
         break
       default:
         throw Error('Missing component ' + n)
@@ -2922,11 +2928,11 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (el.dataset.formd === 'code') {
       couponState.promo = matchesCode(val)
       couponState.bad = !couponState.promo
-      out.textContent = couponState.promo ? `Скидка ${percent} % применена` : 'Код не найден'
+      out.textContent = couponState.promo ? `${msg("Discount")} ${percent} % ${msg("applied")}` : msg("No code found")
     }
     if (el.dataset.formd === 'mail') {
       leadState.email = val
-      out.textContent = 'Почта указана'
+      out.textContent = msg("Mail listed")
       el.querySelector('button').disabled = true
     }
     if (el.dataset.formd === 'search')
@@ -2934,7 +2940,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         storiesD
           .map((v) => v[0])
           .filter((v) => searchMatch(v, val))
-          .join(' · ') || 'Нет совпадений'
+          .join(' · ') || msg("No match")
   })
   listen(scope, 'input', (e) => {
     const el = e.target
@@ -2962,19 +2968,19 @@ export function mountPattern(root, definition, props, events, appearance) {
       m = s.mode[s.d],
       inner =
         a === 0
-          ? tabsL('file', ['Проекты', 'Архивы', 'Загрузки'], s.entry) +
+          ? tabsL('file', [msg("Projects"), msg("Archives"), msg("Downloads")], s.entry) +
             drawAll(
               [
-                ['Каталог.html', 'Заметки.txt'],
-                ['Материалы.zip', 'Шрифты.zip'],
-                ['Профиль.json', 'Цвета.json'],
+                [msg("Catalogue.html"), msg("Notes.txt")],
+                [msg("Materials.zip"), msg("Fonts.zip")],
+                [msg("Profile.json"), msg("Colors.json")],
               ][s.entry],
-              (x, i) => txt(rowL(icon('article'), x), ['1,4 МБ', '56 КБ'][i]),
+              (x, i) => txt(rowL(icon('article'), x), [msg("1,4 MB"), msg("56 KB")][i]),
             )
           : a === 1
-            ? fixedProcesses() + bar(23) + '<small>Процессор · 23 %</small>'
-            : txt('Доступна версия 2.4', chip(s.read ? 'Прочитано' : 'Новое', s.read ? 'neutral' : 'good')) +
-              act('readD', 'Отметить прочитанным', 'check', 'plain', s.read)
+            ? fixedProcesses() + bar(23) + `<small>${msg("Processor")} · 23 %</small>`
+            : txt(msg("Available version 2.4"), chip(s.read ? msg("Read it") : msg("New"), s.read ? 'neutral' : 'good')) +
+              act('readD', msg("Mark the read"), 'check', 'plain', s.read)
     const win =
       a === null
         ? ''
@@ -2982,9 +2988,9 @@ export function mountPattern(root, definition, props, events, appearance) {
             rowL(icon(appGlyphs[a]), '<b>' + appsD[a] + '</b>'),
             rowL(
               ...[
-                ['min', 'minus', 'Свернуть'],
-                ['max', 'maximize', 'Изменить размер'],
-                ['close', 'close', 'Закрыть окно'],
+                ['min', 'minus', msg("Fold")],
+                ['max', 'maximize', msg("Change the size")],
+                ['close', 'close', msg("Close the window")],
               ].map(([key, ic, label]) =>
                 act(key, '', ic, 'tiny ghost', false, 'aria-label="' + label + '"'),
               ),
@@ -2992,10 +2998,10 @@ export function mountPattern(root, definition, props, events, appearance) {
           )}${inner}</section>`
     return (
       lineL(
-        tabsL('desk', ['Работа', 'Личное'], s.d),
-        tabsL('snap', ['Слева', 'По центру', 'Справа'], ['lhs', 'center', 'rhs'].indexOf(m)),
+        tabsL('desk', [msg("Work"), msg("Personal")], s.d),
+        tabsL('snap', [msg("Left"), msg("Downtown"), msg("Right")], ['lhs', 'center', 'rhs'].indexOf(m)),
       ) +
-      `<div class="deskD"><div class="wallD" style="filter:brightness(${s.brightness}%)">${base.art}</div><div class="appsD">${win}${s.menu ? `<div class="flyD">${drawAll(appsD, (v, i) => act('open:' + i, v, appGlyphs[i]))}</div>` : ''}${s.tray ? `<div class="flyD trayD">${smartSwitchD('wifi', 'Wi-Fi', s.wifi)}${scaleD('Яркость', s.brightness, '%', 25, 100, 'data-desklight')}${rowL(icon('battery'), '82 %')}</div>` : ''}</div>${lineL(rowL(act('menu', 'Пуск', 'launcher', ''), ...appsD.map((v, i) => act('open:' + i, '', appGlyphs[i], (i === a ? '' : 'plain ') + 'tiny', false, 'aria-label="' + v + '"'))), act('tray', '12:45', s.wifi ? 'wifi' : 'offline', 'ghost', false, 'aria-label="Быстрые настройки"'))}</div>`
+      `<div class="deskD"><div class="wallD" style="filter:brightness(${s.brightness}%)">${base.art}</div><div class="appsD">${win}${s.menu ? `<div class="flyD">${drawAll(appsD, (v, i) => act('open:' + i, v, appGlyphs[i]))}</div>` : ''}${s.tray ? `<div class="flyD trayD">${smartSwitchD('wifi', 'Wi-Fi', s.wifi)}${scaleD(msg("Brightness"), s.brightness, '%', 25, 100, 'data-desklight')}${rowL(icon('battery'), '82 %')}</div>` : ''}</div>${lineL(rowL(act('menu', msg("Launch"), 'launcher', ''), ...appsD.map((v, i) => act('open:' + i, '', appGlyphs[i], (i === a ? '' : 'plain ') + 'tiny', false, 'aria-label="' + v + '"'))), act('tray', '12:45', s.wifi ? 'wifi' : 'offline', 'ghost', false, `aria-label="${msg("Quick setups")}"`))}</div>`
     )
   }
   function smartSwitchD(key, title, on, off = false) {
@@ -3003,7 +3009,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       title,
       act(
         key,
-        on ? 'Вкл.' : 'Выкл.',
+        on ? msg("On.") : msg("Off."),
         'power',
         on ? '' : 'plain',
         off,
@@ -3030,16 +3036,16 @@ export function mountPattern(root, definition, props, events, appearance) {
   listen(scope, 'keydown', (e) => {
     if (specName() === 'DesktopShell' && e.key === 'Escape' && !popup.open) doLab('dismissD')
   })
-  const salesStages = ['Заявка', 'Предложение', 'Договор', 'Завершено']
+  const salesStages = [msg("Request"), msg("Proposal"), msg("Treaty"), msg("Completed")]
   factories.SalesDesk = () => ({
     id: 0,
-    deals: ['Кварц', 'Форма', 'Клевер', 'Вега'].map((name, i) => ({
+    deals: [msg("Quartz"), msg("Form"), msg("Clover"), msg("Vega")].map((name, i) => ({
       name,
       amount: [420000, 130000, 97000, 361000][i],
       stage: [1, 0, 1, 2][i],
-      contact: ['Ирина Волкова', 'Олег Миронов', 'Анна Котова', 'Илья Серов'][i],
+      contact: [msg("Irina Volkova"), msg("Oleg Mironov"), msg("Anna Kotova"), msg("Ilya Serov")][i],
       next: '',
-      events: ['Входящая заявка · сайт'],
+      events: [msg("Incoming application · website")],
     })),
   })
   renderers.SalesDesk = (s) => {
@@ -3048,23 +3054,23 @@ export function mountPattern(root, definition, props, events, appearance) {
       counts = salesStages.map((_, i) => s.deals.filter((x) => x.stage >= i).length)
     return (
       statL(
-        cell('Открытые сделки', open.length, 'Из ' + s.deals.length, 'handshake'),
-        cell('В работе', cashL(open.reduce((a, b) => a + b.amount, 0)), 'Сумма открытых'),
-        cell('Завершено', counts[3], 'Сделок'),
+        cell(msg("Open trades"), open.length, `${msg("From")} ` + s.deals.length, 'handshake'),
+        cell(msg("At work"), cashL(open.reduce((a, b) => a + b.amount, 0)), msg("Amount open")),
+        cell(msg("Completed"), counts[3], msg("Deals")),
       ) +
       `<div class="labSplit">${boxL(
-        'Отдел продаж',
+        msg("Sales department"),
         listL(
-          ['Компания', 'Этап', 'Сумма'],
+          [msg("Company"), msg("Phase"), msg("Sum")],
           s.deals.map((d, i) => [
             pressL('deal:' + i, d.name, i === s.id, 'pickL'),
             salesStages[d.stage],
             cashL(d.amount),
           ]),
         ) +
-          '<b>Достигли этапа</b>' +
+          `<b>${msg("Reached the stage")}</b>` +
           funnelD(salesStages, counts),
-      )}${boxL(p.name, txt(rowL(icon('user'), p.contact), cashL(p.amount)) + tabsL('stage', salesStages, p.stage) + `<div class="labQuote">${esc(p.next || 'Новый контакт не назначен')}</div>` + rowL(act('contact', 'Следующий контакт', 'event', '', p.stage === 3), act('done', 'Выполнено', 'check', 'plain', !p.next)) + '<div class="ruleL"></div><b>История</b>' + drawAll(p.events, (m, i) => txt('#' + num2(p.events.length - i), esc(m))), chip(salesStages[p.stage], 'neutral'))}</div>`
+      )}${boxL(p.name, txt(rowL(icon('user'), p.contact), cashL(p.amount)) + tabsL('stage', salesStages, p.stage) + `<div class="labQuote">${esc(p.next || msg("New contact not scheduled"))}</div>` + rowL(act('contact', msg("Next contact"), 'event', '', p.stage === 3), act('done', msg("Completed"), 'check', 'plain', !p.next)) + `<div class="ruleL"></div><b>${msg("History")}</b>` + drawAll(p.events, (m, i) => txt('#' + num2(p.events.length - i), esc(m))), chip(salesStages[p.stage], 'neutral'))}</div>`
     )
   }
   labActions.SalesDesk = (s, a, v) => {
@@ -3072,24 +3078,24 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'deal') s.id = +v
     if (a === 'stage' && d.stage !== +v) {
       d.stage = +v
-      d.events.unshift('Этап · ' + salesStages[d.stage])
+      d.events.unshift(`${msg("Phase")} · ` + salesStages[d.stage])
       if (d.stage === 3) d.next = ''
     }
     if (a === 'contact') {
       openDialog(
-        'Следующий контакт',
-        `<div class="labStack"><label>Тип<select id="followType"><option>Звонок</option><option>Письмо</option><option>Презентация</option></select></label><label>Дата и время<input type="datetime-local" value="2027-01-12T11:00" id="followDate" required></label>${act('addContact', 'Запланировать', 'check', '')}</div>`,
+        msg("Next contact"),
+        `<div class="labStack"><label>${msg("Type")}<select id="followType"><option>${msg("Call")}</option><option>${msg("Letter")}</option><option>${msg("Presentation")}</option></select></label><label>${msg("Date and time")}<input type="datetime-local" value="2027-01-12T11:00" id="followDate" required></label>${act('addContact', msg("Schedule"), 'check', '')}</div>`,
       )
       return false
     }
     if (a === 'addContact') {
       if (!q('#followDate').reportValidity()) return false
       d.next = q('#followType').value + ' · ' + q('#followDate').value.replace('T', ' ')
-      d.events.unshift('План · ' + d.next)
+      d.events.unshift(`${msg("Plan")} · ` + d.next)
       popup.close()
     }
     if (a === 'done' && d.next) {
-      d.events.unshift('Выполнено · ' + d.next)
+      d.events.unshift(`${msg("Completed")} · ` + d.next)
       d.next = ''
     }
   }
@@ -3107,17 +3113,17 @@ export function mountPattern(root, definition, props, events, appearance) {
         .map((m, k) => [
           pressL('alarm:' + k, m, s.id === k, 'pickL'),
           chip(['P2', 'P1', '?'][k], ['warn', 'bad', 'neutral'][k]),
-          s.until[k] > s.minute ? 'Пауза' : s.acked[k] ? 'Принято' : 'Новое',
+          s.until[k] > s.minute ? msg("Pause") : s.acked[k] ? msg("Accepted") : msg("New"),
         ])
         .filter(
           (_, j) => !s.filter || (s.filter === 1 && j === 1) || (s.filter === 2 && s.until[j] > s.minute),
         )
     return (
       lineL(
-        tabsL('filter', ['Все', 'Критичные', 'Пауза'], s.filter),
-        rowL('Прошло · +' + s.minute + ' мин', act('tick', '+30 мин', 'clock')),
+        tabsL('filter', [msg("All"), msg("Critical"), msg("Pause")], s.filter),
+        rowL(msg("It’s gone · +") + s.minute + ` ${msg("min")}`, act('tick', msg("+30 min"), 'clock')),
       ) +
-      `<div class="labSplit">${boxL('Сигналы', rows.length ? listL(['Источник', 'Уровень', 'Уведомления'], rows) : 'Нет сигналов с таким фильтром', icon('bell'))}${boxL(monitorListD[i], lineL(chip(i === 2 ? 'Нет данных' : i === 1 ? 'Критично' : 'Внимание', i === 1 ? 'bad' : 'warn'), silent ? 'Ещё ' + (s.until[i] - s.minute) + ' мин' : 'Оповещения активны') + (i === 2 ? '<div class="labQuote">Источник не отвечает. Последний замер ' + (4 + s.minute) + ' мин назад.</div>' : txt(i ? 'Отклик · порог 180 мс' : 'Загрузка · порог 70 %', i ? '210 мс' : '82 %') + bar(i ? 95 : 82, i ? 'var(--badP)' : 'var(--warnP)')) + rowL(act('ack', s.acked[i] ? 'Принято' : 'Принять', 'check', '', s.acked[i]), act('mute', silent ? 'Снять паузу' : 'Пауза 30 мин', 'bell')) + txt('Дежурный', 'Анна · 09–21 МСК'))}</div><div class="labSplit">${boxL('Сервис API', uptimeD() + txt('Бюджет SLO', '28,08 мин'))}${boxL('Цепочка запроса', domainWidget('ServiceMap') + domainWidget('TraceWaterfall'))}</div>`
+      `<div class="labSplit">${boxL(msg("Signals"), rows.length ? listL([msg("Source"), msg("Level"), msg("Notifications")], rows) : msg("No signals with this filter"), icon('bell'))}${boxL(monitorListD[i], lineL(chip(i === 2 ? msg("No data") : i === 1 ? msg("Critical") : msg("Attention"), i === 1 ? 'bad' : 'warn'), silent ? `${msg("More")} ` + (s.until[i] - s.minute) + ` ${msg("min")}` : msg("Alerts active")) + (i === 2 ? `<div class="labQuote">${msg("Source not responding")}. ${msg("Last measurement")} ` + (4 + s.minute) + ` ${msg("minnow")}.</div>` : txt(i ? msg("Response · threshold 180 ms") : msg("Loading · threshold 70 %"), i ? msg("210 ms") : '82 %') + bar(i ? 95 : 82, i ? 'var(--badP)' : 'var(--warnP)')) + rowL(act('ack', s.acked[i] ? msg("Accepted") : msg("Accept"), 'check', '', s.acked[i]), act('mute', silent ? msg("Break the pause") : msg("Pause 30 min"), 'bell')) + txt(msg("On duty"), msg("Anna · 09–21 MSK")))}</div><div class="labSplit">${boxL(msg("Service API"), uptimeD() + txt(msg("Budget SLO"), msg("28,08 min")))}${boxL(msg("The query chain"), domainWidget('ServiceMap') + domainWidget('TraceWaterfall'))}</div>`
     )
   }
   labActions.AlertConsole = (s, a, v) => {
@@ -3137,28 +3143,28 @@ export function mountPattern(root, definition, props, events, appearance) {
   }
   const storiesD = [
     [
-      'Сети без простоев',
+      msg("Downtime networks"),
       'network',
-      'Сети',
-      'Второй путь стоит проверять под нагрузкой. В штатном режиме потеря связи может остаться незаметной.',
-      'Сопоставьте идентификаторы портов на каждом узле и проверьте маршрут от хоста до диска.',
-      'Запишите время переключения и сравните с предыдущим испытанием.',
+      msg("Networks"),
+      msg("The second way should be checked under load. In normal mode, the loss of communication may remain invisible."),
+      msg("Match the port identifiers on each node and check the route from host to disk."),
+      msg("Write down the switching time and compare it to the previous test."),
     ],
     [
-      'Как читать график задержки',
+      msg("How to read a delay schedule"),
       'pulse',
-      'Данные',
-      'Среднее значение скрывает редкие долгие запросы. Процентиль показывает, какую задержку испытала основная часть запросов.',
-      'Выделите интервал пика и сравните его с изменением длины очереди.',
-      'Добавьте на график отметки событий из журнала.',
+      msg("Data"),
+      msg("Average value hides rare long requests. The percentile shows, what delay did the majority of requests have?."),
+      msg("Select the peak interval and compare it with the change in queue length."),
+      msg("Add to the graph markings of events from the magazine."),
     ],
     [
-      'Что занимает место в пуле',
+      msg("What’s taking up space in the bullet"),
       'pool',
-      'Хранение',
-      'Занятая область может включать данные, резерв и снимки. У каждого из этих слоёв своя политика освобождения места.',
-      'Для оценки доступного объёма сравните показатели физического пула и логических томов.',
-      'Вынесите долю резерва в отдельный сегмент шкалы.',
+      msg("Storage"),
+      msg("The occupied area may include data, stand-up. Each of these layers has its own policy of freeing up space."),
+      msg("To estimate the available volume, compare the physical pool and logical volumes."),
+      msg("Put the reserve share in a separate segment of the scale."),
     ],
   ]
   factories.KnowledgeSite = () => ({ id: null, filter: 0, query: '', saved: [], section: 0 })
@@ -3169,15 +3175,15 @@ export function mountPattern(root, definition, props, events, appearance) {
           (!s.filter || s.saved.includes(i)) && searchMatch(storiesD[i][0] + ' ' + storiesD[i][2], s.query),
       )
     const content = current
-      ? `<div class="storyD">${boxL(current[0], txt(current[2], 'Часть ' + (1 + s.section) + ' из 3') + bar(((1 + s.section) * 100) / 3) + tabsL('part', ['Введение', 'Метод', 'Вывод'], s.section) + '<p>' + current[s.section + 3] + '</p>' + rowL(act('backD', 'К статьям', 'left'), act('saveD', s.saved.includes(s.id) ? 'Убрать из закладок' : 'В закладки', 'bookmark', '')))}</div>`
-      : `<form id="siteFormD" class="formD"><input type="search" aria-label="Поиск публикаций" value="${esc(s.query)}" placeholder="Поиск по журналу"><button class="uBtn">Найти</button>${act('clearD', 'Очистить')}</form><div class="goodsGrid">${drawAll(ids, (i) => boxL('', figureD(storiesD[i][1]) + lineL(storiesD[i][2], '<small>1 мин</small>') + '<h3>' + storiesD[i][0] + '</h3>' + act('read:' + i, 'Читать', 'right', ''))) || 'В этом разделе пока ничего нет.'}</div>`
+      ? `<div class="storyD">${boxL(current[0], txt(current[2], `${msg("Part part")} ` + (1 + s.section) + ` ${msg("from")} 3`) + bar(((1 + s.section) * 100) / 3) + tabsL('part', [msg("Introduction"), msg("Method"), msg("Conclusion")], s.section) + '<p>' + current[s.section + 3] + '</p>' + rowL(act('backD', msg("To the articles"), 'left'), act('saveD', s.saved.includes(s.id) ? msg("Remove from bookmarks") : msg("Bookmarked"), 'bookmark', '')))}</div>`
+      : `<form id="siteFormD" class="formD"><input type="search" aria-label="${msg("Search for publications")}" value="${esc(s.query)}" placeholder="${msg("Search by magazine")}"><button class="uBtn">${msg("Find it")}</button>${act('clearD', msg("Clean up"))}</form><div class="goodsGrid">${drawAll(ids, (i) => boxL('', figureD(storiesD[i][1]) + lineL(storiesD[i][2], `<small>1 ${msg("min")}</small>`) + '<h3>' + storiesD[i][0] + '</h3>' + act('read:' + i, msg("Read"), 'right', ''))) || msg("There’s nothing in this section yet.")}</div>`
     return boxL(
       '',
-      lineL(logoD(), tabsL('filter', ['Журнал', 'Закладки · ' + s.saved.length], s.filter)) +
+      lineL(logoD(), tabsL('filter', [msg("Journal"), `${msg("Bookmarks")} · ` + s.saved.length], s.filter)) +
         '<div class="ruleL"></div>' +
         content +
         '<div class="ruleL"></div>' +
-        lineL('© Север · 2026', 'hello@example.org'),
+        lineL(msg("© North · 2026"), 'hello@example.org'),
     )
   }
   labActions.KnowledgeSite = (s, a, v) => {
@@ -3195,10 +3201,10 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (a === 'saveD')
       s.saved = s.saved.includes(s.id) ? s.saved.filter((k) => k !== s.id) : [...s.saved, s.id]
   }
-  const planNames = ['Базовый', 'Команда', 'Студия']
+  const planNames = [msg("Basic"), msg("Team"), msg("Studio")]
   factories.LaunchPage = () => ({ plan: 1, cycle: 0, submitted: false })
   renderers.LaunchPage = (s) =>
-    `<div class="launchPage">${lineL(rowL(icon('cloud'), '<b>Облако</b>'), act('pricing', 'Тарифы', 'down', 'ghost'))}<div class="heroD"><div><h2>Одно место для всей команды</h2><p>Храните файлы, обсуждайте правки и возвращайтесь к прошлым версиям.</p>${act('pricing', 'Выбрать тариф', 'down', '')}</div>${base.art}</div>${gainsD()}${lineL('<h3 id="plansD" tabindex="-1">Тарифы</h3>', tabsL('cycle', ['Месяц', 'Год · 2 месяца в подарок'], s.cycle))}<div class="plansD">${drawAll(planNames, (v, k) => pressL('plan:' + k, `<b>${v}</b><strong>${cashL([190, 990, 2490][k] * (s.cycle ? 10 : 1))}</strong><span>за ${s.cycle ? 'год' : 'месяц'}</span><small>${['1 место · 100 ГБ', '10 мест · 1 ТБ', '30 мест · 5 ТБ'][k]}</small>`, k === s.plan, 'planD'))}</div>${boxL('Заявка · ' + planNames[s.plan], s.submitted ? chip('Данные заявки заполнены.') : `<form id="salesFormD" class="formD"><input type="email" placeholder="name@example.org" aria-label="Рабочая почта" required><button class="uBtn">Проверить заявку</button></form>`)}${faqD()}</div>`
+    `<div class="launchPage">${lineL(rowL(icon('cloud'), `<b>${msg("The cloud")}</b>`), act('pricing', msg("Tariffs"), 'down', 'ghost'))}<div class="heroD"><div><h2>${msg("One seat for the whole team")}</h2><p>${msg("Store files")}, ${msg("discuss the changes and go back to previous versions")}.</p>${act('pricing', msg("Select a tariff"), 'down', '')}</div>${base.art}</div>${gainsD()}${lineL(`<h3 id="plansD" tabindex="-1">${msg("Tariffs")}</h3>`, tabsL('cycle', [msg("A month"), msg("Year · 2 month-end")], s.cycle))}<div class="plansD">${drawAll(planNames, (v, k) => pressL('plan:' + k, `<b>${v}</b><strong>${cashL([190, 990, 2490][k] * (s.cycle ? 10 : 1))}</strong><span>${msg("behind")} ${s.cycle ? msg("year") : msg("month")}</span><small>${[msg("1 place · 100 GB"), msg("10 place · 1 TB"), msg("30 place · 5 TB")][k]}</small>`, k === s.plan, 'planD'))}</div>${boxL(`${msg("Request")} · ` + planNames[s.plan], s.submitted ? chip(msg("Applications have been filled in.")) : `<form id="salesFormD" class="formD"><input type="email" placeholder="name@example.org" aria-label="${msg("Working post office")}" required><button class="uBtn">${msg("Check the application")}</button></form>`)}${faqD()}</div>`
   labActions.LaunchPage = (s, a, v) => {
     if (a === 'pricing') {
       q('#plansD').scrollIntoView({ block: 'center' })
@@ -3250,13 +3256,13 @@ export function mountPattern(root, definition, props, events, appearance) {
       )
     return (
       lineL(
-        rowL(act('evening', 'Вечер', 'graphite'), act('away', 'Никого нет', 'door')),
+        rowL(act('evening', msg("Evening"), 'graphite'), act('away', msg("No one’s here"), 'door')),
         rowL(
-          act('saveScene', 'Сохранить сцену', 'save'),
-          act('loadScene', 'Моя сцена', 'scene', '', !s.saved),
+          act('saveScene', msg("Save the stage"), 'save'),
+          act('loadScene', msg("My scene"), 'scene', '', !s.saved),
         ),
       ) +
-      `<div class="labSplit">${boxL('Мой дом', `<div class="floorD big">${drawAll(s.areas, (v, i) => pressL('room:' + i, icon(homePics[i]) + '<b>' + v.name + '</b>' + (v.online ? v.temp + ' °C' + (v.light ? ' · ' + v.level + ' %' : ' · свет выкл.') : 'Без связи'), s.id === i))}</div>` + statL(cell('Устройства', '<span id="wattsD">' + Math.round(watts) + '</span> Вт', 'В сети', 'energy'), cell('За сутки', '8,4 кВт·ч', 'Дом', 'meter')) + tabsL('room', homeRooms, s.id))}${boxL(r.name, lineL(thermometerD(r.target), statL(cell('Текущая', r.temp + ' °C', off ? 'Последняя' : 'В комнате'), cell('Влажность', r.humidity + ' %', off ? 'Последняя' : 'Сейчас'))) + scaleD('Уставка', r.target, ' °C', 16, 28, attr('target')) + '<div class="ruleL"></div>' + smartSwitchD('light', rowL(icon('lamp'), 'Свет'), r.light, off) + scaleD('Яркость', r.level, '%', 1, 100, attr('level') + (r.light ? '' : ' disabled')) + scaleD('Шторы открыты', r.blinds, '%', 0, 100, attr('blinds')) + smartSwitchD('outlet', rowL(icon('socket'), 'Розетка'), r.outlet, off) + act('online', off ? 'Вернуть связь' : 'Имитировать потерю связи', 'wifi', 'ghost'), off ? chip('Без связи', 'warn') : chip('В сети'))}</div>`
+      `<div class="labSplit">${boxL(msg("My house"), `<div class="floorD big">${drawAll(s.areas, (v, i) => pressL('room:' + i, icon(homePics[i]) + '<b>' + v.name + '</b>' + (v.online ? v.temp + ' °C' + (v.light ? ' · ' + v.level + ' %' : ` · ${msg("light out")}.`) : msg("No contact")), s.id === i))}</div>` + statL(cell(msg("Devices"), '<span id="wattsD">' + Math.round(watts) + `</span> ${msg("Tue")}`, msg("Online"), 'energy'), cell(msg("One day"), msg("8,4 kW·h"), msg("Home"), 'meter')) + tabsL('room', homeRooms, s.id))}${boxL(r.name, lineL(thermometerD(r.target), statL(cell(msg("Current"), r.temp + ' °C', off ? msg("Last one") : msg("In the room")), cell(msg("Humidity"), r.humidity + ' %', off ? msg("Last one") : msg("Now")))) + scaleD(msg("Prescription"), r.target, ' °C', 16, 28, attr('target')) + '<div class="ruleL"></div>' + smartSwitchD('light', rowL(icon('lamp'), msg("Light")), r.light, off) + scaleD(msg("Brightness"), r.level, '%', 1, 100, attr('level') + (r.light ? '' : ' disabled')) + scaleD(msg("The curtains are open"), r.blinds, '%', 0, 100, attr('blinds')) + smartSwitchD('outlet', rowL(icon('socket'), msg("Rosetta")), r.outlet, off) + act('online', off ? msg("Get the link back") : msg("Simulate loss of communication"), 'wifi', 'ghost'), off ? chip(msg("No contact"), 'warn') : chip(msg("Online")))}</div>`
     )
   }
   labActions.SmartHome = (s, a, v) => {
@@ -3271,7 +3277,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         blinds,
         outlet,
       }))
-      notify('Сцена сохранена для трёх комнат')
+      notify(msg("Scene saved for three rooms"))
     }
     if (['loadScene', 'away', 'evening'].includes(a)) {
       let missing = []
@@ -3290,7 +3296,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
       })
       notify(
-        missing.length ? 'Пропущено · ' + missing.join(', ') : 'Сцена применена',
+        missing.length ? `${msg("Missed")} · ` + missing.join(', ') : msg("Scene applied"),
         !missing.length,
       )
     }
@@ -3325,17 +3331,17 @@ export function mountPattern(root, definition, props, events, appearance) {
       cost = s.delivery ? 350 : 0,
       sum = total - discount + cost
     const panel = boxL(
-      'Итог заказа',
-      txt('Товары · ' + s.qty + ' шт.', cashL(total)) +
-        txt('Скидка', '−' + cashL(discount)) +
-        txt('Доставка', cashL(cost)) +
+      msg("Outcome of order"),
+      txt(`${msg("Goods")} · ` + s.qty + ` ${msg("pcs")}.`, cashL(total)) +
+        txt(msg("Discount"), '−' + cashL(discount)) +
+        txt(msg("Delivery"), cashL(cost)) +
         '<div class="ruleL"></div>' +
-        txt('К оплате', cashL(sum)) +
-        (s.step ? '' : act('order', 'Оформить заказ', 'receipt', '')),
+        txt(msg("Payment"), cashL(sum)) +
+        (s.step ? '' : act('order', msg("Place an order"), 'receipt', '')),
     )
     if (s.step)
-      return `<div class="labSplit">${boxL('Заказ', chip(['', 'Принят', 'Собран', s.delivery ? 'У курьера' : 'В пункте выдачи', 'Получен'][s.step]) + bar(s.step * 25) + txt('Товар', 'DAC · ' + (s.sku + 1) + ' м') + txt('Способ', s.delivery ? 'Курьер' : 'Самовывоз') + act(s.step === 4 ? 'again' : 'next', s.step === 4 ? 'Новый заказ' : 'Следующий этап', 'right', ''))}${panel}</div>`
-    return `<div class="labSplit">${boxL('Кабель DAC', figureD('cable', '10 Гбит/с') + rowL(act('sku:0', '1 м', '', !s.sku ? '' : 'plain'), act('sku:1', '2 м', '', s.sku ? '' : 'plain'), act('sku:2', '3 м · нет', '', 'plain', true)) + lineL(cashL([2400, 2900][s.sku]), rowL(act('decr', 'Убрать', 'minus', 'plain', s.qty === 1), s.qty + ' шт.', act('incr', 'Добавить', 'plus', 'plain', s.qty === 8))) + '<div class="ruleL"></div>' + tabsL('delivery', ['Самовывоз', 'Курьер'], s.delivery) + (s.delivery ? 'Завтра · 12:00 – 16:00' : 'Пункт №03 · Лесная, 12 · 10:00–21:00'))}<div class="labStack">${boxL('Промокод', s.promo && hasPromotion ? lineL(chip(esc(code) + ' · ' + percent + ' %'), act('uncode', 'Убрать')) : `<form class="formD" id="codeD"><input placeholder="Промокод" aria-label="Введите код" required maxlength="24"><button class="uBtn plain">Применить</button></form>${s.bad ? chip('Код не найден', 'warn') : ''}`)}${panel}</div></div>`
+      return `<div class="labSplit">${boxL(msg("Order"), chip(['', msg("Copy that"), msg("Assembled"), s.delivery ? msg("The courier") : msg("Point of issue"), msg("Got it")][s.step]) + bar(s.step * 25) + txt(msg("Goods"), 'DAC · ' + (s.sku + 1) + ` ${msg("m")}`) + txt(msg("Method"), s.delivery ? msg("Courier") : msg("Self-driving")) + act(s.step === 4 ? 'again' : 'next', s.step === 4 ? msg("New order") : msg("Next stage"), 'right', ''))}${panel}</div>`
+    return `<div class="labSplit">${boxL(msg("Cable DAC"), figureD('cable', msg("10 Gbit/s")) + rowL(act('sku:0', msg("1 m"), '', !s.sku ? '' : 'plain'), act('sku:1', msg("2 m"), '', s.sku ? '' : 'plain'), act('sku:2', msg("3 m · no"), '', 'plain', true)) + lineL(cashL([2400, 2900][s.sku]), rowL(act('decr', msg("Put it away"), 'minus', 'plain', s.qty === 1), s.qty + ` ${msg("pcs")}.`, act('incr', msg("Add"), 'plus', 'plain', s.qty === 8))) + '<div class="ruleL"></div>' + tabsL('delivery', [msg("Self-driving"), msg("Courier")], s.delivery) + (s.delivery ? msg("Tomorrow · 12:00 – 16:00") : msg("Item №03 · Forest, 12 · 10:00–21:00")))}<div class="labStack">${boxL(msg("Promo code"), s.promo && hasPromotion ? lineL(chip(esc(code) + ' · ' + percent + ' %'), act('uncode', msg("Put it away"))) : `<form class="formD" id="codeD"><input placeholder="${msg("Promo code")}" aria-label="${msg("Enter the code")}" required maxlength="24"><button class="uBtn plain">${msg("Apply")}</button></form>${s.bad ? chip(msg("No code found"), 'warn') : ''}`)}${panel}</div></div>`
   }
   labActions.CheckoutFlow = (s, a, v) => {
     if (a === 'delivery' || a === 'sku') s[a] = +v
@@ -3371,7 +3377,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     refreshLab()
     openDialog(
       s.pools[i].name,
-      rowL(...['Сводка', 'Тома', 'IOPS', 'События', 'Свойства'].map((m, k) => act('tab:' + k, m))),
+      rowL(...[msg("Summary"), msg("Tom"), 'IOPS', msg("Events"), msg("Properties")].map((m, k) => act('tab:' + k, m))),
       false,
     )
   })
@@ -3379,7 +3385,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (e.target.closest('#uiDialog [data-lab^="tab:"]')) popup.close()
   })
 
-  // Составные поля, меню и реестр. Вся модель хранится в текущей вкладке.
+  // Composite controls, menus and records share a model within this instance.
   const ring3 = (v, tone = 'var(--hi)', w = 50) =>
     `<svg role="img" aria-label="${v} %" width="${w}" height="${w}" viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="26" cy="26" r="21" fill="none" stroke="${tone}" stroke-linecap="round" stroke-width="4" pathLength="100" stroke-dasharray="${Math.min(100, v)} 100" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">${v}</text></svg>`
   const tone3 = (i) => ['#5784ed', '#0da78b', '#9871e8', '#e09639', '#d85f83', '#439bb9'][i % 6]
@@ -3420,27 +3426,27 @@ export function mountPattern(root, definition, props, events, appearance) {
   const tag3 = (text, side) => `<div class="both3"><b>${text}</b>${side}</div>`
   const lane3 = (...nodes) => `<div class="lane3">${nodes.join('')}</div>`
   const vgroup3 = (...nodes) => `<div class="vgroup3">${nodes.join('')}</div>`
-  const symbols3 = { 'Не меньше': '≥', 'Не больше': '≤', Равно: '=', Больше: '>', Меньше: '<' }
+  const symbols3 = { [msg("At least")]: '≥', [msg("At most")]: '≤', [msg("Equal to")]: '=', [msg("Greater than")]: '>', [msg("Less than")]: '<' }
   const cues3 = {
-    Команда: 'users',
-    Партнёры: 'handshake',
-    Личное: 'lock',
-    Проекты: 'layers',
-    Поставки: 'truck',
-    Курсы: 'book',
-    Договоры: 'article',
-    Бюджет: 'wallet',
-    Готовность: 'gauge',
-    Срок: 'calendar',
-    Компактная: 'list',
-    Обычная: 'table',
-    Свободная: 'panels',
-    Да: 'check',
-    Нет: 'close',
-    Начало: 'clock',
-    Страна: 'globe',
-    Город: 'pin-map',
-    'Часовой пояс': 'clock',
+    [msg("Team")]: 'users',
+    [msg("Partners")]: 'handshake',
+    [msg("Personal")]: 'lock',
+    [msg("Projects")]: 'layers',
+    [msg("Deliveries")]: 'truck',
+    [msg("Courses")]: 'book',
+    [msg("Contracts")]: 'article',
+    [msg("Budget")]: 'wallet',
+    [msg("Readiness")]: 'gauge',
+    [msg("Deadline")]: 'calendar',
+    [msg("Compact")]: 'list',
+    [msg("Regular")]: 'table',
+    [msg("Relaxed")]: 'panels',
+    [msg("Yes")]: 'check',
+    [msg("No")]: 'close',
+    [msg("Start")]: 'clock',
+    [msg("Country")]: 'globe',
+    [msg("City")]: 'pin-map',
+    [msg("Time zone")]: 'clock',
   }
   const markChoice3 = (text, i, ic = '') => {
     let sign = symbols3[text],
@@ -3448,17 +3454,17 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (sign) return `<span class="operator3" aria-hidden="true">${sign}</span>`
     return `<span class="leadmark3" aria-hidden="true">${sig3(text, i, id)}</span>`
   }
-  const field3 = (key, list, idx = 0, ic = '', lbl = 'Выбрать', help = []) => {
+  const field3 = (key, list, idx = 0, ic = '', lbl = msg("Select"), help = []) => {
     let rich = help.length > 0 && key !== 'source' && key !== 'multiple',
       v = String(list[idx])
     return `<button type="button" class="field3 ${rich ? 'rich3' : ''}" data-field3="${key}" data-opts3="${esc(JSON.stringify(list))}" data-notes3="${esc(JSON.stringify(help))}" data-sel3="${idx}" aria-label="${esc(lbl + ' · ' + v)}" aria-haspopup="listbox" aria-expanded="false">${rich ? markChoice3(v, idx, ic === 'user' ? '' : ic) : symbols3[v] ? markChoice3(v, idx) : ic ? icon(cues3[v] || ic) : ''}<span class="label3">${esc(v)}${rich && help[idx] ? '<small>' + esc(help[idx]) + '</small>' : ''}</span>${icon('chevron-down')}</button>`
   }
-  const ops3 = ['Не меньше', 'Не больше', 'Равно']
+  const ops3 = [msg("At least"), msg("At most"), msg("Equal to")]
   function condition3(cols, field, op, scalar, i = 0, custom = false) {
     const key = custom ? 'i' : 'key:' + i,
       operator = custom ? 'k' : 'op:' + i
-    const inp = `<label class="amt3"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="9" aria-label="Значение условия ${i + 1}" ${custom ? 'data-val3="amount"' : 'data-rule3="' + i + '"'} value="${esc(String(scalar))}"><span>${unit3[field]}</span></label>`
-    return `<div class="clause3 ${custom ? 'solo3' : ''}">${field3(key, cols, field, 'layers', 'Поле')}${field3(operator, ops3, op, '', 'Условие')}${inp}${custom ? '' : ico3('del:' + i, 'close', 'Убрать условие')}</div>`
+    const inp = `<label class="amt3"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="9" aria-label="${msg("Meaning of condition")} ${i + 1}" ${custom ? 'data-val3="amount"' : 'data-rule3="' + i + '"'} value="${esc(String(scalar))}"><span>${unit3[field]}</span></label>`
+    return `<div class="clause3 ${custom ? 'solo3' : ''}">${field3(key, cols, field, 'layers', msg("Field"))}${field3(operator, ops3, op, '', msg("Conditionalities"))}${inp}${custom ? '' : ico3('del:' + i, 'close', msg("Remove the condition"))}</div>`
   }
   let pop3 = null,
     trigger3 = null,
@@ -3490,7 +3496,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     const menu = (pop3 = root.ownerDocument.createElement('div'))
     menu.className = 'popover3'
     el.setAttribute('aria-expanded', 'true')
-    menu.innerHTML = `<label class="find3">${icon('search')}<input type="search" role="combobox" aria-controls="items3" aria-expanded="true" placeholder="Найти вариант" aria-label="Фильтр вариантов" autocomplete="off"></label><div role="listbox" id="items3"></div><footer>↑ ↓ &nbsp; Выбор &nbsp; · &nbsp; Enter &nbsp; · &nbsp; Esc</footer>`
+    menu.innerHTML = `<label class="find3">${icon('search')}<input type="search" role="combobox" aria-controls="items3" aria-expanded="true" placeholder="${msg("Find an option")}" aria-label="${msg("Filter options")}" autocomplete="off"></label><div role="listbox" id="items3"></div><footer>↑ ↓ &nbsp; ${msg("Selection")} &nbsp; · &nbsp; Enter &nbsp; · &nbsp; Esc</footer>`
     ;(el.closest('dialog') || scope).append(menu)
     const input = menu.querySelector('input'),
       ls = menu.querySelector('[role=listbox]')
@@ -3524,7 +3530,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           ids,
           (i) =>
             `<button role="option" id="opt3-${i}" data-num3="${i}" tabindex="-1" aria-selected="${sel === i}">${markChoice3(opts[i], i)}<span>${esc(opts[i])}${notes[i] ? '<small>' + esc(notes[i]) + '</small>' : ''}</span>${sel === i ? icon('check') : ''}</button>`,
-        ) || '<p>Совпадений нет</p>'
+        ) || `<p>${msg("No matches")}</p>`
       align()
       mark()
     }
@@ -3594,11 +3600,11 @@ export function mountPattern(root, definition, props, events, appearance) {
   )
   const sources3 = [
     [
-      'Проекты',
-      'Бюджет',
+      msg("Projects"),
+      msg("Budget"),
       'PR',
-      'Обновление сайта|Мобильный кабинет|Новая айдентика|Витрина магазина|Сервис доставки|Аналитика продаж|Платформа обучения|Личный кабинет|Портал команды|Программа лояльности|Точки выдачи|Дизайн-система',
-      'Дизайн|Разработка|Запуск|Готово',
+      msg("Update of the site|Mobile office|A new identity|Shop window|Delivery service|Sales analytics|Learning platform|Personal office|Team portal|Loyalty Programme|Issuance points|Design system"),
+      msg("Design|Development|Launch|Done"),
       [
         'palette',
         'phone',
@@ -3615,32 +3621,32 @@ export function mountPattern(root, definition, props, events, appearance) {
       ],
     ],
     [
-      'Поставки',
-      'Стоимость',
+      msg("Deliveries"),
+      msg("Cost"),
       'SH',
-      'Казань — Пермь|Самара — Уфа|Тула — Москва|Омск — Томск|Липецк — Орёл|Москва — Тверь|Курск — Брянск|Сочи — Краснодар|Пермь — Уфа|Тула — Рязань|Москва — Ярославль|Киров — Казань',
-      'Сборка|В пути|На выдаче|Доставлено',
+      msg("Kazan — Perm|Samara — Ufa|Tula — Moscow|Omsk — Tomsk|Lipetsk — Eagle|Moscow — Twerk|Kursk — Bryansk|Sochi — Krasnodar|Perm — Ufa|Tula — Ryazan|Moscow — Yaroslavl|Kirov — Kazan"),
+      msg("Assembly|On the way|On extradition|Delivered"),
       ['truck', 'rail', 'parcel', 'warehouse'],
     ],
     [
-      'Договоры',
-      'Сумма',
+      msg("Contracts"),
+      msg("Sum"),
       'DC',
-      'Маяк|Линия|Арка|Спектр|Квадро|Полюс|Вертикаль|Ладога|Контур|Прометей|Гранит|Стрела',
-      'Черновик|Проверка|Подпись|Закрыт',
+      msg("Lighthouse|Line|Arch|Spectrum|Quadro|Pole|Vertical|Ladoga|Contour|Prometheus|Granite|Arrow"),
+      msg("Draft|Review|Signed|Closed"),
       ['article', 'approval', 'sign', 'book'],
     ],
     [
-      'Курсы',
-      'Выручка',
+      msg("Courses"),
+      msg("Revenue"),
       'ED',
-      'Типографика|3D-модели|Анализ данных|Фотография|Язык SQL|Инженерия|Анимация|Иллюстрация|Экономика|Веб-дизайн|Архитектура|Математика',
-      'Набор|Обучение|Экзамен|Завершён',
+      msg("Typography|3D-model|Analysis of data|Photography|Language SQL|Engineering|Animation|Illustration|Economy|Web design|Architecture|Mathematics"),
+      msg("Set|Training|Exam|Completed"),
       ['education', 'book', 'article', 'image'],
     ],
   ]
-  const people3 = ['Анна Белова', 'Илья Миронов', 'Лев Орлов', 'Мира Ли']
-  const amt3 = (v) => v.toLocaleString('ru-RU').replaceAll(' ', '\u00a0') + '\u00a0₽'
+  const people3 = [msg("Anna Belova"), msg("Ilya Mironov"), msg("Lev Orlov"), msg("Mira Lee")]
+  const amt3 = (v) => v.toLocaleString(locale).replaceAll(' ', '\u00a0') + '\u00a0₽'
   const sum3 = (rows) => rows.reduce((a, b) => a + b.amount, 0)
   function rows3() {
     return (props.rows ?? []).map((row, index) => ({
@@ -3650,7 +3656,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       ic: row.ic ?? 'folder',
     }))
   }
-  const col3 = ['Объект', 'Этап', 'Ответственный', 'Бюджет', 'Прогресс', 'Срок']
+  const col3 = [msg("Object"), msg("Phase"), msg("Responsible"), msg("Budget"), msg("Progress"), msg("Deadline")]
   const state3 = (n, src = 0) => ({
     src,
     rows: rows3(),
@@ -3705,7 +3711,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     else if (s.sort >= 0)
       a.sort((x, y) => {
         const f = ['name', 'stage', 'owner', 'amount', 'pct', 'date'][s.sort]
-        return s.sign * (f === 'name' ? x.name.localeCompare(y.name, 'ru') : x[f] - y[f])
+        return s.sign * (f === 'name' ? x.name.localeCompare(y.name, locale) : x[f] - y[f])
       })
     if (n === 'PinnedRows') a.sort((a, b) => Number(s.pins.includes(b.id)) - Number(s.pins.includes(a.id)))
     return a
@@ -3718,35 +3724,35 @@ export function mountPattern(root, definition, props, events, appearance) {
   const status3 = (s, r) => pill3(sources3[s.src][4].split('|')[r.stage], [2, 0, 3, 1][r.stage])
   const fields3 = (s) => col3.map((v, i) => (i === 3 ? sources3[s.src][1] : v))
   const line3 = (...args) => `<div class="both3">${args.join('')}</div>`
-  const unit3 = ['₽', '%', 'дек.']
+  const unit3 = ['₽', '%', msg("Dec.")]
   function filter3(s) {
-    const columns = [sources3[s.src][1], 'Готовность', 'Срок']
-    return `<div class="tools3">${line3(lane3(icon('filter'), '<b>Условия</b>', tab3('or', ['Все', 'Любое'], s.or)), db3('newRule', 'Правило', 'plus'))}
- ${drawAll(s.rule, (r, i) => condition3(columns, r.key, r.op, r.num, i))}${!s.rule.length ? small3('Условия не заданы. Видны все записи.') : ''}</div>`
+    const columns = [sources3[s.src][1], msg("Readiness"), msg("Deadline")]
+    return `<div class="tools3">${line3(lane3(icon('filter'), `<b>${msg("Conditions")}</b>`, tab3('or', [msg("All"), msg("Anything")], s.or)), db3('newRule', msg("Rule"), 'plus'))}
+ ${drawAll(s.rule, (r, i) => condition3(columns, r.key, r.op, r.num, i))}${!s.rule.length ? small3(msg("Conditions not set. You can see all the records.")) : ''}</div>`
   }
   function cols3(s, exp = false) {
-    return `<div class="tools3">${line3('<b>Поля представления</b>', exp ? db3('csv', 'CSV', 'download', 'solid3') : db3('resetCols', 'Вернуть', 'reset'))}<div class="colset3">${drawAll(s.columns, (k, i) => line3(lane3(ck3('col:' + k, !s.hide.includes(k), fields3(s)[k]), fields3(s)[k]), lane3(ico3('left:' + i, 'left', 'Раньше · ' + fields3(s)[k], !i), ico3('right:' + i, 'right', 'Позже · ' + fields3(s)[k], i === s.columns.length - 1))))}</div></div>`
+    return `<div class="tools3">${line3(`<b>${msg("Fields of submission")}</b>`, exp ? db3('csv', 'CSV', 'download', 'solid3') : db3('resetCols', msg("Return"), 'reset'))}<div class="colset3">${drawAll(s.columns, (k, i) => line3(lane3(ck3('col:' + k, !s.hide.includes(k), fields3(s)[k]), fields3(s)[k]), lane3(ico3('left:' + i, 'left', `${msg("Earlier")} · ` + fields3(s)[k], !i), ico3('right:' + i, 'right', `${msg("Later")} · ` + fields3(s)[k], i === s.columns.length - 1))))}</div></div>`
   }
   const timeline3 = (s, r) =>
-    `<div class="flow3">${drawAll(sources3[s.src][4].split('|'), (v, k) => `<button data-ra="point:${k}" aria-pressed="${s.tab === k}"><i>${icon(k <= r.stage ? 'check' : 'clock')}</i><span>${v}</span><small>${k <= r.stage ? 'Пройдено' : 'План'}</small></button>`)}</div>` +
+    `<div class="flow3">${drawAll(sources3[s.src][4].split('|'), (v, k) => `<button data-ra="point:${k}" aria-pressed="${s.tab === k}"><i>${icon(k <= r.stage ? 'check' : 'clock')}</i><span>${v}</span><small>${k <= r.stage ? msg("Passed") : msg("Plan")}</small></button>`)}</div>` +
     line3(
-      s.tab ? 'После этапа «' + sources3[s.src][4].split('|')[s.tab - 1] + '»' : 'Начало работы',
+      s.tab ? msg("Post-stage «") + sources3[s.src][4].split('|')[s.tab - 1] + '»' : msg("Beginning of work"),
       status3(s, { stage: s.tab }),
     )
   function inspector3(s) {
     const r = s.rows[s.id]
-    return `<section class="ins3">${line3(obj3(r, 'pick'), ico3('panel:off', 'close', 'Закрыть карточку'))}${line3(status3(s, r), small3('Срок · ' + r.date + ' декабря'))}${tab3('pane', ['Обзор', 'Этапы', 'Правки'], s.pane || 0)}
- ${s.pane === 2 ? audit3(s, r) : s.pane === 1 ? timeline3(s, r) : vgroup3(line3(vgroup3(small3(fields3(s)[3]), '<strong>' + amt3(r.amount) + '</strong>'), ring3(r.pct, tone3(r.id), 64)), line3(small3('Ответственный'), who3(r.owner)), mini3([16, 29, 25, 38, 34, 40, 52, r.pct], r.id), small3('Динамика выполнения · 8 замеров'))}
- ${line3(ico3('prev', 'left', 'Предыдущая'), db3('edit:' + r.id, 'Изменить сумму', 'edit'), ico3('next', 'right', 'Следующая'))}${s.edit === r.id ? editable3(s, r) : ''}</section>`
+    return `<section class="ins3">${line3(obj3(r, 'pick'), ico3('panel:off', 'close', msg("Close the card")))}${line3(status3(s, r), small3(`${msg("Deadline")} · ` + r.date + ` ${msg("December")}`))}${tab3('pane', [msg("Review"), msg("Stages"), msg("Editing")], s.pane || 0)}
+ ${s.pane === 2 ? audit3(s, r) : s.pane === 1 ? timeline3(s, r) : vgroup3(line3(vgroup3(small3(fields3(s)[3]), '<strong>' + amt3(r.amount) + '</strong>'), ring3(r.pct, tone3(r.id), 64)), line3(small3(msg("Responsible")), who3(r.owner)), mini3([16, 29, 25, 38, 34, 40, 52, r.pct], r.id), small3(msg("Dynamics of implementation · 8 measurement")))}
+ ${line3(ico3('prev', 'left', msg("Previous")), db3('edit:' + r.id, msg("Change the amount"), 'edit'), ico3('next', 'right', msg("Next Next post")))}${s.edit === r.id ? editable3(s, r) : ''}</section>`
   }
   const editable3 = (s, r) =>
-    `<div class="edit3"><label class="amt3"><input aria-label="Новая сумма" data-numedit3 type="number" min="0" max="999999999" step="1" value="${r.amount}">₽</label>${ico3('commit:' + r.id, 'check', 'Сохранить сумму')}${ico3('cancelEdit', 'close', 'Отменить правку')}</div>`
+    `<div class="edit3"><label class="amt3"><input aria-label="${msg("New amount")}" data-numedit3 type="number" min="0" max="999999999" step="1" value="${r.amount}">₽</label>${ico3('commit:' + r.id, 'check', msg("Save the amount"))}${ico3('cancelEdit', 'close', msg("Cancel the amendment"))}</div>`
   const audit3 = (s, r) =>
     vgroup3(
       ...s.history
         .filter((x) => r == null || x.id === r.id)
         .map((x) => line3(small3(s.rows[x.id].ref), x.before + icon('right') + x.after)),
-      small3('Исходные значения · версия 1'),
+      small3(msg("Reference values · version 1")),
     )
   function colsTable3(s, n, big, rows, only) {
     const keys = only || [0, ...s.columns.filter((v) => !s.hide.includes(v))],
@@ -3754,7 +3760,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       bulk = ['BulkActions', 'SelectionSummary', 'DataGrid', 'RangeSelection'].includes(n)
     const selected = fetch3(s, n).filter((r) => s.sel.includes(r.id))
     const piece = bulk
-      ? `<th>${ck3('all', selected.length === fetch3(s, n).length, 'Выделить результаты')}</th>`
+      ? `<th>${ck3('all', selected.length === fetch3(s, n).length, msg("Highlight the results"))}</th>`
       : ''
     let th =
       piece +
@@ -3776,7 +3782,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                       '',
                       'pin',
                       'sq3',
-                      'aria-label="Закрепить ' + r.name + '" aria-pressed="' + s.pins.includes(id) + '"',
+                      `aria-label="${msg("Secure")} ` + r.name + '" aria-pressed="' + s.pins.includes(id) + '"',
                     )
                   : '',
                 obj3(r, n === 'RowExpansion' ? 'expand' : 'inspect'),
@@ -3791,10 +3797,10 @@ export function mountPattern(root, definition, props, events, appearance) {
                     : `<button class="money3" data-ra="edit:${id}">${amt3(r.amount)} ${n === 'InlineEdit' || n === 'AuditTrail' ? icon('edit') : ''}</button>`
                   : k === 4
                     ? `<div class="prog3">${meter3(r.pct, 100, r.stage === 3 ? 1 : 0)}${r.pct} %</div>`
-                    : num2(r.date) + ' дек.'
+                    : num2(r.date) + ` ${msg("Dec")}.`
         return `<td class="k${k}">${value}</td>`
       })
-      return `<tr class="${(s.sel.includes(id) && bulk) || (s.panel === 'detail' && s.id === id) ? 'marked3' : ''}">${bulk ? '<td>' + ck3('mark:' + id, s.sel.includes(id), 'Выбрать ' + r.name) + '</td>' : ''}${a}</tr>${n === 'RowExpansion' && opened ? `<tr><td colspan="${keys.length}">${line3(who3(r.owner), status3(s, r), r.pct + ' % · ' + r.date + ' дек.')}</td></tr>` : ''}`
+      return `<tr class="${(s.sel.includes(id) && bulk) || (s.panel === 'detail' && s.id === id) ? 'marked3' : ''}">${bulk ? '<td>' + ck3('mark:' + id, s.sel.includes(id), `${msg("Select")} ` + r.name) + '</td>' : ''}${a}</tr>${n === 'RowExpansion' && opened ? `<tr><td colspan="${keys.length}">${line3(who3(r.owner), status3(s, r), r.pct + ' % · ' + r.date + ` ${msg("Dec")}.`)}</td></tr>` : ''}`
     })
     return `<div class="scroll3"><table class="grid3"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`
   }
@@ -3806,17 +3812,17 @@ export function mountPattern(root, definition, props, events, appearance) {
     const short = !big || s.panel === 'detail',
       view = rows.slice(take * s.page, take * (s.page + 1))
     const header = line3(
-      `<label class="find3">${icon('search')}<input type="search" data-find3 placeholder="Имя или номер" aria-label="Поиск записей" value="${esc(s.query)}"></label>`,
+      `<label class="find3">${icon('search')}<input type="search" data-find3 placeholder="${msg("Name or number")}" aria-label="${msg("Search for records")}" value="${esc(s.query)}"></label>`,
       lane3(
         db3(
           'panel:filter',
-          'Фильтры' + (s.rule.length ? ' · ' + s.rule.length : ''),
+          msg("Filters") + (s.rule.length ? ' · ' + s.rule.length : ''),
           'filter',
           '',
           'aria-pressed="' + (s.panel === 'filter') + '"',
         ),
-        ico3('panel:columns', 'table', 'Настроить колонки'),
-        big ? ico3('csv', 'download', 'Скачать CSV') : '',
+        ico3('panel:columns', 'table', msg("Set up columns")),
+        big ? ico3('csv', 'download', msg("Download CSV")) : '',
       ),
     )
     const filter = s.panel === 'filter' ? filter3(s) : s.panel === 'columns' ? cols3(s) : ''
@@ -3824,7 +3830,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       cnt = chosen.length
     const basket =
       cnt && ['BulkActions', 'SelectionSummary', 'DataGrid', 'RangeSelection'].includes(n)
-        ? `<div class="basket3">${line3(lane3(ico3('clearSel', 'close', 'Снять выделение'), '<b>Выбрано ' + cnt + '</b>', amt3(sum3(chosen))), n === 'SelectionSummary' ? 'Среднее ' + amt3(Math.round(sum3(chosen) / cnt)) : lane3(field3('actor', people3, s.actor, 'user', 'Назначить'), db3('assign', 'Назначить', '', 'solid3')))}</div>`
+        ? `<div class="basket3">${line3(lane3(ico3('clearSel', 'close', msg("Remove allocation")), `<b>${msg("Selected")} ` + cnt + '</b>', amt3(sum3(chosen))), n === 'SelectionSummary' ? `${msg("Average")} ` + amt3(Math.round(sum3(chosen) / cnt)) : lane3(field3('actor', people3, s.actor, 'user', msg("Designate")), db3('assign', msg("Designate"), '', 'solid3')))}</div>`
         : ''
     let viewcols = short ? [0, ...s.columns.filter((k) => !s.hide.includes(k)).slice(0, 2)] : null
     if (!big && n === 'FilterBuilder') viewcols = [0, [3, 4, 5][s.rule[0]?.key || 0]]
@@ -3835,13 +3841,13 @@ export function mountPattern(root, definition, props, events, appearance) {
     const total = line3(
       small3(
         rows.length
-          ? `${s.page * take + 1}–${Math.min((s.page + 1) * take, rows.length)} из ${rows.length}`
-          : 'Нет записей',
+          ? `${s.page * take + 1}–${Math.min((s.page + 1) * take, rows.length)} ${msg("from")} ${rows.length}`
+          : msg("No records"),
       ),
       big ? '<b>' + amt3(sum3(rows)) + '</b>' : '',
       lane3(
-        ico3('pg:-1', 'left', 'Предыдущая страница', s.page === 0),
-        ico3('pg:1', 'right', 'Следующая страница', s.page >= max - 1),
+        ico3('pg:-1', 'left', msg("Previous page"), s.page === 0),
+        ico3('pg:1', 'right', msg("Next page"), s.page >= max - 1),
       ),
     )
     return vgroup3(
@@ -3853,7 +3859,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     )
   }
   function empty3(i) {
-    return `<div class="empty3">${sig3('', [0, 2, 4][i], ['search', 'folder', 'wifi'][i])}<b>${['Нет совпадений', 'Здесь пока пусто', 'Не удалось получить данные'][i]}</b>${small3(['Измените запрос или снимите условия', 'Добавьте записи', 'Последняя попытка в 10:34'][i])}${db3('recover', ['Сбросить', 'Обновить', 'Повторить'][i], 'refresh')}</div>`
+    return `<div class="empty3">${sig3('', [0, 2, 4][i], ['search', 'folder', 'wifi'][i])}<b>${[msg("No match"), msg("It’s empty"), msg("Couldn’t get the data back")][i]}</b>${small3([msg("Change the request or remove the terms"), msg("Add the notes"), msg("The last attempt at 10:34")][i])}${db3('recover', [msg("Reset"), msg("Update"), msg("Repeat")][i], 'refresh')}</div>`
   }
   const slice3 = (s, index) => range(4).map((k) => fetch3(s, '').filter((r) => r[index] === k))
   const pairs3 = (s, n) =>
@@ -3863,7 +3869,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         s.rows.map((r) => r.name),
         s.id,
         'folder',
-        'Запись',
+        msg("Recording"),
       ),
       status3(s, s.rows[s.id]),
     )
@@ -3871,12 +3877,12 @@ export function mountPattern(root, definition, props, events, appearance) {
     const by = s.mode ? 'stage' : 'owner',
       names = s.mode ? sources3[s.src][4].split('|') : people3
     return vgroup3(
-      tab3('mode', ['Ответственный', 'Этап'], s.mode),
+      tab3('mode', [msg("Responsible"), msg("Phase")], s.mode),
       ...slice3(s, by).map((arr, k) => {
         const opened = s.open.includes(k)
-        return `<div class="tree3">${line3(db3('expand:' + k, esc(names[k]) + ' · ' + arr.length, opened ? 'chevron-down' : 'chevron-right', 'bare3', 'aria-expanded="' + opened + '"'), '<b>' + amt3(n === 'GroupedRows' ? Math.round(sum3(arr) / (arr.length || 1)) : sum3(arr)) + '</b>')}${opened ? '<div>' + drawAll(arr, (r) => vgroup3(line3(obj3(r, 'pick'), status3(s, r), amt3(r.amount)), s.id === r.id ? line3(meter3(r.pct, 100, 1), small3(r.pct + ' % · ' + r.date + ' декабря · ' + people3[r.owner])) : '')) + '</div>' : ''}</div>`
+        return `<div class="tree3">${line3(db3('expand:' + k, esc(names[k]) + ' · ' + arr.length, opened ? 'chevron-down' : 'chevron-right', 'bare3', 'aria-expanded="' + opened + '"'), '<b>' + amt3(n === 'GroupedRows' ? Math.round(sum3(arr) / (arr.length || 1)) : sum3(arr)) + '</b>')}${opened ? '<div>' + drawAll(arr, (r) => vgroup3(line3(obj3(r, 'pick'), status3(s, r), amt3(r.amount)), s.id === r.id ? line3(meter3(r.pct, 100, 1), small3(r.pct + ' % · ' + r.date + ` ${msg("December")} · ` + people3[r.owner])) : '')) + '</div>' : ''}</div>`
       }),
-      n === 'GroupedRows' ? small3('Показана средняя сумма по группе') : '',
+      n === 'GroupedRows' ? small3(msg("Average amount per group is shown")) : '',
     )
   }
   const collection3 = (s, n, big) => {
@@ -3889,23 +3895,23 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (n === 'VirtualTable')
       return vgroup3(
         line3(
-          '<b>' + (rows.length) + ' записей</b>',
+          '<b>' + (rows.length) + ` ${msg("record")}</b>`,
           lane3(
-            `<label class="amt3"><input data-jump3 value="1" type="number" min="1" max="${rows.length}" aria-label="Номер записи"></label>`,
-            ico3('jump', 'enter', 'К номеру'),
+            `<label class="amt3"><input data-jump3 value="1" type="number" min="1" max="${rows.length}" aria-label="${msg("Record number")}"></label>`,
+            ico3('jump', 'enter', msg("Room")),
           ),
         ),
         `<div class="virt3" tabindex="0"><div style="height:${(rows.length) * 44}px"><div class="virtInner3">${renderVirtual3(s, 0)}</div></div></div>`,
       )
     if (n === 'TreeGrid' || n === 'GroupedRows') return tree3(s, n)
     if (n === 'FilterBuilder' && s.panel === '' && !big)
-      return vgroup3(db3('panel:filter', 'Открыть фильтры', 'filter'), recordGrid3(s, n, big))
+      return vgroup3(db3('panel:filter', msg("Open the filters"), 'filter'), recordGrid3(s, n, big))
     if (n === 'EmptyState' && !s.recovered)
-      return vgroup3(tab3('mode', ['Поиск', 'Новая база', 'Ошибка'], s.mode), empty3(s.mode))
+      return vgroup3(tab3('mode', [msg("Search"), msg("New base"), msg("Mistake")], s.mode), empty3(s.mode))
     if (n === 'Timeline') return vgroup3(pairs3(s), timeline3(s, r))
     if (n === 'LogViewer')
       return vgroup3(
-        tab3('mode', ['Все', 'INFO', 'WARN', 'ERROR'], s.mode),
+        tab3('mode', [msg("All"), 'INFO', 'WARN', 'ERROR'], s.mode),
         ...rows
           .slice(0, big ? 9 : 5)
           .filter((i) => !s.mode || i.id % 3 === s.mode - 1)
@@ -3914,7 +3920,7 @@ export function mountPattern(root, definition, props, events, appearance) {
               small3('11:' + num2(43 - a.id)),
               pill3(['INFO', 'WARN', 'ERROR'][a.id % 3], [0, 3, 4][a.id % 3]),
               obj3(a, 'pick'),
-              a.id === id ? small3(['Сохранено', 'Ожидание', 'Нет связи'][a.id % 3]) : '',
+              a.id === id ? small3([msg("Save"), msg("Waiting"), msg("No, no")][a.id % 3]) : '',
             ),
           ),
       )
@@ -3922,18 +3928,18 @@ export function mountPattern(root, definition, props, events, appearance) {
       const layout = n === 'RecordGallery' ? 'boxes3' : 'items3'
       return vgroup3(
         line3(
-          f('stage', ['Все этапы', ...names], s.stage, 'filter', 'Этап'),
-          db3('sort:4', 'Прогресс', s.sign === 1 ? 'up' : 'down'),
+          f('stage', [msg("All stages"), ...names], s.stage, 'filter', msg("Phase")),
+          db3('sort:4', msg("Progress"), s.sign === 1 ? 'up' : 'down'),
         ),
-        `<div class="${layout}">${drawAll(fetch3(s, n).slice(0, big ? 12 : 4), (a) => `<article class="${a.id === s.id ? 'em3' : ''}">${line3(obj3(a, 'pick'), ring3(a.pct, tone3(a.stage), 40))}${n === 'RecordGallery' || a.id === s.id ? line3(status3(s, a), amt3(a.amount)) : ''}${a.id === s.id ? line3(who3(a.owner), num2(a.date) + ' дек.') : ''}</article>`)}</div>`,
+        `<div class="${layout}">${drawAll(fetch3(s, n).slice(0, big ? 12 : 4), (a) => `<article class="${a.id === s.id ? 'em3' : ''}">${line3(obj3(a, 'pick'), ring3(a.pct, tone3(a.stage), 40))}${n === 'RecordGallery' || a.id === s.id ? line3(status3(s, a), amt3(a.amount)) : ''}${a.id === s.id ? line3(who3(a.owner), num2(a.date) + ` ${msg("Dec")}.`) : ''}</article>`)}</div>`,
       )
     }
     if (n === 'PivotGrid' || n === 'ResourceMatrix') {
       const mx = n === 'ResourceMatrix'
       return vgroup3(
-        tab3('mode', ['Количество', 'Сумма'], s.mode),
+        tab3('mode', [msg("Number of"), msg("Sum")], s.mode),
         `<div class="scroll3">${table(
-          ['Команда', ...(mx ? ['1–7 дек.', '8–14 дек.', '15–21 дек.', '22–28 дек.'] : names), 'Итого'],
+          [msg("Team"), ...(mx ? [msg("1–7 Dec."), msg("8–14 Dec."), msg("15–21 Dec."), msg("22–28 Dec.")] : names), msg("Totally")],
           slice3(s, 'owner').map((arr, i) => [
             people3[i],
             ...range(4).map((j) => {
@@ -3943,16 +3949,16 @@ export function mountPattern(root, definition, props, events, appearance) {
             s.mode ? amt3(sum3(arr)) : arr.length,
           ]),
         )}</div>`,
-        line3(small3('По всем записям'), s.mode ? amt3(sum3(rows)) : rows.length),
+        line3(small3(msg("All the notes")), s.mode ? amt3(sum3(rows)) : rows.length),
       )
     }
     if (n === 'SavedViews')
       return vgroup3(
         line3(
-          field3('stage', ['Все', ...names], s.stage, 'bookmark', 'Этап'),
-          db3('saveView', 'Сохранить', 'save'),
+          field3('stage', [msg("All"), ...names], s.stage, 'bookmark', msg("Phase")),
+          db3('saveView', msg("Save"), 'save'),
         ),
-        s.view ? db3('useView', 'Мой вид · ' + ['Все', ...names][s.view.stage], 'bookmark') : '',
+        s.view ? db3('useView', `${msg("My look")} · ` + [msg("All"), ...names][s.view.stage], 'bookmark') : '',
         recordGrid3(s, n, big),
       )
     if (n === 'FacetBrowser')
@@ -3973,8 +3979,8 @@ export function mountPattern(root, definition, props, events, appearance) {
     if (n === 'SortStack')
       return vgroup3(
         lane3(
-          pill3('1 · Этап'),
-          f('mode', ['2 · Сначала дорогие', '2 · Сначала дешёвые'], s.mode, 'sort', 'Затем'),
+          pill3(msg("1 · Phase")),
+          f('mode', [msg("2 · First expensive"), msg("2 · Cheap first")], s.mode, 'sort', msg("Then")),
         ),
         recordGrid3(s, n, big),
       )
@@ -3986,24 +3992,24 @@ export function mountPattern(root, definition, props, events, appearance) {
         pairs3(s),
         small3(
           dupe
-            ? 'Текущая запись и импорт по одному ID'
+            ? msg("Current entry and import one at a time ID")
             : n === 'CellHistory'
-              ? 'История суммы'
-              : 'Сравнение редакций',
+              ? msg("History of the sum")
+              : msg("Comparison of redactions"),
         ),
-        `<div class="scroll3">${table(['Поле', dupe ? 'Импорт' : 'v1', 'Сейчас'], [[fields3(s)[3], amt3(old), amt3(r.amount)], ...(!s.mode ? [['Этап', names[r.stage], names[r.stage]]] : [])])}</div>`,
+        `<div class="scroll3">${table([msg("Field"), dupe ? msg("Import") : 'v1', msg("Now")], [[fields3(s)[3], amt3(old), amt3(r.amount)], ...(!s.mode ? [[msg("Phase"), names[r.stage], names[r.stage]]] : [])])}</div>`,
         line3(
           n === 'RowDiff'
-            ? db3('mode:' + +!s.mode, s.mode ? 'Все поля' : 'Только изменения', 'diff')
-            : db3('version:' + old, dupe ? 'Взять из импорта' : 'Вернуть v1', 'undo'),
-          db3('version:' + before, dupe ? 'Оставить свою' : 'Вернуть v2', 'redo'),
+            ? db3('mode:' + +!s.mode, s.mode ? msg("All fields") : msg("Only change"), 'diff')
+            : db3('version:' + old, dupe ? msg("Take from imports") : msg("Return v1"), 'undo'),
+          db3('version:' + before, dupe ? msg("Leave yours") : msg("Return v2"), 'redo'),
         ),
         audit3(s, r),
       )
     }
     if (n === 'DataQuality')
       return vgroup3(
-        small3('Готовность ниже порога'),
+        small3(msg("Readiness below the threshold")),
         tab3('mode', ['30 %', '60 %', '90 %'], s.mode),
         ...rows
           .filter((x) => x.pct < (s.mode + 1) * 30)
@@ -4015,25 +4021,25 @@ export function mountPattern(root, definition, props, events, appearance) {
           line3(
             '<code>' + m + '</code>',
             icon('right'),
-            f('mapping:' + i, ['Название', 'Ответственный', 'Сумма'], s.mapping[i], '', 'Поле ' + m),
+            f('mapping:' + i, [msg("Title:"), msg("Responsible"), msg("Sum")], s.mapping[i], '', `${msg("Field")} ` + m),
           ),
         ),
         new Set(s.mapping).size !== 3
-          ? pill3('Повтор поля', 4)
-          : db3('accept', s.confirmed ? 'Схема принята' : 'Принять схему', 'check', 'solid3'),
+          ? pill3(msg("Repeat the field"), 4)
+          : db3('accept', s.confirmed ? msg("Scheme accepted") : msg("Accept the scheme"), 'check', 'solid3'),
       )
     if (n === 'ExportBuilder')
       return vgroup3(
         cols3(s, true),
-        small3(rows.length + ' строк · UTF-8'),
+        small3(rows.length + ` ${msg("lineage")} · UTF-8`),
         colsTable3(s, n, big, rows.slice(0, 2)),
       )
     if (n === 'GridTotals')
       return vgroup3(
-        tab3('mode', ['Сумма', 'Среднее', 'Максимум'], s.mode),
+        tab3('mode', [msg("Sum"), msg("Average"), msg("Maximum")], s.mode),
         colsTable3(s, n, big, rows.slice(0, 4), [0, 3]),
         line3(
-          'По ' + rows.length + ' записям',
+          `${msg("Po Po")} ` + rows.length + ` ${msg("note-book")}`,
           amt3([sum3(rows), avg(rows), Math.max(...rows.map((v) => v.amount))][s.mode]),
         ),
       )
@@ -4042,17 +4048,17 @@ export function mountPattern(root, definition, props, events, appearance) {
       return vgroup3(
         pairs3(s),
         `<div class="scroll3">${table(
-          ['Поле', esc(r.name), esc(a.name)],
+          [msg("Field"), esc(r.name), esc(a.name)],
           [
-            ['Сумма', amt3(r.amount), amt3(a.amount)],
-            ['Этап', status3(s, r), status3(s, a)],
-            ['Готовность', r.pct + ' %', a.pct + ' %'],
+            [msg("Sum"), amt3(r.amount), amt3(a.amount)],
+            [msg("Phase"), status3(s, r), status3(s, a)],
+            [msg("Readiness"), r.pct + ' %', a.pct + ' %'],
           ],
         )}</div>`,
       )
     }
     if (n === 'RecordBoard')
-      return `<div class="board3">${drawAll(slice3(s, 'stage'), (a, i) => `<div class="vgroup3" data-lane3="${i}">${pill3(names[i] + ' · ' + a.length, i)}${drawAll(a, (v) => `<article draggable="true" data-object3="${v.id}" class="${s.id === v.id ? 'chosen3' : ''}">${obj3(v, 'pick')}${meter3(v.pct, 100, i)}${s.id === v.id ? line3(who3(v.owner), small3(v.date + ' дек.')) : ''}${line3(ico3('back3:' + v.id, 'left', 'Предыдущий этап · ' + v.name, i === 0), amt3(v.amount), ico3('advance:' + v.id, 'right', 'Следующий этап · ' + v.name, i === 3))}</article>`)}</div>`)}</div>`
+      return `<div class="board3">${drawAll(slice3(s, 'stage'), (a, i) => `<div class="vgroup3" data-lane3="${i}">${pill3(names[i] + ' · ' + a.length, i)}${drawAll(a, (v) => `<article draggable="true" data-object3="${v.id}" class="${s.id === v.id ? 'chosen3' : ''}">${obj3(v, 'pick')}${meter3(v.pct, 100, i)}${s.id === v.id ? line3(who3(v.owner), small3(v.date + ` ${msg("Dec")}.`)) : ''}${line3(ico3('back3:' + v.id, 'left', `${msg("Previous stage")} · ` + v.name, i === 0), amt3(v.amount), ico3('advance:' + v.id, 'right', `${msg("Next stage")} · ` + v.name, i === 3))}</article>`)}</div>`)}</div>`
     if (n === 'RangeSelection') {
       const a = rows.slice(Math.min(s.first, s.last), Math.max(s.first, s.last) + 1)
       s.sel = a.map((o) => o.id)
@@ -4063,7 +4069,7 @@ export function mountPattern(root, definition, props, events, appearance) {
             rows.map((r) => r.ref),
             s.first,
             '',
-            'Начало',
+            msg("Start"),
           ),
           icon('right'),
           f(
@@ -4071,21 +4077,21 @@ export function mountPattern(root, definition, props, events, appearance) {
             rows.map((r) => r.ref),
             s.last,
             '',
-            'Конец',
+            msg("The End"),
           ),
         ),
         colsTable3(s, n, big, a, [0, 3]).replaceAll('role="checkbox"', 'disabled role="checkbox"'),
-        line3('Выбрано · ' + a.length, amt3(sum3(a))),
+        line3(`${msg("Selected")} · ` + a.length, amt3(sum3(a))),
       )
     }
     if (n === 'DataCalendar')
       return vgroup3(
-        line3('<b>Декабрь 2026</b>', small3('Сроки')),
-        `<div class="cal3">${drawAll(['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс', ''], small3)}${drawAll(range(31), (i) => db3('day:' + (i + 1), i + 1, '', rows.some((r) => r.date === i + 1) ? 'due3' : '', 'aria-pressed="' + (s.day === i + 1) + '"'))}</div>`,
+        line3(`<b>${msg("December")} 2026</b>`, small3(msg("Deadline"))),
+        `<div class="cal3">${drawAll([msg("Mon"), msg("Tue"), msg("Wed"), msg("Thu"), msg("Fri"), msg("Sat"), msg("Sun"), ''], small3)}${drawAll(range(31), (i) => db3('day:' + (i + 1), i + 1, '', rows.some((r) => r.date === i + 1) ? 'due3' : '', 'aria-pressed="' + (s.day === i + 1) + '"'))}</div>`,
         drawAll(
           rows.filter((r) => r.date === s.day),
           (a) => line3(obj3(a, 'pick'), status3(s, a)),
-        ) || small3('Сроков нет'),
+        ) || small3(msg("No deadline")),
       )
     if (n === 'DrillDown') {
       const a = slice3(s, 'owner')
@@ -4131,17 +4137,17 @@ export function mountPattern(root, definition, props, events, appearance) {
           sources3.map((a) => a[0]),
           s.src,
           'grid',
-          'Источник',
-          ['Дизайн и разработка', 'Логистика', 'Согласования B2B', 'Образование'],
+          msg("Source"),
+          [msg("Design and development"), msg("Logistics"), msg("Harmonization B2B"), msg("Education")],
         ),
-        ico3('reset', 'refresh', 'Вернуть исходные данные'),
-        `<a class="bt3" href="${linkTo('item-' + pageRec3)}">${icon('expand')}Открыть</a>`,
+        ico3('reset', 'refresh', msg("Return the original data")),
+        `<a class="bt3" href="${linkTo('item-' + pageRec3)}">${icon('expand')}${msg("Open")}</a>`,
       ),
     )}<div class="stat3">${drawAll(
       [
         [fields3(s)[3], amt3(sum3(rows)), 0],
-        ['В работе', all.length - fin, 2],
-        ['Завершено', fin, 1],
+        [msg("At work"), all.length - fin, 2],
+        [msg("Completed"), fin, 1],
       ],
       ([label, value, i], k) =>
         `<div>${vgroup3(small3(label), '<strong>' + value + '</strong>')}${mini3(
@@ -4153,8 +4159,8 @@ export function mountPattern(root, definition, props, events, appearance) {
           k === 0 ? 'line' : 'bar',
         )}</div>`,
     )}</div>
- ${tab3('gridPage', ['Реестр', 'Фильтры', 'Колонки', 'Иерархия', 'Редактор', 'Выбор', 'Инспектор', 'Сводная', 'Доска'], ['DataGrid', 'FilterBuilder', 'ColumnChooser', 'TreeGrid', 'InlineEdit', 'BulkActions', 'Details', 'PivotGrid', 'RecordBoard'].indexOf(pageRec3))}
- ${(s.rule.length || s.query) && s.panel !== 'filter' ? line3(lane3(pill3('Результаты · ' + rows.length + ' из ' + s.rows.length), ...s.rule.map((r) => small3([sources3[s.src][1], 'Готовность', 'Срок'][r.key] + ' ' + symbols3[ops3[r.op]] + ' ' + r.num + ' ' + unit3[r.key]))), db3('unfilter', 'Снять отбор', 'close', 'bare3')) : ''}<div id="primaryRec3">${showRec3(s, pageRec3, true)}</div></section>`
+ ${tab3('gridPage', [msg("Register"), msg("Filters"), msg("Columns"), msg("Hierarchy"), msg("Editorial"), msg("Selection"), msg("Inspector"), msg("Consolidated"), msg("Board")], ['DataGrid', 'FilterBuilder', 'ColumnChooser', 'TreeGrid', 'InlineEdit', 'BulkActions', 'Details', 'PivotGrid', 'RecordBoard'].indexOf(pageRec3))}
+ ${(s.rule.length || s.query) && s.panel !== 'filter' ? line3(lane3(pill3(`${msg("Results")} · ` + rows.length + ` ${msg("from")} ` + s.rows.length), ...s.rule.map((r) => small3([sources3[s.src][1], msg("Readiness"), msg("Deadline")][r.key] + ' ' + symbols3[ops3[r.op]] + ' ' + r.num + ' ' + unit3[r.key]))), db3('unfilter', msg("Remove the selection"), 'close', 'bare3')) : ''}<div id="primaryRec3">${showRec3(s, pageRec3, true)}</div></section>`
   }
   const sourceOf3 = (root) => root.closest('[data-rec3]')?.dataset.rec3 || pageRec3
   function paint3(root, focusKey = '', sel = false) {
@@ -4268,7 +4274,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           break
         case 'newRule':
           if (s.rule.length < 6) s.rule.push({ key: 1, op: 0, num: 50 })
-          else notify('Допускается до шести условий')
+          else notify(msg("Allowed up to six conditions"))
           break
         case 'del':
           s.rule.splice(k, 1)
@@ -4318,7 +4324,7 @@ export function mountPattern(root, definition, props, events, appearance) {
               r.owner = s.actor
               cnt++
             }
-          notify('Изменено записей · ' + cnt)
+          notify(`${msg("Altered records")} · ` + cnt)
           s.sel = []
           break
         }
@@ -4358,12 +4364,12 @@ export function mountPattern(root, definition, props, events, appearance) {
           if (!input.value.trim() || !input.checkValidity()) {
             input.setAttribute('aria-invalid', 'true')
             input.focus()
-            notify('Укажите целую сумму от 0 до 999 999 999 ₽', false)
+            notify(msg("Indicate the full amount of 0 to 999 999 999 ₽"), false)
             return
           }
           setAmount(s.rows[k], +input.value)
           s.edit = -1
-          notify('Изменение сохранено')
+          notify(msg("Change retained"))
           break
         }
         case 'recover':
@@ -4434,7 +4440,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                     people3[r.owner],
                     r.amount,
                     r.pct,
-                    r.date + ' дек.',
+                    r.date + ` ${msg("Dec")}.`,
                   ]),
                 ),
               ].join('\r\n'),
@@ -4526,7 +4532,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     chipDrag3 = null
     scope.querySelectorAll('.dropMark3,.ghost3').forEach((t) => t.classList.remove('ghost3', 'dropMark3'))
   })
-  // Каждый тип графика рисуется векторно. Общий выбор периода меняет детерминированную выборку.
+  // Vector charts share the period selection.
   function graph3(kind, label, period = 0, seed = 0) {
     let svg = '',
       hint = ''
@@ -4869,7 +4875,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
       else svg += poly(p, C(0), 2.6)
     }
-    return vgroup3(tag3(label, tab3('i', ['7 д', '30 д', '90 д'], period)), svgGraph(svg, label, 156))
+    return vgroup3(tag3(label, tab3('i', [msg("7 d"), msg("30 d"), msg("90 d")], period)), svgGraph(svg, label, 156))
   }
 
   const bag3 = {},
@@ -4918,7 +4924,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       reg = (val = 40, key = 'r', min = 0, max = 100) => e(key, val, 'range', `min="${min}" max="${max}"`),
       bar = () => meter3(v),
       series = spark3(i, q),
-      undo = () => ico3('reset', 'refresh', 'Сбросить'),
+      undo = () => ico3('reset', 'refresh', msg("Reset")),
       choose = (t, j) =>
         db3(
           'i:' + j,
@@ -4934,11 +4940,11 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'menu': {
         let desc =
           m === 'person'
-            ? ['Дизайн · Онлайн', 'Продукт · До 18:00', 'Продажи · Онлайн', 'Разработка']
+            ? [msg("Design · Online"), msg("Product · Do 18:00"), msg("Sales · Online"), msg("Development")]
             : n === 'Select'
-              ? ['Общее пространство', 'Доступ по приглашению', 'Личная область']
+              ? [msg("Common space"), msg("Access by invitation"), msg("Personal area")]
               : n === 'Combobox'
-                ? ['Дизайн', 'Продажи', 'Разработка', 'Продукт']
+                ? [msg("Design"), msg("Sales"), msg("Development"), msg("Product")]
                 : []
         let ic =
           m === 'person'
@@ -4958,15 +4964,15 @@ export function mountPattern(root, definition, props, events, appearance) {
           m === 'person'
             ? vgroup3(
                 line3(
-                  small3('Загрузка · ' + [62, 88, 22, 47][i] + ' %'),
-                  pill3(i === 1 ? 'На встрече' : 'На связи', i === 1 ? 3 : 1),
+                  small3(`${msg("Loading")} · ` + [62, 88, 22, 47][i] + ' %'),
+                  pill3(i === 1 ? msg("At the meeting") : msg("Contact me"), i === 1 ? 3 : 1),
                 ),
                 meter3([62, 88, 22, 47][i], 100, i === 1 ? 3 : 1),
               )
             : m === 'search'
-              ? small3('Введите часть названия в списке')
+              ? small3(msg("Enter part of the name in the list"))
               : m === 'menu'
-                ? lane3(sig3(value, i), value, r('x', x ? 'Готово' : 'Выбрать', x ? 'check' : 'right', !x))
+                ? lane3(sig3(value, i), value, r('x', x ? msg("Done") : msg("Select"), x ? 'check' : 'right', !x))
                 : '',
         )
       }
@@ -4978,15 +4984,15 @@ export function mountPattern(root, definition, props, events, appearance) {
         return lane3(
           db3(
             'x',
-            m === 'fab' || m === 'a11y' ? '' : x ? 'Готово' : l,
+            m === 'fab' || m === 'a11y' ? '' : x ? msg("Done") : l,
             x ? 'check' : m === 'text' ? '' : a,
             m === 'fab' ? 'solid3 fab3' : m === 'text' ? 'bare3' : m === 'tile' ? 'patch3' : '',
             `title="${l}" aria-label="${l}" aria-pressed="${x}"`,
           ),
           m === 'a11y'
-            ? small3(x ? 'Действие выполнено' : 'aria-label · ' + l)
+            ? small3(x ? msg("Action completed") : 'aria-label · ' + l)
             : m === 'fab'
-              ? small3(x ? 'Создано' : l)
+              ? small3(x ? msg("Created") : l)
               : '',
         )
       case 'busy':
@@ -4995,37 +5001,37 @@ export function mountPattern(root, definition, props, events, appearance) {
           lane3(
             r(
               'busy',
-              x ? 'Подождите' : k ? 'Готово' : m === 'retry' ? 'Повторить' : l,
+              x ? msg("Hold on") : k ? msg("Done") : m === 'retry' ? msg("Repeat") : l,
               k ? 'check' : a,
               true,
               x,
             ),
-            x ? '<i class="uSpin"></i>' : small3(k ? 'Данные обновлены' : m === 'retry' ? l : ''),
+            x ? '<i class="uSpin"></i>' : small3(k ? msg("Updated data") : m === 'retry' ? l : ''),
           ),
           x ? '<div class="shimmer3"></div>' : '',
         )
       case 'copy':
         return wrap3(
-          line3('<code>' + l + '</code>', r('copy', x ? 'Готово' : 'Копировать', x ? 'check' : 'copy')),
+          line3('<code>' + l + '</code>', r('copy', x ? msg("Done") : msg("Copy"), x ? 'check' : 'copy')),
         )
       case 'confirm':
         return k
-          ? line3(pill3('Подтверждено', 1), undo())
+          ? line3(pill3(msg("Confirmed"), 1), undo())
           : !x
             ? lane3(r('x', l, a))
             : wrap3(
                 vgroup3(
                   tag3(l + '?', sig3('', 3, 'warning')),
-                  lane3(r('x', 'Отмена'), r('k:1', 'Подтвердить', 'check', true)),
+                  lane3(r('x', msg("Cancel")), r('k:1', msg("Confirm"), 'check', true)),
                 ),
               )
       case 'qty':
         return line3(
           lane3(sig3('', i, a), '<b>' + l + '</b>'),
           lane3(
-            ico3('dec', 'minus', 'Уменьшить', q === 0),
+            ico3('dec', 'minus', msg("Decrease"), q === 0),
             '<b>' + q + '</b>',
-            ico3('inc', 'plus', 'Увеличить', q >= 99),
+            ico3('inc', 'plus', msg("Increase"), q >= 99),
           ),
         )
       case 'tool':
@@ -5059,20 +5065,20 @@ export function mountPattern(root, definition, props, events, appearance) {
           ),
         )
       case 'multi':
-        return vgroup3(pair(l, pill3('Выбрано ' + set.length)), multi())
+        return vgroup3(pair(l, pill3(`${msg("Selected")} ` + set.length)), multi())
       case 'tokens':
       case 'tags':
         return vgroup3(
           pair(l, undo()),
           lane3(drawAll(items, (t, j) => db3('drop:' + j, esc(t), 'close', 'chipx3'))),
           line3(
-            e('tag', '', 'text', 'placeholder="Добавить" maxlength="32"'),
-            ico3('add', 'plus', 'Добавить'),
+            e('tag', '', 'text', `placeholder="${msg("Add")}" maxlength="32"`),
+            ico3('add', 'plus', msg("Add")),
           ),
         )
       case 'team':
         return vgroup3(
-          pair(l, pill3(A.length + ' чел.', 1)),
+          pair(l, pill3(A.length + ` ${msg("people")}.`, 1)),
           line3(
             `<div class="team3">${drawAll(A, (t, j) => chipBtn3('i:' + j, sig3(t, j), i === j, '', 'title="' + t + '" aria-label="' + t + '"'))}</div>`,
             '<b>' + value + '</b>',
@@ -5084,7 +5090,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'dot':
         return lane3(
           db3('x', l + (x ? '' : m === 'badge' ? '<b>12</b>' : '<b class="light3"></b>'), a, 'noti3'),
-          x ? small3('Прочитано') : '',
+          x ? small3(msg("Read it")) : '',
         )
       case 'key':
         return line3(
@@ -5092,7 +5098,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           db3(
             'capture',
             x
-              ? 'Нажмите клавиши'
+              ? msg("Press the keys")
               : (s.keys || A)
                   .map((t) => '<kbd>' + esc(t) + '</kbd>')
                   .join(n === 'KbdSequence' ? ' → ' : ' + '),
@@ -5120,20 +5126,20 @@ export function mountPattern(root, definition, props, events, appearance) {
         return vgroup3(
           `<div class="cover3" style="aspect-ratio:${m === 'cover' ? '2/1' : value.replace('∶', '/')}">${art3(m === 'cover' ? a : 'image', i + +x)}<b>${l}</b></div>`,
           m === 'cover'
-            ? line3(small3('Коллекция · 0' + (1 + +x)), r('x', x ? 'Назад' : 'Далее', x ? 'left' : 'right'))
+            ? line3(small3(msg("Collection · 0") + (1 + +x)), r('x', x ? msg("Get back") : msg("Next"), x ? 'left' : 'right'))
             : tab3('i', A, i),
         )
       case 'quote':
         return wrap3(
           vgroup3(
             `<span class="quote3 ${x ? '' : 'short3'}">${l}</span>`,
-            lane3(db3('x', x ? 'Свернуть' : 'Читать дальше', 'chevron-down', 'bare3')),
+            lane3(db3('x', x ? msg("Fold") : msg("Read on"), 'chevron-down', 'bare3')),
           ),
         )
       case 'divider':
         return `<div class="div3">${small3(l)}</div>`
       case 'focus':
-        return db3('x', x ? 'Фокус здесь' : l, 'enter', 'focus3')
+        return db3('x', x ? msg("Focus is here") : l, 'enter', 'focus3')
       case 'layers':
         return vgroup3(
           tab3('i', A, i),
@@ -5155,9 +5161,9 @@ export function mountPattern(root, definition, props, events, appearance) {
           m === 'range' ? bar() : '',
           reg(a, 'r', n === 'FontInspector' ? 10 : 0, n === 'FontInspector' ? 36 : 100),
           n === 'FontInspector'
-            ? '<span style="font-size:' + v + 'px">Аа Бб Вв</span>'
+            ? '<span style="font-size:' + v + `px">${msg("Aa Bbw")}</span>`
             : n === 'SavingsCalculator'
-              ? small3('Экономия ' + v * 10 + ' ₽ из 1 000 ₽')
+              ? small3(`${msg("Savings")} ` + v * 10 + ` ₽ ${msg("from")} 1 000 ₽`)
               : '',
         )
       case 'dual':
@@ -5187,15 +5193,15 @@ export function mountPattern(root, definition, props, events, appearance) {
           url: ['link', 'url', 'https://example.test'],
           phone: ['phone', 'tel', '+7 900 000 00 00'],
           ip: ['network', 'text', '192.0.2.1'],
-          strength: ['key', 'password', 'Пароль'],
+          strength: ['key', 'password', msg("Password")],
         }[m]
         return vgroup3(
           small3(l),
-          `<label class="unit3">${icon(z[0])}${e('text', '', z[1], 'placeholder="' + z[2] + '" required autocomplete="off"')}${ico3('validate', 'right', 'Проверить')}</label>`,
+          `<label class="unit3">${icon(z[0])}${e('text', '', z[1], 'placeholder="' + z[2] + '" required autocomplete="off"')}${ico3('validate', 'right', msg("Check it out"))}</label>`,
           m === 'strength'
             ? meter3((s.vals.text || '').length, 12, 2)
             : k
-              ? pill3(k === 1 ? 'Формат принят' : 'Проверьте значение', k === 1 ? 1 : 4)
+              ? pill3(k === 1 ? msg("Format adopted") : msg("Check the value"), k === 1 ? 1 : 4)
               : '',
         )
       }
@@ -5204,7 +5210,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         return vgroup3(pair(l, pill3(value, i)), m === 'choice' ? opts(choose) : opts())
       case 'calendar':
         return vgroup3(
-          tag3(l, pill3(i + 1 + ' дек', 0)),
+          tag3(l, pill3(i + 1 + ` ${msg("Dec")}`, 0)),
           `<div class="dates3">${D3days()}<i></i>${drawAll(range(31), (j) => chipBtn3('i:' + j, j + 1, i === j))}</div>`,
         )
       case 'rate':
@@ -5232,7 +5238,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                 set.length === A.length ? icon('check') : set.length ? icon('minus') : '',
                 '',
                 'ck3',
-                'role="checkbox" aria-label="Выбрать все" aria-checked="' +
+                `role="checkbox" aria-label="${msg("Choose all")}" aria-checked="` +
                   (set.length === A.length ? 'true' : set.length ? 'mixed' : 'false') +
                   '"',
               ),
@@ -5255,14 +5261,14 @@ export function mountPattern(root, definition, props, events, appearance) {
         return vgroup3(
           small3(l),
           d('i', m === 'mention' ? 'user' : 'pin-map'),
-          `<label class="unit3"><b>${m === 'mention' ? '@' + value : 'Улица'}</b>${e('text', '', 'text', 'placeholder="' + (m === 'mention' ? 'Сообщение' : 'Название') + '"')}</label>`,
+          `<label class="unit3"><b>${m === 'mention' ? '@' + value : msg("Street")}</b>${e('text', '', 'text', 'placeholder="' + (m === 'mention' ? msg("Communication") : msg("Title:")) + '"')}</label>`,
         )
       case 'upload':
         return `<label class="drop3">${icon('upload')}${esc(s.file || l)}<input type="file" data-val3="file"></label>`
       case 'draw':
         return vgroup3(
           pair(l, undo()),
-          `<svg class="draw3" viewBox="0 0 300 90" aria-label="Нарисуйте линию">${pathD(s.ink || 'M0 0', 'var(--hiText)', 2)}</svg>`,
+          `<svg class="draw3" viewBox="0 0 300 90" aria-label="${msg("Draw a line")}">${pathD(s.ink || 'M0 0', 'var(--hiText)', 2)}</svg>`,
         )
       case 'format':
       case 'markdown':
@@ -5279,9 +5285,9 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
       case 'repeat':
         return vgroup3(
-          tag3(l, ico3('inc', 'plus', 'Добавить строку', q >= 6)),
+          tag3(l, ico3('inc', 'plus', msg("Add a line"), q >= 6)),
           drawAll(range(q), (j) => line3(small3('0' + (j + 1)), e('row' + j, ''))),
-          q ? lane3(r('dec', 'Убрать последнюю', 'minus')) : '',
+          q ? lane3(r('dec', msg("Remove the last one"), 'minus')) : '',
         )
       case 'wizard':
       case 'steps':
@@ -5292,10 +5298,10 @@ export function mountPattern(root, definition, props, events, appearance) {
           `<div class="steps3">${drawAll(A, (v, j) => db3('i:' + j, '<i>' + (j < i ? icon('check') : j + 1) + '</i><span>' + v + '</span>', '', '', 'aria-pressed="' + (i >= j) + '"'))}</div>`,
           m === 'wizard' ? e('wizard' + i, '', 'text', 'placeholder="' + value + '"') : '',
           line3(
-            ico3('i:' + (i - 1), 'left', 'Назад', !i),
+            ico3('i:' + (i - 1), 'left', msg("Get back"), !i),
             r(
               'i:' + ((i + 1) % A.length),
-              i === A.length - 1 ? 'Сначала' : 'Дальше',
+              i === A.length - 1 ? msg("First") : msg("Next"),
               i === A.length - 1 ? 'refresh' : 'right',
               true,
             ),
@@ -5311,15 +5317,15 @@ export function mountPattern(root, definition, props, events, appearance) {
         return line3(
           l,
           lane3(
-            ico3('dec', 'left', 'Назад', q < 2),
+            ico3('dec', 'left', msg("Get back"), q < 2),
             d(
               'q',
               '',
               range(8).map((j) => String(j + 1)),
               q - 1,
             ),
-            small3('из 8'),
-            ico3('inc', 'right', 'Далее', q >= 8),
+            small3(msg("from 8")),
+            ico3('inc', 'right', msg("Next"), q >= 8),
           ),
         )
       case 'feed':
@@ -5328,7 +5334,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           drawAll(A.slice(0, q + 1), (t, j) => line3(lane3(sig3(t, j), t), small3('1' + j + ':20'))),
           r(
             q + 1 >= A.length ? 'reset' : 'inc',
-            q + 1 >= A.length ? 'Свернуть' : 'Показать ещё',
+            q + 1 >= A.length ? msg("Fold") : msg("Show me more"),
             q + 1 >= A.length ? 'up' : 'down',
           ),
         )
@@ -5337,13 +5343,13 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'denied':
       case 'stepHint':
         return x
-          ? line3(pill3(m === 'undo' ? 'Отменено' : m === 'denied' ? 'Запрос принят' : 'Закрыто', 1), undo())
+          ? line3(pill3(m === 'undo' ? msg("Cancelled") : m === 'denied' ? msg("Request accepted") : msg("Closed"), 1), undo())
           : wrap3(
               line3(
                 lane3(sig3('', m === 'denied' || a === 'warning' ? 3 : 1, a), '<b>' + l + '</b>'),
                 r(
                   'x',
-                  m === 'undo' ? 'Отменить' : m === 'denied' ? 'Запросить доступ' : 'Понятно',
+                  m === 'undo' ? msg("Cancel") : m === 'denied' ? msg("Request access") : msg("I understand"),
                   m === 'undo' ? 'undo' : 'check',
                 ),
               ),
@@ -5351,9 +5357,9 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'errors':
       case 'loading':
         return vgroup3(
-          pair(l, r('x', x ? 'Заново' : m === 'errors' ? 'Исправить' : 'Загрузить')),
+          pair(l, r('x', x ? msg("Again") : m === 'errors' ? msg("Fix") : msg("Download"))),
           x
-            ? wrap3(lane3(sig3('', 1, 'check'), l, pill3('Готово', 1)))
+            ? wrap3(lane3(sig3('', 1, 'check'), l, pill3(msg("Done"), 1)))
             : m === 'errors'
               ? drawAll(A, (t) => lane3(sig3('', 4, 'error'), t))
               : drawAll(
@@ -5368,8 +5374,8 @@ export function mountPattern(root, definition, props, events, appearance) {
             line3(
               lane3(sig3('', j, 'grip'), t),
               lane3(
-                ico3('up:' + j, 'up', 'Вверх', !j),
-                ico3('down:' + j, 'down', 'Вниз', j === items.length - 1),
+                ico3('up:' + j, 'up', msg("Up"), !j),
+                ico3('down:' + j, 'down', msg("Down"), j === items.length - 1),
               ),
             ),
           ),
@@ -5377,7 +5383,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'queue':
       case 'tasks':
         return vgroup3(
-          pair(l, small3('Нажмите на строку')),
+          pair(l, small3(msg("Press the line"))),
           drawAll(A, (t, j) => {
             let pct = set.includes(j) ? 100 : [28, 64, 42][j % 3]
             return db3(
@@ -5396,7 +5402,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'sheet': {
         if (m === 'scan')
           return vgroup3(
-            pair(l, tab3('i', ['1 ч', '24 ч', '7 д'], i)),
+            pair(l, tab3('i', [msg("1 h"), msg("24 h"), msg("7 d")], i)),
             line3(num3(Math.round(v * (1 + 0.1 * i)), b), mini3(series, i)),
           )
         if (m === 'stacks')
@@ -5407,18 +5413,18 @@ export function mountPattern(root, definition, props, events, appearance) {
           )
         if (m === 'diff')
           return vgroup3(
-            pair(l, small3('Сравнение')),
+            pair(l, small3(msg("Comparison"))),
             opts((t, j) => chipBtn3('i:' + j, t, i === j, j ? 'plus' : 'minus')),
-            line3('Версия', pill3(value, 1)),
+            line3(msg("Version"), pill3(value, 1)),
           )
         if (m === 'sheet')
           return vgroup3(
             pair(l, d('i', 'bar-chart')),
-            line3(num3(series.at(-1), 'из 100'), mini3(series, i)),
+            line3(num3(series.at(-1), msg("from 100")), mini3(series, i)),
             meter3(series.at(-1), 100, i),
           )
         return vgroup3(
-          pair(l, tab3('i', ['7 д', '30 д'], i)),
+          pair(l, tab3('i', [msg("7 d"), msg("30 d")], i)),
           drawAll(A, (t, j) =>
             line3(
               lane3(sig3('', j, 'trend-up'), t),
@@ -5446,7 +5452,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'net':
       case 'map':
         return vgroup3(
-          pair(l, m === 'map' ? d('i', 'pin-map') : pill3('Узел 0' + (i + 1), i)),
+          pair(l, m === 'map' ? d('i', 'pin-map') : pill3(msg("Node 0") + (i + 1), i)),
           `<div class="map3 ${m}3d">${svgGraph(
             m === 'map'
               ? pathD('M0 115 Q84 48 204 72T330 14 M110 -10L189 164M-10 26L300 130', 'var(--line)', 9)
@@ -5464,7 +5470,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                     2,
                   ),
                 ),
-            'Схема',
+            msg("Scheme"),
           )}${drawAll(
             m === 'map'
               ? [
@@ -5486,7 +5492,7 @@ export function mountPattern(root, definition, props, events, appearance) {
                 '',
                 i === j,
                 m === 'map' ? 'pin-map' : a,
-                `aria-label="${m === 'map' ? A[j] : 'Узел ' + (j + 1)}" style="left:${x / 3.2}%;top:${y / 1.28}%"`,
+                `aria-label="${m === 'map' ? A[j] : `${msg("Node")} ` + (j + 1)}" style="left:${x / 3.2}%;top:${y / 1.28}%"`,
               ),
           )}</div>`,
         )
@@ -5520,12 +5526,12 @@ export function mountPattern(root, definition, props, events, appearance) {
       }
       case 'delta':
         return vgroup3(
-          pair(l, tab3('i', ['1 д', '7 д', '30 д'], i)),
-          line3(num3(124 + +value, 'шт.'), mini3(series, i), pill3('+' + value + '%', 1)),
+          pair(l, tab3('i', [msg("1 d"), msg("7 d"), msg("30 d")], i)),
+          line3(num3(124 + +value, msg("pcs.")), mini3(series, i), pill3('+' + value + '%', 1)),
         )
       case 'note':
         return vgroup3(
-          line3(l, ico3('x', 'help', 'Подсказка')),
+          line3(l, ico3('x', 'help', msg("Hint"))),
           x ? wrap3(a) : '',
           e('val', '', 'text', 'inputmode="numeric"'),
         )
@@ -5534,26 +5540,26 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'validate':
         return vgroup3(
           pair(l, m === 'validate' ? small3((s.vals.val || '').length + ' / 24') : ''),
-          `<label class="unit3">${m === 'prefix' ? a : icon('search')}${e('val', m === 'prefix' ? b : m === 'clear' ? a : '', 'text', 'maxlength="24"')}${ico3('clear', 'close', 'Очистить')}</label>`,
+          `<label class="unit3">${m === 'prefix' ? a : icon('search')}${e('val', m === 'prefix' ? b : m === 'clear' ? a : '', 'text', 'maxlength="24"')}${ico3('clear', 'close', msg("Clean up"))}</label>`,
         )
       case 'option':
       case 'options':
         return vgroup3(pair(l, pill3(value, i)), drawAll(A, choose))
       case 'multicombo':
         return vgroup3(
-          pair(l, small3(set.length + ' из ' + A.length)),
+          pair(l, small3(set.length + ` ${msg("from")} ` + A.length)),
           d(
             'multiple',
             'search',
             A,
             i,
-            A.map((t, j) => (set.includes(j) ? 'Убрать из выбора' : 'Добавить в выбор')),
+            A.map((t, j) => (set.includes(j) ? msg("Remove the option") : msg("Add to the choice"))),
           ),
           lane3(drawAll(set, (j) => db3('set:' + j, A[j], 'close'))),
         )
       case 'condition':
         return vgroup3(
-          pair('Условие', small3('01')),
+          pair(msg("Conditionalities"), small3('01')),
           condition3(A, i, k, s.vals.amount ?? [150000, 50, 12][i], 0, true),
         )
 
@@ -5562,7 +5568,7 @@ export function mountPattern(root, definition, props, events, appearance) {
     }
   }
   function D3days() {
-    return ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(small3).join('')
+    return [msg("Mon"), msg("Tue"), msg("Wed"), msg("Thu"), msg("Fri"), msg("Sat"), msg("Sun")].map(small3).join('')
   }
 
   function put3(root, key = '', pos) {
@@ -5655,7 +5661,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           break
         case 'copy': {
           if (!navigator.clipboard) {
-            notify('Скопируйте значение вручную', false)
+            notify(msg("Copy the value manually"), false)
             return
           }
           navigator.clipboard
@@ -5664,7 +5670,7 @@ export function mountPattern(root, definition, props, events, appearance) {
               s.x = true
               put3(root)
             })
-            .catch(() => notify('Браузер запретил копирование', false))
+            .catch(() => notify(msg("Browser has banned copying"), false))
           return
         }
         case 'validate': {
@@ -5784,7 +5790,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       parent.classList.add('selectProxy3')
       native.dataset.enhanced = '1'
       native.hidden = true
-      const lbl = native.getAttribute('aria-label') || 'Выбор'
+      const lbl = native.getAttribute('aria-label') || msg("Selection")
       parent.insertAdjacentHTML(
         'beforeend',
         field3('native', list, i, native.dataset.ctrl === 'c-density' ? 'grid' : '', lbl),
@@ -5805,9 +5811,9 @@ export function mountPattern(root, definition, props, events, appearance) {
     const { screen } = products[n],
       parts = screen.slots
     const renderBlock = (z) => `<div class="module3">${small3(products[z].title)}${recipe3(z, false)}</div>`
-    return `<section class="screen3 ${large ? 'fullScreen3' : ''}">${line3(lane3(sig3('', 2, screen.icon), '<b>' + screen.head + '</b>'), small3(screen.sub))}<div class="layout3"><div class="module3">${body}</div>${drawAll(large ? parts : parts.slice(0, 1), renderBlock)}</div>${!large ? `<a class="openTemp3" href="${linkTo('item-' + n)}">Все блоки · 4 ${icon('expand')}</a>` : ''}</section>`
+    return `<section class="screen3 ${large ? 'fullScreen3' : ''}">${line3(lane3(sig3('', 2, screen.icon), '<b>' + screen.head + '</b>'), small3(screen.sub))}<div class="layout3"><div class="module3">${body}</div>${drawAll(large ? parts : parts.slice(0, 1), renderBlock)}</div>${!large ? `<a class="openTemp3" href="${linkTo('item-' + n)}">${msg("All blocks")} · 4 ${icon('expand')}</a>` : ''}</section>`
   }
-  // Прикладные композиции. Состояние изолировано между экземплярами.
+  // Each domain composition owns its state.
   const seriesD3 = (d) =>
     d.names.map((name, j) => ({
       name,
@@ -5817,7 +5823,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       id: d.code.toUpperCase().slice(0, 3) + '–' + (407 + j),
     }))
   const timesD3 = ['09:00', '10:30', '12:00', '14:00', '16:30', '18:00']
-  const tw3 = (d, n) => n.toLocaleString('ru-RU') + ' ' + d.unit
+  const tw3 = (d, n) => n.toLocaleString(locale) + ' ' + d.unit
   function compose3(o, s) {
     const d = o.domain,
       [m] = o.recipe,
@@ -5843,11 +5849,11 @@ export function mountPattern(root, definition, props, events, appearance) {
       chips = tab3('i', d.names, i),
       head = tag3(d.name, small3(r.id)),
       pick = () => line3(sel, stage(r.p)),
-      next = () => ico3('next', 'right', 'Следующий'),
-      pr = () => line3(ico3('prev', 'left', 'Предыдущий'), small3(i + 1 + ' / 3'), next()),
-      clicker = db3('x', x ? 'Вернуть' : d.verb, x ? 'undo' : 'check', x ? '' : 'solid3'),
+      next = () => ico3('next', 'right', msg("Next up")),
+      pr = () => line3(ico3('prev', 'left', msg("Previous")), small3(i + 1 + ' / 3'), next()),
+      clicker = db3('x', x ? msg("Return") : d.verb, x ? 'undo' : 'check', x ? '' : 'solid3'),
       data = spark3(r.v, k),
-      mark = () => pill3(x ? 'Готово' : 'Черновик', x ? 1 : 2),
+      mark = () => pill3(x ? msg("Done") : msg("Draft"), x ? 1 : 2),
       z = (j) => chipBtn3('i:' + j, d.names[j], j === i),
       val = Math.max(0, Number(s.vals.sum ?? d.base)),
       input = () =>
@@ -5855,7 +5861,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       chosen = rows.filter((v) => set.includes(v.p)),
       total = chosen.reduce((a, b) => a + b.v, 0),
       weight = Math.round((100 * r.v) / Math.max(...rows.map((y) => y.v))),
-      keys = (key, icon) => field3(key, people3, s.person ?? 1, icon, 'Ответственный')
+      keys = (key, icon) => field3(key, people3, s.person ?? 1, icon, msg("Responsible"))
     switch (m) {
       case 'finder':
         return vgroup3(head, sel, wrap3(row(r) + meter3(weight)))
@@ -5872,24 +5878,24 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'assign':
         return vgroup3(
           pick(),
-          line3(small3('Ответственный'), keys('person', 'user')),
+          line3(small3(msg("Responsible")), keys('person', 'user')),
           line3(sig3(people3[s.person ?? 1], s.person ?? 1), people3[s.person ?? 1], clicker),
         )
       case 'metric':
-        return vgroup3(pick(), stat(r), tab3('k', ['Сутки', 'Неделя', 'Месяц'], k))
+        return vgroup3(pick(), stat(r), tab3('k', [msg("Days"), msg("Week"), msg("A month")], k))
       case 'unit':
         return vgroup3(
           head,
           line3(small3(d.measure), input()),
           line3(
-            small3('От базового значения'),
+            small3(msg("From the base value")),
             pill3((val > d.base ? '+' : '') + (val - d.base) + ' ' + d.unit, val > d.base ? 3 : 1),
           ),
           meter3(val, d.base * 2),
         )
       case 'limit':
         return vgroup3(
-          pairD3('Порог · ' + d.measure, input()),
+          pairD3(`${msg("Thread")} · ` + d.measure, input()),
           drawAll(rows, (t) =>
             line3(
               t.name,
@@ -5901,15 +5907,15 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'filter': {
         let filtered = rows.filter((t) => (k ? t.v <= val : t.v >= val))
         return vgroup3(
-          tag3(d.measure, pill3(filtered.length + ' из 3')),
-          lane3(field3('k', ['Не меньше', 'Не больше'], k, 'filter', 'Условие'), input()),
-          drawAll(filtered, row) || db3('reset', 'Сбросить', 'refresh'),
+          tag3(d.measure, pill3(filtered.length + ` ${msg("from")} 3`)),
+          lane3(field3('k', [msg("At least"), msg("At most")], k, 'filter', msg("Conditionalities")), input()),
+          drawAll(filtered, row) || db3('reset', msg("Reset"), 'refresh'),
         )
       }
       case 'bulk':
       case 'sum':
         return vgroup3(
-          tag3(m === 'bulk' ? 'Выбрано ' + set.length : d.measure, pill3(text(total))),
+          tag3(m === 'bulk' ? `${msg("Selected")} ` + set.length : d.measure, pill3(text(total))),
           drawAll(rows, (y) =>
             line3(
               lane3(ck3('set:' + y.p, set.includes(y.p), y.name), y.name),
@@ -5921,11 +5927,11 @@ export function mountPattern(root, definition, props, events, appearance) {
                 rows.map((z) => (set.includes(z.p) ? z.v : 0)),
                 i,
               )
-            : db3('x', x ? 'Отменить' : d.verb, x ? 'undo' : 'check', 'solid3', set.length ? '' : 'disabled'),
+            : db3('x', x ? msg("Cancel") : d.verb, x ? 'undo' : 'check', 'solid3', set.length ? '' : 'disabled'),
         )
       case 'rank':
         return vgroup3(
-          tag3(d.measure, ico3('x', 'sort', 'Порядок')),
+          tag3(d.measure, ico3('x', 'sort', msg("All right"))),
           drawAll(
             rows.slice().sort((a, b) => (a.v - b.v) * (x ? 1 : -1)),
             (r, j) =>
@@ -5948,10 +5954,10 @@ export function mountPattern(root, definition, props, events, appearance) {
       case 'compare':
         return vgroup3(
           head,
-          line3(sel, field3('k', d.names, s.k2 ?? 1, 'compare', 'Сравнить')),
+          line3(sel, field3('k', d.names, s.k2 ?? 1, 'compare', msg("Comparison"))),
           stat(r),
           stat(rows[s.k2 ?? 1]),
-          small3('Разница · ' + text(Math.abs(r.v - rows[s.k2 ?? 1].v))),
+          small3(`${msg("Difference")} · ` + text(Math.abs(r.v - rows[s.k2 ?? 1].v))),
         )
       case 'relation':
         return vgroup3(
@@ -5961,13 +5967,13 @@ export function mountPattern(root, definition, props, events, appearance) {
             icon('right'),
             vgroup3(sig3('', (i + 1) % 3, 'branch'), rows[(i + 1) % 3].name),
           ),
-          wrap3(line3(small3('Связь · ' + people3[i]), next())),
+          wrap3(line3(small3(`${msg("Connection")} · ` + people3[i]), next())),
         )
       case 'trend':
         return vgroup3(
           sel,
           graph3(['band', 'spark', 'control'][k], d.measure, k, r.v),
-          tab3('k', ['Прогноз', 'Частота', 'Границы'], k),
+          tab3('k', [msg("Forecast"), msg("The frequency"), msg("Boundaries")], k),
         )
       case 'log':
         return vgroup3(
@@ -5981,18 +5987,18 @@ export function mountPattern(root, definition, props, events, appearance) {
         return vgroup3(
           pick(),
           line3(
-            wrap3(small3('Было') + num3(r.v, d.unit)),
+            wrap3(small3(msg("It was")) + num3(r.v, d.unit)),
             icon('right'),
-            wrap3(small3('Станет') + num3(x ? r.v : r.v + 1, d.unit)),
+            wrap3(small3(msg("Stanet")) + num3(x ? r.v : r.v + 1, d.unit)),
           ),
-          line3(mark(), db3('x', x ? 'Вернуть' : 'Отклонить правку', x ? 'redo' : 'undo')),
+          line3(mark(), db3('x', x ? msg("Return") : msg("Reject the editing"), x ? 'redo' : 'undo')),
         )
       case 'forecast':
         return vgroup3(
           pick(),
           line3(
-            small3('Периоды'),
-            lane3(ico3('dec', 'minus', 'Меньше', s.q < 2), s.q, ico3('inc', 'plus', 'Больше', s.q >= 12)),
+            small3(msg("Periods")),
+            lane3(ico3('dec', 'minus', msg("Less than"), s.q < 2), s.q, ico3('inc', 'plus', msg("Greater than"), s.q >= 12)),
           ),
           line3(
             num3(r.v * s.q, d.unit),
@@ -6005,26 +6011,26 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
       case 'report':
         return vgroup3(
-          line3(small3('Сводка'), tab3('k', ['Этап', 'Значение'], k)),
+          line3(small3(msg("Summary")), tab3('k', [msg("Phase"), msg("Meaning")], k)),
           drawAll(rows, (t) => line3(lane3(sig3('', t.p, d.ic), t.name), k ? text(t.v) : stage(t.p))),
-          db3('export', 'Сохранить JSON', 'download'),
+          db3('export', msg("Save JSON"), 'download'),
         )
       case 'quality':
         return vgroup3(
-          pairD3('Проверено ' + set.length + ' из 3', ring3(Math.round((set.length * 100) / 3), tone3(1))),
+          pairD3(`${msg("Verified")} ` + set.length + ` ${msg("from")} 3`, ring3(Math.round((set.length * 100) / 3), tone3(1))),
           drawAll(rows, (t) =>
             line3(
               lane3(ck3('set:' + t.p, set.includes(t.p), t.name), t.name),
-              pill3(set.includes(t.p) ? 'Проверено' : 'Ожидает', set.includes(t.p) ? 1 : 3),
+              pill3(set.includes(t.p) ? msg("Verified") : msg("Waiting"), set.includes(t.p) ? 1 : 3),
             ),
           ),
         )
       case 'plan':
         return vgroup3(
           pick(),
-          line3(small3('Время'), field3('k', timesD3, k, 'clock', 'Начало')),
-          wrap3(line3(lane3(sig3('', i, 'calendar'), timesD3[k]), x ? pill3('В плане', 1) : clicker)),
-          x ? db3('x', 'Снять', 'undo') : '',
+          line3(small3(msg("Time")), field3('k', timesD3, k, 'clock', msg("Start"))),
+          wrap3(line3(lane3(sig3('', i, 'calendar'), timesD3[k]), x ? pill3(msg("In the plan"), 1) : clicker)),
+          x ? db3('x', msg("Take it off"), 'undo') : '',
         )
       case 'matrix':
         return vgroup3(
@@ -6036,7 +6042,7 @@ export function mountPattern(root, definition, props, events, appearance) {
         return vgroup3(
           sel,
           line3(lane3(sig3(people3[i], i), icon('right'), sig3(people3[(i + 1) % 3], (i + 1) % 3)), clicker),
-          wrap3(line3(small3('Владелец'), people3[(i + +x) % 3])),
+          wrap3(line3(small3(msg("Owner")), people3[(i + +x) % 3])),
         )
       default:
         return special3(o, s, rows, r, pick)
@@ -6053,55 +6059,55 @@ export function mountPattern(root, definition, props, events, appearance) {
       measure = d.measure,
       src = d.names,
       step = (type, arr) => tab3(type, arr, k),
-      power = () => db3('x', x ? 'Вернуть' : d.verb, x ? 'undo' : 'check', 'solid3')
+      power = () => db3('x', x ? msg("Return") : d.verb, x ? 'undo' : 'check', 'solid3')
     let presets = {
       slots: [
-        ['picker', 'Время', timesD3],
-        ['calendar', 'Декабрь 2026', []],
-        ['multi', 'Повтор', ['Пн', 'Ср', 'Пт', 'Сб']],
-        ['history', 'Загрузка', timesD3.map((t) => t.slice(0, 2))],
-        ['map', 'Помещение', ['Зал 1', 'Зал 2', 'Зал 3']],
-        ['qty', 'Число мест', ['users']],
+        ['picker', msg("Time"), timesD3],
+        ['calendar', msg("December 2026"), []],
+        ['multi', msg("Repeat"), [msg("Mon"), msg("Wed"), msg("Fri"), msg("Sat")]],
+        ['history', msg("Loading"), timesD3.map((t) => t.slice(0, 2))],
+        ['map', msg("Premises"), [msg("Hall 1"), msg("Hall 2"), msg("Hall 3")]],
+        ['qty', msg("Number of seats"), ['users']],
       ],
       delivery: [
-        ['map', 'Маршрут', arr],
-        ['path', 'Путь', arr],
-        ['matrix', 'Место', ['parcel']],
-        ['choice', 'Приоритет', ['Обычно', 'Срочно']],
-        ['reorder', 'Остановки', arr],
-        ['qty', 'Места', ['parcel']],
+        ['map', msg("Route"), arr],
+        ['path', msg("Pathway"), arr],
+        ['matrix', msg("Place"), ['parcel']],
+        ['choice', msg("Priority"), [msg("Usually"), msg("Urgently")]],
+        ['reorder', msg("Stops"), arr],
+        ['qty', msg("Places"), ['parcel']],
       ],
       flow: [
-        ['path', 'Переход', arr],
-        ['reorder', 'Очередь', src],
-        ['history', 'Срок', ['Пн', 'Вт', 'Ср', 'Чт', 'Пт']],
-        ['choice', 'Приоритет', ['P1', 'P2', 'P3']],
-        ['team', 'Команда', people3],
-        ['wizard', 'Мастер', arr],
+        ['path', msg("Transition"), arr],
+        ['reorder', msg("Queue"), src],
+        ['history', msg("Deadline"), [msg("Mon"), msg("Tue"), msg("Wed"), msg("Thu"), msg("Fri")]],
+        ['choice', msg("Priority"), ['P1', 'P2', 'P3']],
+        ['team', msg("Team"), people3],
+        ['wizard', msg("Master"), arr],
       ],
       review: [
         ['diff', measure, [tw3(d, v), tw3(d, v + 1)]],
-        ['tri', 'Проверка', ['Номер', 'Содержание', 'Срок']],
-        ['mention', 'Правки', people3],
+        ['tri', msg("Review"), [msg("Number"), msg("Contents"), msg("Deadline")]],
+        ['mention', msg("Editing"), people3],
         ['confirm', d.verb, ['approval']],
-        ['format', 'Заметка', ['Жирный', 'Курсив', 'Линия']],
-        ['person', 'Эксперт', people3],
+        ['format', msg("Note"), [msg("Fatty"), msg("Italic"), msg("Line")]],
+        ['person', msg("Expert"), people3],
       ],
       quota: [
-        ['qty', 'Пакеты', [d.ic]],
-        ['range', 'Доля', ['50', '%']],
-        ['dual', 'Границы', ['10', '80']],
-        ['stacks', 'Структура', src],
-        ['dial', 'Лимит', ['65', '%']],
-        ['choice', 'Действие', ['Запрос', 'Резерв', 'Выдача']],
+        ['qty', msg("Packages"), [d.ic]],
+        ['range', msg("Share"), ['50', '%']],
+        ['dual', msg("Boundaries"), ['10', '80']],
+        ['stacks', msg("Structure"), src],
+        ['dial', msg("Limit"), ['65', '%']],
+        ['choice', msg("Action"), [msg("Request"), msg("Reserve"), msg("Extradition")]],
       ],
       watch: [
-        ['matrix', 'Карта', [d.ic]],
-        ['dial', 'Порог', ['46', '%']],
+        ['matrix', msg("Map"), [d.ic]],
+        ['dial', msg("Thread"), ['46', '%']],
         ['scan', measure, [String(v), d.unit]],
-        ['history', 'Замер', ['09', '10', '11', '12', '13']],
-        ['multi', 'Сигналы', ['SMS', 'Чат', 'Почта']],
-        ['net', 'Связи', [d.ic]],
+        ['history', msg("Measurement"), ['09', '10', '11', '12', '13']],
+        ['multi', msg("Signals"), ['SMS', msg("Chat"), msg("Mail")]],
+        ['net', msg("Links"), [d.ic]],
       ],
     }
     const inner = presets[d.type][sub],
@@ -6112,7 +6118,7 @@ export function mountPattern(root, definition, props, events, appearance) {
       `<div class="sub3">${control3(...inner, innerState, o.name)}</div>`,
       line3(
         small3(d.name),
-        `<a class="bt3 bare3" href="${linkTo('item-' + d.code + 'Scene')}">${icon('expand')}Сценарий</a>`,
+        `<a class="bt3 bare3" href="${linkTo('item-' + d.code + 'Scene')}">${icon('expand')}${msg("Script")}</a>`,
       ),
     )
   }
@@ -6173,14 +6179,14 @@ export function mountPattern(root, definition, props, events, appearance) {
         cell(d.name, r.name, r.id, d.ic),
         cell(d.measure, val(r.v), people3[i], 'user'),
         cell(
-          d.type === 'quota' ? 'Свободно' : 'Этап',
+          d.type === 'quota' ? msg("Available") : msg("Phase"),
           d.type === 'quota' ? val(rest) : d.stages[r.p],
-          s.track.length + ' изм.',
+          s.track.length + ` ${msg("changes")}.`,
           'clock',
         ),
       ),
       pick = boxL(
-        'Объекты',
+        msg("Facilities"),
         vgroup3(
           ...rows.map((t, j) =>
             pressL('obj:' + j, line3(lane3(sig3('', j, d.ic), t.name), status(t)), i === j, 'btnobj3'),
@@ -6196,18 +6202,18 @@ export function mountPattern(root, definition, props, events, appearance) {
       cta = d.verb
     const update = (cmd, v, lo, hi) =>
       lane3(
-        act(cmd + ':-1', '', 'minus', 'plain tiny', v <= lo, 'aria-label="Уменьшить"'),
+        act(cmd + ':-1', '', 'minus', 'plain tiny', v <= lo, `aria-label="${msg("Decrease")}"`),
         '<b>' + val(v) + '</b>',
-        act(cmd + ':1', '', 'plus', 'plain tiny', v >= hi, 'aria-label="Увеличить"'),
+        act(cmd + ':1', '', 'plus', 'plain tiny', v >= hi, `aria-label="${msg("Increase")}"`),
       )
     if (d.type === 'slots') {
       content =
-        tag3('Время начала', small3('16 декабря · МСК')) +
-        `<div class="slots3">${drawAll(timesD3, (t, j) => pressL('slot:' + j, vgroup3('<b>' + t + '</b>', small3(s.busy.includes(j) ? 'Занято' : 'Свободно')), j === k, 'btnobj3'))}</div>`
+        tag3(msg("Time to start"), small3(msg("16 December · MSK"))) +
+        `<div class="slots3">${drawAll(timesD3, (t, j) => pressL('slot:' + j, vgroup3('<b>' + t + '</b>', small3(s.busy.includes(j) ? msg("Busy") : msg("Available"))), j === k, 'btnobj3'))}</div>`
       blocked = s.busy.includes(k)
       desc = blocked
-        ? 'Это время занято. Выберите другой слот.'
-        : 'Начало в ' + timesD3[k] + (s.busy[i] >= 0 ? ' · перенос с ' + timesD3[s.busy[i]] : '')
+        ? msg("This time is busy. Choose another slot.")
+        : `${msg("Beginning in")} ` + timesD3[k] + (s.busy[i] >= 0 ? ` · ${msg("transference")} ` + timesD3[s.busy[i]] : '')
     } else if (d.type === 'review') {
       content =
         line3(
@@ -6217,7 +6223,7 @@ export function mountPattern(root, definition, props, events, appearance) {
           ring3(Math.round((check.length * 100) / 3)),
         ) +
         vgroup3(
-          ...['Сверены реквизиты', 'Проверено значение «' + d.measure + '»', 'Приложения на месте'].map(
+          ...[msg("Requisites verified"), msg("Verified value «") + d.measure + '»', msg("Applications in place")].map(
             (t, j) =>
               pressL(
                 'tick3:' + j,
@@ -6230,20 +6236,20 @@ export function mountPattern(root, definition, props, events, appearance) {
         )
       blocked = current || check.length !== 3
       desc = current
-        ? 'Проверка завершена'
+        ? msg("Verification completed")
         : check.length === 3
-          ? 'Можно согласовать'
-          : 'Осталось проверить · ' + (3 - check.length)
+          ? msg("Can we agree?")
+          : `${msg("It remains to be checked")} · ` + (3 - check.length)
     } else if (d.type === 'watch') {
       content =
-        pairD3('Порог сигнала', update('cut', s.cut, 1, d.base * 3)) +
+        pairD3(msg("Signal threshold"), update('cut', s.cut, 1, d.base * 3)) +
         `<div class="graphBox3">${signal3(r, s.cut, d)}</div>`
       blocked = current || r.v <= s.cut
       desc = current
-        ? 'Сигнал обработан'
+        ? msg("Signal processed")
         : r.v <= s.cut
-          ? 'В пределах порога'
-          : 'Превышение на ' + val(r.v - s.cut)
+          ? msg("Within the threshold")
+          : `${msg("Exceeding by")} ` + val(r.v - s.cut)
     } else if (d.type === 'quota') {
       content =
         vgroup3(
@@ -6251,14 +6257,14 @@ export function mountPattern(root, definition, props, events, appearance) {
             vgroup3(pairD3(t.name, '<b>' + val(s.assigned[j]) + '</b>'), meter3(s.assigned[j], s.cap, j)),
           ),
         ) +
-        pairD3('Добавить', update('unit', s.unit, 1, s.cap + 1)) +
-        tabsL('amount', ['1', 'Половина', 'Весь остаток', 'Сверх лимита'], s.sel)
+        pairD3(msg("Add"), update('unit', s.unit, 1, s.cap + 1)) +
+        tabsL('amount', ['1', msg("Half half"), msg("All the rest"), msg("Over the limit")], s.sel)
       blocked = s.unit > rest
-      desc = blocked ? 'Недостаточно. Остаток ' + val(rest) : 'После выдачи останется ' + val(rest - s.unit)
+      desc = blocked ? `${msg("Not enough")}. ${msg("Residue")} ` + val(rest) : `${msg("After delivery, it will remain")} ` + val(rest - s.unit)
     } else if (d.type === 'flow') {
-      content = `<div class="flowboard3">${drawAll(d.stages, (t, j) => wrap3(vgroup3(pill3(t, j), drawAll(rows, (t, b) => (t.p === j ? pressL('obj:' + b, vgroup3(sig3('', b, d.ic), t.name, small3(people3[b])), i === b, 'btnobj3') : '')) || small3('Пока пусто'))))}</div>`
+      content = `<div class="flowboard3">${drawAll(d.stages, (t, j) => wrap3(vgroup3(pill3(t, j), drawAll(rows, (t, b) => (t.p === j ? pressL('obj:' + b, vgroup3(sig3('', b, d.ic), t.name, small3(people3[b])), i === b, 'btnobj3') : '')) || small3(msg("It’s empty")))))}</div>`
       blocked = p === 2
-      desc = blocked ? 'Этапы завершены' : 'Следующий этап · ' + d.stages[p + 1]
+      desc = blocked ? msg("Stages completed") : `${msg("Next stage")} · ` + d.stages[p + 1]
     } else {
       content =
         svgGraph(
@@ -6279,12 +6285,12 @@ export function mountPattern(root, definition, props, events, appearance) {
                   words(j + 1, x, y + 4, 'middle', j <= p ? 'white' : 'var(--fg)'),
               )
               .join(''),
-          'Маршрут',
+          msg("Route"),
         ) + line3(...d.stages.map((t, j) => pill3(t, j <= p ? 1 : 2)))
       blocked = p === 2
-      desc = blocked ? 'Маршрут завершён' : 'Далее · ' + d.stages[p + 1]
+      desc = blocked ? msg("Route complete") : `${msg("Next")} · ` + d.stages[p + 1]
     }
-    return `<div class="suite3">${stats}<div class="work3">${pick}${boxL(r.name, vgroup3(content, line3(small3(desc), act('perform', cta, 'check', '', blocked))), status(r))}</div>${boxL('Последние изменения', s.track.length ? vgroup3(...s.track.slice(0, 4).map((text, j) => line3(lane3(sig3('', 1, 'check'), text), small3('№ ' + (s.track.length - j))))) : small3('Пока без изменений'), act('revert3', 'Отменить', 'undo', 'plain', !s.hist.length))}</div>`
+    return `<div class="suite3">${stats}<div class="work3">${pick}${boxL(r.name, vgroup3(content, line3(small3(desc), act('perform', cta, 'check', '', blocked))), status(r))}</div>${boxL(msg("Recent developments"), s.track.length ? vgroup3(...s.track.slice(0, 4).map((text, j) => line3(lane3(sig3('', 1, 'check'), text), small3('№ ' + (s.track.length - j))))) : small3(msg("No change yet")), act('revert3', msg("Cancel"), 'undo', 'plain', !s.hist.length))}</div>`
   }
   function signal3(r, cut, d) {
     let vs = spark3(r.v).map((v, j) => (j === 15 ? r.v : Math.round(((v + 45) * r.v) / 115))),

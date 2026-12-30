@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CourierShare = createDomainPattern({"name": "CourierShare", "group": "app-courier", "title": "Структура показателя · Курьерская доставка", "preset": "split"})
+export const CourierShare = createDomainPattern({"name": "CourierShare", "group": "app-courier", "title": "Metric breakdown · Courier delivery", "preset": "split"})

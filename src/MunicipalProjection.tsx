@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const MunicipalProjection = createDomainPattern({"name": "MunicipalProjection", "group": "app-municipal", "title": "Расчёт на период · Городские сервисы", "preset": "forecast"})
+export const MunicipalProjection = createDomainPattern({"name": "MunicipalProjection", "group": "app-municipal", "title": "Period forecast · Urban services", "preset": "forecast"})

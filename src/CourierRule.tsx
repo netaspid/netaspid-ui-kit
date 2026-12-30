@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CourierRule = createDomainPattern({"name": "CourierRule", "group": "app-courier", "title": "Условие выборки · Курьерская доставка", "preset": "filter"})
+export const CourierRule = createDomainPattern({"name": "CourierRule", "group": "app-courier", "title": "Selection rule · Courier delivery", "preset": "filter"})

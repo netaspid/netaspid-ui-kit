@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const GridBatch = createDomainPattern({"name": "GridBatch", "group": "app-grid", "title": "Групповая операция · Электросеть", "preset": "bulk"})
+export const GridBatch = createDomainPattern({"name": "GridBatch", "group": "app-grid", "title": "Batch operation · The power grid", "preset": "bulk"})

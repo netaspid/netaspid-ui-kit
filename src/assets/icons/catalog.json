@@ -1,2308 +1,2308 @@
 {
   "items": {
     "enclosure": {
-      "name": "Дисковая полка JBOD"
+      "name": "Disk shelf JBOD"
     },
     "drive": {
-      "name": "Сервер стоечный"
+      "name": "The rack server"
     },
     "disk": {
-      "name": "Диск накопитель"
+      "name": "Disk drive"
     },
     "storage": {
-      "name": "База данных"
+      "name": "Database"
     },
     "hdd": {
-      "name": "Жёсткий диск HDD"
+      "name": "Hard drive HDD"
     },
     "ssd": {
-      "name": "Накопитель SSD"
+      "name": "Storage SSD"
     },
     "nvme": {
       "name": "NVMe M.2"
     },
     "controller": {
-      "name": "Контроллер СХД"
+      "name": "Controller of the CDS"
     },
     "raid": {
-      "name": "Дисковая группа RAID"
+      "name": "Disk group RAID"
     },
     "pool": {
-      "name": "Пул хранения"
+      "name": "Storage pool"
     },
     "lun": {
-      "name": "Логический диск LUN"
+      "name": "Logical disk LUN"
     },
     "volume": {
-      "name": "Том данных"
+      "name": "Tom’s data"
     },
     "snapshot": {
-      "name": "Снимок тома"
+      "name": "Tom’s picture"
     },
     "clone": {
-      "name": "Клон"
+      "name": "Clone"
     },
     "replica": {
-      "name": "Репликация"
+      "name": "Replication"
     },
     "mirror": {
-      "name": "Зеркало"
+      "name": "Mirror"
     },
     "rebuild": {
-      "name": "Перестроение восстановление"
+      "name": "Restructuring recovery"
     },
     "spare": {
-      "name": "Горячий резерв hot spare"
+      "name": "Hot reserve hot spare"
     },
     "dedup": {
-      "name": "Дедупликация"
+      "name": "Deduplication"
     },
     "cache": {
-      "name": "Кэш"
+      "name": "Cache"
     },
     "stripe": {
-      "name": "Чередование полос"
+      "name": "Alternation of stripes"
     },
     "thin": {
-      "name": "Тонкое выделение"
+      "name": "Fine excretion"
     },
     "backup": {
-      "name": "Резервная копия"
+      "name": "Backup copy"
     },
     "archive": {
-      "name": "Архив"
+      "name": "Archive"
     },
     "compression": {
-      "name": "Сжатие"
+      "name": "Compression"
     },
     "block": {
-      "name": "Блок данных"
+      "name": "Data block"
     },
     "shelf-back": {
-      "name": "Задняя панель полки"
+      "name": "The back panel of the shelf"
     },
     "iops": {
-      "name": "Операции IOPS"
+      "name": "Operations IOPS"
     },
     "network": {
-      "name": "Сеть"
+      "name": "Network"
     },
     "switch": {
-      "name": "Коммутатор"
+      "name": "Switch"
     },
     "router": {
-      "name": "Маршрутизатор"
+      "name": "Router"
     },
     "port": {
-      "name": "Порт Ethernet RJ45"
+      "name": "Port Ethernet RJ45"
     },
     "fibre": {
-      "name": "Оптический порт FC SFP"
+      "name": "Optical port FC SFP"
     },
     "sas": {
-      "name": "Разъём SAS"
+      "name": "Connector SAS"
     },
     "multipath": {
-      "name": "Многопутный доступ"
+      "name": "Multi-track access"
     },
     "path-off": {
-      "name": "Потеря пути"
+      "name": "Losing the way"
     },
     "heartbeat": {
-      "name": "Связь контроллеров heartbeat"
+      "name": "Communication of controllers heartbeat"
     },
     "cluster": {
-      "name": "Кластер"
+      "name": "Cluster"
     },
     "qdevice": {
-      "name": "Свидетель кворума"
+      "name": "Quorum witness"
     },
     "server": {
-      "name": "Вычислительный узел"
+      "name": "Computing node"
     },
     "rack": {
-      "name": "Серверная стойка"
+      "name": "Server rack"
     },
     "cpu": {
-      "name": "Процессор"
+      "name": "Processor"
     },
     "memory": {
-      "name": "Память RAM"
+      "name": "Memory RAM"
     },
     "fan": {
-      "name": "Вентилятор"
+      "name": "Fan"
     },
     "psu": {
-      "name": "Питание БП"
+      "name": "Food for PD"
     },
     "temperature": {
-      "name": "Температура"
+      "name": "Temperature"
     },
     "ups": {
-      "name": "Батарея ИБП"
+      "name": "UPS battery"
     },
     "cable": {
-      "name": "Кабель"
+      "name": "Cable"
     },
     "cloud": {
-      "name": "Облако"
+      "name": "The cloud"
     },
     "wifi": {
-      "name": "Беспроводная сеть"
+      "name": "Wireless network"
     },
     "globe": {
-      "name": "Интернет"
+      "name": "Internet"
     },
     "firewall": {
-      "name": "Межсетевой экран"
+      "name": "Firewall"
     },
     "terminal": {
-      "name": "Терминал"
+      "name": "Terminal"
     },
     "virtual": {
-      "name": "Виртуальная машина VM"
+      "name": "Virtual machine VM"
     },
     "copy": {
-      "name": "Копировать"
+      "name": "Copy"
     },
     "check": {
-      "name": "Готово галочка"
+      "name": "Check it out"
     },
     "close": {
-      "name": "Закрыть"
+      "name": "Close"
     },
     "search": {
-      "name": "Поиск найти"
+      "name": "Search"
     },
     "link": {
-      "name": "Ссылка"
+      "name": "Link"
     },
     "expand": {
-      "name": "Развернуть"
+      "name": "Deploy"
     },
     "download": {
-      "name": "Скачать экспорт"
+      "name": "Download the export"
     },
     "upload": {
-      "name": "Загрузить импорт"
+      "name": "Download imports"
     },
     "plus": {
-      "name": "Добавить создать"
+      "name": "Add to create"
     },
     "minus": {
-      "name": "Вычесть"
+      "name": "Subtract"
     },
     "trash": {
-      "name": "Удалить корзина"
+      "name": "Remove the basket"
     },
     "edit": {
-      "name": "Изменить карандаш"
+      "name": "Change the pencil"
     },
     "filter": {
-      "name": "Фильтр"
+      "name": "Filter"
     },
     "sort": {
-      "name": "Сортировка"
+      "name": "Sorting"
     },
     "refresh": {
-      "name": "Обновить синхронизировать"
+      "name": "Update synchronization"
     },
     "redo": {
-      "name": "Повторить"
+      "name": "Repeat"
     },
     "undo": {
-      "name": "Отменить"
+      "name": "Cancel"
     },
     "save": {
-      "name": "Сохранить"
+      "name": "Save"
     },
     "export": {
-      "name": "Поделиться"
+      "name": "Share"
     },
     "lock": {
-      "name": "Закрытый замок"
+      "name": "Closed lock"
     },
     "unlock": {
-      "name": "Открытый замок"
+      "name": "Open lock"
     },
     "power": {
-      "name": "Включить питание"
+      "name": "Power up"
     },
     "play": {
-      "name": "Запуск"
+      "name": "Launch"
     },
     "pause": {
-      "name": "Пауза"
+      "name": "Pause"
     },
     "stop": {
-      "name": "Остановить"
+      "name": "Stop it"
     },
     "reset": {
-      "name": "Сбросить"
+      "name": "Reset"
     },
     "eye-off": {
-      "name": "Скрыть"
+      "name": "Hide"
     },
     "contrast": {
-      "name": "Просмотр глаз"
+      "name": "Eye scanning"
     },
     "more": {
-      "name": "Ещё действия"
+      "name": "More action"
     },
     "sliders": {
-      "name": "Параметры настройки"
+      "name": "Settings parameters"
     },
     "pin": {
-      "name": "Закрепить"
+      "name": "Secure"
     },
     "zoom-in": {
-      "name": "Увеличить"
+      "name": "Increase"
     },
     "zoom-out": {
-      "name": "Уменьшить"
+      "name": "Decrease"
     },
     "panel": {
-      "name": "Панель"
+      "name": "Panel"
     },
     "menu": {
-      "name": "Меню"
+      "name": "Menu"
     },
     "overview": {
-      "name": "Обзор приложения"
+      "name": "Review of the annex"
     },
     "palette": {
-      "name": "Палитра"
+      "name": "Palitra"
     },
     "type": {
-      "name": "Текст типографика"
+      "name": "Text of typography"
     },
     "surface": {
-      "name": "Слои"
+      "name": "Layers"
     },
     "shadow": {
-      "name": "Тень"
+      "name": "Shadow"
     },
     "double": {
-      "name": "Перекрытие"
+      "name": "Coverage"
     },
     "geometry": {
-      "name": "Геометрия"
+      "name": "Geometry"
     },
     "compare": {
-      "name": "Сравнить"
+      "name": "Comparison"
     },
     "code": {
-      "name": "Код"
+      "name": "Code"
     },
     "light": {
-      "name": "Светлая тема"
+      "name": "Bright topic"
     },
     "graphite": {
-      "name": "Тёмная тема"
+      "name": "Dark subject"
     },
     "oled": {
-      "name": "Контраст OLED"
+      "name": "Contrast OLED"
     },
     "paper": {
-      "name": "Документ бумага"
+      "name": "Paperwork"
     },
     "grid": {
-      "name": "Сетка"
+      "name": "Grid"
     },
     "home": {
-      "name": "Главная"
+      "name": "Mainstream"
     },
     "components": {
-      "name": "Компоненты"
+      "name": "Components"
     },
     "shapes": {
-      "name": "Иконки фигуры"
+      "name": "Figure icons"
     },
     "folder": {
-      "name": "Папка"
+      "name": "Folder"
     },
     "file-add": {
-      "name": "Новый файл"
+      "name": "New file"
     },
     "calendar": {
-      "name": "Дата календарь"
+      "name": "Calendar date"
     },
     "clock": {
-      "name": "Время"
+      "name": "Time"
     },
     "user": {
-      "name": "Профиль пользователя"
+      "name": "User profile"
     },
     "users": {
-      "name": "Пользователи группы"
+      "name": "Users of the group"
     },
     "mail": {
-      "name": "Письмо"
+      "name": "Letter"
     },
     "bell": {
-      "name": "Оповещения"
+      "name": "Alerts"
     },
     "heart": {
-      "name": "Нравится"
+      "name": "I like it"
     },
     "star": {
-      "name": "Избранное"
+      "name": "Chosen"
     },
     "chat": {
-      "name": "Сообщение чат"
+      "name": "Chat message"
     },
     "tag": {
-      "name": "Метка тег"
+      "name": "Tag tag"
     },
     "bookmark": {
-      "name": "Закладка"
+      "name": "Bookmark"
     },
     "flag": {
-      "name": "Флаг"
+      "name": "Flag"
     },
     "key": {
-      "name": "Ключ доступа"
+      "name": "Access key"
     },
     "shield": {
-      "name": "Защита"
+      "name": "Protection"
     },
     "keypad": {
-      "name": "Клавиатура"
+      "name": "Keyboard"
     },
     "command": {
-      "name": "Команды"
+      "name": "Teams"
     },
     "table": {
-      "name": "Таблица"
+      "name": "Table"
     },
     "forms": {
-      "name": "Форма"
+      "name": "Form"
     },
     "list": {
-      "name": "Список"
+      "name": "List"
     },
     "grip": {
-      "name": "Переместить"
+      "name": "Move it"
     },
     "panels": {
-      "name": "Дашборд"
+      "name": "Dashboard"
     },
     "compass": {
-      "name": "Навигация"
+      "name": "Navigation"
     },
     "phone": {
-      "name": "Телефон"
+      "name": "Telephone"
     },
     "monitor": {
-      "name": "Монитор"
+      "name": "Monitor"
     },
     "settings": {
-      "name": "Настройки"
+      "name": "Settings"
     },
     "line-chart": {
-      "name": "Линейный график"
+      "name": "Linear graph"
     },
     "chart-area": {
-      "name": "Область"
+      "name": "Area"
     },
     "bar-chart": {
-      "name": "Столбцы"
+      "name": "Columns"
     },
     "pie": {
-      "name": "Круговая диаграмма"
+      "name": "A circular diagram"
     },
     "donut": {
-      "name": "Кольцевая диаграмма"
+      "name": "Annular diagram"
     },
     "gauge": {
-      "name": "Индикатор шкала"
+      "name": "Scale indicator"
     },
     "trend-up": {
-      "name": "Рост"
+      "name": "Growth"
     },
     "trend-down": {
-      "name": "Падение"
+      "name": "Fall"
     },
     "scatter": {
-      "name": "Точечная диаграмма"
+      "name": "Point diagram"
     },
     "target": {
-      "name": "Цель"
+      "name": "Purpose"
     },
     "crosshair": {
-      "name": "Курсор"
+      "name": "Courier"
     },
     "activity": {
-      "name": "Мониторинг активности"
+      "name": "Monitoring of activity"
     },
     "candle": {
-      "name": "Свечи"
+      "name": "Candles"
     },
     "split": {
-      "name": "Разделение потоков"
+      "name": "Separation of flows"
     },
     "timeline": {
-      "name": "Временная шкала"
+      "name": "Timeline"
     },
     "threshold": {
-      "name": "Порог"
+      "name": "Thread"
     },
     "wave": {
-      "name": "Волна"
+      "name": "Wave"
     },
     "info": {
-      "name": "Информация"
+      "name": "Information"
     },
     "success": {
-      "name": "Успешно"
+      "name": "Successfully"
     },
     "warning": {
-      "name": "Предупреждение"
+      "name": "Warning"
     },
     "error": {
-      "name": "Ошибка"
+      "name": "Mistake"
     },
     "alert": {
-      "name": "Тревога"
+      "name": "Anxiety"
     },
     "help": {
-      "name": "Справка"
+      "name": "Reference"
     },
     "pending": {
-      "name": "Ожидание"
+      "name": "Waiting"
     },
     "offline": {
-      "name": "Нет связи"
+      "name": "No, no"
     },
     "ban": {
-      "name": "Запрещено"
+      "name": "Forbidden"
     },
     "bolt": {
-      "name": "Молния"
+      "name": "Lightning"
     },
     "shield-off": {
-      "name": "Уязвимость"
+      "name": "Vulnerability"
     },
     "pulse": {
-      "name": "Здоровье"
+      "name": "Health"
     },
     "signal": {
-      "name": "Уровень сигнала"
+      "name": "Signal level"
     },
     "up": {
-      "name": "Вверх"
+      "name": "Up"
     },
     "down": {
-      "name": "Вниз"
+      "name": "Down"
     },
     "left": {
-      "name": "Влево"
+      "name": "Left"
     },
     "right": {
-      "name": "Вправо"
+      "name": "Right"
     },
     "chevron-up": {
-      "name": "Свернуть"
+      "name": "Fold"
     },
     "chevron-down": {
-      "name": "Раскрыть"
+      "name": "Open up"
     },
     "chevron-left": {
-      "name": "Назад"
+      "name": "Get back"
     },
     "chevron-right": {
-      "name": "Вперёд"
+      "name": "Go ahead"
     },
     "move": {
-      "name": "Передвинуть"
+      "name": "Move over"
     },
     "maximize": {
-      "name": "Увеличить окно"
+      "name": "Increase the window"
     },
     "minimize": {
-      "name": "Уменьшить окно"
+      "name": "Reduce the window"
     },
     "swap": {
-      "name": "Поменять местами"
+      "name": "Swap seats"
     },
     "enter": {
-      "name": "Ввод"
+      "name": "Entering"
     },
     "warehouse": {
-      "name": "Склад и логистика"
+      "name": "Warehouse and logistics"
     },
     "parcel": {
-      "name": "Посылка упаковка"
+      "name": "Packaging parcel"
     },
     "truck": {
-      "name": "Доставка грузовик"
+      "name": "Delivery truck"
     },
     "shop": {
-      "name": "Магазин"
+      "name": "Shop"
     },
     "cart": {
-      "name": "Корзина покупок"
+      "name": "Shopping basket"
     },
     "barcode": {
-      "name": "Штрихкод"
+      "name": "Barcode"
     },
     "receipt": {
-      "name": "Чек покупки"
+      "name": "Purchase check"
     },
     "wallet": {
-      "name": "Кошелёк"
+      "name": "Purse"
     },
     "card": {
-      "name": "Банковская карта"
+      "name": "Bank card"
     },
     "factory": {
-      "name": "Производственный цех"
+      "name": "Manufacturing shop"
     },
     "maintenance": {
-      "name": "Обслуживание ремонт"
+      "name": "Maintenance of repair"
     },
     "robot": {
-      "name": "Манипулятор робот"
+      "name": "Manipulator robot"
     },
     "forklift": {
-      "name": "Погрузчик"
+      "name": "Loader"
     },
     "rail": {
-      "name": "Железная дорога"
+      "name": "The railway"
     },
     "box-stack": {
-      "name": "Паллеты упаковки"
+      "name": "Packaging pallets"
     },
     "scale": {
-      "name": "Весы"
+      "name": "Libra"
     },
     "board": {
-      "name": "Доска задач"
+      "name": "Taskboard"
     },
     "ticket": {
-      "name": "Заявка билет"
+      "name": "Ticket application"
     },
     "gantt": {
-      "name": "График работ диаграмма Ганта"
+      "name": "Schedule of works Gantt chart"
     },
     "event": {
-      "name": "Встреча событие"
+      "name": "Meeting event"
     },
     "book": {
-      "name": "Справочник книга"
+      "name": "Handbook"
     },
     "article": {
-      "name": "Статья публикация"
+      "name": "Article publication"
     },
     "sign": {
-      "name": "Подпись"
+      "name": "Signed"
     },
     "approval": {
-      "name": "Согласование"
+      "name": "Harmonization"
     },
     "diff": {
-      "name": "Различия версий"
+      "name": "Differences in versions"
     },
     "branch": {
-      "name": "Ветка изменений"
+      "name": "Change branch"
     },
     "flow": {
-      "name": "Этапы процесса"
+      "name": "Process stages"
     },
     "layers": {
-      "name": "Состав слои"
+      "name": "Composition of layers"
     },
     "image": {
-      "name": "Изображение галерея"
+      "name": "Gallery image"
     },
     "attachment": {
-      "name": "Вложение"
+      "name": "Investment"
     },
     "comment": {
-      "name": "Обсуждение"
+      "name": "Discussion"
     },
     "cursor": {
-      "name": "Указатель выбор"
+      "name": "Indicator choice"
     },
     "pin-map": {
-      "name": "Метка адрес"
+      "name": "Tag address"
     },
     "map": {
-      "name": "Карта местность"
+      "name": "Map of terrain"
     },
     "route": {
-      "name": "Маршрут"
+      "name": "Route"
     },
     "building": {
-      "name": "Офис здание"
+      "name": "Office building"
     },
     "clinic": {
-      "name": "Клиника медицинский центр"
+      "name": "Clinical Medical Center"
     },
     "education": {
-      "name": "Курс образование"
+      "name": "Course of education"
     },
     "badge-id": {
-      "name": "Пропуск сотрудник"
+      "name": "Staff member’s pass"
     },
     "org": {
-      "name": "Организация отделы"
+      "name": "Organization of divisions"
     },
     "headset": {
-      "name": "Поддержка оператор"
+      "name": "Support for operator"
     },
     "timer": {
-      "name": "Секундомер SLA"
+      "name": "Stopwatcher SLA"
     },
     "energy": {
-      "name": "Энергопотребление"
+      "name": "Energy consumption"
     },
     "water": {
-      "name": "Поток жидкости"
+      "name": "Flow of fluid"
     },
     "wind": {
-      "name": "Вентиляция воздух"
+      "name": "Ventilation"
     },
     "parking": {
-      "name": "Парковочное место"
+      "name": "Parking space"
     },
     "broadcast": {
-      "name": "Телеметрия маяк"
+      "name": "Lighthouse telemetry"
     },
     "solar": {
-      "name": "Солнечная панель"
+      "name": "Solar panel"
     },
     "lamp": {
-      "name": "Свет лампа"
+      "name": "Light lamp"
     },
     "socket": {
-      "name": "Розетка"
+      "name": "Rosetta"
     },
     "thermostat": {
-      "name": "Термостат"
+      "name": "Thermostat"
     },
     "curtains": {
-      "name": "Шторы привод"
+      "name": "Curtains drive"
     },
     "room": {
-      "name": "План комнаты"
+      "name": "Plan of the room"
     },
     "motion": {
-      "name": "Датчик движения"
+      "name": "Motion sensor"
     },
     "blind": {
-      "name": "Жалюзи"
+      "name": "Blinds"
     },
     "heater": {
-      "name": "Радиатор отопления"
+      "name": "Heating radiator"
     },
     "humidity": {
-      "name": "Влажность"
+      "name": "Humidity"
     },
     "door": {
-      "name": "Дверь"
+      "name": "Door"
     },
     "scene": {
-      "name": "Сценарий дома"
+      "name": "The script of the house"
     },
     "sofa": {
-      "name": "Гостиная"
+      "name": "Living room"
     },
     "bed": {
-      "name": "Спальня"
+      "name": "Bedroom"
     },
     "kitchen": {
-      "name": "Кухня"
+      "name": "Kitchen"
     },
     "valve": {
-      "name": "Клапан"
+      "name": "Valve"
     },
     "meter": {
-      "name": "Счётчик"
+      "name": "Counter"
     },
     "window": {
-      "name": "Окно приложения"
+      "name": "Application window"
     },
     "dock": {
-      "name": "Панель задач"
+      "name": "Taskbar"
     },
     "launcher": {
-      "name": "Запуск приложений"
+      "name": "Launching applications"
     },
     "keyboard": {
-      "name": "Клавиатура"
+      "name": "Keyboard"
     },
     "workspaces": {
-      "name": "Рабочие столы"
+      "name": "Work tables"
     },
     "battery": {
-      "name": "Заряд батареи"
+      "name": "Battery charge"
     },
     "speaker": {
-      "name": "Звук громкость"
+      "name": "Loudness"
     },
     "snap-layout": {
-      "name": "Привязка окон"
+      "name": "Window binding"
     },
     "funnel": {
-      "name": "Воронка продаж"
+      "name": "Sales funnel"
     },
     "handshake": {
-      "name": "Сделка"
+      "name": "Deal"
     },
     "target-user": {
-      "name": "Лид"
+      "name": "Lead"
     },
     "call": {
-      "name": "Телефонный звонок"
+      "name": "Phone call"
     },
     "browser": {
-      "name": "Браузер"
+      "name": "Browser"
     },
     "landing": {
-      "name": "Первый экран"
+      "name": "First screen"
     },
     "coupon": {
-      "name": "Скидка купон"
+      "name": "Coupon discount"
     },
     "bag": {
-      "name": "Пакет покупок"
+      "name": "Purchase package"
     },
     "anchor": {
-      "name": "Морской причал"
+      "name": "Marina"
     },
     "slot-book": {
-      "name": "Окно записи"
+      "name": "Recording window"
     },
     "bed-night": {
-      "name": "Ночной тариф"
+      "name": "Night fare"
     },
     "courier": {
-      "name": "Доставка до двери"
+      "name": "Door delivery"
     },
     "transit": {
-      "name": "Смена маршрута"
+      "name": "Rerouting"
     },
     "filter-rule": {
-      "name": "Поле и условие"
+      "name": "Field and condition"
     },
     "rail-stop": {
-      "name": "Остановка"
+      "name": "Stoppage"
     },
     "van": {
-      "name": "Автофургон"
+      "name": "The van"
     },
     "sort-stack": {
-      "name": "Приоритет сортировки"
+      "name": "Priority of sorting"
     },
     "inspect": {
-      "name": "Панель свойств"
+      "name": "Properties panel"
     },
     "pin-row": {
-      "name": "Фиксация строки"
+      "name": "Fixing a line"
     },
     "swap-cols": {
-      "name": "Смена порядка"
+      "name": "Change of order"
     },
     "frozen": {
-      "name": "Срез показаний"
+      "name": "Snap of testimony"
     },
     "spark-node": {
-      "name": "Наблюдаемый узел"
+      "name": "Observable node"
     },
     "loss": {
-      "name": "Потеря сигнала"
+      "name": "Loss of signal"
     },
     "quota": {
-      "name": "Резерв лимита"
+      "name": "Limit reserve"
     },
     "gate": {
-      "name": "Контроль перехода"
+      "name": "Transitional control"
     },
     "split-path": {
-      "name": "Развилка"
+      "name": "Fork"
     },
     "threshold-high": {
-      "name": "Выход за границу"
+      "name": "Going Abroad"
     },
     "text-check": {
-      "name": "Проверка текста"
+      "name": "Verification of the text"
     },
     "hue": {
-      "name": "Тон цвета"
+      "name": "Tone of color"
     },
     "panel-span": {
-      "name": "Ширина панели"
+      "name": "Panel width"
     },
     "zoom-band": {
-      "name": "Масштаб отрезка"
+      "name": "Scale of the segment"
     },
     "ticket-cut": {
-      "name": "Контроль билета"
+      "name": "Ticket control"
     },
     "sun-panel": {
-      "name": "Солнечная панель"
+      "name": "Solar panel"
     },
     "drain": {
-      "name": "Слив"
+      "name": "Plum"
     },
     "plant": {
-      "name": "Теплица"
+      "name": "Greenhouse"
     },
     "headcount": {
-      "name": "Набор команды"
+      "name": "Recruitment of a team"
     },
     "assembly": {
-      "name": "Сборка узла"
+      "name": "Assembling the knot"
     },
     "flat": {
-      "name": "План квартиры"
+      "name": "Plan of the apartment"
     },
     "academy": {
-      "name": "Академия"
+      "name": "Academy"
     },
     "check-lane": {
-      "name": "Контроль приёмки"
+      "name": "Acceptance control"
     },
     "server-add": {
-      "name": "Вычислительный узел · создать"
+      "name": "Computing node · create"
     },
     "server-remove": {
-      "name": "Вычислительный узел · исключить"
+      "name": "Computing node · exclude"
     },
     "server-pass": {
-      "name": "Вычислительный узел · проверено"
+      "name": "Computing node · tested"
     },
     "server-block": {
-      "name": "Вычислительный узел · недоступно"
+      "name": "Computing node · unreachable"
     },
     "server-go": {
-      "name": "Вычислительный узел · открыть"
+      "name": "Computing node · open up"
     },
     "server-wait": {
-      "name": "Вычислительный узел · пауза"
+      "name": "Computing node · pause"
     },
     "server-warn": {
-      "name": "Вычислительный узел · внимание"
+      "name": "Computing node · attention"
     },
     "server-change": {
-      "name": "Вычислительный узел · редактировать"
+      "name": "Computing node · edit"
     },
     "cluster-add": {
-      "name": "Кластер · создать"
+      "name": "Cluster · create"
     },
     "cluster-remove": {
-      "name": "Кластер · исключить"
+      "name": "Cluster · exclude"
     },
     "cluster-pass": {
-      "name": "Кластер · проверено"
+      "name": "Cluster · tested"
     },
     "cluster-block": {
-      "name": "Кластер · недоступно"
+      "name": "Cluster · unreachable"
     },
     "cluster-go": {
-      "name": "Кластер · открыть"
+      "name": "Cluster · open up"
     },
     "cluster-wait": {
-      "name": "Кластер · пауза"
+      "name": "Cluster · pause"
     },
     "cluster-warn": {
-      "name": "Кластер · внимание"
+      "name": "Cluster · attention"
     },
     "cluster-change": {
-      "name": "Кластер · редактировать"
+      "name": "Cluster · edit"
     },
     "port-add": {
-      "name": "Порт Ethernet RJ45 · создать"
+      "name": "Port Ethernet RJ45 · create"
     },
     "port-remove": {
-      "name": "Порт Ethernet RJ45 · исключить"
+      "name": "Port Ethernet RJ45 · exclude"
     },
     "port-pass": {
-      "name": "Порт Ethernet RJ45 · проверено"
+      "name": "Port Ethernet RJ45 · tested"
     },
     "port-block": {
-      "name": "Порт Ethernet RJ45 · недоступно"
+      "name": "Port Ethernet RJ45 · unreachable"
     },
     "port-go": {
-      "name": "Порт Ethernet RJ45 · открыть"
+      "name": "Port Ethernet RJ45 · open up"
     },
     "port-wait": {
-      "name": "Порт Ethernet RJ45 · пауза"
+      "name": "Port Ethernet RJ45 · pause"
     },
     "port-warn": {
-      "name": "Порт Ethernet RJ45 · внимание"
+      "name": "Port Ethernet RJ45 · attention"
     },
     "port-change": {
-      "name": "Порт Ethernet RJ45 · редактировать"
+      "name": "Port Ethernet RJ45 · edit"
     },
     "pool-add": {
-      "name": "Пул хранения · создать"
+      "name": "Storage pool · create"
     },
     "pool-remove": {
-      "name": "Пул хранения · исключить"
+      "name": "Storage pool · exclude"
     },
     "pool-pass": {
-      "name": "Пул хранения · проверено"
+      "name": "Storage pool · tested"
     },
     "pool-block": {
-      "name": "Пул хранения · недоступно"
+      "name": "Storage pool · unreachable"
     },
     "pool-go": {
-      "name": "Пул хранения · открыть"
+      "name": "Storage pool · open up"
     },
     "pool-wait": {
-      "name": "Пул хранения · пауза"
+      "name": "Storage pool · pause"
     },
     "pool-warn": {
-      "name": "Пул хранения · внимание"
+      "name": "Storage pool · attention"
     },
     "pool-change": {
-      "name": "Пул хранения · редактировать"
+      "name": "Storage pool · edit"
     },
     "volume-add": {
-      "name": "Том данных · создать"
+      "name": "Tom’s data · create"
     },
     "volume-remove": {
-      "name": "Том данных · исключить"
+      "name": "Tom’s data · exclude"
     },
     "volume-pass": {
-      "name": "Том данных · проверено"
+      "name": "Tom’s data · tested"
     },
     "volume-block": {
-      "name": "Том данных · недоступно"
+      "name": "Tom’s data · unreachable"
     },
     "volume-go": {
-      "name": "Том данных · открыть"
+      "name": "Tom’s data · open up"
     },
     "volume-wait": {
-      "name": "Том данных · пауза"
+      "name": "Tom’s data · pause"
     },
     "volume-warn": {
-      "name": "Том данных · внимание"
+      "name": "Tom’s data · attention"
     },
     "volume-change": {
-      "name": "Том данных · редактировать"
+      "name": "Tom’s data · edit"
     },
     "snapshot-add": {
-      "name": "Снимок тома · создать"
+      "name": "Tom’s picture · create"
     },
     "snapshot-remove": {
-      "name": "Снимок тома · исключить"
+      "name": "Tom’s picture · exclude"
     },
     "snapshot-pass": {
-      "name": "Снимок тома · проверено"
+      "name": "Tom’s picture · tested"
     },
     "snapshot-block": {
-      "name": "Снимок тома · недоступно"
+      "name": "Tom’s picture · unreachable"
     },
     "snapshot-go": {
-      "name": "Снимок тома · открыть"
+      "name": "Tom’s picture · open up"
     },
     "snapshot-wait": {
-      "name": "Снимок тома · пауза"
+      "name": "Tom’s picture · pause"
     },
     "snapshot-warn": {
-      "name": "Снимок тома · внимание"
+      "name": "Tom’s picture · attention"
     },
     "snapshot-change": {
-      "name": "Снимок тома · редактировать"
+      "name": "Tom’s picture · edit"
     },
     "controller-add": {
-      "name": "Контроллер СХД · создать"
+      "name": "Controller of the CDS · create"
     },
     "controller-remove": {
-      "name": "Контроллер СХД · исключить"
+      "name": "Controller of the CDS · exclude"
     },
     "controller-pass": {
-      "name": "Контроллер СХД · проверено"
+      "name": "Controller of the CDS · tested"
     },
     "controller-block": {
-      "name": "Контроллер СХД · недоступно"
+      "name": "Controller of the CDS · unreachable"
     },
     "controller-go": {
-      "name": "Контроллер СХД · открыть"
+      "name": "Controller of the CDS · open up"
     },
     "controller-wait": {
-      "name": "Контроллер СХД · пауза"
+      "name": "Controller of the CDS · pause"
     },
     "controller-warn": {
-      "name": "Контроллер СХД · внимание"
+      "name": "Controller of the CDS · attention"
     },
     "controller-change": {
-      "name": "Контроллер СХД · редактировать"
+      "name": "Controller of the CDS · edit"
     },
     "backup-add": {
-      "name": "Резервная копия · создать"
+      "name": "Backup copy · create"
     },
     "backup-remove": {
-      "name": "Резервная копия · исключить"
+      "name": "Backup copy · exclude"
     },
     "backup-pass": {
-      "name": "Резервная копия · проверено"
+      "name": "Backup copy · tested"
     },
     "backup-block": {
-      "name": "Резервная копия · недоступно"
+      "name": "Backup copy · unreachable"
     },
     "backup-go": {
-      "name": "Резервная копия · открыть"
+      "name": "Backup copy · open up"
     },
     "backup-wait": {
-      "name": "Резервная копия · пауза"
+      "name": "Backup copy · pause"
     },
     "backup-warn": {
-      "name": "Резервная копия · внимание"
+      "name": "Backup copy · attention"
     },
     "backup-change": {
-      "name": "Резервная копия · редактировать"
+      "name": "Backup copy · edit"
     },
     "rack-add": {
-      "name": "Серверная стойка · создать"
+      "name": "Server rack · create"
     },
     "rack-remove": {
-      "name": "Серверная стойка · исключить"
+      "name": "Server rack · exclude"
     },
     "rack-pass": {
-      "name": "Серверная стойка · проверено"
+      "name": "Server rack · tested"
     },
     "rack-block": {
-      "name": "Серверная стойка · недоступно"
+      "name": "Server rack · unreachable"
     },
     "rack-go": {
-      "name": "Серверная стойка · открыть"
+      "name": "Server rack · open up"
     },
     "rack-wait": {
-      "name": "Серверная стойка · пауза"
+      "name": "Server rack · pause"
     },
     "rack-warn": {
-      "name": "Серверная стойка · внимание"
+      "name": "Server rack · attention"
     },
     "rack-change": {
-      "name": "Серверная стойка · редактировать"
+      "name": "Server rack · edit"
     },
     "network-add": {
-      "name": "Сеть · создать"
+      "name": "Network · create"
     },
     "network-remove": {
-      "name": "Сеть · исключить"
+      "name": "Network · exclude"
     },
     "network-pass": {
-      "name": "Сеть · проверено"
+      "name": "Network · tested"
     },
     "network-block": {
-      "name": "Сеть · недоступно"
+      "name": "Network · unreachable"
     },
     "network-go": {
-      "name": "Сеть · открыть"
+      "name": "Network · open up"
     },
     "network-wait": {
-      "name": "Сеть · пауза"
+      "name": "Network · pause"
     },
     "network-warn": {
-      "name": "Сеть · внимание"
+      "name": "Network · attention"
     },
     "network-change": {
-      "name": "Сеть · редактировать"
+      "name": "Network · edit"
     },
     "storage-add": {
-      "name": "База данных · создать"
+      "name": "Database · create"
     },
     "storage-remove": {
-      "name": "База данных · исключить"
+      "name": "Database · exclude"
     },
     "storage-pass": {
-      "name": "База данных · проверено"
+      "name": "Database · tested"
     },
     "storage-block": {
-      "name": "База данных · недоступно"
+      "name": "Database · unreachable"
     },
     "storage-go": {
-      "name": "База данных · открыть"
+      "name": "Database · open up"
     },
     "storage-wait": {
-      "name": "База данных · пауза"
+      "name": "Database · pause"
     },
     "storage-warn": {
-      "name": "База данных · внимание"
+      "name": "Database · attention"
     },
     "storage-change": {
-      "name": "База данных · редактировать"
+      "name": "Database · edit"
     },
     "cable-add": {
-      "name": "Кабель · создать"
+      "name": "Cable · create"
     },
     "cable-remove": {
-      "name": "Кабель · исключить"
+      "name": "Cable · exclude"
     },
     "cable-pass": {
-      "name": "Кабель · проверено"
+      "name": "Cable · tested"
     },
     "cable-block": {
-      "name": "Кабель · недоступно"
+      "name": "Cable · unreachable"
     },
     "cable-go": {
-      "name": "Кабель · открыть"
+      "name": "Cable · open up"
     },
     "cable-wait": {
-      "name": "Кабель · пауза"
+      "name": "Cable · pause"
     },
     "cable-warn": {
-      "name": "Кабель · внимание"
+      "name": "Cable · attention"
     },
     "cable-change": {
-      "name": "Кабель · редактировать"
+      "name": "Cable · edit"
     },
     "ups-add": {
-      "name": "Батарея ИБП · создать"
+      "name": "UPS battery · create"
     },
     "ups-remove": {
-      "name": "Батарея ИБП · исключить"
+      "name": "UPS battery · exclude"
     },
     "ups-pass": {
-      "name": "Батарея ИБП · проверено"
+      "name": "UPS battery · tested"
     },
     "ups-block": {
-      "name": "Батарея ИБП · недоступно"
+      "name": "UPS battery · unreachable"
     },
     "ups-go": {
-      "name": "Батарея ИБП · открыть"
+      "name": "UPS battery · open up"
     },
     "ups-wait": {
-      "name": "Батарея ИБП · пауза"
+      "name": "UPS battery · pause"
     },
     "ups-warn": {
-      "name": "Батарея ИБП · внимание"
+      "name": "UPS battery · attention"
     },
     "ups-change": {
-      "name": "Батарея ИБП · редактировать"
+      "name": "UPS battery · edit"
     },
     "firewall-add": {
-      "name": "Межсетевой экран · создать"
+      "name": "Firewall · create"
     },
     "firewall-remove": {
-      "name": "Межсетевой экран · исключить"
+      "name": "Firewall · exclude"
     },
     "firewall-pass": {
-      "name": "Межсетевой экран · проверено"
+      "name": "Firewall · tested"
     },
     "firewall-block": {
-      "name": "Межсетевой экран · недоступно"
+      "name": "Firewall · unreachable"
     },
     "firewall-go": {
-      "name": "Межсетевой экран · открыть"
+      "name": "Firewall · open up"
     },
     "firewall-wait": {
-      "name": "Межсетевой экран · пауза"
+      "name": "Firewall · pause"
     },
     "firewall-warn": {
-      "name": "Межсетевой экран · внимание"
+      "name": "Firewall · attention"
     },
     "firewall-change": {
-      "name": "Межсетевой экран · редактировать"
+      "name": "Firewall · edit"
     },
     "virtual-add": {
-      "name": "Виртуальная машина VM · создать"
+      "name": "Virtual machine VM · create"
     },
     "virtual-remove": {
-      "name": "Виртуальная машина VM · исключить"
+      "name": "Virtual machine VM · exclude"
     },
     "virtual-pass": {
-      "name": "Виртуальная машина VM · проверено"
+      "name": "Virtual machine VM · tested"
     },
     "virtual-block": {
-      "name": "Виртуальная машина VM · недоступно"
+      "name": "Virtual machine VM · unreachable"
     },
     "virtual-go": {
-      "name": "Виртуальная машина VM · открыть"
+      "name": "Virtual machine VM · open up"
     },
     "virtual-wait": {
-      "name": "Виртуальная машина VM · пауза"
+      "name": "Virtual machine VM · pause"
     },
     "virtual-warn": {
-      "name": "Виртуальная машина VM · внимание"
+      "name": "Virtual machine VM · attention"
     },
     "virtual-change": {
-      "name": "Виртуальная машина VM · редактировать"
+      "name": "Virtual machine VM · edit"
     },
     "drive-add": {
-      "name": "Сервер стоечный · создать"
+      "name": "The rack server · create"
     },
     "drive-remove": {
-      "name": "Сервер стоечный · исключить"
+      "name": "The rack server · exclude"
     },
     "drive-pass": {
-      "name": "Сервер стоечный · проверено"
+      "name": "The rack server · tested"
     },
     "drive-block": {
-      "name": "Сервер стоечный · недоступно"
+      "name": "The rack server · unreachable"
     },
     "drive-go": {
-      "name": "Сервер стоечный · открыть"
+      "name": "The rack server · open up"
     },
     "drive-wait": {
-      "name": "Сервер стоечный · пауза"
+      "name": "The rack server · pause"
     },
     "drive-warn": {
-      "name": "Сервер стоечный · внимание"
+      "name": "The rack server · attention"
     },
     "drive-change": {
-      "name": "Сервер стоечный · редактировать"
+      "name": "The rack server · edit"
     },
     "box-stack-add": {
-      "name": "Паллеты упаковки · создать"
+      "name": "Packaging pallets · create"
     },
     "box-stack-remove": {
-      "name": "Паллеты упаковки · исключить"
+      "name": "Packaging pallets · exclude"
     },
     "box-stack-pass": {
-      "name": "Паллеты упаковки · проверено"
+      "name": "Packaging pallets · tested"
     },
     "box-stack-block": {
-      "name": "Паллеты упаковки · недоступно"
+      "name": "Packaging pallets · unreachable"
     },
     "box-stack-go": {
-      "name": "Паллеты упаковки · открыть"
+      "name": "Packaging pallets · open up"
     },
     "box-stack-wait": {
-      "name": "Паллеты упаковки · пауза"
+      "name": "Packaging pallets · pause"
     },
     "box-stack-warn": {
-      "name": "Паллеты упаковки · внимание"
+      "name": "Packaging pallets · attention"
     },
     "box-stack-change": {
-      "name": "Паллеты упаковки · редактировать"
+      "name": "Packaging pallets · edit"
     },
     "parcel-add": {
-      "name": "Посылка упаковка · создать"
+      "name": "Packaging parcel · create"
     },
     "parcel-remove": {
-      "name": "Посылка упаковка · исключить"
+      "name": "Packaging parcel · exclude"
     },
     "parcel-pass": {
-      "name": "Посылка упаковка · проверено"
+      "name": "Packaging parcel · tested"
     },
     "parcel-block": {
-      "name": "Посылка упаковка · недоступно"
+      "name": "Packaging parcel · unreachable"
     },
     "parcel-go": {
-      "name": "Посылка упаковка · открыть"
+      "name": "Packaging parcel · open up"
     },
     "parcel-wait": {
-      "name": "Посылка упаковка · пауза"
+      "name": "Packaging parcel · pause"
     },
     "parcel-warn": {
-      "name": "Посылка упаковка · внимание"
+      "name": "Packaging parcel · attention"
     },
     "parcel-change": {
-      "name": "Посылка упаковка · редактировать"
+      "name": "Packaging parcel · edit"
     },
     "ticket-add": {
-      "name": "Заявка билет · создать"
+      "name": "Ticket application · create"
     },
     "ticket-remove": {
-      "name": "Заявка билет · исключить"
+      "name": "Ticket application · exclude"
     },
     "ticket-pass": {
-      "name": "Заявка билет · проверено"
+      "name": "Ticket application · tested"
     },
     "ticket-block": {
-      "name": "Заявка билет · недоступно"
+      "name": "Ticket application · unreachable"
     },
     "ticket-go": {
-      "name": "Заявка билет · открыть"
+      "name": "Ticket application · open up"
     },
     "ticket-wait": {
-      "name": "Заявка билет · пауза"
+      "name": "Ticket application · pause"
     },
     "ticket-warn": {
-      "name": "Заявка билет · внимание"
+      "name": "Ticket application · attention"
     },
     "ticket-change": {
-      "name": "Заявка билет · редактировать"
+      "name": "Ticket application · edit"
     },
     "cart-add": {
-      "name": "Корзина покупок · создать"
+      "name": "Shopping basket · create"
     },
     "cart-remove": {
-      "name": "Корзина покупок · исключить"
+      "name": "Shopping basket · exclude"
     },
     "cart-pass": {
-      "name": "Корзина покупок · проверено"
+      "name": "Shopping basket · tested"
     },
     "cart-block": {
-      "name": "Корзина покупок · недоступно"
+      "name": "Shopping basket · unreachable"
     },
     "cart-go": {
-      "name": "Корзина покупок · открыть"
+      "name": "Shopping basket · open up"
     },
     "cart-wait": {
-      "name": "Корзина покупок · пауза"
+      "name": "Shopping basket · pause"
     },
     "cart-warn": {
-      "name": "Корзина покупок · внимание"
+      "name": "Shopping basket · attention"
     },
     "cart-change": {
-      "name": "Корзина покупок · редактировать"
+      "name": "Shopping basket · edit"
     },
     "bag-add": {
-      "name": "Пакет покупок · создать"
+      "name": "Purchase package · create"
     },
     "bag-remove": {
-      "name": "Пакет покупок · исключить"
+      "name": "Purchase package · exclude"
     },
     "bag-pass": {
-      "name": "Пакет покупок · проверено"
+      "name": "Purchase package · tested"
     },
     "bag-block": {
-      "name": "Пакет покупок · недоступно"
+      "name": "Purchase package · unreachable"
     },
     "bag-go": {
-      "name": "Пакет покупок · открыть"
+      "name": "Purchase package · open up"
     },
     "bag-wait": {
-      "name": "Пакет покупок · пауза"
+      "name": "Purchase package · pause"
     },
     "bag-warn": {
-      "name": "Пакет покупок · внимание"
+      "name": "Purchase package · attention"
     },
     "bag-change": {
-      "name": "Пакет покупок · редактировать"
+      "name": "Purchase package · edit"
     },
     "user-add": {
-      "name": "Профиль пользователя · создать"
+      "name": "User profile · create"
     },
     "user-remove": {
-      "name": "Профиль пользователя · исключить"
+      "name": "User profile · exclude"
     },
     "user-pass": {
-      "name": "Профиль пользователя · проверено"
+      "name": "User profile · tested"
     },
     "user-block": {
-      "name": "Профиль пользователя · недоступно"
+      "name": "User profile · unreachable"
     },
     "user-go": {
-      "name": "Профиль пользователя · открыть"
+      "name": "User profile · open up"
     },
     "user-wait": {
-      "name": "Профиль пользователя · пауза"
+      "name": "User profile · pause"
     },
     "user-warn": {
-      "name": "Профиль пользователя · внимание"
+      "name": "User profile · attention"
     },
     "user-change": {
-      "name": "Профиль пользователя · редактировать"
+      "name": "User profile · edit"
     },
     "users-add": {
-      "name": "Пользователи группы · создать"
+      "name": "Users of the group · create"
     },
     "users-remove": {
-      "name": "Пользователи группы · исключить"
+      "name": "Users of the group · exclude"
     },
     "users-pass": {
-      "name": "Пользователи группы · проверено"
+      "name": "Users of the group · tested"
     },
     "users-block": {
-      "name": "Пользователи группы · недоступно"
+      "name": "Users of the group · unreachable"
     },
     "users-go": {
-      "name": "Пользователи группы · открыть"
+      "name": "Users of the group · open up"
     },
     "users-wait": {
-      "name": "Пользователи группы · пауза"
+      "name": "Users of the group · pause"
     },
     "users-warn": {
-      "name": "Пользователи группы · внимание"
+      "name": "Users of the group · attention"
     },
     "users-change": {
-      "name": "Пользователи группы · редактировать"
+      "name": "Users of the group · edit"
     },
     "approval-add": {
-      "name": "Согласование · создать"
+      "name": "Harmonization · create"
     },
     "approval-remove": {
-      "name": "Согласование · исключить"
+      "name": "Harmonization · exclude"
     },
     "approval-pass": {
-      "name": "Согласование · проверено"
+      "name": "Harmonization · tested"
     },
     "approval-block": {
-      "name": "Согласование · недоступно"
+      "name": "Harmonization · unreachable"
     },
     "approval-go": {
-      "name": "Согласование · открыть"
+      "name": "Harmonization · open up"
     },
     "approval-wait": {
-      "name": "Согласование · пауза"
+      "name": "Harmonization · pause"
     },
     "approval-warn": {
-      "name": "Согласование · внимание"
+      "name": "Harmonization · attention"
     },
     "approval-change": {
-      "name": "Согласование · редактировать"
+      "name": "Harmonization · edit"
     },
     "article-add": {
-      "name": "Статья публикация · создать"
+      "name": "Article publication · create"
     },
     "article-remove": {
-      "name": "Статья публикация · исключить"
+      "name": "Article publication · exclude"
     },
     "article-pass": {
-      "name": "Статья публикация · проверено"
+      "name": "Article publication · tested"
     },
     "article-block": {
-      "name": "Статья публикация · недоступно"
+      "name": "Article publication · unreachable"
     },
     "article-go": {
-      "name": "Статья публикация · открыть"
+      "name": "Article publication · open up"
     },
     "article-wait": {
-      "name": "Статья публикация · пауза"
+      "name": "Article publication · pause"
     },
     "article-warn": {
-      "name": "Статья публикация · внимание"
+      "name": "Article publication · attention"
     },
     "article-change": {
-      "name": "Статья публикация · редактировать"
+      "name": "Article publication · edit"
     },
     "file-add-add": {
-      "name": "Новый файл · создать"
+      "name": "New file · create"
     },
     "file-add-remove": {
-      "name": "Новый файл · исключить"
+      "name": "New file · exclude"
     },
     "file-add-pass": {
-      "name": "Новый файл · проверено"
+      "name": "New file · tested"
     },
     "file-add-block": {
-      "name": "Новый файл · недоступно"
+      "name": "New file · unreachable"
     },
     "file-add-go": {
-      "name": "Новый файл · открыть"
+      "name": "New file · open up"
     },
     "file-add-wait": {
-      "name": "Новый файл · пауза"
+      "name": "New file · pause"
     },
     "file-add-warn": {
-      "name": "Новый файл · внимание"
+      "name": "New file · attention"
     },
     "file-add-change": {
-      "name": "Новый файл · редактировать"
+      "name": "New file · edit"
     },
     "folder-add": {
-      "name": "Папка · создать"
+      "name": "Folder · create"
     },
     "folder-remove": {
-      "name": "Папка · исключить"
+      "name": "Folder · exclude"
     },
     "folder-pass": {
-      "name": "Папка · проверено"
+      "name": "Folder · tested"
     },
     "folder-block": {
-      "name": "Папка · недоступно"
+      "name": "Folder · unreachable"
     },
     "folder-go": {
-      "name": "Папка · открыть"
+      "name": "Folder · open up"
     },
     "folder-wait": {
-      "name": "Папка · пауза"
+      "name": "Folder · pause"
     },
     "folder-warn": {
-      "name": "Папка · внимание"
+      "name": "Folder · attention"
     },
     "folder-change": {
-      "name": "Папка · редактировать"
+      "name": "Folder · edit"
     },
     "calendar-add": {
-      "name": "Дата календарь · создать"
+      "name": "Calendar date · create"
     },
     "calendar-remove": {
-      "name": "Дата календарь · исключить"
+      "name": "Calendar date · exclude"
     },
     "calendar-pass": {
-      "name": "Дата календарь · проверено"
+      "name": "Calendar date · tested"
     },
     "calendar-block": {
-      "name": "Дата календарь · недоступно"
+      "name": "Calendar date · unreachable"
     },
     "calendar-go": {
-      "name": "Дата календарь · открыть"
+      "name": "Calendar date · open up"
     },
     "calendar-wait": {
-      "name": "Дата календарь · пауза"
+      "name": "Calendar date · pause"
     },
     "calendar-warn": {
-      "name": "Дата календарь · внимание"
+      "name": "Calendar date · attention"
     },
     "calendar-change": {
-      "name": "Дата календарь · редактировать"
+      "name": "Calendar date · edit"
     },
     "building-add": {
-      "name": "Офис здание · создать"
+      "name": "Office building · create"
     },
     "building-remove": {
-      "name": "Офис здание · исключить"
+      "name": "Office building · exclude"
     },
     "building-pass": {
-      "name": "Офис здание · проверено"
+      "name": "Office building · tested"
     },
     "building-block": {
-      "name": "Офис здание · недоступно"
+      "name": "Office building · unreachable"
     },
     "building-go": {
-      "name": "Офис здание · открыть"
+      "name": "Office building · open up"
     },
     "building-wait": {
-      "name": "Офис здание · пауза"
+      "name": "Office building · pause"
     },
     "building-warn": {
-      "name": "Офис здание · внимание"
+      "name": "Office building · attention"
     },
     "building-change": {
-      "name": "Офис здание · редактировать"
+      "name": "Office building · edit"
     },
     "image-add": {
-      "name": "Изображение галерея · создать"
+      "name": "Gallery image · create"
     },
     "image-remove": {
-      "name": "Изображение галерея · исключить"
+      "name": "Gallery image · exclude"
     },
     "image-pass": {
-      "name": "Изображение галерея · проверено"
+      "name": "Gallery image · tested"
     },
     "image-block": {
-      "name": "Изображение галерея · недоступно"
+      "name": "Gallery image · unreachable"
     },
     "image-go": {
-      "name": "Изображение галерея · открыть"
+      "name": "Gallery image · open up"
     },
     "image-wait": {
-      "name": "Изображение галерея · пауза"
+      "name": "Gallery image · pause"
     },
     "image-warn": {
-      "name": "Изображение галерея · внимание"
+      "name": "Gallery image · attention"
     },
     "image-change": {
-      "name": "Изображение галерея · редактировать"
+      "name": "Gallery image · edit"
     },
     "clinic-add": {
-      "name": "Клиника медицинский центр · создать"
+      "name": "Clinical Medical Center · create"
     },
     "clinic-remove": {
-      "name": "Клиника медицинский центр · исключить"
+      "name": "Clinical Medical Center · exclude"
     },
     "clinic-pass": {
-      "name": "Клиника медицинский центр · проверено"
+      "name": "Clinical Medical Center · tested"
     },
     "clinic-block": {
-      "name": "Клиника медицинский центр · недоступно"
+      "name": "Clinical Medical Center · unreachable"
     },
     "clinic-go": {
-      "name": "Клиника медицинский центр · открыть"
+      "name": "Clinical Medical Center · open up"
     },
     "clinic-wait": {
-      "name": "Клиника медицинский центр · пауза"
+      "name": "Clinical Medical Center · pause"
     },
     "clinic-warn": {
-      "name": "Клиника медицинский центр · внимание"
+      "name": "Clinical Medical Center · attention"
     },
     "clinic-change": {
-      "name": "Клиника медицинский центр · редактировать"
+      "name": "Clinical Medical Center · edit"
     },
     "book-add": {
-      "name": "Справочник книга · создать"
+      "name": "Handbook · create"
     },
     "book-remove": {
-      "name": "Справочник книга · исключить"
+      "name": "Handbook · exclude"
     },
     "book-pass": {
-      "name": "Справочник книга · проверено"
+      "name": "Handbook · tested"
     },
     "book-block": {
-      "name": "Справочник книга · недоступно"
+      "name": "Handbook · unreachable"
     },
     "book-go": {
-      "name": "Справочник книга · открыть"
+      "name": "Handbook · open up"
     },
     "book-wait": {
-      "name": "Справочник книга · пауза"
+      "name": "Handbook · pause"
     },
     "book-warn": {
-      "name": "Справочник книга · внимание"
+      "name": "Handbook · attention"
     },
     "book-change": {
-      "name": "Справочник книга · редактировать"
+      "name": "Handbook · edit"
     },
     "cloud-add": {
-      "name": "Облако · создать"
+      "name": "The cloud · create"
     },
     "cloud-remove": {
-      "name": "Облако · исключить"
+      "name": "The cloud · exclude"
     },
     "cloud-pass": {
-      "name": "Облако · проверено"
+      "name": "The cloud · tested"
     },
     "cloud-block": {
-      "name": "Облако · недоступно"
+      "name": "The cloud · unreachable"
     },
     "cloud-go": {
-      "name": "Облако · открыть"
+      "name": "The cloud · open up"
     },
     "cloud-wait": {
-      "name": "Облако · пауза"
+      "name": "The cloud · pause"
     },
     "cloud-warn": {
-      "name": "Облако · внимание"
+      "name": "The cloud · attention"
     },
     "cloud-change": {
-      "name": "Облако · редактировать"
+      "name": "The cloud · edit"
     },
     "card-add": {
-      "name": "Банковская карта · создать"
+      "name": "Bank card · create"
     },
     "card-remove": {
-      "name": "Банковская карта · исключить"
+      "name": "Bank card · exclude"
     },
     "card-pass": {
-      "name": "Банковская карта · проверено"
+      "name": "Bank card · tested"
     },
     "card-block": {
-      "name": "Банковская карта · недоступно"
+      "name": "Bank card · unreachable"
     },
     "card-go": {
-      "name": "Банковская карта · открыть"
+      "name": "Bank card · open up"
     },
     "card-wait": {
-      "name": "Банковская карта · пауза"
+      "name": "Bank card · pause"
     },
     "card-warn": {
-      "name": "Банковская карта · внимание"
+      "name": "Bank card · attention"
     },
     "card-change": {
-      "name": "Банковская карта · редактировать"
+      "name": "Bank card · edit"
     },
     "wallet-add": {
-      "name": "Кошелёк · создать"
+      "name": "Purse · create"
     },
     "wallet-remove": {
-      "name": "Кошелёк · исключить"
+      "name": "Purse · exclude"
     },
     "wallet-pass": {
-      "name": "Кошелёк · проверено"
+      "name": "Purse · tested"
     },
     "wallet-block": {
-      "name": "Кошелёк · недоступно"
+      "name": "Purse · unreachable"
     },
     "wallet-go": {
-      "name": "Кошелёк · открыть"
+      "name": "Purse · open up"
     },
     "wallet-wait": {
-      "name": "Кошелёк · пауза"
+      "name": "Purse · pause"
     },
     "wallet-warn": {
-      "name": "Кошелёк · внимание"
+      "name": "Purse · attention"
     },
     "wallet-change": {
-      "name": "Кошелёк · редактировать"
+      "name": "Purse · edit"
     },
     "education-add": {
-      "name": "Курс образование · создать"
+      "name": "Course of education · create"
     },
     "education-remove": {
-      "name": "Курс образование · исключить"
+      "name": "Course of education · exclude"
     },
     "education-pass": {
-      "name": "Курс образование · проверено"
+      "name": "Course of education · tested"
     },
     "education-block": {
-      "name": "Курс образование · недоступно"
+      "name": "Course of education · unreachable"
     },
     "education-go": {
-      "name": "Курс образование · открыть"
+      "name": "Course of education · open up"
     },
     "education-wait": {
-      "name": "Курс образование · пауза"
+      "name": "Course of education · pause"
     },
     "education-warn": {
-      "name": "Курс образование · внимание"
+      "name": "Course of education · attention"
     },
     "education-change": {
-      "name": "Курс образование · редактировать"
+      "name": "Course of education · edit"
     },
     "event-add": {
-      "name": "Встреча событие · создать"
+      "name": "Meeting event · create"
     },
     "event-remove": {
-      "name": "Встреча событие · исключить"
+      "name": "Meeting event · exclude"
     },
     "event-pass": {
-      "name": "Встреча событие · проверено"
+      "name": "Meeting event · tested"
     },
     "event-block": {
-      "name": "Встреча событие · недоступно"
+      "name": "Meeting event · unreachable"
     },
     "event-go": {
-      "name": "Встреча событие · открыть"
+      "name": "Meeting event · open up"
     },
     "event-wait": {
-      "name": "Встреча событие · пауза"
+      "name": "Meeting event · pause"
     },
     "event-warn": {
-      "name": "Встреча событие · внимание"
+      "name": "Meeting event · attention"
     },
     "event-change": {
-      "name": "Встреча событие · редактировать"
+      "name": "Meeting event · edit"
     },
     "truck-add": {
-      "name": "Доставка грузовик · создать"
+      "name": "Delivery truck · create"
     },
     "truck-remove": {
-      "name": "Доставка грузовик · исключить"
+      "name": "Delivery truck · exclude"
     },
     "truck-pass": {
-      "name": "Доставка грузовик · проверено"
+      "name": "Delivery truck · tested"
     },
     "truck-block": {
-      "name": "Доставка грузовик · недоступно"
+      "name": "Delivery truck · unreachable"
     },
     "truck-go": {
-      "name": "Доставка грузовик · открыть"
+      "name": "Delivery truck · open up"
     },
     "truck-wait": {
-      "name": "Доставка грузовик · пауза"
+      "name": "Delivery truck · pause"
     },
     "truck-warn": {
-      "name": "Доставка грузовик · внимание"
+      "name": "Delivery truck · attention"
     },
     "truck-change": {
-      "name": "Доставка грузовик · редактировать"
+      "name": "Delivery truck · edit"
     },
     "factory-add": {
-      "name": "Производственный цех · создать"
+      "name": "Manufacturing shop · create"
     },
     "factory-remove": {
-      "name": "Производственный цех · исключить"
+      "name": "Manufacturing shop · exclude"
     },
     "factory-pass": {
-      "name": "Производственный цех · проверено"
+      "name": "Manufacturing shop · tested"
     },
     "factory-block": {
-      "name": "Производственный цех · недоступно"
+      "name": "Manufacturing shop · unreachable"
     },
     "factory-go": {
-      "name": "Производственный цех · открыть"
+      "name": "Manufacturing shop · open up"
     },
     "factory-wait": {
-      "name": "Производственный цех · пауза"
+      "name": "Manufacturing shop · pause"
     },
     "factory-warn": {
-      "name": "Производственный цех · внимание"
+      "name": "Manufacturing shop · attention"
     },
     "factory-change": {
-      "name": "Производственный цех · редактировать"
+      "name": "Manufacturing shop · edit"
     },
     "board-add": {
-      "name": "Доска задач · создать"
+      "name": "Taskboard · create"
     },
     "board-remove": {
-      "name": "Доска задач · исключить"
+      "name": "Taskboard · exclude"
     },
     "board-pass": {
-      "name": "Доска задач · проверено"
+      "name": "Taskboard · tested"
     },
     "board-block": {
-      "name": "Доска задач · недоступно"
+      "name": "Taskboard · unreachable"
     },
     "board-go": {
-      "name": "Доска задач · открыть"
+      "name": "Taskboard · open up"
     },
     "board-wait": {
-      "name": "Доска задач · пауза"
+      "name": "Taskboard · pause"
     },
     "board-warn": {
-      "name": "Доска задач · внимание"
+      "name": "Taskboard · attention"
     },
     "board-change": {
-      "name": "Доска задач · редактировать"
+      "name": "Taskboard · edit"
     },
     "room-add": {
-      "name": "План комнаты · создать"
+      "name": "Plan of the room · create"
     },
     "room-remove": {
-      "name": "План комнаты · исключить"
+      "name": "Plan of the room · exclude"
     },
     "room-pass": {
-      "name": "План комнаты · проверено"
+      "name": "Plan of the room · tested"
     },
     "room-block": {
-      "name": "План комнаты · недоступно"
+      "name": "Plan of the room · unreachable"
     },
     "room-go": {
-      "name": "План комнаты · открыть"
+      "name": "Plan of the room · open up"
     },
     "room-wait": {
-      "name": "План комнаты · пауза"
+      "name": "Plan of the room · pause"
     },
     "room-warn": {
-      "name": "План комнаты · внимание"
+      "name": "Plan of the room · attention"
     },
     "room-change": {
-      "name": "План комнаты · редактировать"
+      "name": "Plan of the room · edit"
     },
     "lamp-add": {
-      "name": "Свет лампа · создать"
+      "name": "Light lamp · create"
     },
     "lamp-remove": {
-      "name": "Свет лампа · исключить"
+      "name": "Light lamp · exclude"
     },
     "lamp-pass": {
-      "name": "Свет лампа · проверено"
+      "name": "Light lamp · tested"
     },
     "lamp-block": {
-      "name": "Свет лампа · недоступно"
+      "name": "Light lamp · unreachable"
     },
     "lamp-go": {
-      "name": "Свет лампа · открыть"
+      "name": "Light lamp · open up"
     },
     "lamp-wait": {
-      "name": "Свет лампа · пауза"
+      "name": "Light lamp · pause"
     },
     "lamp-warn": {
-      "name": "Свет лампа · внимание"
+      "name": "Light lamp · attention"
     },
     "lamp-change": {
-      "name": "Свет лампа · редактировать"
+      "name": "Light lamp · edit"
     },
     "heater-add": {
-      "name": "Радиатор отопления · создать"
+      "name": "Heating radiator · create"
     },
     "heater-remove": {
-      "name": "Радиатор отопления · исключить"
+      "name": "Heating radiator · exclude"
     },
     "heater-pass": {
-      "name": "Радиатор отопления · проверено"
+      "name": "Heating radiator · tested"
     },
     "heater-block": {
-      "name": "Радиатор отопления · недоступно"
+      "name": "Heating radiator · unreachable"
     },
     "heater-go": {
-      "name": "Радиатор отопления · открыть"
+      "name": "Heating radiator · open up"
     },
     "heater-wait": {
-      "name": "Радиатор отопления · пауза"
+      "name": "Heating radiator · pause"
     },
     "heater-warn": {
-      "name": "Радиатор отопления · внимание"
+      "name": "Heating radiator · attention"
     },
     "heater-change": {
-      "name": "Радиатор отопления · редактировать"
+      "name": "Heating radiator · edit"
     },
     "meter-add": {
-      "name": "Счётчик · создать"
+      "name": "Counter · create"
     },
     "meter-remove": {
-      "name": "Счётчик · исключить"
+      "name": "Counter · exclude"
     },
     "meter-pass": {
-      "name": "Счётчик · проверено"
+      "name": "Counter · tested"
     },
     "meter-block": {
-      "name": "Счётчик · недоступно"
+      "name": "Counter · unreachable"
     },
     "meter-go": {
-      "name": "Счётчик · открыть"
+      "name": "Counter · open up"
     },
     "meter-wait": {
-      "name": "Счётчик · пауза"
+      "name": "Counter · pause"
     },
     "meter-warn": {
-      "name": "Счётчик · внимание"
+      "name": "Counter · attention"
     },
     "meter-change": {
-      "name": "Счётчик · редактировать"
+      "name": "Counter · edit"
     },
     "thermostat-add": {
-      "name": "Термостат · создать"
+      "name": "Thermostat · create"
     },
     "thermostat-remove": {
-      "name": "Термостат · исключить"
+      "name": "Thermostat · exclude"
     },
     "thermostat-pass": {
-      "name": "Термостат · проверено"
+      "name": "Thermostat · tested"
     },
     "thermostat-block": {
-      "name": "Термостат · недоступно"
+      "name": "Thermostat · unreachable"
     },
     "thermostat-go": {
-      "name": "Термостат · открыть"
+      "name": "Thermostat · open up"
     },
     "thermostat-wait": {
-      "name": "Термостат · пауза"
+      "name": "Thermostat · pause"
     },
     "thermostat-warn": {
-      "name": "Термостат · внимание"
+      "name": "Thermostat · attention"
     },
     "thermostat-change": {
-      "name": "Термостат · редактировать"
+      "name": "Thermostat · edit"
     },
     "battery-add": {
-      "name": "Заряд батареи · создать"
+      "name": "Battery charge · create"
     },
     "battery-remove": {
-      "name": "Заряд батареи · исключить"
+      "name": "Battery charge · exclude"
     },
     "battery-pass": {
-      "name": "Заряд батареи · проверено"
+      "name": "Battery charge · tested"
     },
     "battery-block": {
-      "name": "Заряд батареи · недоступно"
+      "name": "Battery charge · unreachable"
     },
     "battery-go": {
-      "name": "Заряд батареи · открыть"
+      "name": "Battery charge · open up"
     },
     "battery-wait": {
-      "name": "Заряд батареи · пауза"
+      "name": "Battery charge · pause"
     },
     "battery-warn": {
-      "name": "Заряд батареи · внимание"
+      "name": "Battery charge · attention"
     },
     "battery-change": {
-      "name": "Заряд батареи · редактировать"
+      "name": "Battery charge · edit"
     },
     "branch-add": {
-      "name": "Ветка изменений · создать"
+      "name": "Change branch · create"
     },
     "branch-remove": {
-      "name": "Ветка изменений · исключить"
+      "name": "Change branch · exclude"
     },
     "branch-pass": {
-      "name": "Ветка изменений · проверено"
+      "name": "Change branch · tested"
     },
     "branch-block": {
-      "name": "Ветка изменений · недоступно"
+      "name": "Change branch · unreachable"
     },
     "branch-go": {
-      "name": "Ветка изменений · открыть"
+      "name": "Change branch · open up"
     },
     "branch-wait": {
-      "name": "Ветка изменений · пауза"
+      "name": "Change branch · pause"
     },
     "branch-warn": {
-      "name": "Ветка изменений · внимание"
+      "name": "Change branch · attention"
     },
     "branch-change": {
-      "name": "Ветка изменений · редактировать"
+      "name": "Change branch · edit"
     },
     "flow-add": {
-      "name": "Этапы процесса · создать"
+      "name": "Process stages · create"
     },
     "flow-remove": {
-      "name": "Этапы процесса · исключить"
+      "name": "Process stages · exclude"
     },
     "flow-pass": {
-      "name": "Этапы процесса · проверено"
+      "name": "Process stages · tested"
     },
     "flow-block": {
-      "name": "Этапы процесса · недоступно"
+      "name": "Process stages · unreachable"
     },
     "flow-go": {
-      "name": "Этапы процесса · открыть"
+      "name": "Process stages · open up"
     },
     "flow-wait": {
-      "name": "Этапы процесса · пауза"
+      "name": "Process stages · pause"
     },
     "flow-warn": {
-      "name": "Этапы процесса · внимание"
+      "name": "Process stages · attention"
     },
     "flow-change": {
-      "name": "Этапы процесса · редактировать"
+      "name": "Process stages · edit"
     },
     "broadcast-add": {
-      "name": "Телеметрия маяк · создать"
+      "name": "Lighthouse telemetry · create"
     },
     "broadcast-remove": {
-      "name": "Телеметрия маяк · исключить"
+      "name": "Lighthouse telemetry · exclude"
     },
     "broadcast-pass": {
-      "name": "Телеметрия маяк · проверено"
+      "name": "Lighthouse telemetry · tested"
     },
     "broadcast-block": {
-      "name": "Телеметрия маяк · недоступно"
+      "name": "Lighthouse telemetry · unreachable"
     },
     "broadcast-go": {
-      "name": "Телеметрия маяк · открыть"
+      "name": "Lighthouse telemetry · open up"
     },
     "broadcast-wait": {
-      "name": "Телеметрия маяк · пауза"
+      "name": "Lighthouse telemetry · pause"
     },
     "broadcast-warn": {
-      "name": "Телеметрия маяк · внимание"
+      "name": "Lighthouse telemetry · attention"
     },
     "broadcast-change": {
-      "name": "Телеметрия маяк · редактировать"
+      "name": "Lighthouse telemetry · edit"
     },
     "robot-add": {
-      "name": "Манипулятор робот · создать"
+      "name": "Manipulator robot · create"
     },
     "robot-remove": {
-      "name": "Манипулятор робот · исключить"
+      "name": "Manipulator robot · exclude"
     },
     "robot-pass": {
-      "name": "Манипулятор робот · проверено"
+      "name": "Manipulator robot · tested"
     },
     "robot-block": {
-      "name": "Манипулятор робот · недоступно"
+      "name": "Manipulator robot · unreachable"
     },
     "robot-go": {
-      "name": "Манипулятор робот · открыть"
+      "name": "Manipulator robot · open up"
     },
     "robot-wait": {
-      "name": "Манипулятор робот · пауза"
+      "name": "Manipulator robot · pause"
     },
     "robot-warn": {
-      "name": "Манипулятор робот · внимание"
+      "name": "Manipulator robot · attention"
     },
     "robot-change": {
-      "name": "Манипулятор робот · редактировать"
+      "name": "Manipulator robot · edit"
     },
     "maintenance-add": {
-      "name": "Обслуживание ремонт · создать"
+      "name": "Maintenance of repair · create"
     },
     "maintenance-remove": {
-      "name": "Обслуживание ремонт · исключить"
+      "name": "Maintenance of repair · exclude"
     },
     "maintenance-pass": {
-      "name": "Обслуживание ремонт · проверено"
+      "name": "Maintenance of repair · tested"
     },
     "maintenance-block": {
-      "name": "Обслуживание ремонт · недоступно"
+      "name": "Maintenance of repair · unreachable"
     },
     "maintenance-go": {
-      "name": "Обслуживание ремонт · открыть"
+      "name": "Maintenance of repair · open up"
     },
     "maintenance-wait": {
-      "name": "Обслуживание ремонт · пауза"
+      "name": "Maintenance of repair · pause"
     },
     "maintenance-warn": {
-      "name": "Обслуживание ремонт · внимание"
+      "name": "Maintenance of repair · attention"
     },
     "maintenance-change": {
-      "name": "Обслуживание ремонт · редактировать"
+      "name": "Maintenance of repair · edit"
     },
     "sign-add": {
-      "name": "Подпись · создать"
+      "name": "Signed · create"
     },
     "sign-remove": {
-      "name": "Подпись · исключить"
+      "name": "Signed · exclude"
     },
     "sign-pass": {
-      "name": "Подпись · проверено"
+      "name": "Signed · tested"
     },
     "sign-block": {
-      "name": "Подпись · недоступно"
+      "name": "Signed · unreachable"
     },
     "sign-go": {
-      "name": "Подпись · открыть"
+      "name": "Signed · open up"
     },
     "sign-wait": {
-      "name": "Подпись · пауза"
+      "name": "Signed · pause"
     },
     "sign-warn": {
-      "name": "Подпись · внимание"
+      "name": "Signed · attention"
     },
     "sign-change": {
-      "name": "Подпись · редактировать"
+      "name": "Signed · edit"
     },
     "badge-id-add": {
-      "name": "Пропуск сотрудник · создать"
+      "name": "Staff member’s pass · create"
     },
     "badge-id-remove": {
-      "name": "Пропуск сотрудник · исключить"
+      "name": "Staff member’s pass · exclude"
     },
     "badge-id-pass": {
-      "name": "Пропуск сотрудник · проверено"
+      "name": "Staff member’s pass · tested"
     },
     "badge-id-block": {
-      "name": "Пропуск сотрудник · недоступно"
+      "name": "Staff member’s pass · unreachable"
     },
     "badge-id-go": {
-      "name": "Пропуск сотрудник · открыть"
+      "name": "Staff member’s pass · open up"
     },
     "badge-id-wait": {
-      "name": "Пропуск сотрудник · пауза"
+      "name": "Staff member’s pass · pause"
     },
     "badge-id-warn": {
-      "name": "Пропуск сотрудник · внимание"
+      "name": "Staff member’s pass · attention"
     },
     "badge-id-change": {
-      "name": "Пропуск сотрудник · редактировать"
+      "name": "Staff member’s pass · edit"
     },
     "key-add": {
-      "name": "Ключ доступа · создать"
+      "name": "Access key · create"
     },
     "key-remove": {
-      "name": "Ключ доступа · исключить"
+      "name": "Access key · exclude"
     },
     "key-pass": {
-      "name": "Ключ доступа · проверено"
+      "name": "Access key · tested"
     },
     "key-block": {
-      "name": "Ключ доступа · недоступно"
+      "name": "Access key · unreachable"
     },
     "key-go": {
-      "name": "Ключ доступа · открыть"
+      "name": "Access key · open up"
     },
     "key-wait": {
-      "name": "Ключ доступа · пауза"
+      "name": "Access key · pause"
     },
     "key-warn": {
-      "name": "Ключ доступа · внимание"
+      "name": "Access key · attention"
     },
     "key-change": {
-      "name": "Ключ доступа · редактировать"
+      "name": "Access key · edit"
     },
     "globe-add": {
-      "name": "Интернет · создать"
+      "name": "Internet · create"
     },
     "globe-remove": {
-      "name": "Интернет · исключить"
+      "name": "Internet · exclude"
     },
     "globe-pass": {
-      "name": "Интернет · проверено"
+      "name": "Internet · tested"
     },
     "globe-block": {
-      "name": "Интернет · недоступно"
+      "name": "Internet · unreachable"
     },
     "globe-go": {
-      "name": "Интернет · открыть"
+      "name": "Internet · open up"
     },
     "globe-wait": {
-      "name": "Интернет · пауза"
+      "name": "Internet · pause"
     },
     "globe-warn": {
-      "name": "Интернет · внимание"
+      "name": "Internet · attention"
     },
     "globe-change": {
-      "name": "Интернет · редактировать"
+      "name": "Internet · edit"
     },
     "warehouse-add": {
-      "name": "Склад и логистика · создать"
+      "name": "Warehouse and logistics · create"
     },
     "warehouse-remove": {
-      "name": "Склад и логистика · исключить"
+      "name": "Warehouse and logistics · exclude"
     },
     "warehouse-pass": {
-      "name": "Склад и логистика · проверено"
+      "name": "Warehouse and logistics · tested"
     },
     "warehouse-block": {
-      "name": "Склад и логистика · недоступно"
+      "name": "Warehouse and logistics · unreachable"
     },
     "warehouse-go": {
-      "name": "Склад и логистика · открыть"
+      "name": "Warehouse and logistics · open up"
     },
     "warehouse-wait": {
-      "name": "Склад и логистика · пауза"
+      "name": "Warehouse and logistics · pause"
     },
     "warehouse-warn": {
-      "name": "Склад и логистика · внимание"
+      "name": "Warehouse and logistics · attention"
     },
     "warehouse-change": {
-      "name": "Склад и логистика · редактировать"
+      "name": "Warehouse and logistics · edit"
     },
     "layers-add": {
-      "name": "Состав слои · создать"
+      "name": "Composition of layers · create"
     },
     "layers-remove": {
-      "name": "Состав слои · исключить"
+      "name": "Composition of layers · exclude"
     },
     "layers-pass": {
-      "name": "Состав слои · проверено"
+      "name": "Composition of layers · tested"
     },
     "layers-block": {
-      "name": "Состав слои · недоступно"
+      "name": "Composition of layers · unreachable"
     },
     "layers-go": {
-      "name": "Состав слои · открыть"
+      "name": "Composition of layers · open up"
     },
     "layers-wait": {
-      "name": "Состав слои · пауза"
+      "name": "Composition of layers · pause"
     },
     "layers-warn": {
-      "name": "Состав слои · внимание"
+      "name": "Composition of layers · attention"
     },
     "layers-change": {
-      "name": "Состав слои · редактировать"
+      "name": "Composition of layers · edit"
     },
     "phone-add": {
-      "name": "Телефон · создать"
+      "name": "Telephone · create"
     },
     "phone-remove": {
-      "name": "Телефон · исключить"
+      "name": "Telephone · exclude"
     },
     "phone-pass": {
-      "name": "Телефон · проверено"
+      "name": "Telephone · tested"
     },
     "phone-block": {
-      "name": "Телефон · недоступно"
+      "name": "Telephone · unreachable"
     },
     "phone-go": {
-      "name": "Телефон · открыть"
+      "name": "Telephone · open up"
     },
     "phone-wait": {
-      "name": "Телефон · пауза"
+      "name": "Telephone · pause"
     },
     "phone-warn": {
-      "name": "Телефон · внимание"
+      "name": "Telephone · attention"
     },
     "phone-change": {
-      "name": "Телефон · редактировать"
+      "name": "Telephone · edit"
     },
     "monitor-add": {
-      "name": "Монитор · создать"
+      "name": "Monitor · create"
     },
     "monitor-remove": {
-      "name": "Монитор · исключить"
+      "name": "Monitor · exclude"
     },
     "monitor-pass": {
-      "name": "Монитор · проверено"
+      "name": "Monitor · tested"
     },
     "monitor-block": {
-      "name": "Монитор · недоступно"
+      "name": "Monitor · unreachable"
     },
     "monitor-go": {
-      "name": "Монитор · открыть"
+      "name": "Monitor · open up"
     },
     "monitor-wait": {
-      "name": "Монитор · пауза"
+      "name": "Monitor · pause"
     },
     "monitor-warn": {
-      "name": "Монитор · внимание"
+      "name": "Monitor · attention"
     },
     "monitor-change": {
-      "name": "Монитор · редактировать"
+      "name": "Monitor · edit"
     },
     "browser-add": {
-      "name": "Браузер · создать"
+      "name": "Browser · create"
     },
     "browser-remove": {
-      "name": "Браузер · исключить"
+      "name": "Browser · exclude"
     },
     "browser-pass": {
-      "name": "Браузер · проверено"
+      "name": "Browser · tested"
     },
     "browser-block": {
-      "name": "Браузер · недоступно"
+      "name": "Browser · unreachable"
     },
     "browser-go": {
-      "name": "Браузер · открыть"
+      "name": "Browser · open up"
     },
     "browser-wait": {
-      "name": "Браузер · пауза"
+      "name": "Browser · pause"
     },
     "browser-warn": {
-      "name": "Браузер · внимание"
+      "name": "Browser · attention"
     },
     "browser-change": {
-      "name": "Браузер · редактировать"
+      "name": "Browser · edit"
     }
   }
 }

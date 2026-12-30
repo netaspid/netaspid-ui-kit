@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SupplyScene = createDomainPattern({"name": "SupplyScene", "group": "scenarios", "title": "Пополнение запасов"})
+export const SupplyScene = createDomainPattern({"name": "SupplyScene", "group": "scenarios", "title": "Restocking"})

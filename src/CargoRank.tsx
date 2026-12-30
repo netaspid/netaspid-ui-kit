@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CargoRank = createDomainPattern({"name": "CargoRank", "group": "app-cargo", "title": "Ранжирование · Грузоперевозки", "preset": "rank"})
+export const CargoRank = createDomainPattern({"name": "CargoRank", "group": "app-cargo", "title": "Ranking · Transportation", "preset": "rank"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const AirStatusAction = createDomainPattern({"name": "AirStatusAction", "group": "app-air", "title": "Действие со статусом · Качество воздуха", "preset": "action"})
+export const AirStatusAction = createDomainPattern({"name": "AirStatusAction", "group": "app-air", "title": "Status action · Air quality", "preset": "action"})

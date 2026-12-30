@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const ProfitDelta = createPattern({"name": "ProfitDelta", "group": "patterns", "title": "Сравнение прибыли", "preset": "compare"})
+export const ProfitDelta = createPattern({"name": "ProfitDelta", "group": "patterns", "title": "Comparison of profits", "preset": "compare"})

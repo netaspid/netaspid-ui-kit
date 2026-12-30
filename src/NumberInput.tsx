@@ -1,3 +1,4 @@
+import { useLocale } from './LocaleProvider'
 import { useId, useState } from 'react'
 import { Field, type FieldProps } from './Field'
 import { IconButton } from './IconButton'
@@ -14,6 +15,7 @@ export interface NumberInputProps extends Omit<FieldProps, 'children'> {
 
 export function NumberInput({ label, hint, error, id, min = 0, max = Infinity, step = 1,
   value, defaultValue = min, disabled, onChange }: NumberInputProps) {
+  const { translate: t } = useLocale()
   const generated = useId()
   const inputId = id ?? generated
   const [current, setCurrent] = useState(defaultValue)
@@ -31,7 +33,7 @@ export function NumberInput({ label, hint, error, id, min = 0, max = Infinity, s
   return (
     <Field label={label} hint={hint} error={error} id={inputId}>
       <div className="ns-number">
-        <IconButton icon="minus" aria-label="Уменьшить" disabled={disabled || number <= min}
+        <IconButton icon="minus" aria-label={t('Decrease')} disabled={disabled || number <= min}
           onClick={() => update(number - step)} />
         <input className="ns-input" id={inputId} type="number" value={draft ?? number} min={min}
           max={Number.isFinite(max) ? max : undefined} step={step} disabled={disabled}
@@ -42,7 +44,7 @@ export function NumberInput({ label, hint, error, id, min = 0, max = Infinity, s
             else setDraft(event.target.value)
           }}
           onBlur={() => update(draft ? Number(draft) : number)} />
-        <IconButton icon="plus" aria-label="Увеличить" disabled={disabled || number >= max}
+        <IconButton icon="plus" aria-label={t('Increase')} disabled={disabled || number >= max}
           onClick={() => update(number + step)} />
       </div>
     </Field>

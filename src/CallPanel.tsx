@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const CallPanel = createPattern({"name": "CallPanel", "group": "crm", "title": "Панель звонка", "preset": "person"})
+export const CallPanel = createPattern({"name": "CallPanel", "group": "crm", "title": "Call panel", "preset": "person"})

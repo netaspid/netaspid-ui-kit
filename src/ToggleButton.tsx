@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const ToggleButton = createPattern({"name": "ToggleButton", "group": "basic", "title": "Кнопка с фиксацией", "preset": "toggle"})
+export const ToggleButton = createPattern({"name": "ToggleButton", "group": "basic", "title": "Fixed button", "preset": "toggle"})

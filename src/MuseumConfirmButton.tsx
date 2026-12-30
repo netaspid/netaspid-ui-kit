@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const MuseumConfirmButton = createDomainPattern({"name": "MuseumConfirmButton", "group": "app-museum", "title": "Подтверждение · Музейные фонды", "preset": "special3"})
+export const MuseumConfirmButton = createDomainPattern({"name": "MuseumConfirmButton", "group": "app-museum", "title": "Confirmation · Museum funds", "preset": "special3"})

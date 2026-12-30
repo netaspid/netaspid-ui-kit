@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const TokenField = createPattern({"name": "TokenField", "group": "forms", "title": "Строка значений", "preset": "tokens"})
+export const TokenField = createPattern({"name": "TokenField", "group": "forms", "title": "Value line", "preset": "tokens"})

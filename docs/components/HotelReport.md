@@ -1,24 +1,23 @@
 # HotelReport
 
-**Выгрузка полей · Гостиницы**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Field export · Hotels** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { HotelReport, type DomainProfile } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 const profile: DomainProfile = {
   code: "Hotel",
   type: "slots",
-  name: "Гостиницы",
+  name: "Hotels",
   ic: "bed",
-  names: ["Номер 12","Сьют 3","Студия 8"],
-  stages: ["Готовится","Проверено","Заселение"],
-  measure: "Тариф",
+  names: ["Number 12","Suite 3","Studio 8"],
+  stages: ["Preparing","Verified","Settlement"],
+  measure: "Tariff",
   unit: "₽",
   base: 5400,
-  verb: "Назначить заезд",
+  verb: "Schedule a ride",
 }
 
 export const example = (
@@ -31,22 +30,22 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-**Обязательный** `profile: DomainProfile`. Укажите код, название, тип процесса, иконку, три объекта в `names` и три этапа в `stages`. `measure`, `unit` и `base` задают показатель, единицу и базовую величину. `verb` задаёт подпись действия. В примере перечислены все поля.
+**Required** `profile: DomainProfile`. Supply the code, name, process type, icon, three items in `names` and three stages in `stages`. The `measure`, `unit` and `base` fields define the metric, unit and baseline. The `verb` field labels the action.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Индекс `k` выбирает этапы (0) или значения (1). Экспорт возвращает JSON с полями `name` и `stage` или названием показателя.
+`k` selects stages (0) or values (1). The exported JSON contains `name` and either `stage` or the metric name.
 
-Начальный снимок содержит `i: 0` и `k: 0` для индексов, `q: 1` для количества, `x: false` для переключения, `set: [0]` для выбора, `vals: {}` для ввода и `items: null`. Набор изменяемых полей зависит от действия.
+The initial snapshot includes indices `i: 0` and `k: 0`, quantity `q: 1`, toggle `x: false`, selection `set: [0]`, input values `vals: {}` and `items: null`. Each action updates its own fields.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `k:0`, `export`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `k:0`, `export`.
 
-`onExport?(file: { name: string, content: string, type: string })` получает имя, текст и MIME-тип файла при экспорте. Сохранение выполняет приложение.
+`onExport?(file: { name: string, content: string, type: string })` receives the filename, text and MIME type. The application saves the file.

@@ -1,14 +1,13 @@
 # Tooltip
 
-`TooltipProps` требует `children: ReactNode` для подписи и `content: ReactNode` для подсказки. Внутри уже есть кнопка, передавайте ей текст или иконку.
+Supply text or an icon as children and the tooltip body as content. The component renders its own button. Hover or focus to show the tooltip and press Escape to dismiss it.
 
-Результат — кнопка с подсказкой при наведении или фокусе. Escape скрывает подсказку. Внешних обработчиков нет.
+[Props and types](../../src/Tooltip.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Tooltip } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Tooltip content="Время ответа в миллисекундах">Задержка</Tooltip>
+export const example = <Tooltip content="Response time in milliseconds">Delay</Tooltip>
 ```

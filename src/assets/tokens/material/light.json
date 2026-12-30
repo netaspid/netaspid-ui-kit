@@ -240,7 +240,7 @@
   },
   "typography": {
     "display": {
-      "label": "Витрина",
+      "label": "Showcase",
       "family": "Montserrat",
       "weight": 700,
       "size": 52,
@@ -249,7 +249,7 @@
       "numeric": "normal"
     },
     "h1": {
-      "label": "Заголовок 1",
+      "label": "Heading 1",
       "family": "Montserrat",
       "weight": 700,
       "size": 36,
@@ -258,7 +258,7 @@
       "numeric": "normal"
     },
     "h2": {
-      "label": "Заголовок 2",
+      "label": "Heading 2",
       "family": "Montserrat",
       "weight": 700,
       "size": 28,
@@ -267,7 +267,7 @@
       "numeric": "normal"
     },
     "h3": {
-      "label": "Заголовок 3",
+      "label": "Heading 3",
       "family": "Montserrat",
       "weight": 700,
       "size": 20,
@@ -276,7 +276,7 @@
       "numeric": "normal"
     },
     "lead": {
-      "label": "Вводный текст",
+      "label": "Introduction",
       "family": "IBM Plex Sans",
       "weight": 400,
       "size": 18,
@@ -285,7 +285,7 @@
       "numeric": "normal"
     },
     "body": {
-      "label": "Основной текст",
+      "label": "Main text",
       "family": "IBM Plex Sans",
       "weight": 400,
       "size": 16,
@@ -294,7 +294,7 @@
       "numeric": "normal"
     },
     "label": {
-      "label": "Подпись поля",
+      "label": "Field’s signature",
       "family": "IBM Plex Sans",
       "weight": 700,
       "size": 14,
@@ -303,7 +303,7 @@
       "numeric": "normal"
     },
     "data": {
-      "label": "Данные",
+      "label": "Data",
       "family": "IBM Plex Sans",
       "weight": 400,
       "size": 14,
@@ -312,7 +312,7 @@
       "numeric": "tabular-nums"
     },
     "caption": {
-      "label": "Метаданные",
+      "label": "Metadata",
       "family": "IBM Plex Sans",
       "weight": 400,
       "size": 12,

@@ -1,15 +1,14 @@
 # NumberInput
 
-`NumberInputProps` требует `label: string`. Доступны `id`, `hint`, `error`, `disabled`, `value`, `defaultValue`, `min` (0), `max` (без верхней границы) и `step` (1). Начальное число по умолчанию равно `min`.
+A labeled numeric field with increment and decrement buttons. Min defaults to 0, max to Infinity and step to 1. The initial value defaults to min. Accepts a controlled value, default value, hint, error, ID and disabled state. `onChange(value)` reports a number within the limits. Leaving the field normalizes the draft value.
 
-Результат — числовое поле с кнопками изменения. `onChange?(value: number)` получает новое число в пределах диапазона. При потере фокуса ввод приводится к допустимому значению.
+[Props and types](../../src/NumberInput.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { NumberInput } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <NumberInput label="ГиБ" min={1} max={1024} defaultValue={64}
+export const example = <NumberInput label="GiB" min={1} max={1024} defaultValue={64}
   onChange={value => console.log(value)} />
 ```

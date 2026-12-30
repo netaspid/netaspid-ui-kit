@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const TableStageFacet = createDomainPattern({"name": "TableStageFacet", "group": "app-table", "title": "Отбор по этапу · Ресторан", "preset": "facet"})
+export const TableStageFacet = createDomainPattern({"name": "TableStageFacet", "group": "app-table", "title": "Stage filter · Restaurant", "preset": "facet"})

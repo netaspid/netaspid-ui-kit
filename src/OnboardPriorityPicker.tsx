@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const OnboardPriorityPicker = createDomainPattern({"name": "OnboardPriorityPicker", "group": "app-onboard", "title": "Приоритет · Адаптация сотрудников", "preset": "special3"})
+export const OnboardPriorityPicker = createDomainPattern({"name": "OnboardPriorityPicker", "group": "app-onboard", "title": "Priority · Staff adaptation", "preset": "special3"})

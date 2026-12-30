@@ -1,5 +1,7 @@
+import { useLocale } from './LocaleProvider'
 import { Select, type SelectProps } from './Select'
 export type AutocompleteProps = SelectProps
 export function Autocomplete(props: AutocompleteProps) {
-  return <Select placeholder="Введите часть названия" {...props} />
+  const { translate: t } = useLocale()
+  return <Select placeholder={t('Type part of a name')} {...props} />
 }

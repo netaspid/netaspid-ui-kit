@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const SportChanges = createDomainPattern({"name": "SportChanges", "group": "app-sport", "title": "Предпросмотр изменения · Спортивные клубы", "preset": "audit"})
+export const SportChanges = createDomainPattern({"name": "SportChanges", "group": "app-sport", "title": "Change preview · Sports clubs", "preset": "audit"})

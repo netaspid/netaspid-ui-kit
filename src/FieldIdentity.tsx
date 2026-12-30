@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const FieldIdentity = createDomainPattern({"name": "FieldIdentity", "group": "app-field", "title": "Карточка объекта · Выездной сервис", "preset": "identity"})
+export const FieldIdentity = createDomainPattern({"name": "FieldIdentity", "group": "app-field", "title": "Item details · On-site service", "preset": "identity"})

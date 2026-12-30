@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const MeetBatch = createDomainPattern({"name": "MeetBatch", "group": "app-meet", "title": "Групповая операция · Переговорные", "preset": "bulk"})
+export const MeetBatch = createDomainPattern({"name": "MeetBatch", "group": "app-meet", "title": "Batch operation · Negotiating", "preset": "bulk"})

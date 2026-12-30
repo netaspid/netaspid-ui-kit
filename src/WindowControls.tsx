@@ -1,3 +1,3 @@
 import { createPattern } from './patterns/Pattern'
 
-export const WindowControls = createPattern({"name": "WindowControls", "group": "os", "title": "Кнопки окна", "preset": "tool"})
+export const WindowControls = createPattern({"name": "WindowControls", "group": "os", "title": "Window buttons", "preset": "tool"})

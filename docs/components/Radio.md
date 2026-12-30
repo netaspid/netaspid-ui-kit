@@ -1,14 +1,13 @@
 # Radio
 
-`RadioProps` требует `label: string` и принимает атрибуты HTML-поля, кроме `type` и `children`. Объединяйте варианты одинаковым `name` и задавайте разные `value`.
+Provide a label and native input attributes. Give alternatives the same name and distinct values. Read the selected value from `event.target.value` in the change handler.
 
-Результат — переключатель одного варианта. `onChange` получает событие HTML-поля при выборе. Ключ доступен в `event.target.value`.
+[Props and types](../../src/Radio.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { Radio } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <Radio name="period" value="day" label="День" onChange={event => console.log(event.target.value)} />
+export const example = <Radio name="period" value="day" label="Day" onChange={event => console.log(event.target.value)} />
 ```

@@ -1,34 +1,33 @@
 # ShippingAddress
 
-**Адрес получения**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Address of receipt** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { ShippingAddress } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <ShippingAddress
-    label={"Доставка"}
-    options={["Липецк","Москва","Тула"]}
+    label={"Delivery"}
+    options={["Lipetsk","Moscow","Tula"]}
     onChange={state => console.log(state)}
   />
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-`label?: string` задаёт подпись. По умолчанию «Доставка».
+`label?: string` sets the label. The default is “Delivery”.
 
-`options?: readonly string[]` задаёт значения по позициям. Сохраняйте порядок, количество и назначение элементов из примера. В зависимости от компонента это могут быть подписи, числа в виде строк или имена иконок.
+`options?: readonly string[]` sets values by position. Keep the order, number and purpose of the entries shown in the example. Depending on the component, entries can be labels, numeric strings or icon names.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Начальный снимок содержит `i: 0` и `k: 0` для индексов, `q: 1` для количества, `x: false` для переключения, `set: [0]` для выбора, `vals: {}` для ввода и `items: null`. Набор изменяемых полей зависит от действия.
+The initial snapshot includes indices `i: 0` and `k: 0`, quantity `q: 1`, toggle `x: false`, selection `set: [0]`, input values `vals: {}` and `items: null`. Each action updates its own fields.

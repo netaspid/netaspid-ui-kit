@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ClinicStatusAction = createDomainPattern({"name": "ClinicStatusAction", "group": "app-clinic", "title": "Действие со статусом · Запись в клинику", "preset": "action"})
+export const ClinicStatusAction = createDomainPattern({"name": "ClinicStatusAction", "group": "app-clinic", "title": "Status action · Enrollment in the clinic", "preset": "action"})

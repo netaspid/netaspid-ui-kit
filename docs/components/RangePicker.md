@@ -1,14 +1,13 @@
 # RangePicker
 
-`RangePickerProps` принимает `start?: string` и `end?: string` как начальные значения в формате `YYYY-MM-DD`. По умолчанию оба поля пусты.
+Two native date inputs accept optional initial start and end dates in `YYYY-MM-DD` format. Both are empty by default. The status reports an incomplete or reversed range. `onChange(start, end)` runs when either field changes, including while the range is incomplete or reversed.
 
-Результат — два поля даты и сообщение о корректности диапазона. `onChange?(start: string, end: string)` вызывается при изменении любой даты, включая неполный или обратный диапазон. Проверяйте обе строки перед сохранением.
+[Props and types](../../src/RangePicker.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { RangePicker } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = <RangePicker start="2026-12-01" onChange={(start, end) => console.log(start, end)} />
 ```

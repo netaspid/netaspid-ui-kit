@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const MoveRank = createDomainPattern({"name": "MoveRank", "group": "app-move", "title": "Ранжирование · Переезды", "preset": "rank"})
+export const MoveRank = createDomainPattern({"name": "MoveRank", "group": "app-move", "title": "Ranking · Relocations", "preset": "rank"})

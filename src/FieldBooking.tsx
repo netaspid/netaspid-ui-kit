@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const FieldBooking = createDomainPattern({"name": "FieldBooking", "group": "app-field", "title": "Отложенная операция · Выездной сервис", "preset": "plan"})
+export const FieldBooking = createDomainPattern({"name": "FieldBooking", "group": "app-field", "title": "Scheduled action · On-site service", "preset": "plan"})

@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const ClinicValueField = createDomainPattern({"name": "ClinicValueField", "group": "app-clinic", "title": "Отклонение от базы · Запись в клинику", "preset": "unit"})
+export const ClinicValueField = createDomainPattern({"name": "ClinicValueField", "group": "app-clinic", "title": "Baseline deviation · Enrollment in the clinic", "preset": "unit"})

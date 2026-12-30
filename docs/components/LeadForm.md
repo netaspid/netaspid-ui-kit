@@ -1,12 +1,11 @@
 # LeadForm
 
-**Форма заявки**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Form of application** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { LeadForm } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 export const example = (
   <LeadForm
@@ -15,12 +14,12 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Можно передать обработчики событий.
+Use the optional handlers to respond to interactions.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-После подтверждения формы `onChange` получает поле `email: string`. Передачу данных выполняет приложение.
+After form confirmation, `onChange` receives the `email: string` field. The application sends the data.

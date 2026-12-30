@@ -1,24 +1,23 @@
 # CourseScene
 
-**Набор группы на курс**. Компонент отображает интерфейс в браузере внутри Shadow DOM. На сервере возвращает пустой контейнер. Действия изменяют локальное состояние. Внешние операции выполняет приложение.
+**Recruitment of a group for the course** renders inside a shadow root in the browser and returns an empty container during server rendering. Actions update local state. The application handles external operations.
 
-## Подключение
+## Usage
 
 ```tsx
 import { CourseScene, type DomainProfile } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
 const profile: DomainProfile = {
   code: "Course",
   type: "slots",
-  name: "Онлайн-обучение",
+  name: "Online learning",
   ic: "education",
-  names: ["Дизайн","Аналитика","Языки"],
-  stages: ["Набор","Проверка","Запись"],
-  measure: "Группа",
-  unit: "чел.",
+  names: ["Design","Analytics","Languages"],
+  stages: ["Set","Review","Recording"],
+  measure: "Group",
+  unit: "people.",
   base: 12,
-  verb: "Зачислить",
+  verb: "Enroll",
 }
 
 export const example = (
@@ -30,18 +29,18 @@ export const example = (
 )
 ```
 
-## Входные параметры
+## Props
 
-Все параметры и обработчики необязательны, кроме явно отмеченных.
+Props and event handlers are optional unless marked as required.
 
-**Обязательный** `profile: DomainProfile`. Укажите код, название, тип процесса, иконку, три объекта в `names` и три этапа в `stages`. `measure`, `unit` и `base` задают показатель, единицу и базовую величину. `verb` задаёт подпись действия. В примере перечислены все поля.
+**Required** `profile: DomainProfile`. Supply the code, name, process type, icon, three items in `names` and three stages in `stages`. The `measure`, `unit` and `base` fields define the metric, unit and baseline. The `verb` field labels the action.
 
-`initialState?: Record<string, unknown>` переопределяет начальное состояние поверх встроенных значений. Изменение ссылки на входные данные пересоздаёт экземпляр. Для сохранения выбора используйте стабильные ссылки.
+`initialState?: Record<string, unknown>` overrides the built-in initial state. Changing an input reference recreates the instance. Use stable references to preserve selection.
 
-## Результат и события
+## Output and events
 
-`onChange?(state: Record<string, unknown>)` получает копию состояния при клике по элементу управления, вводе, выборе или отправке формы. Это уведомление о взаимодействии, значения могут повторяться.
+`onChange?(state: Record<string, unknown>)` receives a snapshot after a click, input, selection or form submission. Successive events can report the same values.
 
-Снимок сценария содержит `ix` (индекс объекта), `sel` (выбор), `rows` (объекты с полями `id`, `name`, `v`, `p`, `owner`), `track` и `hist` (история), `done` (отметки выполнения). Дополнительные поля `unit`, `checks`, `busy`, `assigned`, `cap`, `cut` зависят от типа процесса.
+The snapshot includes the item index `ix`, selection `sel`, records in `rows` with fields `id`, `name`, `v`, `p` and `owner`, history in `track` and `hist`, and completion flags in `done`. The process type determines the additional fields `unit`, `checks`, `busy`, `assigned`, `cap` and `cut`.
 
-`onAction?(command: string)` получает код команды при нажатии. Примеры — `obj:0`.
+`onAction?(command: string)` receives the command identifier on activation. Examples include `obj:0`.

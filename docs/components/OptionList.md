@@ -1,15 +1,14 @@
 # OptionList
 
-`OptionListProps` требует `label: string`, `options: readonly SelectOptionData[]` и `onSelect: (value: string) => void`. Вариант содержит `value`, `label` и необязательные `description`, `icon`, `disabled`. Доступны `selected?: readonly string[]` (пустой массив) и `multiple?: boolean`.
+Supply a label, options and `onSelect(value)`. Each option has a key, label and optional description, icon and disabled state. The list supports arrow-key navigation. Control selection through the selected keys (empty by default) and the multiple flag. Each selection reports one key to the parent.
 
-Результат — список с навигацией стрелками. `onSelect` передаёт один ключ. Обновляйте `selected` в родителе, в том числе при множественном выборе.
+[Props and types](../../src/OptionList.tsx)
 
-## Подключение
+## Usage
 
 ```tsx
 import { OptionList } from 'netaspid-ui-kit'
-import 'netaspid-ui-kit/styles.css'
 
-export const example = <OptionList label="Период" options={[{ value: 'day', label: 'День' }]}
+export const example = <OptionList label="Period" options={[{ value: 'day', label: 'Day' }]}
   onSelect={value => console.log(value)} />
 ```

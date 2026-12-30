@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const FleetRouteTrace = createDomainPattern({"name": "FleetRouteTrace", "group": "app-fleet", "title": "Карта · Управление парком", "preset": "special0"})
+export const FleetRouteTrace = createDomainPattern({"name": "FleetRouteTrace", "group": "app-fleet", "title": "Map · Fleet management", "preset": "special0"})

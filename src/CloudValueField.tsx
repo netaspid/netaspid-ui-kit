@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const CloudValueField = createDomainPattern({"name": "CloudValueField", "group": "app-cloud", "title": "Отклонение от базы · Облачные ресурсы", "preset": "unit"})
+export const CloudValueField = createDomainPattern({"name": "CloudValueField", "group": "app-cloud", "title": "Baseline deviation · Cloud resources", "preset": "unit"})

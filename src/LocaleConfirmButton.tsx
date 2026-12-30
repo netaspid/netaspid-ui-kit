@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const LocaleConfirmButton = createDomainPattern({"name": "LocaleConfirmButton", "group": "app-locale", "title": "Подтверждение · Переводы", "preset": "special3"})
+export const LocaleConfirmButton = createDomainPattern({"name": "LocaleConfirmButton", "group": "app-locale", "title": "Confirmation · Translations", "preset": "special3"})

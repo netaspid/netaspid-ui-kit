@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const AgroLatencyProbe = createDomainPattern({"name": "AgroLatencyProbe", "group": "app-agro", "title": "Замер · Теплицы", "preset": "special2"})
+export const AgroLatencyProbe = createDomainPattern({"name": "AgroLatencyProbe", "group": "app-agro", "title": "Measurement · Greenhouses", "preset": "special2"})

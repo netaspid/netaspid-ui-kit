@@ -1,3 +1,3 @@
 import { createDomainPattern } from './patterns/Pattern'
 
-export const RentalCapacitySegments = createDomainPattern({"name": "RentalCapacitySegments", "group": "app-rental", "title": "Структура · Прокат оборудования", "preset": "special3"})
+export const RentalCapacitySegments = createDomainPattern({"name": "RentalCapacitySegments", "group": "app-rental", "title": "Structure · Rental of equipment", "preset": "special3"})
