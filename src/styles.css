@@ -1,5 +1,5 @@
-@import "../mockups/fonts/fonts.css";
-@import "../mockups/css/foundations.css";
+@import "./assets/fonts/fonts.css";
+@import "./assets/css/foundations.css";
 
 /* Enterprise Light for applications that haven't selected a theme. */
 :where(:root) {
