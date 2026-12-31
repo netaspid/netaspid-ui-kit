@@ -1,16 +1,25 @@
 # DismissibleChip
 
-Removable marker. `vals` holds the current input values.
+Removable marker. Use Tokens with the parameters below. Supply application data and handle the typed callback shown by DismissibleChipProps.
 
 ```tsx
 import { DismissibleChip } from 'netaspid-ui-kit'
 
-export const example = (
-  <DismissibleChip
-    label={"Tags"}
-    options={["Design","Analytics","Brand brand"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DismissibleChip label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Optional | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `readonly string[]` |
+| `defaultValue` | Optional | `readonly string[]` |
+| `onChange` | Optional | `((next: readonly string[]) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

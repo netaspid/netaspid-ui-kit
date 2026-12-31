@@ -1,27 +1,33 @@
 # StreamPair
 
-Record comparison / Streaming. `i` and `k2` select the objects to compare.
+Record comparison / Streaming. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Pair component reads domain labels and records from profile.
 
 ```tsx
 import { StreamPair, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Stream",
-  type: "watch",
-  name: "Streaming",
-  ic: "broadcast",
-  names: ["Ether","Webinar","Lecture"],
-  stages: ["Ether","Signal","Verified"],
-  measure: "Audience",
-  unit: "people.",
-  base: 2170,
-  verb: "Accept",
+  code: 'Stream', name: "Streaming", type: 'watch',
+  measure: "Audience", unit: "people.", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Ether", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Ether", amount: 12, stage: "Ether", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Webinar", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <StreamPair
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <StreamPair profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

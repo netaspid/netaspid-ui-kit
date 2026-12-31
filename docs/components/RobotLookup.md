@@ -1,27 +1,33 @@
 # RobotLookup
 
-Item lookup / Robotics. `i` selects an object and its value.
+Item lookup / Robotics. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Lookup component reads domain labels and records from profile.
 
 ```tsx
 import { RobotLookup, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Robot",
-  type: "watch",
-  name: "Robotics",
-  ic: "robot",
-  names: ["Capture","Conveyor","Driver"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Cycle",
-  unit: "s",
-  base: 34,
-  verb: "Accept",
+  code: 'Robot', name: "Robotics", type: 'watch',
+  measure: "Cycle", unit: "s", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Capture", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Conveyor", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <RobotLookup
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <RobotLookup profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

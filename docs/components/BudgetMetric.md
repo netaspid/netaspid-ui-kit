@@ -1,28 +1,33 @@
 # BudgetMetric
 
-Period indicator / Budget planning. `i` selects the object and `k` selects the period.
+Period indicator / Budget planning. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Metric component reads domain labels and records from profile.
 
 ```tsx
 import { BudgetMetric, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Budget",
-  type: "quota",
-  name: "Budget planning",
-  ic: "wallet",
-  names: ["Marketing","Development","Reserve"],
-  stages: ["Plan","Reserve","Highlighted"],
-  measure: "Expenditure",
-  unit: "k ₽",
-  base: 360,
-  verb: "Highlight",
+  code: 'Budget', name: "Budget planning", type: 'quota',
+  measure: "Expenditure", unit: "k ₽", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Reserve", "Highlighted"],
+  records: [
+    { id: 'a', name: "Marketing", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Development", amount: 0, stage: "Reserve", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <BudgetMetric
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <BudgetMetric profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number>` |
+| `defaultValue` | Optional | `ControlState<number>` |
+| `onChange` | Optional | `((next: ControlState<number>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

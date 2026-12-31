@@ -1,28 +1,33 @@
 # SupportChecklist
 
-Completeness check / Support. `set` holds the indices of checked objects.
+Completeness check / Support. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Checklist component reads domain labels and records from profile.
 
 ```tsx
 import { SupportChecklist, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Support",
-  type: "flow",
-  name: "Support",
-  ic: "headset",
-  names: ["Access","Report","Interface"],
-  stages: ["Request","Answer","Closed"],
-  measure: "Waiting",
-  unit: "min",
-  base: 16,
-  verb: "Pass it on",
+  code: 'Support', name: "Support", type: 'flow',
+  measure: "Waiting", unit: "min", verb: "Pass it on",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Answer", "Closed"],
+  records: [
+    { id: 'a', name: "Access", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Report", amount: 0, stage: "Answer", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SupportChecklist
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <SupportChecklist profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<readonly string[]>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<readonly string[]>` |
+| `defaultValue` | Optional | `ControlState<readonly string[]>` |
+| `onChange` | Optional | `((next: ControlState<readonly string[]>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

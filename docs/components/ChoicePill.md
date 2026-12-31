@@ -1,16 +1,25 @@
 # ChoicePill
 
-Choice of regime. `onChange` reports the selected index in `i`.
+Choice of regime. Use Tiles with the parameters below. Supply application data and handle the typed callback shown by ChoicePillProps.
 
 ```tsx
 import { ChoicePill } from 'netaspid-ui-kit'
 
-export const example = (
-  <ChoicePill
-    label={"Availability"}
-    options={["Online","Busy","Moved away"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ChoicePill label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

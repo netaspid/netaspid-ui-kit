@@ -1,27 +1,33 @@
 # DevThreshold
 
-Threshold check / Development of software. `vals.sum` sets the threshold for highlighting values.
+Threshold check / Development of software. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Threshold component reads domain labels and records from profile.
 
 ```tsx
 import { DevThreshold, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Dev",
-  type: "flow",
-  name: "Development of software",
-  ic: "code",
-  names: ["Interface","Service","Tests"],
-  stages: ["Plan","Development","Revue"],
-  measure: "Assessment",
-  unit: "h",
-  base: 21,
-  verb: "Move over",
+  code: 'Dev', name: "Development of software", type: 'flow',
+  measure: "Assessment", unit: "h", verb: "Move over",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Development", "Revue"],
+  records: [
+    { id: 'a', name: "Interface", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Service", amount: 0, stage: "Development", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <DevThreshold
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <DevThreshold profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number>` |
+| `defaultValue` | Optional | `ControlState<number>` |
+| `onChange` | Optional | `((next: ControlState<number>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

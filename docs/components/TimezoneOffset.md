@@ -1,15 +1,29 @@
 # TimezoneOffset
 
-Displacement UTC. `vals` holds the current input values.
+Displacement UTC. Use Measure with the parameters below. Supply application data and handle the typed callback shown by TimezoneOffsetProps.
 
 ```tsx
 import { TimezoneOffset } from 'netaspid-ui-kit'
 
-export const example = (
-  <TimezoneOffset
-    label={"Difference"}
-    options={["3","h"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <TimezoneOffset label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `name` | Optional | `string` |
+| `label` | Required | `string` |
+| `min` | Optional | `number` |
+| `max` | Optional | `number` |
+| `step` | Optional | `number` |
+| `unit` | Optional | `string` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

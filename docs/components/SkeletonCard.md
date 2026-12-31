@@ -1,15 +1,22 @@
 # SkeletonCard
 
-Skeleton cards. `onChange` reports the local control state.
+Skeleton cards. Use Skeleton with the parameters below. Supply application data and handle the typed callback shown by SkeletonCardProps.
 
 ```tsx
 import { SkeletonCard } from 'netaspid-ui-kit'
 
-export const example = (
-  <SkeletonCard
-    label={"Profile of author"}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <SkeletonCard label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `lines` | Optional | `number` |
+| `avatar` | Optional | `boolean` |
+| `label` | Optional | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onChange`, `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,28 +1,33 @@
 # SportChanges
 
-Change preview / Sports clubs. `x` marks a rejected change.
+Change preview / Sports clubs. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Changes component reads domain labels and records from profile.
 
 ```tsx
 import { SportChanges, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Sport",
-  type: "slots",
-  name: "Sports clubs",
-  ic: "activity",
-  names: ["Court 1","Court 2","Manege"],
-  stages: ["Available","Selection","Booking"],
-  measure: "Training",
-  unit: "min",
-  base: 45,
-  verb: "Sign up",
+  code: 'Sport', name: "Sports clubs", type: 'slots',
+  measure: "Training", unit: "min", verb: "Sign up",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Available", "Selection", "Booking"],
+  records: [
+    { id: 'a', name: "Court 1", amount: 12, stage: "Available", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Court 2", amount: 0, stage: "Selection", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SportChanges
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <SportChanges profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<boolean>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<boolean>` |
+| `defaultValue` | Optional | `ControlState<boolean>` |
+| `onChange` | Optional | `((next: ControlState<boolean>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

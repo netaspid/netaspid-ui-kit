@@ -1,28 +1,34 @@
 # ParkingScene
 
-Parking load. `ix` selects the object. `track` records actions and `done` marks completion.
+Parking load. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Monitor component reads domain labels and records from profile.
 
 ```tsx
 import { ParkingScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Parking",
-  type: "watch",
-  name: "Parking",
-  ic: "parking",
-  names: ["Floor 1","Section 3","Street"],
-  stages: ["Available","Attention","Verified"],
-  measure: "Places",
-  unit: "pcs.",
-  base: 87,
-  verb: "Accept",
+  code: 'Parking', name: "Parking", type: 'watch',
+  measure: "Places", unit: "pcs.", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Available", "Attention", "Verified"],
+  records: [
+    { id: 'a', name: "Floor 1", amount: 12, stage: "Available", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Section 3", amount: 0, stage: "Attention", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <ParkingScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <ParkingScene profile={profile} threshold={10} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+| `threshold` | Optional | `number` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

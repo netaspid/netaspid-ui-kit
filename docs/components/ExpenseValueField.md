@@ -1,27 +1,33 @@
 # ExpenseValueField
 
-Baseline deviation / Advance reports. `vals.sum` holds the entered value for comparison with the baseline.
+Baseline deviation / Advance reports. Replace i with the record ID in activeId and use the typed detail field for the edited value. The ValueField component reads domain labels and records from profile.
 
 ```tsx
 import { ExpenseValueField, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Expense",
-  type: "review",
-  name: "Advance reports",
-  ic: "receipt",
-  names: ["Passage","Hotel","Training"],
-  stages: ["Filed","Bridging","Accepted"],
-  measure: "Expenditure",
-  unit: "₽",
-  base: 8600,
-  verb: "Accept",
+  code: 'Expense', name: "Advance reports", type: 'review',
+  measure: "Expenditure", unit: "₽", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Filed", "Bridging", "Accepted"],
+  records: [
+    { id: 'a', name: "Passage", amount: 12, stage: "Filed", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Hotel", amount: 0, stage: "Bridging", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <ExpenseValueField
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <ExpenseValueField profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number \| null>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number \| null>` |
+| `defaultValue` | Optional | `ControlState<number \| null>` |
+| `onChange` | Optional | `((next: ControlState<number \| null>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

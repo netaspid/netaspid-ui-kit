@@ -1,28 +1,33 @@
 # GarageRelation
 
-Related item / Autoservice. `i` selects the current link.
+Related item / Autoservice. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Relation component reads domain labels and records from profile.
 
 ```tsx
 import { GarageRelation, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Garage",
-  type: "slots",
-  name: "Autoservice",
-  ic: "maintenance",
-  names: ["Box A","Box B","Lift"],
-  stages: ["Available","Waiting","Busy"],
-  measure: "Normal clock",
-  unit: "h",
-  base: 3,
-  verb: "Designate",
+  code: 'Garage', name: "Autoservice", type: 'slots',
+  measure: "Normal clock", unit: "h", verb: "Designate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Available", "Waiting", "Busy"],
+  records: [
+    { id: 'a', name: "Box A", amount: 12, stage: "Available", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Box B", amount: 0, stage: "Waiting", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <GarageRelation
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <GarageRelation profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

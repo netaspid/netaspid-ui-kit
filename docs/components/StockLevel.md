@@ -1,15 +1,23 @@
 # StockLevel
 
-Residue of goods. `vals` holds the current input values.
+Residue of goods. Use Meter with the parameters below. Supply application data and handle the typed callback shown by StockLevelProps.
 
 ```tsx
 import { StockLevel } from 'netaspid-ui-kit'
 
-export const example = (
-  <StockLevel
-    label={"In the warehouse"}
-    options={["23","%"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <StockLevel label="Project" value={25} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `value` | Required | `number` |
+| `max` | Optional | `number` |
+| `unit` | Optional | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onChange`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

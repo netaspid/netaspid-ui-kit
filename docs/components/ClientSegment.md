@@ -1,16 +1,25 @@
 # ClientSegment
 
-Customer segments. `onChange` reports the selected indices in `set`.
+Customer segments. Use ToggleList with the parameters below. Supply application data and handle the typed callback shown by ClientSegmentProps.
 
 ```tsx
 import { ClientSegment } from 'netaspid-ui-kit'
 
-export const example = (
-  <ClientSegment
-    label={"Portfolio"}
-    options={["VIP","B2B","Partner"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ClientSegment label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `readonly string[]` |
+| `defaultValue` | Optional | `readonly string[]` |
+| `onChange` | Optional | `((next: readonly string[]) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

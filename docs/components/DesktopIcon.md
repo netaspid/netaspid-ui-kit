@@ -1,16 +1,26 @@
 # DesktopIcon
 
-Desktop badge. `onAction` reports the command. `x` tracks activation.
+Desktop badge. Use Toggle with the parameters below. Supply application data and handle the typed callback shown by DesktopIconProps.
 
 ```tsx
 import { DesktopIcon } from 'netaspid-ui-kit'
 
-export const example = (
-  <DesktopIcon
-    label={"Documents"}
-    options={["folder"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DesktopIcon label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `disabled` | Optional | `boolean` |
+| `icon` | Optional | `ReactNode` |
+| `variant` | Optional | `ButtonVariant` |
+| `value` | Optional | `boolean` |
+| `defaultValue` | Optional | `boolean` |
+| `onChange` | Optional | `((next: boolean) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

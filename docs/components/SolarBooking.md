@@ -1,28 +1,33 @@
 # SolarBooking
 
-Scheduled action / Solar power. `i` selects an object, `k` selects a time slot and `x` marks booking.
+Scheduled action / Solar power. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Booking component reads domain labels and records from profile.
 
 ```tsx
 import { SolarBooking, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Solar",
-  type: "watch",
-  name: "Solar power",
-  ic: "solar",
-  names: ["North","East","West"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Power",
-  unit: "kW",
-  base: 58,
-  verb: "Mark",
+  code: 'Solar', name: "Solar power", type: 'watch',
+  measure: "Power", unit: "kW", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "North", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "East", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SolarBooking
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <SolarBooking profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

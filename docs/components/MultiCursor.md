@@ -1,16 +1,25 @@
 # MultiCursor
 
-Participants in the session. `onChange` reports the selected index in `i`.
+Participants in the session. Use Avatars with the parameters below. Supply application data and handle the typed callback shown by MultiCursorProps.
 
 ```tsx
 import { MultiCursor } from 'netaspid-ui-kit'
 
-export const example = (
-  <MultiCursor
-    label={"Editing"}
-    options={["Mira Lee","Jan Serov","Anna Belova"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <MultiCursor label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

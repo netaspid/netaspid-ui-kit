@@ -1,15 +1,25 @@
 # SpacingRuler
 
-Detachment between blocks. `onChange` reports the local control state.
+Detachment between blocks. Use Sample with the parameters below. Supply application data and handle the typed callback shown by SpacingRulerProps.
 
 ```tsx
 import { SpacingRuler } from 'netaspid-ui-kit'
 
-export const example = (
-  <SpacingRuler
-    options={["4","8","16","24","32"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <SpacingRuler label="Project" property="gap" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+| `label` | Required | `string` |
+| `children` | Optional | `ReactNode` |
+| `property` | Optional | `"opacity" \| "radius" \| "stroke" \| "size" \| "gap"` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

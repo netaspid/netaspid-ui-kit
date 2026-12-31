@@ -1,28 +1,33 @@
 # MealScene
 
-Order from the kitchen. `ix` selects the object. `track` records actions and `done` marks completion.
+Order from the kitchen. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { MealScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Meal",
-  type: "delivery",
-  name: "Delivery of food",
-  ic: "kitchen",
-  names: ["Coffee","Lunch","Set №4"],
-  stages: ["Kitchen","Courier","Issued"],
-  measure: "Waiting",
-  unit: "min",
-  base: 24,
-  verb: "Pass it on",
+  code: 'Meal', name: "Delivery of food", type: 'delivery',
+  measure: "Waiting", unit: "min", verb: "Pass it on",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Kitchen", "Courier", "Issued"],
+  records: [
+    { id: 'a', name: "Coffee", amount: 12, stage: "Kitchen", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Lunch", amount: 0, stage: "Courier", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MealScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <MealScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

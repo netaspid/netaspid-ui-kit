@@ -1,28 +1,33 @@
 # LicenseStatusAction
 
-Status action / Subscriptions and licences. `i` selects the object. `x` marks completion.
+Status action / Subscriptions and licences. Replace i with the record ID in activeId and use the typed detail field for the edited value. The StatusAction component reads domain labels and records from profile.
 
 ```tsx
 import { LicenseStatusAction, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "License",
-  type: "quota",
-  name: "Subscriptions and licences",
-  ic: "key",
-  names: ["Studio","Office","Design"],
-  stages: ["Request","Preparation","Appointed"],
-  measure: "Places",
-  unit: "pcs.",
-  base: 35,
-  verb: "Designate",
+  code: 'License', name: "Subscriptions and licences", type: 'quota',
+  measure: "Places", unit: "pcs.", verb: "Designate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Preparation", "Appointed"],
+  records: [
+    { id: 'a', name: "Studio", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Office", amount: 0, stage: "Preparation", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <LicenseStatusAction
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <LicenseStatusAction profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<boolean>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<boolean>` |
+| `defaultValue` | Optional | `ControlState<boolean>` |
+| `onChange` | Optional | `((next: ControlState<boolean>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

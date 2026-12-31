@@ -1,0 +1,30 @@
+.ns-visually-hidden,
+.ns-skip-link:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ns-skip-link:focus {
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  padding: 0.5rem;
+}
+.ns-focus-ring {
+  display: inline-flex;
+  max-inline-size: 100%;
+  border-radius: var(--ui-radius-md);
+}
+.ns-focus-ring:focus-within,
+.ns-skip-link:focus {
+  outline: 2px solid var(--ui-color-focus);
+  outline-offset: 3px;
+}
+.ns-notification-count {
+  padding: 0.125rem 0.5rem;
+  background: var(--ui-color-accent);
+  color: var(--ui-color-on-accent);
+  border-radius: 100rem;
+}

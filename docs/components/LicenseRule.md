@@ -1,27 +1,33 @@
 # LicenseRule
 
-Selection rule / Subscriptions and licences. `k` selects the comparison and `vals.sum` holds the threshold.
+Selection rule / Subscriptions and licences. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Rule component reads domain labels and records from profile.
 
 ```tsx
 import { LicenseRule, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "License",
-  type: "quota",
-  name: "Subscriptions and licences",
-  ic: "key",
-  names: ["Studio","Office","Design"],
-  stages: ["Request","Preparation","Appointed"],
-  measure: "Places",
-  unit: "pcs.",
-  base: 35,
-  verb: "Designate",
+  code: 'License', name: "Subscriptions and licences", type: 'quota',
+  measure: "Places", unit: "pcs.", verb: "Designate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Preparation", "Appointed"],
+  records: [
+    { id: 'a', name: "Studio", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Office", amount: 0, stage: "Preparation", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <LicenseRule
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <LicenseRule profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<{ limit: number; maximum: boolean; }>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `defaultValue` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `onChange` | Optional | `((next: ControlState<{ limit: number; maximum: boolean; }>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

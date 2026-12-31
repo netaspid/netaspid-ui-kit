@@ -1,28 +1,33 @@
 # CourierRelation
 
-Related item / Courier delivery. `i` selects the current link.
+Related item / Courier delivery. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Relation component reads domain labels and records from profile.
 
 ```tsx
 import { CourierRelation, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Courier",
-  type: "delivery",
-  name: "Courier delivery",
-  ic: "truck",
-  names: ["Order 508","Order 321","Order 880"],
-  stages: ["Item","On the way","Delivered"],
-  measure: "Shoulder",
-  unit: "km",
-  base: 11,
-  verb: "Pass it on",
+  code: 'Courier', name: "Courier delivery", type: 'delivery',
+  measure: "Shoulder", unit: "km", verb: "Pass it on",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Item", "On the way", "Delivered"],
+  records: [
+    { id: 'a', name: "Order 508", amount: 12, stage: "Item", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Order 321", amount: 0, stage: "On the way", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <CourierRelation
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <CourierRelation profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,14 +1,28 @@
 # TimeRange
 
-Time interval. Pass equal-length read and write series with at least two finite values each.
+Use the TimeSeries component. Pass label, series as shown below. The package exports TimeRangeProps for the full input and callback types.
 
 ```tsx
 import { TimeRange } from 'netaspid-ui-kit'
 
-export const example = (
-  <TimeRange
-    series={{ read: [10, 20, 15], write: [5, 8, 6] }}
-    onAction={command => console.log(command)}
-  />
-)
+
+export const example = <TimeRange label="Project" series={{read:[1,2],write:[3,4]}} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `series` | Required | `readonly Series[] \| { read: readonly number[]; write: readonly number[]; }` |
+| `labels` | Optional | `readonly string[]` |
+| `unit` | Optional | `string` |
+| `minimum` | Optional | `number` |
+| `maximum` | Optional | `number` |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,15 +1,29 @@
 # DurationInput
 
-Duration. `vals` holds the current input values.
+Duration. Use Measure with the parameters below. Supply application data and handle the typed callback shown by DurationInputProps.
 
 ```tsx
 import { DurationInput } from 'netaspid-ui-kit'
 
-export const example = (
-  <DurationInput
-    label={"Time of session"}
-    options={["45","min"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DurationInput label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `name` | Optional | `string` |
+| `label` | Required | `string` |
+| `min` | Optional | `number` |
+| `max` | Optional | `number` |
+| `step` | Optional | `number` |
+| `unit` | Optional | `string` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

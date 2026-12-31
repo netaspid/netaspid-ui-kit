@@ -1,29 +1,35 @@
 # SprintCapacitySegments
 
-Structure / Team resources. `i` selects an object. `inner` holds the nested control state. `onNavigate` receives the destination identifier.
+Structure / Team resources. Replace i with the record ID in activeId and use the typed detail field for the edited value. The CapacitySegments component reads domain labels and records from profile.
 
 ```tsx
 import { SprintCapacitySegments, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Sprint",
-  type: "quota",
-  name: "Team resources",
-  ic: "board",
-  names: ["Service","Portal","Terminal"],
-  stages: ["Plan","Assessment","Taken"],
-  measure: "Reserve",
-  unit: "h",
-  base: 72,
-  verb: "Highlight",
+  code: 'Sprint', name: "Team resources", type: 'quota',
+  measure: "Reserve", unit: "h", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Assessment", "Taken"],
+  records: [
+    { id: 'a', name: "Service", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Portal", amount: 0, stage: "Assessment", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SprintCapacitySegments
-    profile={profile}
-    onAction={command => console.log(command)}
-    onNavigate={target => console.log(target)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <SprintCapacitySegments profile={profile} onNavigate={target => console.log(target)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `options` | Optional | `readonly string[]` |
+| `onNavigate` | Optional | `((destination: string) => void)` |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

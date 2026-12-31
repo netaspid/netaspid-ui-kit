@@ -1,14 +1,30 @@
 # OtpInput
 
-Confirmation code. `vals` holds the current input values.
+Confirmation code. Use Digits with the parameters below. Supply application data and handle the typed callback shown by OtpInputProps.
 
 ```tsx
 import { OtpInput } from 'netaspid-ui-kit'
 
-export const example = (
-  <OtpInput
-    label={"Code from the letter"}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <OtpInput label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `disabled` | Optional | `boolean` |
+| `prefix` | Optional | `ReactNode` |
+| `name` | Optional | `string` |
+| `required` | Optional | `boolean` |
+| `validate` | Optional | `((text: string) => string \| undefined)` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+| `length` | Optional | `number` |
+| `keypad` | Optional | `boolean` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

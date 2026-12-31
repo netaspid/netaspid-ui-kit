@@ -1,16 +1,24 @@
 # JsonTree
 
-Inspector JSON. `onChange` reports the local control state.
+Inspector JSON. Use TreeNavigation with the parameters below. Supply application data and handle the typed callback shown by JsonTreeProps.
 
 ```tsx
 import { JsonTree } from 'netaspid-ui-kit'
 
-export const example = (
-  <JsonTree
-    label={"response"}
-    options={["data","items","meta","status"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <JsonTree label="Project" items={[{id:"a",label:"First"},{id:"b",label:"Second"}]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+| `label` | Required | `string` |
+| `items` | Required | `readonly Node[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

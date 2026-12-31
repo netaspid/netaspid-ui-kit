@@ -1,16 +1,25 @@
 # ShareMenu
 
-Share the material. `onChange` reports the selected index in `i`.
+Share the material. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by ShareMenuProps.
 
 ```tsx
 import { ShareMenu } from 'netaspid-ui-kit'
 
-export const example = (
-  <ShareMenu
-    label={"Publication"}
-    options={["Link","Letter","Code"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ShareMenu label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

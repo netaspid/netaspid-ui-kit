@@ -1,28 +1,33 @@
 # ContractChanges
 
-Change preview / Contracts. `x` marks a rejected change.
+Change preview / Contracts. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Changes component reads domain labels and records from profile.
 
 ```tsx
 import { ContractChanges, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Contract",
-  type: "review",
-  name: "Contracts",
-  ic: "sign",
-  names: ["Rentals","Order","Delivery"],
-  stages: ["Project","Bridging","Accepted"],
-  measure: "Volume",
-  unit: "strap.",
-  base: 18,
-  verb: "Agree",
+  code: 'Contract', name: "Contracts", type: 'review',
+  measure: "Volume", unit: "strap.", verb: "Agree",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Project", "Bridging", "Accepted"],
+  records: [
+    { id: 'a', name: "Rentals", amount: 12, stage: "Project", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Order", amount: 0, stage: "Bridging", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <ContractChanges
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <ContractChanges profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<boolean>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<boolean>` |
+| `defaultValue` | Optional | `ControlState<boolean>` |
+| `onChange` | Optional | `((next: ControlState<boolean>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

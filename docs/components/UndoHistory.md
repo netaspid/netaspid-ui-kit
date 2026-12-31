@@ -1,16 +1,25 @@
 # UndoHistory
 
-History of edits. `onChange` reports the local control state.
+History of edits. Use Steps with the parameters below. Supply application data and handle the typed callback shown by UndoHistoryProps.
 
 ```tsx
 import { UndoHistory } from 'netaspid-ui-kit'
 
-export const example = (
-  <UndoHistory
-    label={"Version"}
-    options={["1","2","3","4","5"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <UndoHistory label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

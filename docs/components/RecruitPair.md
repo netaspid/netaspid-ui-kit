@@ -1,27 +1,33 @@
 # RecruitPair
 
-Record comparison / Staff selection. `i` and `k2` select the objects to compare.
+Record comparison / Staff selection. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Pair component reads domain labels and records from profile.
 
 ```tsx
 import { RecruitPair, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Recruit",
-  type: "flow",
-  name: "Staff selection",
-  ic: "badge-id",
-  names: ["Analyst","Engineer","Designer"],
-  stages: ["Questionnaire","Meeting","Offer"],
-  measure: "Responses",
-  unit: "people.",
-  base: 46,
-  verb: "Translate",
+  code: 'Recruit', name: "Staff selection", type: 'flow',
+  measure: "Responses", unit: "people.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Questionnaire", "Meeting", "Offer"],
+  records: [
+    { id: 'a', name: "Analyst", amount: 12, stage: "Questionnaire", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Engineer", amount: 0, stage: "Meeting", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <RecruitPair
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <RecruitPair profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

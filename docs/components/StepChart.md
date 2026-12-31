@@ -1,15 +1,28 @@
 # StepChart
 
-Step-by-step schedule. `i` selects the period.
+Use StepChart with equal-length numeric series. The selected sample is a zero-based index. Supply axis labels and units through labels and unit.
 
 ```tsx
 import { StepChart } from 'netaspid-ui-kit'
 
-export const example = (
-  <StepChart
-    label={"Residue"}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <StepChart label="Throughput" series={[{name:"Input",values:[0,12,4]},{name:"Output",values:[8,9,10]}]} onChange={index => console.log(index)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `series` | Required | `readonly Series[] \| { read: readonly number[]; write: readonly number[]; }` |
+| `labels` | Optional | `readonly string[]` |
+| `unit` | Optional | `string` |
+| `minimum` | Optional | `number` |
+| `maximum` | Optional | `number` |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

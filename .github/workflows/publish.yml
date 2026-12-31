@@ -19,7 +19,9 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm install --global npm@11
-      - name: Publish the release archive
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Download and verify the release archive
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -31,5 +33,15 @@ jobs:
           channel=latest
           if [[ "$version" == *-next.* ]]; then channel=next; fi
           archive="netaspid-ui-kit-$version.tgz"
-          gh release download "$TAG" --pattern "$archive"
-          npm publish "./$archive" --access public --tag "$channel"
+          gh release download "$TAG" --dir "$RUNNER_TEMP" --pattern "$archive" --pattern "$archive.sha512"
+          expected=$(cut -d' ' -f1 "$RUNNER_TEMP/$archive.sha512")
+          [[ "$expected" =~ ^[a-f0-9]{128}$ ]]
+          echo "$expected  $RUNNER_TEMP/$archive" | sha512sum --check
+          npm run verify:release -- "$RUNNER_TEMP/$archive"
+          echo "ARCHIVE=$RUNNER_TEMP/$archive" >> "$GITHUB_ENV"
+          echo "CHANNEL=$channel" >> "$GITHUB_ENV"
+          echo "EXPECTED=$expected" >> "$GITHUB_ENV"
+      - name: Publish verified bytes
+        run: |
+          echo "$EXPECTED  $ARCHIVE" | sha512sum --check
+          npm publish "$ARCHIVE" --registry https://registry.npmjs.org/ --access public --tag "$CHANNEL"

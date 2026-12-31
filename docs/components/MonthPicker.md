@@ -1,16 +1,25 @@
 # MonthPicker
 
-Choice of the month. `onChange` reports the local control state.
+Choice of the month. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by MonthPickerProps.
 
 ```tsx
 import { MonthPicker } from 'netaspid-ui-kit'
 
-export const example = (
-  <MonthPicker
-    label={"Start of the season"}
-    options={["January","February","March","April","May","June"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <MonthPicker label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

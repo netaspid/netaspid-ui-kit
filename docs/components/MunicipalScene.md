@@ -1,28 +1,33 @@
 # MunicipalScene
 
-Processing of the city application. `ix` selects the object. `track` records actions and `done` marks completion.
+Processing of the city application. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { MunicipalScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Municipal",
-  type: "flow",
-  name: "Urban services",
-  ic: "pin-map",
-  names: ["Lighting","Park","Sidewalk"],
-  stages: ["Request","Work","Acceptance"],
-  measure: "Claimants",
-  unit: "people.",
-  base: 34,
-  verb: "Translate",
+  code: 'Municipal', name: "Urban services", type: 'flow',
+  measure: "Claimants", unit: "people.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Work", "Acceptance"],
+  records: [
+    { id: 'a', name: "Lighting", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Park", amount: 0, stage: "Work", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MunicipalScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <MunicipalScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

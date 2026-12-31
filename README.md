@@ -1,35 +1,35 @@
 # netaspid-ui-kit
 
-[![npm](https://img.shields.io/npm/v/netaspid-ui-kit?logo=npm)](https://www.npmjs.com/package/netaspid-ui-kit)
-[![Release](https://img.shields.io/github/v/release/netaspid/netaspid-ui-kit?logo=github)](https://github.com/netaspid/netaspid-ui-kit/releases)
-[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/types-included-3178c6?logo=typescript&logoColor=white)](src/index.ts)
-[![MIT](https://img.shields.io/github/license/netaspid/netaspid-ui-kit)](LICENSE)
-
-2,579 React components and 768 icons for forms, dashboards and data-heavy applications. Includes TypeScript declarations, five visual styles and four themes.
+React 19 components with TypeScript declarations, accessible controls, data views and SVG icons. The package exports browser styles and a separate Node ESM entry for server rendering.
 
 ## Install
 
 ```sh
-npm install netaspid-ui-kit
+npm install netaspid-ui-kit react@19 react-dom@19
 ```
 
-## Use
+## Edit an account
 
 ```tsx
-import { Button, LocaleProvider } from 'netaspid-ui-kit'
+import { useState } from 'react'
+import { Account, Button, LocaleProvider } from 'netaspid-ui-kit'
 
-export function App() {
+export function Profile({ save }: { save: (account: {name: string, notifications: boolean}) => void }) {
+  const [account, setAccount] = useState({ name: '', notifications: false })
   return (
     <LocaleProvider locale="en">
-      <main data-style="minimal" data-theme="light">
+      <form data-style="minimal" data-theme="light" data-density="regular"
+        onSubmit={event => { event.preventDefault(); save(account) }}>
+        <Account value={account} onChange={setAccount} />
         <Button type="submit">Save changes</Button>
-      </main>
+      </form>
     </LocaleProvider>
   )
 }
 ```
 
-Browser imports include the stylesheet. English is the default locale. Composite views mount inside a shadow root in the browser. Server rendering supplies their host element.
+Set data-style to enterprise, minimal, material, soft or premium. Set data-theme to light, graphite, oled or paper. Compact, regular and relaxed densities use lowercase values. For a themed application surface, use the CSS variables --ui-color-canvas and --ui-color-text for the page background and foreground.
 
-[Components](docs/README.md) | [Localization](docs/localization.md) | [Publishing](.github/PUBLISHING.md)
+Browser imports include the stylesheet. If your framework selects the Node entry, import netaspid-ui-kit/styles.css in its client entry. All public components render with React. No shadow root is required.
+
+[Component reference](docs/README.md) · [Migration from 0.3.0](docs/migration.md) · [Localization](docs/localization.md) · [Changes](CHANGELOG.md)

@@ -1,28 +1,33 @@
 # FleetMetric
 
-Period indicator / Fleet management. `i` selects the object and `k` selects the period.
+Period indicator / Fleet management. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Metric component reads domain labels and records from profile.
 
 ```tsx
 import { FleetMetric, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Fleet",
-  type: "delivery",
-  name: "Fleet management",
-  ic: "route",
-  names: ["Van 1","Automotive 54","Tractor 8"],
-  stages: ["Garage","On the line","Returns"],
-  measure: "Run",
-  unit: "km",
-  base: 185,
-  verb: "Bring in",
+  code: 'Fleet', name: "Fleet management", type: 'delivery',
+  measure: "Run", unit: "km", verb: "Bring in",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Garage", "On the line", "Returns"],
+  records: [
+    { id: 'a', name: "Van 1", amount: 12, stage: "Garage", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Automotive 54", amount: 0, stage: "On the line", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <FleetMetric
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <FleetMetric profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number>` |
+| `defaultValue` | Optional | `ControlState<number>` |
+| `onChange` | Optional | `((next: ControlState<number>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

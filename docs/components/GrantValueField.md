@@ -1,27 +1,33 @@
 # GrantValueField
 
-Baseline deviation / Grants. `vals.sum` holds the entered value for comparison with the baseline.
+Baseline deviation / Grants. Replace i with the record ID in activeId and use the typed detail field for the edited value. The ValueField component reads domain labels and records from profile.
 
 ```tsx
 import { GrantValueField, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Grant",
-  type: "review",
-  name: "Grants",
-  ic: "approval",
-  names: ["City","Culture","Science"],
-  stages: ["Questionnaire","Expert","Outcome"],
-  measure: "Assessment",
-  unit: "score.",
-  base: 72,
-  verb: "Confirm",
+  code: 'Grant', name: "Grants", type: 'review',
+  measure: "Assessment", unit: "score.", verb: "Confirm",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Questionnaire", "Expert", "Outcome"],
+  records: [
+    { id: 'a', name: "City", amount: 12, stage: "Questionnaire", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Culture", amount: 0, stage: "Expert", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <GrantValueField
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <GrantValueField profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number \| null>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number \| null>` |
+| `defaultValue` | Optional | `ControlState<number \| null>` |
+| `onChange` | Optional | `((next: ControlState<number \| null>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

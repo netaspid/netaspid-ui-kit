@@ -1,15 +1,25 @@
 # SellerProfile
 
-Shop representative. `onChange` reports the selected index in `i`.
+Shop representative. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by SellerProfileProps.
 
 ```tsx
 import { SellerProfile } from 'netaspid-ui-kit'
 
-export const example = (
-  <SellerProfile
-    label={"Support"}
-    options={["Wadim Lee","Mira Snowy"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <SellerProfile label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

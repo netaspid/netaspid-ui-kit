@@ -1,28 +1,34 @@
 # AirTransfer
 
-Ownership transfer / Air quality. `x` marks transfer to the next owner.
+Ownership transfer / Air quality. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Transfer component reads domain labels and records from profile.
 
 ```tsx
 import { AirTransfer, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Air",
-  type: "watch",
-  name: "Air quality",
-  ic: "wind",
-  names: ["Park","Centre","Plaza"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Index",
-  unit: "units.",
-  base: 54,
-  verb: "Mark",
+  code: 'Air', name: "Air quality", type: 'watch',
+  measure: "Index", unit: "units.", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Park", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Centre", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <AirTransfer
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <AirTransfer profile={profile} onTransfer={(id, owner) => console.log(id, owner)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+| `onTransfer` | Optional | `((id: string, owner: string) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

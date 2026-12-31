@@ -1,0 +1,407 @@
+.ns-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--ns-height);
+  padding: 1px var(--ns-padding);
+  gap: var(--ns-gap);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-accent);
+  color: var(--ui-color-on-accent);
+  font:
+    400 var(--ns-font-size) / var(--ns-line-height) 'IBM Plex Sans',
+    Arial,
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ns-button--2xs {
+  --ns-height: var(--ui-size-2xs-height, 20px);
+  --ns-padding: var(--ui-size-2xs-padding-inline, 6px);
+  --ns-icon: var(--ui-size-2xs-icon, 12px);
+  --ns-gap: var(--ui-size-2xs-gap, 4px);
+  --ns-font-size: var(--ui-size-2xs-font-size, 12px);
+  --ns-line-height: var(--ui-size-2xs-line-height, 16px);
+}
+
+.ns-button--xs {
+  --ns-height: var(--ui-size-xs-height, 24px);
+  --ns-padding: var(--ui-size-xs-padding-inline, 8px);
+  --ns-icon: var(--ui-size-xs-icon, 14px);
+  --ns-gap: var(--ui-size-xs-gap, 4px);
+  --ns-font-size: var(--ui-size-xs-font-size, 12px);
+  --ns-line-height: var(--ui-size-xs-line-height, 16px);
+}
+
+.ns-button--auto {
+  --ns-height: var(--ns-auto-height, var(--ui-size-m-height, 40px));
+  --ns-padding: var(--ns-auto-padding, var(--ui-size-m-padding-inline, 16px));
+  --ns-icon: var(--ns-auto-icon, var(--ui-size-m-icon, 18px));
+  --ns-gap: var(--ns-auto-gap, var(--ui-size-m-gap, 8px));
+  --ns-font-size: var(--ns-auto-font-size, var(--ui-size-m-font-size, 14px));
+  --ns-line-height: var(--ns-auto-line-height, var(--ui-size-m-line-height, 20px));
+}
+
+.ns-button--sm {
+  --ns-height: var(--ui-size-s-height, 32px);
+  --ns-padding: var(--ui-size-s-padding-inline, 12px);
+  --ns-icon: var(--ui-size-s-icon, 16px);
+  --ns-gap: var(--ui-size-s-gap, 6px);
+  --ns-font-size: var(--ui-size-s-font-size, 14px);
+  --ns-line-height: var(--ui-size-s-line-height, 20px);
+}
+
+.ns-button--lg {
+  --ns-height: var(--ui-size-l-height, 48px);
+  --ns-padding: var(--ui-size-l-padding-inline, 20px);
+  --ns-icon: var(--ui-size-l-icon, 20px);
+  --ns-gap: var(--ui-size-l-gap, 8px);
+  --ns-font-size: var(--ui-size-l-font-size, 16px);
+  --ns-line-height: var(--ui-size-l-line-height, 24px);
+}
+
+.ns-button--xl {
+  --ns-height: var(--ui-size-xl-height, 56px);
+  --ns-padding: var(--ui-size-xl-padding-inline, 24px);
+  --ns-icon: var(--ui-size-xl-icon, 24px);
+  --ns-gap: var(--ui-size-xl-gap, 12px);
+  --ns-font-size: var(--ui-size-xl-font-size, 18px);
+  --ns-line-height: var(--ui-size-xl-line-height, 24px);
+}
+
+.ns-button--2xl {
+  --ns-height: var(--ui-size-2xl-height, 64px);
+  --ns-padding: var(--ui-size-2xl-padding-inline, 28px);
+  --ns-icon: var(--ui-size-2xl-icon, 24px);
+  --ns-gap: var(--ui-size-2xl-gap, 12px);
+  --ns-font-size: var(--ui-size-2xl-font-size, 20px);
+  --ns-line-height: var(--ui-size-2xl-line-height, 28px);
+}
+
+.ns-button--secondary,
+.ns-button--ghost {
+  color: var(--ui-color-text);
+  background: var(--ui-color-surface);
+  border-color: var(--ui-color-border);
+}
+
+.ns-button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.ns-button--danger {
+  color: var(--ui-color-surface);
+  background: var(--ui-color-danger);
+}
+
+.ns-button--primary:enabled:not([aria-busy='true']):hover {
+  background: var(--ui-color-hover);
+}
+
+.ns-button--primary:enabled:not([aria-busy='true']):active {
+  background: var(--ui-color-pressed);
+}
+
+.ns-button:is(.ns-button--secondary, .ns-button--ghost):enabled:not([aria-busy='true']):is(:hover, :active) {
+  background: var(--ui-color-tint);
+  color: var(--ui-color-link, var(--ui-color-accent));
+}
+
+.ns-button--secondary:enabled:not([aria-busy='true']):active {
+  border-color: var(--ui-color-focus);
+}
+
+.ns-button--danger:enabled:not([aria-busy='true']):is(:hover, :active) {
+  background: color-mix(in srgb, var(--ui-color-danger), var(--ui-color-text) 20%);
+}
+
+.ns-button:focus-visible {
+  outline: var(--ui-border-focus) solid var(--ui-color-focus);
+  outline-offset: var(--ui-border-focus-offset);
+}
+
+.ns-button:disabled {
+  opacity: 0.53;
+  cursor: not-allowed;
+}
+
+.ns-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.ns-button__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ns-icon);
+  height: var(--ns-icon);
+}
+
+.ns-button__icon--trailing {
+  order: 1;
+}
+
+.ns-button__icon > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--ui-icon-stroke);
+}
+
+.ns-button__spinner {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ns-spin 0.85s linear infinite;
+}
+
+@keyframes ns-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@scope ([data-style="enterprise"]) to ([data-style]) {
+  .ns-button__icon > svg {
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+}
+
+@scope ([data-style="minimal"]) to ([data-style]) {
+  .ns-button {
+    letter-spacing: -0.012em;
+  }
+}
+
+@scope ([data-style="soft"]) to ([data-style]) {
+  .ns-button:not(.ns-button--ghost) {
+    box-shadow: var(--ui-shadow-md);
+  }
+}
+
+@scope ([data-style="material"]) to ([data-style]) {
+  .ns-button {
+    font-weight: 700;
+    border-radius: 32px;
+  }
+}
+
+@scope ([data-style="material"]) to ([data-style]) {
+  .ns-button:is(.ns-button--primary, .ns-button--danger) {
+    box-shadow: var(--ui-shadow-sm);
+  }
+}
+
+@scope ([data-style="material"]) to ([data-style]) {
+  .ns-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+
+@scope ([data-style="premium"]) to ([data-style]) {
+  .ns-button {
+    background-image: linear-gradient(112deg, #ffffff15, transparent);
+    transition:
+      box-shadow var(--ui-motion-normal),
+      border-radius var(--ui-motion-normal);
+  }
+}
+
+@scope ([data-style="premium"]) to ([data-style]) {
+  .ns-button:enabled:not([aria-busy='true']):hover {
+    box-shadow: 0 2px 18px color-mix(in srgb, var(--ui-color-accent) 27%, transparent);
+    border-radius: 14px;
+  }
+}
+
+@media (pointer: coarse) {
+  .ns-button {
+    min-height: max(var(--ns-height), var(--ui-hit-min));
+    min-width: var(--ui-hit-min);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-button,
+  .ns-button__spinner {
+    animation: none;
+    transition: none;
+  }
+}
+
+.ns-icon-button {
+  min-width: var(--ns-height);
+  padding-inline: 0;
+  --ns-icon: 20px;
+}
+.ns-icon-button:enabled[aria-pressed='true'] {
+  color: var(--ui-color-accent);
+  background: var(--ui-color-tint, #eaf0ff);
+}
+.ns-icon-button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+@media (pointer: coarse) {
+  .ns-icon-button {
+    min-width: max(var(--ns-height), var(--ui-hit-min));
+  }
+}
+
+.ns-button-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--ui-color-border);
+  border-radius: calc(var(--ui-radius-md) + 2px);
+  background: var(--ui-color-surface);
+}
+.ns-button-group .ns-button {
+  flex: auto;
+  min-height: calc(var(--ns-height) - 6px);
+  padding-inline: 11px;
+}
+.ns-button-group .ns-button[aria-pressed='true'] {
+  color: var(--ui-color-on-accent);
+  background: var(--ui-color-accent);
+}
+@media (pointer: coarse) {
+  .ns-button-group {
+    gap: var(--ui-hit-gap);
+  }
+  .ns-button-group .ns-button {
+    min-height: var(--ui-hit-min);
+  }
+}
+
+.ns-menu {
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  font: var(--ui-type-data, 400 14px/20px 'IBM Plex Sans', sans-serif);
+  box-shadow: var(--ui-shadow-md, 0 5px 13px #0002);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  max-height: min(60vh, 360px);
+  padding: 4px;
+  overflow: auto;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+.ns-menu:not([popover]),
+.ns-menu:popover-open {
+  display: grid;
+}
+.ns-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: var(--ui-radius-md);
+  background: transparent;
+  cursor: pointer;
+  padding: 10px 12px;
+  text-align: start;
+}
+.ns-menu > button:enabled:is(:hover, :focus-visible) {
+  background: var(--ui-color-tint, #eaf0ff);
+  color: var(--ui-color-focus);
+  outline: none;
+}
+.ns-menu > button:disabled {
+  opacity: 0.53;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .ns-menu > button {
+    min-height: var(--ui-hit-min);
+  }
+}
+
+.ns-split-button {
+  display: inline-flex;
+  gap: 1px;
+  max-width: 100%;
+}
+.ns-split-button > .ns-button:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.ns-split-button > .ns-icon-button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.ns-split-button > .ns-button:focus-visible {
+  z-index: 1;
+}
+
+.ns-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-color-link, var(--ui-color-accent));
+  text-decoration: none;
+  font: var(--ui-type-data, 400 14px/20px 'IBM Plex Sans', sans-serif);
+}
+.ns-link:hover {
+  text-decoration: underline;
+}
+.ns-link:focus-visible {
+  outline: 2px solid var(--ui-color-focus);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .ns-link {
+    min-height: var(--ui-hit-min);
+  }
+}
+
+.ns-button--secondary[aria-pressed='true'] {
+  border-color: var(--ui-color-focus);
+  background: var(--ui-color-tint, #eaf0ff);
+  color: var(--ui-color-focus);
+}
+
+.ns-tag {
+  --ns-icon: 14px;
+  --ns-gap: 6px;
+  --ns-height: 30px;
+  --ns-padding: 9px;
+  --ns-font-size: 13px;
+  color: var(--ui-color-focus);
+  background: var(--ui-color-tint, #eaf0ff);
+}
+.ns-tag:enabled:not([aria-busy='true']):hover {
+  color: var(--ui-color-on-accent);
+  background: var(--ui-color-accent);
+}
+
+.ns-button--md {
+  --ns-height: var(--ui-size-m-height, 40px);
+  --ns-padding: var(--ui-size-m-padding-inline, 16px);
+  --ns-icon: var(--ui-size-m-icon, 18px);
+  --ns-gap: var(--ui-size-m-gap, 8px);
+  --ns-font-size: var(--ui-size-m-font-size, 14px);
+  --ns-line-height: var(--ui-size-m-line-height, 20px);
+}

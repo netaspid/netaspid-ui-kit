@@ -1,16 +1,29 @@
 # AddToBasket
 
-Addition to the basket. `onChange` reports the quantity in `q`.
+Addition to the basket. Use Measure with the parameters below. Supply application data and handle the typed callback shown by AddToBasketProps.
 
 ```tsx
 import { AddToBasket } from 'netaspid-ui-kit'
 
-export const example = (
-  <AddToBasket
-    label={"In the basket"}
-    options={["cart"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <AddToBasket label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `name` | Optional | `string` |
+| `label` | Required | `string` |
+| `min` | Optional | `number` |
+| `max` | Optional | `number` |
+| `step` | Optional | `number` |
+| `unit` | Optional | `string` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

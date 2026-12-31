@@ -1,28 +1,34 @@
 # ExpenseScene
 
-Audit of expenditures. `ix` selects the object. `track` records actions and `done` marks completion.
+Audit of expenditures. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Review component reads domain labels and records from profile.
 
 ```tsx
 import { ExpenseScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Expense",
-  type: "review",
-  name: "Advance reports",
-  ic: "receipt",
-  names: ["Passage","Hotel","Training"],
-  stages: ["Filed","Bridging","Accepted"],
-  measure: "Expenditure",
-  unit: "₽",
-  base: 8600,
-  verb: "Accept",
+  code: 'Expense', name: "Advance reports", type: 'review',
+  measure: "Expenditure", unit: "₽", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Filed", "Bridging", "Accepted"],
+  records: [
+    { id: 'a', name: "Passage", amount: 12, stage: "Filed", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Hotel", amount: 0, stage: "Bridging", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <ExpenseScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <ExpenseScene profile={profile} checks={["Name", "Amount"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+| `checks` | Required | `readonly string[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

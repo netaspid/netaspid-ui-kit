@@ -1,28 +1,33 @@
 # DevSelectionTotal
 
-Selection total / Development of software. `set` lists the objects included in the total.
+Selection total / Development of software. Replace i with the record ID in activeId and use the typed detail field for the edited value. The SelectionTotal component reads domain labels and records from profile.
 
 ```tsx
 import { DevSelectionTotal, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Dev",
-  type: "flow",
-  name: "Development of software",
-  ic: "code",
-  names: ["Interface","Service","Tests"],
-  stages: ["Plan","Development","Revue"],
-  measure: "Assessment",
-  unit: "h",
-  base: 21,
-  verb: "Move over",
+  code: 'Dev', name: "Development of software", type: 'flow',
+  measure: "Assessment", unit: "h", verb: "Move over",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Development", "Revue"],
+  records: [
+    { id: 'a', name: "Interface", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Service", amount: 0, stage: "Development", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <DevSelectionTotal
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <DevSelectionTotal profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<readonly string[]>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<readonly string[]>` |
+| `defaultValue` | Optional | `ControlState<readonly string[]>` |
+| `onChange` | Optional | `((next: ControlState<readonly string[]>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

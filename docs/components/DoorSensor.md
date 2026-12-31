@@ -1,15 +1,26 @@
 # DoorSensor
 
-Door sensor. `onChange` reports the local control state.
+Door sensor. Use Toggle with the parameters below. Supply application data and handle the typed callback shown by DoorSensorProps.
 
 ```tsx
 import { DoorSensor } from 'netaspid-ui-kit'
 
-export const example = (
-  <DoorSensor
-    label={"Warehouse"}
-    options={["Closed","Open"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DoorSensor label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `disabled` | Optional | `boolean` |
+| `icon` | Optional | `ReactNode` |
+| `variant` | Optional | `ButtonVariant` |
+| `value` | Optional | `boolean` |
+| `defaultValue` | Optional | `boolean` |
+| `onChange` | Optional | `((next: boolean) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

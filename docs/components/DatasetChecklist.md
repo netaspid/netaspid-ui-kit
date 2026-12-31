@@ -1,28 +1,33 @@
 # DatasetChecklist
 
-Completeness check / Data markup. `set` holds the indices of checked objects.
+Completeness check / Data markup. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Checklist component reads domain labels and records from profile.
 
 ```tsx
 import { DatasetChecklist, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Dataset",
-  type: "review",
-  name: "Data markup",
-  ic: "layers",
-  names: ["Images","Texts","Audio"],
-  stages: ["Raw materials","Markings","Accepted"],
-  measure: "Examples",
-  unit: "pcs.",
-  base: 1800,
-  verb: "Accept",
+  code: 'Dataset', name: "Data markup", type: 'review',
+  measure: "Examples", unit: "pcs.", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Raw materials", "Markings", "Accepted"],
+  records: [
+    { id: 'a', name: "Images", amount: 12, stage: "Raw materials", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Texts", amount: 0, stage: "Markings", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <DatasetChecklist
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <DatasetChecklist profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<readonly string[]>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<readonly string[]>` |
+| `defaultValue` | Optional | `ControlState<readonly string[]>` |
+| `onChange` | Optional | `((next: ControlState<readonly string[]>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

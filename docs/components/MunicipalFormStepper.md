@@ -1,29 +1,35 @@
 # MunicipalFormStepper
 
-Stages / Urban services. `i` selects an object. `inner` holds the nested control state. `onNavigate` receives the destination identifier.
+Stages / Urban services. Replace i with the record ID in activeId and use the typed detail field for the edited value. The FormStepper component reads domain labels and records from profile.
 
 ```tsx
 import { MunicipalFormStepper, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Municipal",
-  type: "flow",
-  name: "Urban services",
-  ic: "pin-map",
-  names: ["Lighting","Park","Sidewalk"],
-  stages: ["Request","Work","Acceptance"],
-  measure: "Claimants",
-  unit: "people.",
-  base: 34,
-  verb: "Translate",
+  code: 'Municipal', name: "Urban services", type: 'flow',
+  measure: "Claimants", unit: "people.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Work", "Acceptance"],
+  records: [
+    { id: 'a', name: "Lighting", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Park", amount: 0, stage: "Work", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MunicipalFormStepper
-    profile={profile}
-    onAction={command => console.log(command)}
-    onNavigate={target => console.log(target)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <MunicipalFormStepper profile={profile} onNavigate={target => console.log(target)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `options` | Optional | `readonly string[]` |
+| `onNavigate` | Optional | `((destination: string) => void)` |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

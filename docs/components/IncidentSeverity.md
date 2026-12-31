@@ -1,16 +1,25 @@
 # IncidentSeverity
 
-Criticism. `onChange` reports the selected index in `i`.
+Criticism. Use Tiles with the parameters below. Supply application data and handle the typed callback shown by IncidentSeverityProps.
 
 ```tsx
 import { IncidentSeverity } from 'netaspid-ui-kit'
 
-export const example = (
-  <IncidentSeverity
-    label={"Priority"}
-    options={["P1","P2","P3","P4"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <IncidentSeverity label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

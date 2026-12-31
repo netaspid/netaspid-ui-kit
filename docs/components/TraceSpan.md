@@ -1,16 +1,25 @@
 # TraceSpan
 
-Comparing challenges. `onChange` reports the local control state.
+Comparing challenges. Use Comparison with the parameters below. Supply application data and handle the typed callback shown by TraceSpanProps.
 
 ```tsx
 import { TraceSpan } from 'netaspid-ui-kit'
 
-export const example = (
-  <TraceSpan
-    label={"Duration"}
-    options={["81 ms","123 ms"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <TraceSpan label="Project" before="Draft" after="Final" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `boolean` |
+| `defaultValue` | Optional | `boolean` |
+| `onChange` | Optional | `((next: boolean) => void)` |
+| `label` | Required | `string` |
+| `before` | Required | `string` |
+| `after` | Required | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

@@ -1,27 +1,33 @@
 # MealPair
 
-Record comparison / Delivery of food. `i` and `k2` select the objects to compare.
+Record comparison / Delivery of food. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Pair component reads domain labels and records from profile.
 
 ```tsx
 import { MealPair, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Meal",
-  type: "delivery",
-  name: "Delivery of food",
-  ic: "kitchen",
-  names: ["Coffee","Lunch","Set №4"],
-  stages: ["Kitchen","Courier","Issued"],
-  measure: "Waiting",
-  unit: "min",
-  base: 24,
-  verb: "Pass it on",
+  code: 'Meal', name: "Delivery of food", type: 'delivery',
+  measure: "Waiting", unit: "min", verb: "Pass it on",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Kitchen", "Courier", "Issued"],
+  records: [
+    { id: 'a', name: "Coffee", amount: 12, stage: "Kitchen", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Lunch", amount: 0, stage: "Courier", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MealPair
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <MealPair profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

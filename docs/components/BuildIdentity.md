@@ -1,28 +1,33 @@
 # BuildIdentity
 
-Item details / Assembling systems. `i` selects the visible object card.
+Item details / Assembling systems. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Identity component reads domain labels and records from profile.
 
 ```tsx
 import { BuildIdentity, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Build",
-  type: "watch",
-  name: "Assembling systems",
-  ic: "terminal",
-  names: ["Tests","Linter","Assembly"],
-  stages: ["Staffed","Signal","Verified"],
-  measure: "Time",
-  unit: "s",
-  base: 192,
-  verb: "Mark",
+  code: 'Build', name: "Assembling systems", type: 'watch',
+  measure: "Time", unit: "s", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Staffed", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Tests", amount: 12, stage: "Staffed", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Linter", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <BuildIdentity
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <BuildIdentity profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

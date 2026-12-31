@@ -1,28 +1,34 @@
 # AuthorScene
 
-Verification of the manuscript. `ix` selects the object. `track` records actions and `done` marks completion.
+Verification of the manuscript. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Review component reads domain labels and records from profile.
 
 ```tsx
 import { AuthorScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Author",
-  type: "review",
-  name: "Publisher",
-  ic: "book",
-  names: ["Head 2","Introduction","Index"],
-  stages: ["Manuscript","Bridging","Seal"],
-  measure: "Volume",
-  unit: "strap.",
-  base: 69,
-  verb: "Agree",
+  code: 'Author', name: "Publisher", type: 'review',
+  measure: "Volume", unit: "strap.", verb: "Agree",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Manuscript", "Bridging", "Seal"],
+  records: [
+    { id: 'a', name: "Head 2", amount: 12, stage: "Manuscript", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Introduction", amount: 0, stage: "Bridging", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <AuthorScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <AuthorScene profile={profile} checks={["Name", "Amount"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+| `checks` | Required | `readonly string[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

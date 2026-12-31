@@ -1,16 +1,25 @@
 # LedgerDiff
 
-Verification of wiring. `onChange` reports the local control state.
+Verification of wiring. Use Comparison with the parameters below. Supply application data and handle the typed callback shown by LedgerDiffProps.
 
 ```tsx
 import { LedgerDiff } from 'netaspid-ui-kit'
 
-export const example = (
-  <LedgerDiff
-    label={"Balance"}
-    options={["8460","8610"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <LedgerDiff label="Project" before="Draft" after="Final" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `boolean` |
+| `defaultValue` | Optional | `boolean` |
+| `onChange` | Optional | `((next: boolean) => void)` |
+| `label` | Required | `string` |
+| `before` | Required | `string` |
+| `after` | Required | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

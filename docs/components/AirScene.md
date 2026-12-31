@@ -1,28 +1,34 @@
 # AirScene
 
-Testimony analysis. `ix` selects the object. `track` records actions and `done` marks completion.
+Testimony analysis. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Monitor component reads domain labels and records from profile.
 
 ```tsx
 import { AirScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Air",
-  type: "watch",
-  name: "Air quality",
-  ic: "wind",
-  names: ["Park","Centre","Plaza"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Index",
-  unit: "units.",
-  base: 54,
-  verb: "Mark",
+  code: 'Air', name: "Air quality", type: 'watch',
+  measure: "Index", unit: "units.", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Park", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Centre", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <AirScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <AirScene profile={profile} threshold={10} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+| `threshold` | Optional | `number` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

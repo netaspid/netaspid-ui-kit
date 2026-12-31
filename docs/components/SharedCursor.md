@@ -1,14 +1,23 @@
 # SharedCursor
 
-Common cursor. Pass equal-length read and write series with at least two finite values each.
+Pass charts as shown below. The package exports SharedCursorProps for the full input and callback types.
 
 ```tsx
 import { SharedCursor } from 'netaspid-ui-kit'
 
-export const example = (
-  <SharedCursor
-    series={{ read: [10, 20, 15], write: [5, 8, 6] }}
-    onAction={command => console.log(command)}
-  />
-)
+
+export const example = <SharedCursor charts={[{label:"Load",series:[{name:"Input",values:[0,12,4]}]}]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+| `charts` | Required | `readonly Omit<ChartProps, keyof Editable<number>>[]` |
+
+Removed from this component in 1.0 — `onAction`, `series`.
+
+[Migration guide](../migration.md)

@@ -7,3 +7,12 @@ import { Status } from 'netaspid-ui-kit'
 
 export const example = <Status tone="success">Connected</Status>
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `children` | Required | `ReactNode` |
+| `tone` | Optional | `"danger" \| "success" \| "warning" \| "neutral"` |
+
+[Migration guide](../migration.md)

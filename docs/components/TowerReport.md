@@ -1,29 +1,34 @@
 # TowerReport
 
-Export report / Telecom. `k` selects the report fields. `onExport` receives a JSON file.
+Export report / Telecom. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Report component reads domain labels and records from profile.
 
 ```tsx
 import { TowerReport, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Tower",
-  type: "watch",
-  name: "Telecom",
-  ic: "signal",
-  names: ["Point 8","Sector A","Sector B"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Delay",
-  unit: "ms",
-  base: 30,
-  verb: "Accept",
+  code: 'Tower', name: "Telecom", type: 'watch',
+  measure: "Delay", unit: "ms", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Point 8", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Sector A", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <TowerReport
-    profile={profile}
-    onAction={command => console.log(command)}
-    onExport={file => console.log(file.name, file.type, file.content)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <TowerReport profile={profile} onExport={file => console.log(file.content)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<"values" \| "records" \| "stages">>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<"values" \| "records" \| "stages">` |
+| `defaultValue` | Optional | `ControlState<"values" \| "records" \| "stages">` |
+| `onChange` | Optional | `((next: ControlState<"values" \| "records" \| "stages">) => void)` |
+| `onExport` | Optional | `((file: ExportFile) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

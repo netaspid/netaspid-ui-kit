@@ -1,27 +1,33 @@
 # WorkshopThreshold
 
-Threshold check / Production. `vals.sum` sets the threshold for highlighting values.
+Threshold check / Production. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Threshold component reads domain labels and records from profile.
 
 ```tsx
 import { WorkshopThreshold, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Workshop",
-  type: "flow",
-  name: "Production",
-  ic: "factory",
-  names: ["Node A","Corps","Section 9"],
-  stages: ["Assembly","Monitoring","Release"],
-  measure: "Release",
-  unit: "pcs.",
-  base: 64,
-  verb: "Move forward",
+  code: 'Workshop', name: "Production", type: 'flow',
+  measure: "Release", unit: "pcs.", verb: "Move forward",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Assembly", "Monitoring", "Release"],
+  records: [
+    { id: 'a', name: "Node A", amount: 12, stage: "Assembly", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Corps", amount: 0, stage: "Monitoring", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <WorkshopThreshold
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <WorkshopThreshold profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number>` |
+| `defaultValue` | Optional | `ControlState<number>` |
+| `onChange` | Optional | `((next: ControlState<number>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

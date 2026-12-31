@@ -1,13 +1,25 @@
 # FloorPlan
 
-Plan of premises. `onAction` reports the activated command.
+Use the Tiles component. Pass label, options as shown below. The package exports FloorPlanProps for the full input and callback types.
 
 ```tsx
 import { FloorPlan } from 'netaspid-ui-kit'
 
-export const example = (
-  <FloorPlan
-    onAction={command => console.log(command)}
-  />
-)
+
+export const example = <FloorPlan label="Project" options={["First","Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

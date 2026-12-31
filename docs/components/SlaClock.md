@@ -1,16 +1,23 @@
 # SlaClock
 
-Application timer. `onChange` reports the local control state.
+Application timer. Use Meter with the parameters below. Supply application data and handle the typed callback shown by SlaClockProps.
 
 ```tsx
 import { SlaClock } from 'netaspid-ui-kit'
 
-export const example = (
-  <SlaClock
-    label={"Before I answer"}
-    options={["24","min"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <SlaClock label="Project" value={25} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `value` | Required | `number` |
+| `max` | Optional | `number` |
+| `unit` | Optional | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onChange`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

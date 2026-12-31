@@ -1,28 +1,33 @@
 # SprintSelectionTotal
 
-Selection total / Team resources. `set` lists the objects included in the total.
+Selection total / Team resources. Replace i with the record ID in activeId and use the typed detail field for the edited value. The SelectionTotal component reads domain labels and records from profile.
 
 ```tsx
 import { SprintSelectionTotal, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Sprint",
-  type: "quota",
-  name: "Team resources",
-  ic: "board",
-  names: ["Service","Portal","Terminal"],
-  stages: ["Plan","Assessment","Taken"],
-  measure: "Reserve",
-  unit: "h",
-  base: 72,
-  verb: "Highlight",
+  code: 'Sprint', name: "Team resources", type: 'quota',
+  measure: "Reserve", unit: "h", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Assessment", "Taken"],
+  records: [
+    { id: 'a', name: "Service", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Portal", amount: 0, stage: "Assessment", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SprintSelectionTotal
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <SprintSelectionTotal profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<readonly string[]>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<readonly string[]>` |
+| `defaultValue` | Optional | `ControlState<readonly string[]>` |
+| `onChange` | Optional | `((next: ControlState<readonly string[]>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

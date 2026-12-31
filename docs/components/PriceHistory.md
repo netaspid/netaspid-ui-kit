@@ -1,16 +1,23 @@
 # PriceHistory
 
-History of price. `onChange` reports the local control state.
+History of price. Use Meter with the parameters below. Supply application data and handle the typed callback shown by PriceHistoryProps.
 
 ```tsx
 import { PriceHistory } from 'netaspid-ui-kit'
 
-export const example = (
-  <PriceHistory
-    label={"Cost"}
-    options={["1240","₽"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <PriceHistory label="Project" value={25} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `value` | Required | `number` |
+| `max` | Optional | `number` |
+| `unit` | Optional | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onChange`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

@@ -1,28 +1,33 @@
 # MoveScene
 
-Transport of property. `ix` selects the object. `track` records actions and `done` marks completion.
+Transport of property. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { MoveScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Move",
-  type: "delivery",
-  name: "Relocations",
-  ic: "box-stack",
-  names: ["Apartment","Studio","Office"],
-  stages: ["Packaging","Transportation","Acceptance"],
-  measure: "Volume",
-  unit: "m³",
-  base: 24,
-  verb: "Complete the stage",
+  code: 'Move', name: "Relocations", type: 'delivery',
+  measure: "Volume", unit: "m³", verb: "Complete the stage",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Packaging", "Transportation", "Acceptance"],
+  records: [
+    { id: 'a', name: "Apartment", amount: 12, stage: "Packaging", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Studio", amount: 0, stage: "Transportation", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MoveScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <MoveScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

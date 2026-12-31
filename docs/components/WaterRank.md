@@ -1,28 +1,33 @@
 # WaterRank
 
-Ranking / Water supply. `x` toggles the sort direction.
+Ranking / Water supply. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Rank component reads domain labels and records from profile.
 
 ```tsx
 import { WaterRank, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Water",
-  type: "watch",
-  name: "Water supply",
-  ic: "water",
-  names: ["Entering 1","Section 2","Entering 3"],
-  stages: ["Norma","Signal","Verified"],
-  measure: "Expenditure",
-  unit: "m³/h",
-  base: 27,
-  verb: "Mark",
+  code: 'Water', name: "Water supply", type: 'watch',
+  measure: "Expenditure", unit: "m³/h", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Norma", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Entering 1", amount: 12, stage: "Norma", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Section 2", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <WaterRank
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <WaterRank profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<boolean>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<boolean>` |
+| `defaultValue` | Optional | `ControlState<boolean>` |
+| `onChange` | Optional | `((next: ControlState<boolean>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,22 +1,35 @@
 # PivotGrid
 
-Summary table. Pass `rows` with unique IDs. `onChange` reports the active record, selection and view state.
+Summary table. Shares the ResourceMatrix implementation. Use unique string IDs. Pass value or initialState. Replace sort indices with ordered column and direction pairs. Apply onEdit and onDelete in the parent. onExport receives the filtered rows as CSV.
 
 ```tsx
 import { PivotGrid } from 'netaspid-ui-kit'
 
 const rows = [
-  { id: 'p-1', name: 'Website', stage: 1, owner: 0, amount: 150000, pct: 50, date: 14 },
-  { id: 'p-2', name: 'Warehouse', stage: 2, owner: 1, amount: 220000, pct: 80, date: 18 },
-  { id: 'p-3', name: 'Office', stage: 0, owner: 2, amount: 90000, pct: 10, date: 21 },
-  { id: 'p-4', name: 'Portal', stage: 3, owner: 3, amount: 350000, pct: 100, date: 25 },
+  { id: 'm1', name: 'Materials', stage: 1, owner: 0, amount: 25, pct: 50, date: 2 },
+  { id: 'm2', name: 'Parts', stage: 0, owner: 1, amount: 0, pct: 0, date: 4 },
 ]
-
-export const example = (
-  <PivotGrid
-    rows={rows}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.activeId, state.selectedIds)}
-  />
-)
+export const example = <PivotGrid rows={rows} onChange={state => console.log(state.selectedIds)} onEdit={({ after }) => console.log(after)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `rows` | Optional | `readonly GridRecord[]` |
+| `initialState` | Optional | `Partial<GridState>` |
+| `value` | Optional | `GridState` |
+| `onChange` | Optional | `((state: GridState) => void)` |
+| `onEdit` | Optional | `((edit: Edit) => void)` |
+| `onDelete` | Optional | `((ids: readonly string[]) => void)` |
+| `onExport` | Optional | `((file: ExportFile) => void)` |
+| `pageSize` | Optional | `number` |
+| `label` | Optional | `string` |
+| `currency` | Optional | `string` |
+| `owners` | Optional | `readonly string[]` |
+| `stages` | Optional | `readonly string[]` |
+| `history` | Optional | `readonly Edit[]` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

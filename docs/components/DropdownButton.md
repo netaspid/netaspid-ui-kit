@@ -1,16 +1,25 @@
 # DropdownButton
 
-Menu button. `onChange` reports the selected index in `i`.
+Menu button. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by DropdownButtonProps.
 
 ```tsx
 import { DropdownButton } from 'netaspid-ui-kit'
 
-export const example = (
-  <DropdownButton
-    label={"Send"}
-    options={["Letter","By reference","Team"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DropdownButton label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

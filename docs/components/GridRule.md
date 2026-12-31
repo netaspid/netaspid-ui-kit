@@ -1,27 +1,33 @@
 # GridRule
 
-Selection rule / The power grid. `k` selects the comparison and `vals.sum` holds the threshold.
+Selection rule / The power grid. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Rule component reads domain labels and records from profile.
 
 ```tsx
 import { GridRule, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Grid",
-  type: "watch",
-  name: "The power grid",
-  ic: "energy",
-  names: ["Section A","Line 8","Block 4"],
-  stages: ["Staffed","Signal","Verified"],
-  measure: "Load",
-  unit: "kW",
-  base: 146,
-  verb: "Mark",
+  code: 'Grid', name: "The power grid", type: 'watch',
+  measure: "Load", unit: "kW", verb: "Mark",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Staffed", "Signal", "Verified"],
+  records: [
+    { id: 'a', name: "Section A", amount: 12, stage: "Staffed", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Line 8", amount: 0, stage: "Signal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <GridRule
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <GridRule profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<{ limit: number; maximum: boolean; }>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `defaultValue` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `onChange` | Optional | `((next: ControlState<{ limit: number; maximum: boolean; }>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,0 +1,11 @@
+import type { SwitchProps } from './types'
+
+/** Toggle a binary setting. */
+export function Switch({ label, ...props }: SwitchProps) {
+  return (
+    <label className="ns-toggle ns-toggle--switch">
+      <span>{label}</span>
+      <input {...props} type="checkbox" role="switch" />
+    </label>
+  )
+}

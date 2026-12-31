@@ -1,29 +1,34 @@
 # PrintReport
 
-Export report / Printing. `k` selects the report fields. `onExport` receives a JSON file.
+Export report / Printing. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Report component reads domain labels and records from profile.
 
 ```tsx
 import { PrintReport, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Print",
-  type: "flow",
-  name: "Printing",
-  ic: "article",
-  names: ["Posters","Booklets","Postcards"],
-  stages: ["Preparation","Seal","Pickup"],
-  measure: "Circulation",
-  unit: "pcs.",
-  base: 700,
-  verb: "Translate",
+  code: 'Print', name: "Printing", type: 'flow',
+  measure: "Circulation", unit: "pcs.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Preparation", "Seal", "Pickup"],
+  records: [
+    { id: 'a', name: "Posters", amount: 12, stage: "Preparation", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Booklets", amount: 0, stage: "Seal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <PrintReport
-    profile={profile}
-    onAction={command => console.log(command)}
-    onExport={file => console.log(file.name, file.type, file.content)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <PrintReport profile={profile} onExport={file => console.log(file.content)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<"values" \| "records" \| "stages">>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<"values" \| "records" \| "stages">` |
+| `defaultValue` | Optional | `ControlState<"values" \| "records" \| "stages">` |
+| `onChange` | Optional | `((next: ControlState<"values" \| "records" \| "stages">) => void)` |
+| `onExport` | Optional | `((file: ExportFile) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

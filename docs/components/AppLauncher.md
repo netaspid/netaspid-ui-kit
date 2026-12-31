@@ -1,13 +1,25 @@
 # AppLauncher
 
-Appendix menu. `onAction` reports the activated command.
+Use the Tiles component. Pass label, options as shown below. The package exports AppLauncherProps for the full input and callback types.
 
 ```tsx
 import { AppLauncher } from 'netaspid-ui-kit'
 
-export const example = (
-  <AppLauncher
-    onAction={command => console.log(command)}
-  />
-)
+
+export const example = <AppLauncher label="Project" options={["First","Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

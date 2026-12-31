@@ -1,28 +1,33 @@
 # CourierScene
 
-A courier flight. `ix` selects the object. `track` records actions and `done` marks completion.
+A courier flight. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { CourierScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Courier",
-  type: "delivery",
-  name: "Courier delivery",
-  ic: "truck",
-  names: ["Order 508","Order 321","Order 880"],
-  stages: ["Item","On the way","Delivered"],
-  measure: "Shoulder",
-  unit: "km",
-  base: 11,
-  verb: "Pass it on",
+  code: 'Courier', name: "Courier delivery", type: 'delivery',
+  measure: "Shoulder", unit: "km", verb: "Pass it on",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Item", "On the way", "Delivered"],
+  records: [
+    { id: 'a', name: "Order 508", amount: 12, stage: "Item", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Order 321", amount: 0, stage: "On the way", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <CourierScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <CourierScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

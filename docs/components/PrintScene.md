@@ -1,28 +1,33 @@
 # PrintScene
 
-Issue of circulation. `ix` selects the object. `track` records actions and `done` marks completion.
+Issue of circulation. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { PrintScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Print",
-  type: "flow",
-  name: "Printing",
-  ic: "article",
-  names: ["Posters","Booklets","Postcards"],
-  stages: ["Preparation","Seal","Pickup"],
-  measure: "Circulation",
-  unit: "pcs.",
-  base: 700,
-  verb: "Translate",
+  code: 'Print', name: "Printing", type: 'flow',
+  measure: "Circulation", unit: "pcs.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Preparation", "Seal", "Pickup"],
+  records: [
+    { id: 'a', name: "Posters", amount: 12, stage: "Preparation", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Booklets", amount: 0, stage: "Seal", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <PrintScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <PrintScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

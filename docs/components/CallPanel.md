@@ -1,15 +1,25 @@
 # CallPanel
 
-Call panel. `onChange` reports the selected index in `i`.
+Call panel. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by CallPanelProps.
 
 ```tsx
 import { CallPanel } from 'netaspid-ui-kit'
 
-export const example = (
-  <CallPanel
-    label={"Contact"}
-    options={["Oleg Belov","Mira Lee","Jan Serov"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <CallPanel label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,16 +1,25 @@
 # DateSegments
 
-Parts of date. `onChange` reports the local control state.
+Parts of date. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by DateSegmentsProps.
 
 ```tsx
 import { DateSegments } from 'netaspid-ui-kit'
 
-export const example = (
-  <DateSegments
-    label={"A month"}
-    options={["Jan","Feb","Mar","Apr","May","Jun"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <DateSegments label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

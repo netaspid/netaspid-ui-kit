@@ -1,28 +1,33 @@
 # LibraryIdentity
 
-Item details / Library. `i` selects the visible object card.
+Item details / Library. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Identity component reads domain labels and records from profile.
 
 ```tsx
 import { LibraryIdentity, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Library",
-  type: "quota",
-  name: "Library",
-  ic: "book",
-  names: ["Prose","History","Science"],
-  stages: ["At the foundation","Booking","Issued"],
-  measure: "Circulation",
-  unit: "effect.",
-  base: 45,
-  verb: "Issue",
+  code: 'Library', name: "Library", type: 'quota',
+  measure: "Circulation", unit: "effect.", verb: "Issue",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["At the foundation", "Booking", "Issued"],
+  records: [
+    { id: 'a', name: "Prose", amount: 12, stage: "At the foundation", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "History", amount: 0, stage: "Booking", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <LibraryIdentity
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <LibraryIdentity profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,15 +1,25 @@
 # TimezonePicker
 
-Time zone. `onChange` reports the selected index in `i`.
+Time zone. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by TimezonePickerProps.
 
 ```tsx
 import { TimezonePicker } from 'netaspid-ui-kit'
 
-export const example = (
-  <TimezonePicker
-    label={"Meeting time"}
-    options={["Moscow UTC+3","Samara UTC+4","Omsk UTC+6","Irkutsk UTC+8"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <TimezonePicker label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

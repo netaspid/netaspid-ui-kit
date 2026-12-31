@@ -1,15 +1,25 @@
 # ColorRamp
 
-Tone scale. `onChange` reports the local control state.
+Tone scale. Use Gradient with the parameters below. Supply application data and handle the typed callback shown by ColorRampProps.
 
 ```tsx
 import { ColorRamp } from 'netaspid-ui-kit'
 
-export const example = (
-  <ColorRamp
-    label={"Indigo"}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ColorRamp label="Project" options={["#1155ff","#440099"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

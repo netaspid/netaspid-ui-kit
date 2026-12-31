@@ -1,28 +1,33 @@
 # DevScene
 
-Moving the sprint task. `ix` selects the object. `track` records actions and `done` marks completion.
+Moving the sprint task. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { DevScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Dev",
-  type: "flow",
-  name: "Development of software",
-  ic: "code",
-  names: ["Interface","Service","Tests"],
-  stages: ["Plan","Development","Revue"],
-  measure: "Assessment",
-  unit: "h",
-  base: 21,
-  verb: "Move over",
+  code: 'Dev', name: "Development of software", type: 'flow',
+  measure: "Assessment", unit: "h", verb: "Move over",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Development", "Revue"],
+  records: [
+    { id: 'a', name: "Interface", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Service", amount: 0, stage: "Development", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <DevScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <DevScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

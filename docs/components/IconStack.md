@@ -1,16 +1,24 @@
 # IconStack
 
-Composite sign. `onChange` reports the local control state.
+Composite sign. Use Icons with the parameters below. Supply application data and handle the typed callback shown by IconStackProps.
 
 ```tsx
 import { IconStack } from 'netaspid-ui-kit'
 
-export const example = (
-  <IconStack
-    label={"Document agreed"}
-    options={["article","check"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <IconStack label="Project" icons={["check","close"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `IconName` |
+| `defaultValue` | Optional | `IconName` |
+| `onChange` | Optional | `((next: IconName) => void)` |
+| `label` | Required | `string` |
+| `icons` | Required | `readonly IconName[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

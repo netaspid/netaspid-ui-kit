@@ -1,15 +1,23 @@
 # AddressInput
 
-Composite address. `vals` holds the current input values.
+Composite address. Use Repeater with the parameters below. Supply application data and handle the typed callback shown by AddressInputProps.
 
 ```tsx
 import { AddressInput } from 'netaspid-ui-kit'
 
-export const example = (
-  <AddressInput
-    label={"Delivery"}
-    options={["Lipetsk","Moscow","Kazan"]}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <AddressInput label="Project" defaultValue={["North"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `readonly string[]` |
+| `defaultValue` | Optional | `readonly string[]` |
+| `onChange` | Optional | `((next: readonly string[]) => void)` |
+| `label` | Required | `string` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

@@ -1,16 +1,25 @@
 # EmailTemplate
 
-Letter patterns. `onChange` reports the selected index in `i`.
+Letter patterns. Use SingleChoice with the parameters below. Supply application data and handle the typed callback shown by EmailTemplateProps.
 
 ```tsx
 import { EmailTemplate } from 'netaspid-ui-kit'
 
-export const example = (
-  <EmailTemplate
-    label={"Correspondence"}
-    options={["Meeting","Proposal","Outcome"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <EmailTemplate label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

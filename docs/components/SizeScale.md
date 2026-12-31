@@ -1,16 +1,25 @@
 # SizeScale
 
-Height scale. `onChange` reports the local control state.
+Height scale. Use Sample with the parameters below. Supply application data and handle the typed callback shown by SizeScaleProps.
 
 ```tsx
 import { SizeScale } from 'netaspid-ui-kit'
 
-export const example = (
-  <SizeScale
-    label={"Action"}
-    options={["20","24","32","40","48","56","64"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <SizeScale label="Project" property="size" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `number` |
+| `defaultValue` | Optional | `number` |
+| `onChange` | Optional | `((next: number) => void)` |
+| `label` | Required | `string` |
+| `children` | Optional | `ReactNode` |
+| `property` | Optional | `"opacity" \| "radius" \| "stroke" \| "size" \| "gap"` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

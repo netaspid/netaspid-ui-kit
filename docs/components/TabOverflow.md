@@ -1,16 +1,25 @@
 # TabOverflow
 
-Hidden tabs. `onChange` reports the local control state.
+Hidden tabs. Use Segments with the parameters below. Supply application data and handle the typed callback shown by TabOverflowProps.
 
 ```tsx
 import { TabOverflow } from 'netaspid-ui-kit'
 
-export const example = (
-  <TabOverflow
-    label={"Documents"}
-    options={["Estimates","Brief","Plan","Sketches","Archive"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <TabOverflow label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

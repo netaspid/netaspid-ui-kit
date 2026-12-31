@@ -1,28 +1,33 @@
 # CargoScene
 
-Shipment of the lot. `ix` selects the object. `track` records actions and `done` marks completion.
+Shipment of the lot. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Transition component reads domain labels and records from profile.
 
 ```tsx
 import { CargoScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Cargo",
-  type: "delivery",
-  name: "Transportation",
-  ic: "parcel",
-  names: ["Container A","Tara 55","Palletta 8"],
-  stages: ["Loading","Transit","Unloading"],
-  measure: "Weight",
-  unit: "kilogram",
-  base: 680,
-  verb: "Send",
+  code: 'Cargo', name: "Transportation", type: 'delivery',
+  measure: "Weight", unit: "kilogram", verb: "Send",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Loading", "Transit", "Unloading"],
+  records: [
+    { id: 'a', name: "Container A", amount: 12, stage: "Loading", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Tara 55", amount: 0, stage: "Transit", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <CargoScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <CargoScene profile={profile} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

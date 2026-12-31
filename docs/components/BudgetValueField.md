@@ -1,27 +1,33 @@
 # BudgetValueField
 
-Baseline deviation / Budget planning. `vals.sum` holds the entered value for comparison with the baseline.
+Baseline deviation / Budget planning. Replace i with the record ID in activeId and use the typed detail field for the edited value. The ValueField component reads domain labels and records from profile.
 
 ```tsx
 import { BudgetValueField, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Budget",
-  type: "quota",
-  name: "Budget planning",
-  ic: "wallet",
-  names: ["Marketing","Development","Reserve"],
-  stages: ["Plan","Reserve","Highlighted"],
-  measure: "Expenditure",
-  unit: "k ₽",
-  base: 360,
-  verb: "Highlight",
+  code: 'Budget', name: "Budget planning", type: 'quota',
+  measure: "Expenditure", unit: "k ₽", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Reserve", "Highlighted"],
+  records: [
+    { id: 'a', name: "Marketing", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Development", amount: 0, stage: "Reserve", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <BudgetValueField
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <BudgetValueField profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<number \| null>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<number \| null>` |
+| `defaultValue` | Optional | `ControlState<number \| null>` |
+| `onChange` | Optional | `((next: ControlState<number \| null>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

@@ -1,16 +1,25 @@
 # WatchList
 
-Observation procedures. `onChange` reports the local control state.
+Observation procedures. Use Reorder with the parameters below. Supply application data and handle the typed callback shown by WatchListProps.
 
 ```tsx
 import { WatchList } from 'netaspid-ui-kit'
 
-export const example = (
-  <WatchList
-    label={"In focus"}
-    options={["API","Billing","Authorization"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <WatchList label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `readonly string[]` |
+| `defaultValue` | Optional | `readonly string[]` |
+| `onChange` | Optional | `((next: readonly string[]) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

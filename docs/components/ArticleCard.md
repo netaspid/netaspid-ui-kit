@@ -1,13 +1,22 @@
 # ArticleCard
 
-Article card. `onNavigate` receives the destination identifier.
+Pass article, onOpen as shown below. The package exports ArticleCardProps for the full input and callback types.
 
 ```tsx
 import { ArticleCard } from 'netaspid-ui-kit'
 
-export const example = (
-  <ArticleCard
-    onNavigate={target => console.log(target)}
-  />
-)
+
+export const example = <ArticleCard article={{id:"a",title:"North",description:"Materials"}} onOpen={console.log} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `article` | Required | `Article` |
+| `onOpen` | Optional | `((id: string) => void)` |
+| `children` | Optional | `ReactNode` |
+
+Removed from this component in 1.0 — `onAction`, `onNavigate`.
+
+[Migration guide](../migration.md)

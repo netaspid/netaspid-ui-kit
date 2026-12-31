@@ -1,16 +1,28 @@
 # HotkeyCapture
 
-Recording the combination. `onChange` reports the local control state.
+Recording the combination. Use Hotkey with the parameters below. Supply application data and handle the typed callback shown by HotkeyCaptureProps.
 
 ```tsx
 import { HotkeyCapture } from 'netaspid-ui-kit'
 
-export const example = (
-  <HotkeyCapture
-    label={"Get to the task"}
-    options={["Alt","G"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <HotkeyCapture label="Project" />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `disabled` | Optional | `boolean` |
+| `prefix` | Optional | `ReactNode` |
+| `name` | Optional | `string` |
+| `required` | Optional | `boolean` |
+| `validate` | Optional | `((text: string) => string \| undefined)` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

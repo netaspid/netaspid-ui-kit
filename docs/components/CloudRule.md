@@ -1,27 +1,33 @@
 # CloudRule
 
-Selection rule / Cloud resources. `k` selects the comparison and `vals.sum` holds the threshold.
+Selection rule / Cloud resources. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Rule component reads domain labels and records from profile.
 
 ```tsx
 import { CloudRule, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Cloud",
-  type: "quota",
-  name: "Cloud resources",
-  ic: "cloud",
-  names: ["Analytics","API","Archive"],
-  stages: ["Plan","Booking","Appointed"],
-  measure: "Memory",
-  unit: "GB",
-  base: 128,
-  verb: "Highlight",
+  code: 'Cloud', name: "Cloud resources", type: 'quota',
+  measure: "Memory", unit: "GB", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Booking", "Appointed"],
+  records: [
+    { id: 'a', name: "Analytics", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "API", amount: 0, stage: "Booking", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <CloudRule
-    profile={profile}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <CloudRule profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<{ limit: number; maximum: boolean; }>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `defaultValue` | Optional | `ControlState<{ limit: number; maximum: boolean; }>` |
+| `onChange` | Optional | `((next: ControlState<{ limit: number; maximum: boolean; }>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

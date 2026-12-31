@@ -1,16 +1,25 @@
 # ClosableTabs
 
-Closed tabs. `vals` holds the current input values.
+Closed tabs. Use Tokens with the parameters below. Supply application data and handle the typed callback shown by ClosableTabsProps.
 
 ```tsx
 import { ClosableTabs } from 'netaspid-ui-kit'
 
-export const example = (
-  <ClosableTabs
-    label={"Editorial"}
-    options={["main.ts","app.css","docs.md"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ClosableTabs label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Optional | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `readonly string[]` |
+| `defaultValue` | Optional | `readonly string[]` |
+| `onChange` | Optional | `((next: readonly string[]) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

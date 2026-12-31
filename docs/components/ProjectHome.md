@@ -1,16 +1,24 @@
 # ProjectHome
 
-Project space. `onChange` reports the local control state.
+Project space. Use Totals with the parameters below. Supply application data and handle the typed callback shown by ProjectHomeProps.
 
 ```tsx
 import { ProjectHome } from 'netaspid-ui-kit'
 
-export const example = (
-  <ProjectHome
-    label={"Plan"}
-    options={["Current","Closed","Delayed"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <ProjectHome label="Project" items={[{name:"North",value:12},{name:"South",value:6}]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+| `label` | Required | `string` |
+| `items` | Required | `readonly { name: string; value: number; }[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

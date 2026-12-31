@@ -1,29 +1,35 @@
 # ExpenseRichTextToolbar
 
-Note / Advance reports. `i` selects an object. `inner` holds the nested control state. `onNavigate` receives the destination identifier.
+Note / Advance reports. Replace i with the record ID in activeId and use the typed detail field for the edited value. The RichTextToolbar component reads domain labels and records from profile.
 
 ```tsx
 import { ExpenseRichTextToolbar, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Expense",
-  type: "review",
-  name: "Advance reports",
-  ic: "receipt",
-  names: ["Passage","Hotel","Training"],
-  stages: ["Filed","Bridging","Accepted"],
-  measure: "Expenditure",
-  unit: "₽",
-  base: 8600,
-  verb: "Accept",
+  code: 'Expense', name: "Advance reports", type: 'review',
+  measure: "Expenditure", unit: "₽", verb: "Accept",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Filed", "Bridging", "Accepted"],
+  records: [
+    { id: 'a', name: "Passage", amount: 12, stage: "Filed", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Hotel", amount: 0, stage: "Bridging", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <ExpenseRichTextToolbar
-    profile={profile}
-    onAction={command => console.log(command)}
-    onNavigate={target => console.log(target)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <ExpenseRichTextToolbar profile={profile} onNavigate={target => console.log(target)} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `options` | Optional | `readonly string[]` |
+| `onNavigate` | Optional | `((destination: string) => void)` |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<readonly string[]>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<readonly string[]>` |
+| `defaultValue` | Optional | `ControlState<readonly string[]>` |
+| `onChange` | Optional | `((next: ControlState<readonly string[]>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

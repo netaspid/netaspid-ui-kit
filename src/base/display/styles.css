@@ -1,0 +1,212 @@
+.ns-badge {
+  position: relative;
+  display: inline-flex;
+  padding: 8px;
+}
+.ns-badge b {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font:
+    700 13px/21px 'IBM Plex Sans',
+    sans-serif;
+  text-align: center;
+  min-width: 21px;
+  padding-inline: 3px;
+  box-sizing: border-box;
+  background: var(--ui-color-danger);
+  color: var(--ui-color-surface);
+  border-radius: 999px;
+}
+
+.ns-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--ns-avatar-color, var(--ui-color-accent)) 18%, var(--ui-color-surface));
+  color: var(--ui-color-text);
+  font:
+    700 16px/1 'IBM Plex Sans',
+    sans-serif;
+}
+.ns-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+button.ns-avatar {
+  cursor: pointer;
+}
+button.ns-avatar:hover {
+  box-shadow: 0 0 0 2px var(--ns-avatar-color, var(--ui-color-accent));
+}
+button.ns-avatar:focus-visible {
+  outline: 2px solid var(--ui-color-focus);
+  outline-offset: 2px;
+}
+
+.ns-divider {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  color: var(--ui-color-muted, #606774);
+}
+.ns-divider::before,
+.ns-divider::after {
+  content: '';
+  flex: 1;
+  background: var(--ui-color-border);
+  height: 1px;
+}
+.ns-divider:empty {
+  gap: 0;
+}
+
+.ns-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--ui-radius-md);
+  font:
+    400 13px/20px 'IBM Plex Sans',
+    sans-serif;
+  background: var(--ui-color-tint, #eaf0ff);
+  color: var(--ui-color-focus);
+}
+.ns-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ns-status--success {
+  color: var(--ui-color-success, #087753);
+  background: var(--ui-color-success-tint, #eaf3f0);
+}
+.ns-status--warning {
+  color: var(--ui-color-warning, #995100);
+  background: var(--ui-color-warning-tint, #f6f0e9);
+}
+.ns-status--danger {
+  color: var(--ui-color-danger);
+  background: var(--ui-color-danger-tint, #faedef);
+}
+
+.ns-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-color-text);
+  font: var(--ui-type-data, 400 14px/20px 'IBM Plex Sans', sans-serif);
+}
+
+.ns-skeleton {
+  display: flex;
+  gap: 14px;
+  width: min(100%, 360px);
+}
+.ns-skeleton > div {
+  flex: 1;
+  display: grid;
+  gap: 9px;
+}
+.ns-skeleton span {
+  background: var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  height: 11px;
+  animation: ns-glow 1.4s infinite alternate;
+}
+.ns-skeleton > span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.ns-skeleton div span:last-child {
+  width: 65%;
+}
+@keyframes ns-glow {
+  to {
+    opacity: 0.42;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-skeleton span {
+    animation: none;
+  }
+}
+
+.ns-progress {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 360px);
+  font: var(--ui-type-data, 400 14px/20px 'IBM Plex Sans', sans-serif);
+  color: var(--ui-color-text);
+}
+.ns-progress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ns-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-border);
+}
+.ns-progress progress::-webkit-progress-bar {
+  background: var(--ui-color-border);
+}
+.ns-progress progress::-webkit-progress-value {
+  background: var(--ui-color-accent);
+  border-radius: var(--ui-radius-md);
+}
+.ns-progress progress::-moz-progress-bar {
+  background: var(--ui-color-accent);
+}
+
+.ns-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.ns-tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-color-focus);
+  border: 0;
+  background: transparent;
+  cursor: help;
+  font: inherit;
+}
+.ns-tooltip-trigger:focus-visible {
+  outline: 2px solid var(--ui-color-focus);
+  outline-offset: 2px;
+}
+.ns-tooltip [role='tooltip'] {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: max-content;
+  max-width: min(240px, 85vw);
+  background: var(--ui-color-text);
+  color: var(--ui-color-surface);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font:
+    400 14px/20px 'IBM Plex Sans',
+    sans-serif;
+}

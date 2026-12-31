@@ -1,28 +1,33 @@
 # MunicipalShare
 
-Metric breakdown / Urban services. `i` selects the object whose share appears as a percentage.
+Metric breakdown / Urban services. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Share component reads domain labels and records from profile.
 
 ```tsx
 import { MunicipalShare, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Municipal",
-  type: "flow",
-  name: "Urban services",
-  ic: "pin-map",
-  names: ["Lighting","Park","Sidewalk"],
-  stages: ["Request","Work","Acceptance"],
-  measure: "Claimants",
-  unit: "people.",
-  base: 34,
-  verb: "Translate",
+  code: 'Municipal', name: "Urban services", type: 'flow',
+  measure: "Claimants", unit: "people.", verb: "Translate",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Request", "Work", "Acceptance"],
+  records: [
+    { id: 'a', name: "Lighting", amount: 12, stage: "Request", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Park", amount: 0, stage: "Work", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <MunicipalShare
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <MunicipalShare profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

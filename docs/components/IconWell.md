@@ -1,16 +1,25 @@
 # IconWell
 
-Sign container. `onChange` reports the local control state.
+Sign container. Use Tiles with the parameters below. Supply application data and handle the typed callback shown by IconWellProps.
 
 ```tsx
 import { IconWell } from 'netaspid-ui-kit'
 
-export const example = (
-  <IconWell
-    label={"Marker"}
-    options={["flag","star","pin","heart"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <IconWell label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

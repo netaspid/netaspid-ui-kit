@@ -1,16 +1,24 @@
 # BrandLockup
 
-Product mark. `onChange` reports the local control state.
+Product mark. Use Icons with the parameters below. Supply application data and handle the typed callback shown by BrandLockupProps.
 
 ```tsx
 import { BrandLockup } from 'netaspid-ui-kit'
 
-export const example = (
-  <BrandLockup
-    label={"Contour"}
-    options={["layers","bolt"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <BrandLockup label="Project" icons={["check","close"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `value` | Optional | `IconName` |
+| `defaultValue` | Optional | `IconName` |
+| `onChange` | Optional | `((next: IconName) => void)` |
+| `label` | Required | `string` |
+| `icons` | Required | `readonly IconName[]` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`, `options`.
+
+[Migration guide](../migration.md)

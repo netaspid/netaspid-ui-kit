@@ -1,28 +1,34 @@
 # SupplyScene
 
-Restocking. `ix` selects the object. `track` records actions and `done` marks completion.
+Restocking. Read records, reservations and log from onChange. Pass value to control the history snapshot. The Allocate component reads domain labels and records from profile.
 
 ```tsx
 import { SupplyScene, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Supply",
-  type: "quota",
-  name: "Procurement",
-  ic: "cart",
-  names: ["Paper","Cardboard","Tape"],
-  stages: ["Calculation","Request","Ordered"],
-  measure: "Volume",
-  unit: "pop.",
-  base: 140,
-  verb: "Order",
+  code: 'Supply', name: "Procurement", type: 'quota',
+  measure: "Volume", unit: "pop.", verb: "Order",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Calculation", "Request", "Ordered"],
+  records: [
+    { id: 'a', name: "Paper", amount: 12, stage: "Calculation", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "Cardboard", amount: 0, stage: "Request", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <SupplyScene
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.ix, state.track)}
-  />
-)
+export const example = <SupplyScene profile={profile} capacity={300} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `defaultActiveId` | Optional | `string` |
+| `onSelect` | Optional | `((id: string) => void)` |
+| `value` | Optional | `WorkflowState` |
+| `defaultValue` | Optional | `WorkflowState` |
+| `onChange` | Optional | `((next: WorkflowState) => void)` |
+| `capacity` | Required | `number` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)

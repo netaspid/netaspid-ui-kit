@@ -1,28 +1,33 @@
 # CloudOwner
 
-Assignee selection / Cloud resources. `person` identifies the assignee. `x` confirms assignment.
+Assignee selection / Cloud resources. Replace i with the record ID in activeId and use the typed detail field for the edited value. The Owner component reads domain labels and records from profile.
 
 ```tsx
 import { CloudOwner, type DomainProfile } from 'netaspid-ui-kit'
 
 const profile: DomainProfile = {
-  code: "Cloud",
-  type: "quota",
-  name: "Cloud resources",
-  ic: "cloud",
-  names: ["Analytics","API","Archive"],
-  stages: ["Plan","Booking","Appointed"],
-  measure: "Memory",
-  unit: "GB",
-  base: 128,
-  verb: "Highlight",
+  code: 'Cloud', name: "Cloud resources", type: 'quota',
+  measure: "Memory", unit: "GB", verb: "Highlight",
+  owners: ['A', 'B'], slots: ['09:00', '11:00'], stages: ["Plan", "Booking", "Appointed"],
+  records: [
+    { id: 'a', name: "Analytics", amount: 12, stage: "Plan", relatedId: 'b', owner: 'A', measurements: [11,12], forecast: [13,14], proposed: 14 },
+    { id: 'b', name: "API", amount: 0, stage: "Booking", owner: 'B' },
+  ],
 }
-
-export const example = (
-  <CloudOwner
-    profile={profile}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state.i, state.k)}
-  />
-)
+export const example = <CloudOwner profile={profile} onChange={change => console.log(change.activeId, change.detail)} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `profile` | Required | `DomainProfile` |
+| `initialState` | Optional | `Partial<ControlState<string>>` |
+| `label` | Optional | `string` |
+| `value` | Optional | `ControlState<string>` |
+| `defaultValue` | Optional | `ControlState<string>` |
+| `onChange` | Optional | `((next: ControlState<string>) => void)` |
+
+Removed from this component in 1.0 — `onAction`.
+
+[Migration guide](../migration.md)

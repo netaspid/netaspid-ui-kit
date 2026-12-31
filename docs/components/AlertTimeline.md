@@ -1,16 +1,25 @@
 # AlertTimeline
 
-The history of the operation. `onChange` reports the local control state.
+The history of the operation. Use Steps with the parameters below. Supply application data and handle the typed callback shown by AlertTimelineProps.
 
 ```tsx
 import { AlertTimeline } from 'netaspid-ui-kit'
 
-export const example = (
-  <AlertTimeline
-    label={"One hour"}
-    options={["10","20","30","40","50"]}
-    onAction={command => console.log(command)}
-    onChange={state => console.log(state)}
-  />
-)
+
+export const example = <AlertTimeline label="Project" options={["First", "Second"]} />
 ```
+
+## Props in 1.0
+
+| Prop | Presence | Type |
+| --- | --- | --- |
+| `label` | Required | `string` |
+| `options` | Required | `readonly string[]` |
+| `disabled` | Optional | `boolean` |
+| `value` | Optional | `string` |
+| `defaultValue` | Optional | `string` |
+| `onChange` | Optional | `((next: string) => void)` |
+
+Removed from this component in 1.0 — `initialState`, `onAction`.
+
+[Migration guide](../migration.md)
