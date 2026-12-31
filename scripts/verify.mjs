@@ -39,7 +39,7 @@ if (supplied) {
 } else {
   run('.', 'npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', out)
 }
-const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split(/\r?\n/)
+const files = execFileSync('tar', ['-tzf', file], { cwd: out, encoding: 'utf8' }).trim().split(/\r?\n/)
 assert.equal(new Set(files).size, files.length)
 for (const entry of files) {
   assert(!entry.includes('..') && !entry.includes('\\'), entry)
